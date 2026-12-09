@@ -1,9 +1,11 @@
 import { z } from 'zod'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { attendanceAccess, attendanceApi } from './attendance.mjs'
 import { currentSession, sessionInfo, signIn, signOut } from './auth.mjs'
 import { database, transaction } from './db.mjs'
 import { HttpError, json, readJson, validate } from './http.mjs'
+import { leaveAccess, leaveApi } from './leave.mjs'
 import {
   access,
   createContract,
@@ -49,7 +51,11 @@ export function createApi(pool, { origin }) {
         if (method === 'GET' && pathname === '/api/session') {
           return json(response, 200, {
             ...sessionInfo(session),
-            access: access(session.role),
+            access: {
+              ...access(session.role),
+              ...leaveAccess(session.role),
+              ...attendanceAccess(session.role),
+            },
           })
         }
         const employeeRoute = pathname.match(/^\/api\/employees\/([^/]+)$/)
@@ -60,6 +66,26 @@ export function createApi(pool, { origin }) {
           ? await readJson(request)
           : undefined
         const result = await transaction(pool, session, async (db) => {
+          if (pathname.startsWith('/api/attendance/')) {
+            return attendanceApi(
+              db,
+              session,
+              method,
+              pathname.slice('/api/attendance/'.length),
+              searchParams,
+              body
+            )
+          }
+          if (pathname.startsWith('/api/leave/')) {
+            return leaveApi(
+              db,
+              session,
+              method,
+              pathname.slice('/api/leave/'.length),
+              searchParams,
+              body
+            )
+          }
           if (method === 'GET' && pathname === '/api/dashboard')
             return dashboard(db, session)
           if (method === 'GET' && pathname === '/api/employees')
@@ -102,7 +128,10 @@ export function createApi(pool, { origin }) {
           })
         if (error.code === '23P01')
           return json(response, 409, {
-            message: 'This contract overlaps an existing contract',
+            message:
+              error.table === 'leave_requests'
+                ? 'These dates overlap active leave.'
+                : 'This contract overlaps an existing contract',
           })
         if (error.code === '23503')
           return json(response, 409, {

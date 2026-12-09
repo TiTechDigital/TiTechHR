@@ -1,5 +1,7 @@
 import { z } from 'zod'
+import { audit } from './audit.mjs'
 import { HttpError, validate } from './http.mjs'
+import { leaveAccess } from './leave.mjs'
 
 const readers = new Set([
   'super_administrator',
@@ -68,11 +70,25 @@ export async function dashboard(db, session) {
             count(*) FILTER (
               WHERE e.hire_date BETWEEN (now() AT TIME ZONE c.time_zone)::date - 29
                 AND (now() AT TIME ZONE c.time_zone)::date
-            )::int AS new_hires
+            )::int AS new_hires,
+            count(*) FILTER (WHERE EXISTS (
+              SELECT 1 FROM hr.attendance_entries a WHERE a.employee_id = e.id AND a.ended_at IS NULL
+            ))::int AS clocked_in
      FROM hr.employees e JOIN hr.companies c ON c.id = e.company_id
      WHERE ${clause}`,
     values
   )
+  if (leaveAccess(session.role).leave_review) {
+    const {
+      rows: [leave],
+    } = await db.query(
+      `SELECT count(*)::int AS pending_leave
+       FROM hr.leave_requests r JOIN hr.employees e ON e.id = r.employee_id
+       WHERE ${clause} AND r.status = 'pending' AND e.user_id IS DISTINCT FROM $1::uuid`,
+      values.length ? values : [session.user_id]
+    )
+    Object.assign(counts, leave)
+  }
   if (!access(session.role).contract_read) return counts
   const {
     rows: [contracts],
@@ -118,14 +134,6 @@ export async function employees(db, session, parameters) {
     values
   )
   return { items: rows, total: count.total, page_size: 25 }
-}
-
-async function audit(db, session, action, resourceId) {
-  await db.query(
-    `INSERT INTO hr.audit_events (tenant_id, company_id, actor_id, action, resource_id)
-     VALUES ($1, $2, $3, $4, $5)`,
-    [session.tenant_id, session.company_id, session.user_id, action, resourceId]
-  )
 }
 
 export async function saveEmployee(db, session, body, id) {

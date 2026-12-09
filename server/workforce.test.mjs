@@ -342,4 +342,203 @@ test('authenticated workforce operations enforce role and company boundaries', a
     [newRecord.data.id]
   )
   assert.equal((await request('/employees', { cookie: manager })).data.total, 3)
+  await t.test(
+    'leave balances and approvals are scoped and transactionally consistent',
+    async () => {
+      const post = (path, cookie, body) =>
+        request(path, { method: 'POST', cookie, body })
+      const patch = (id, cookie, status) =>
+        request(`/leave/requests/${id}`, {
+          method: 'PATCH',
+          cookie,
+          body: { status },
+        })
+      assert.equal(
+        (await post('/leave/types', provisioned, { name: 'Annual leave' }))
+          .status,
+        403
+      )
+      const type = await post('/leave/types', operatorAdmin, {
+        name: 'Annual leave',
+      })
+      assert.equal(type.status, 201)
+      const allocation = {
+        employee_id: newRecord.data.id,
+        type_id: type.data.id,
+        year: 2030,
+        days: 3,
+      }
+      assert.equal(
+        (await post('/leave/allocations', other, allocation)).status,
+        404
+      )
+      assert.equal(
+        (await post('/leave/allocations', operatorAdmin, allocation)).status,
+        201
+      )
+
+      const apply = (starts_on, ends_on) =>
+        post('/leave/requests', provisioned, {
+          type_id: type.data.id,
+          starts_on,
+          ends_on,
+        })
+      const competing = await Promise.all([
+        apply('2030-07-01', '2030-07-02'),
+        apply('2030-07-03', '2030-07-04'),
+      ])
+      assert.deepEqual(
+        competing.map((entry) => entry.status).sort(),
+        [201, 409]
+      )
+      const created = competing.find((entry) => entry.status === 201)
+      const balance = async () =>
+        (await request('/leave/balances?year=2030', { cookie: provisioned }))
+          .data.balances[0]
+      assert.equal((await balance()).available, 1)
+      assert.equal((await balance()).pending, 2)
+      assert.equal(
+        (await request('/dashboard', { cookie: manager })).data.pending_leave,
+        1
+      )
+      assert.equal(
+        (
+          await post('/leave/allocations', operatorAdmin, {
+            ...allocation,
+            days: 1,
+          })
+        ).status,
+        409
+      )
+      assert.equal(
+        (await request('/leave/review?year=2030', { cookie: provisioned }))
+          .status,
+        403
+      )
+      assert.equal(
+        (await request('/leave/review?year=2030', { cookie: other })).data.items
+          .length,
+        0
+      )
+      assert.equal(
+        (await request('/leave/review?year=2030', { cookie: manager })).data
+          .items.length,
+        1
+      )
+      assert.equal(
+        (await patch(created.data.id, provisioned, 'approved')).status,
+        403
+      )
+      assert.equal(
+        (await patch(created.data.id, other, 'approved')).status,
+        404
+      )
+      assert.equal(
+        (await patch(created.data.id, manager, 'approved')).status,
+        200
+      )
+      assert.equal(
+        (await patch(created.data.id, manager, 'rejected')).status,
+        409
+      )
+      assert.equal((await balance()).approved, 2)
+      const overlappingDate =
+        competing[0].status === 201 ? '2030-07-01' : '2030-07-03'
+      assert.equal((await apply(overlappingDate, overlappingDate)).status, 409)
+      const extra = await apply('2030-07-05', '2030-07-05')
+      assert.equal(extra.status, 201)
+      assert.equal((await balance()).available, 0)
+      assert.equal(
+        (await patch(extra.data.id, provisioned, 'withdrawn')).status,
+        200
+      )
+      assert.equal((await balance()).available, 1)
+      assert.equal(
+        (await app.query('SELECT id FROM hr.leave_requests')).rowCount,
+        0
+      )
+      const eventRows = await owner.query(
+        'SELECT action FROM hr.audit_events WHERE resource_id = $1 ORDER BY id',
+        [created.data.id]
+      )
+      assert.deepEqual(
+        eventRows.rows.map(({ action }) => action),
+        ['leave.submitted', 'leave.approved']
+      )
+    }
+  )
+  await t.test(
+    'attendance allows employees to clock their own time and managers to view only their team',
+    async () => {
+      const clockIn = (cookie) =>
+        request('/attendance/clock-in', { method: 'POST', cookie, body: {} })
+      const clockOut = (cookie, id) =>
+        request('/attendance/clock-out', {
+          method: 'POST',
+          cookie,
+          body: { entry_id: id },
+        })
+      assert.equal(
+        (await clockIn(employee)).status,
+        403,
+        'Inactive employee cannot start work'
+      )
+      const competing = await Promise.all([
+        clockIn(provisioned),
+        clockIn(provisioned),
+      ])
+      assert.deepEqual(
+        competing.map((entry) => entry.status).sort(),
+        [201, 409]
+      )
+      const open = competing.find((entry) => entry.status === 201)
+      const id = open.data.id
+      assert.equal(
+        (await request('/dashboard', { cookie: manager })).data.clocked_in,
+        1
+      )
+      assert.equal(
+        (await request('/attendance/entries', { cookie: provisioned })).data
+          .open_entry.id,
+        id
+      )
+      assert.equal(
+        (await request('/attendance/team', { cookie: manager })).data.items[0]
+          .id,
+        id
+      )
+      assert.equal(
+        (await request('/attendance/team', { cookie: foreign })).data.items
+          .length,
+        0
+      )
+      assert.equal(
+        (await request('/attendance/team', { cookie: provisioned })).status,
+        403
+      )
+      assert.equal((await clockOut(manager, id)).status, 409)
+      assert.equal((await clockOut(provisioned, id)).status, 201)
+      assert.equal((await clockOut(provisioned, id)).status, 409)
+      const history = (
+        await request('/attendance/entries', { cookie: provisioned })
+      ).data
+      assert.equal(history.open_entry, null)
+      assert.ok(
+        Date.parse(history.items[0].ended_at) >=
+          Date.parse(history.items[0].started_at)
+      )
+      assert.equal(
+        (
+          await request('/attendance/entries?through=2000-01-01', {
+            cookie: provisioned,
+          })
+        ).data.items.length,
+        0
+      )
+      assert.equal(
+        (await app.query('SELECT id FROM hr.attendance_entries')).rowCount,
+        0
+      )
+    }
+  )
 })

@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Outlet, useNavigate, useRouter } from '@tanstack/react-router'
-import { Building2, LayoutDashboard, LogOut, Users } from 'lucide-react'
+import {
+  Building2,
+  CalendarDays,
+  Clock3,
+  LayoutDashboard,
+  LogOut,
+  Users,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Sidebar,
@@ -57,6 +64,8 @@ export function HrLayout({ session }: { session: Session }) {
               title='Workforce'
               items={[
                 { title: 'Overview', url: '/', icon: LayoutDashboard },
+                { title: 'Leave', url: '/leave', icon: CalendarDays },
+                { title: 'Attendance', url: '/attendance', icon: Clock3 },
                 ...(session.access.employee_read
                   ? [{ title: 'Employees', url: '/employees', icon: Users }]
                   : []),

@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import {
   Building2,
+  CalendarDays,
+  Clock3,
   FileClock,
   UserCheck,
   UserMinus,
@@ -19,12 +21,20 @@ type Counts = {
   inactive: number
   new_hires: number
   expiring_contracts?: number
+  clocked_in: number
+  pending_leave?: number
 }
 const metrics = [
   { key: 'total', label: 'Total employees', icon: Users },
   { key: 'active', label: 'Active employees', icon: UserCheck },
   { key: 'inactive', label: 'Inactive employees', icon: UserMinus },
   { key: 'new_hires', label: 'Hired in the last 30 days', icon: UserPlus },
+  { key: 'clocked_in', label: 'Currently clocked in', icon: Clock3 },
+  {
+    key: 'pending_leave',
+    label: 'Pending leave approvals',
+    icon: CalendarDays,
+  },
   {
     key: 'expiring_contracts',
     label: 'Contracts ending within 30 days',
@@ -64,7 +74,9 @@ export function HrDashboard({ session }: { session: Session }) {
           {metrics
             .filter(
               ({ key }) =>
-                key !== 'expiring_contracts' || session.access.contract_read
+                (key !== 'expiring_contracts' ||
+                  session.access.contract_read) &&
+                (key !== 'pending_leave' || session.access.leave_review)
             )
             .map(({ key, label, icon: Icon }) => (
               <Card key={key}>

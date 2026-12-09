@@ -11,6 +11,9 @@ export type Session = {
     department_write: boolean
     contract_read: boolean
     contract_write: boolean
+    leave_review: boolean
+    leave_admin: boolean
+    attendance_team: boolean
   }
 }
 

@@ -36,7 +36,7 @@ Separate company compensation policy from statutory rules. Key each supported pa
 
 Phase 1 is complete for the existing application. Phase 2 delivers the session system, company-scoped permission checks, migration runner, transactional audit, operator provisioning, and reuse of the Shadcn layout and form primitives. Phase 3 delivers employee create/edit/search/filter/pagination, profile reads, departments, contract creation and history, self and manager profile scope, and headcount/hiring/contract-expiry indicators. Contracts currently record metadata and reject overlaps. They have no amendment/termination or document workflow.
 
-Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, internal legal entities and positions, deeper employee lifecycle and profile fields, private files, retention and expanded self-service. Phases 4–9 remain planned. Original demonstration views and tests remain in the codebase; the main navigation exposes the implemented HR workflows.
+Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, internal legal entities and positions, deeper employee lifecycle and profile fields, private files, retention and expanded self-service. Phase 4 has started with leave and time clock workflows. Phases 5–9 remain planned. Original demonstration views and tests remain in the codebase; the main navigation exposes the implemented HR workflows.
 
 ## Verification for the first increment
 
@@ -44,3 +44,12 @@ Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, intern
 - The PostgreSQL integration test exercised organization and employee writes, version conflicts, strict field validation, session revocation, cross-company and cross-tenant checks, database row-level policies, contract conflicts and audited reads, employee provisioning, and manager/self visibility.
 - Chromium exercised sign-in, department creation, employee creation, contract creation, reload persistence, and logout through Vite and the API. Browser smoke fixtures were removed afterward.
 - The existing browser test suite passed all 130 tests. The production build completes with a Vite warning for generated chunks over 500 kB.
+
+## Phase 4 · Workforce workflows
+
+- Leave includes company-defined types, annual allocations, balances, employee applications and withdrawals, HR and direct manager decisions, and scoped request history. The current policy uses calendar days, including holidays and weekends. Half days, accrual, carry-forward, work schedules, and configurable approval chains remain pending.
+- Attendance includes server-timestamped clock-in/out, a single open entry per employee, filterable history in company time, and scoped team attendance. Breaks, corrections, shifts, timesheet submissions, and overtime policies remain pending.
+- These screens reuse the existing Shadcn layout and require the Node API and PostgreSQL. Apply migrations 003 and 004 before starting the API. No new package dependencies were added.
+
+- The workforce dashboard includes current clock-ins and pending leave approvals within the viewer's authorized scope.
+- PostgreSQL tests cover concurrent leave reservations and clock-ins, request overlap, balance consistency, audit records, and cross-company and role boundaries. Chromium smoke checks cover HR setup, mobile employee requests and clock entries, manager approval and team attendance, and persistence after reload.
