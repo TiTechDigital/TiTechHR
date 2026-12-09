@@ -3,6 +3,8 @@
 
 # Except these files & folders
 !/src
+!/server
+!/docs
 !index.html
 !package.json
 !tailwind.config.js

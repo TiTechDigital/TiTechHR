@@ -45,3 +45,36 @@ jobs:
 
       - name: Build the project
         run: pnpm build
+
+  workforce-api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-ci-owner
+          POSTGRES_DB: titechhr_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d titechhr_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_ADMIN_URL: postgres://postgres:local-ci-owner@127.0.0.1:5432/titechhr_test
+      TEST_DATABASE_URL: postgres://hr_app:local-ci-app@127.0.0.1:5432/titechhr_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Create the restricted CI database role
+        run: |
+          psql "$TEST_DATABASE_ADMIN_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE hr_app LOGIN PASSWORD 'local-ci-app' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+          SQL
+      - run: DATABASE_ADMIN_URL="$TEST_DATABASE_ADMIN_URL" pnpm db:migrate
+      - run: pnpm test:api

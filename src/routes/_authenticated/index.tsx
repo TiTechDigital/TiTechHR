@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Dashboard } from '@/features/dashboard'
+import { HrDashboard } from '@/features/hrms/dashboard'
 
 export const Route = createFileRoute('/_authenticated/')({
-  component: Dashboard,
+  component: function WorkforceOverview() {
+    const { session } = Route.useRouteContext()
+    return <HrDashboard session={session} />
+  },
 })
