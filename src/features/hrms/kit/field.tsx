@@ -6,8 +6,10 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { type FieldDef } from '../api'
+import { tr } from '../i18n/translate'
 import { fromLocalInput, humanize, toLocalInput } from './format'
 import { recordLabel, useEmployeeLookup, useRefLabels } from './hooks'
+import { T } from './i18n'
 import { Select } from './ui'
 
 export async function uploadFile(
@@ -60,7 +62,7 @@ function FileControl({
             onChange(saved.id)
           } catch (error) {
             toast.error(
-              error instanceof Error ? error.message : 'Upload failed'
+              error instanceof Error ? error.message : tr('Upload failed')
             )
           } finally {
             setBusy(false)
@@ -76,7 +78,11 @@ function FileControl({
         onClick={() => input.current?.click()}
       >
         <Paperclip aria-hidden />{' '}
-        {busy ? 'Uploading…' : value ? 'Replace file' : 'Choose file'}
+        {busy
+          ? tr('Uploading…')
+          : value
+            ? tr('Replace file')
+            : tr('Choose file')}
       </Button>
       {value && (
         <a
@@ -85,11 +91,11 @@ function FileControl({
           target='_blank'
           rel='noreferrer'
         >
-          {name || 'Attached file'}
+          {name || tr('Attached file')}
         </a>
       )}
       <span className='text-xs text-muted-foreground'>
-        PDF, image, DOCX, XLSX, TXT, CSV · max 5 MB
+        <T>PDF, image, DOCX, XLSX, TXT, CSV · max 5 MB</T>
       </span>
     </div>
   )
@@ -115,7 +121,7 @@ function RefControl({
       disabled={p.disabled}
       value={p.value}
       onChange={p.onChange}
-      placeholder={p.required ? 'Select…' : 'None'}
+      placeholder={p.required ? tr('Select…') : tr('None')}
       options={items.map((i) => ({ value: i.id, label: recordLabel(kind, i) }))}
     />
   )
@@ -202,7 +208,7 @@ export function FieldControl({
           checked={value === true}
           disabled={disabled}
           onCheckedChange={onChange}
-          aria-label={field.label}
+          aria-label={tr(field.label)}
         />
       )
     case 'select':
@@ -213,7 +219,7 @@ export function FieldControl({
           disabled={disabled}
           value={text}
           onChange={onChange}
-          placeholder={field.required ? 'Select…' : 'None'}
+          placeholder={field.required ? tr('Select…') : tr('None')}
           options={(field.options ?? [])
             .filter(Boolean)
             .map((o) => ({ value: o, label: humanize(o) }))}
@@ -227,7 +233,7 @@ export function FieldControl({
           disabled={disabled}
           value={text}
           onChange={onChange}
-          placeholder={field.required ? 'Select employee…' : 'None'}
+          placeholder={field.required ? tr('Select employee…') : tr('None')}
           options={(employees.data ?? []).map((e) => ({
             value: e.id,
             label: e.name,

@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { api } from '../api'
+import { tr } from '../i18n/translate'
+import { T } from '../kit/i18n'
 import { AuthShell } from './auth-shell'
 
 export function ResetPasswordPage({ token }: { token: string }) {
@@ -38,15 +40,19 @@ export function ResetPasswordPage({ token }: { token: string }) {
     >
       {done ? (
         <div className='space-y-4 text-sm'>
-          <p role='status'>Your password was changed.</p>
+          <p role='status'>
+            <T>Your password was changed.</T>
+          </p>
           <Link to='/sign-in' className='underline underline-offset-4'>
-            Sign in
+            <T>Sign in</T>
           </Link>
         </div>
       ) : (
         <form onSubmit={submit} className='space-y-4'>
           <div className='space-y-2'>
-            <Label htmlFor='password'>New password</Label>
+            <Label htmlFor='password'>
+              <T>New password</T>
+            </Label>
             <Input
               id='password'
               name='password'
@@ -58,7 +64,9 @@ export function ResetPasswordPage({ token }: { token: string }) {
             />
           </div>
           <div className='space-y-2'>
-            <Label htmlFor='confirm'>Confirm password</Label>
+            <Label htmlFor='confirm'>
+              <T>Confirm password</T>
+            </Label>
             <Input
               id='confirm'
               name='confirm'
@@ -75,7 +83,7 @@ export function ResetPasswordPage({ token }: { token: string }) {
             </p>
           )}
           <Button className='w-full' disabled={pending}>
-            {pending ? 'Saving…' : 'Change password'}
+            {pending ? tr('Saving…') : tr('Change password')}
           </Button>
         </form>
       )}

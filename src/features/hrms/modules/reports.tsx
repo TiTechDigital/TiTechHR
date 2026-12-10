@@ -16,6 +16,7 @@ import { Main } from '@/components/layout/main'
 import { api } from '../api'
 import { BarSeries } from '../kit/charts'
 import { downloadBlob, humanize, toCsv, toExcelXml } from '../kit/format'
+import { T } from '../kit/i18n'
 import { EmptyState, ErrorState, PageHeader, Section, Select } from '../kit/ui'
 
 type Report = {
@@ -130,7 +131,7 @@ export function ReportView({
             )
           }
         >
-          <Download aria-hidden /> CSV
+          <Download aria-hidden /> <T>CSV</T>
         </Button>
         <Button
           variant='outline'
@@ -143,7 +144,7 @@ export function ReportView({
             )
           }
         >
-          <FileSpreadsheet aria-hidden /> Excel
+          <FileSpreadsheet aria-hidden /> <T>Excel</T>
         </Button>
       </div>
       <div className='overflow-x-auto rounded-md border'>
@@ -207,7 +208,7 @@ export function ReportsPage() {
         {def?.dates && (
           <>
             <label className='text-sm'>
-              From{' '}
+              <T>From</T>{' '}
               <Input
                 type='date'
                 value={from}
@@ -216,7 +217,7 @@ export function ReportsPage() {
               />
             </label>
             <label className='text-sm'>
-              To{' '}
+              <T>To</T>{' '}
               <Input
                 type='date'
                 value={to}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { BY_KIND } from '@shared/resources.mjs'
 import { UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
@@ -16,6 +17,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { api, type RecordItem } from '../api'
+import { tr } from '../i18n/translate'
 import { humanize, today } from '../kit/format'
 import {
   recordLabel,
@@ -24,6 +26,7 @@ import {
   useRefLabels,
   useTransition,
 } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { RecordDialog } from '../kit/record-form'
 import { useCan } from '../kit/session'
@@ -50,10 +53,14 @@ function HireDialog({
     <Dialog open onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Hire candidate</DialogTitle>
+          <DialogTitle>
+            <T>Hire candidate</T>
+          </DialogTitle>
           <DialogDescription>
-            Creates the employee record, a personal-details record and the
-            onboarding checklist in one step.
+            <T>
+              Creates the employee record, a personal-details record and the
+              onboarding checklist in one step.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <form
@@ -71,7 +78,9 @@ function HireDialog({
           }}
         >
           <div className='space-y-2'>
-            <Label htmlFor='hire-email'>Work email *</Label>
+            <Label htmlFor='hire-email'>
+              <T>Work email *</T>
+            </Label>
             <Input
               id='hire-email'
               type='email'
@@ -81,7 +90,9 @@ function HireDialog({
             />
           </div>
           <div className='space-y-2'>
-            <Label htmlFor='hire-date'>Start date *</Label>
+            <Label htmlFor='hire-date'>
+              <T>Start date *</T>
+            </Label>
             <Input
               id='hire-date'
               type='date'
@@ -92,10 +103,10 @@ function HireDialog({
           </div>
           <div className='flex justify-end gap-2'>
             <Button type='button' variant='outline' onClick={close}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button disabled={hire.isPending}>
-              {hire.isPending ? 'Creating…' : 'Hire'}
+              {hire.isPending ? tr('Creating…') : tr('Hire')}
             </Button>
           </div>
         </form>
@@ -124,23 +135,23 @@ function Pipeline() {
     if (item.status === to) return
     if (to === 'hired') {
       if (item.status !== 'offer')
-        return void toast.error('Move the candidate to Offer before hiring')
+        return void toast.error(tr('Move the candidate to Offer before hiring'))
       return setHiring(item)
     }
     if (to === 'rejected') return setReject(item)
     if (!item.actions.some((a) => a.to === to))
-      return void toast.error('That move is not allowed')
+      return void toast.error(tr('That move is not allowed'))
     run.mutate({ id: item.id, to })
   }
   return (
     <div className='space-y-3'>
       <div className='flex justify-between gap-2'>
         <p className='text-sm text-muted-foreground'>
-          Drag cards between stages, or use the stage buttons.
+          <T>Drag cards between stages, or use the stage buttons.</T>
         </p>
         {can.create && (
           <Button size='sm' onClick={() => setAdding(true)}>
-            New application
+            <T>New application</T>
           </Button>
         )}
       </div>
@@ -196,7 +207,7 @@ function Pipeline() {
                             className='h-6 px-2 text-xs'
                             onClick={() => setHiring(item)}
                           >
-                            <UserPlus aria-hidden /> Hire
+                            <UserPlus aria-hidden /> <T>Hire</T>
                           </Button>
                         )}
                       </div>
@@ -205,7 +216,7 @@ function Pipeline() {
                 ))}
                 {column.length === 0 && (
                   <p className='px-1 py-4 text-center text-xs text-muted-foreground'>
-                    Empty
+                    <T>Empty</T>
                   </p>
                 )}
               </div>
@@ -236,6 +247,10 @@ function Pipeline() {
 }
 
 function Analytics() {
+  const allowed = useQuery({
+    queryKey: ['hrms', 'report-list'],
+    queryFn: () => api<{ items: string[] }>('/reports'),
+  })
   const openings = useRecords('job_opening', { page_size: 500 })
   const apps = useRecords('application', { page_size: 500 })
   const open =
@@ -265,7 +280,9 @@ function Analytics() {
           }
         />
       </div>
-      <ReportView name='recruitment' chart='stack' />
+      {allowed.data?.items.includes('recruitment') && (
+        <ReportView name='recruitment' chart='stack' />
+      )}
     </div>
   )
 }
@@ -298,5 +315,4 @@ export function RecruitmentPage() {
   )
 }
 void recordLabel
-void api
 void EmptyState

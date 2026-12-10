@@ -11,7 +11,9 @@ import {
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { type RecordAction, type RecordItem } from '../api'
+import { tr } from '../i18n/translate'
 import { useTransition } from './hooks'
+import { T } from './i18n'
 
 /** Collects a decision note (and payroll acknowledgement) before a status change. */
 export function TransitionDialog({
@@ -33,16 +35,19 @@ export function TransitionDialog({
     <Dialog open onOpenChange={(o) => !o && !run.isPending && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{action.label}</DialogTitle>
+          <DialogTitle>{tr(action.label)}</DialogTitle>
           <DialogDescription>
             {action.note
-              ? 'A note is required for this decision.'
-              : 'Add an optional note for the history.'}
+              ? tr('A note is required for this decision.')
+              : tr('Add an optional note for the history.')}
           </DialogDescription>
         </DialogHeader>
         <div className='space-y-4'>
           <div className='space-y-2'>
-            <Label htmlFor='transition-note'>Note{action.note && ' *'}</Label>
+            <Label htmlFor='transition-note'>
+              <T>Note</T>
+              {action.note && ' *'}
+            </Label>
             <Textarea
               id='transition-note'
               value={note}
@@ -58,15 +63,17 @@ export function TransitionDialog({
                 onCheckedChange={(v) => setAck(v === true)}
               />
               <Label htmlFor='ack' className='leading-snug font-normal'>
-                I understand statutory tax and social contributions are not
-                calculated by this run. Payslips will show company-defined
-                components only (pre-statutory).
+                <T>
+                  I understand statutory tax and social contributions are not
+                  calculated by this run. Payslips will show company-defined
+                  components only (pre-statutory).
+                </T>
               </Label>
             </div>
           )}
           <div className='flex justify-end gap-2'>
             <Button variant='outline' onClick={close} disabled={run.isPending}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               disabled={
@@ -91,7 +98,7 @@ export function TransitionDialog({
                 )
               }
             >
-              {run.isPending ? 'Working…' : action.label}
+              {run.isPending ? tr('Working…') : tr(action.label)}
             </Button>
           </div>
         </div>

@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { tr } from '../i18n/translate'
 
 const COLORS = [
   '#2563eb',
@@ -48,7 +49,11 @@ export function BarSeries({
           <XAxis dataKey={x} tick={{ fontSize: 11 }} interval={0} />
           <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
           <Tooltip />
-          {series.length > 1 && <Legend />}
+          {series.length > 1 && (
+            <Legend
+              formatter={(v) => <span className='text-foreground'>{v}</span>}
+            />
+          )}
           {series.map((s, i) => (
             <Bar
               key={s}
@@ -109,7 +114,7 @@ export function Donut({
   height?: number
 }) {
   return (
-    <div role='img' aria-label='Distribution chart' style={{ height }}>
+    <div role='img' aria-label={tr('Distribution chart')} style={{ height }}>
       <ResponsiveContainer width='100%' height='100%'>
         <PieChart>
           <Pie
@@ -125,7 +130,9 @@ export function Donut({
             ))}
           </Pie>
           <Tooltip />
-          <Legend />
+          <Legend
+            formatter={(v) => <span className='text-foreground'>{v}</span>}
+          />
         </PieChart>
       </ResponsiveContainer>
     </div>

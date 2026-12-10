@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { api } from '../api'
+import { tr } from '../i18n/translate'
+import { T } from '../kit/i18n'
 import { AuthShell } from './auth-shell'
 
 export function ForgotPasswordPage() {
@@ -34,27 +36,35 @@ export function ForgotPasswordPage() {
       {sent ? (
         <div className='space-y-4 text-sm'>
           <p role='status'>
-            If that account exists, a reset link is on its way. Check your
-            inbox, then follow the link to choose a new password.
+            <T>
+              If that account exists, a reset link is on its way. Check your
+              inbox, then follow the link to choose a new password.
+            </T>
           </p>
           <Link to='/sign-in' className='underline underline-offset-4'>
-            Back to sign in
+            <T>Back to sign in</T>
           </Link>
         </div>
       ) : (
         <form onSubmit={submit} className='space-y-4'>
           <div className='grid gap-4 sm:grid-cols-2'>
             <div className='space-y-2'>
-              <Label htmlFor='tenant'>Tenant code</Label>
+              <Label htmlFor='tenant'>
+                <T>Tenant code</T>
+              </Label>
               <Input id='tenant' name='tenant' required maxLength={63} />
             </div>
             <div className='space-y-2'>
-              <Label htmlFor='company'>Company code</Label>
+              <Label htmlFor='company'>
+                <T>Company code</T>
+              </Label>
               <Input id='company' name='company' required maxLength={63} />
             </div>
           </div>
           <div className='space-y-2'>
-            <Label htmlFor='email'>Work email</Label>
+            <Label htmlFor='email'>
+              <T>Work email</T>
+            </Label>
             <Input id='email' name='email' type='email' required />
           </div>
           {error && (
@@ -63,11 +73,11 @@ export function ForgotPasswordPage() {
             </p>
           )}
           <Button className='w-full' disabled={pending}>
-            {pending ? 'Sending…' : 'Send reset link'}
+            {pending ? tr('Sending…') : tr('Send reset link')}
           </Button>
           <p className='text-center text-sm'>
             <Link to='/sign-in' className='underline underline-offset-4'>
-              Back to sign in
+              <T>Back to sign in</T>
             </Link>
           </p>
         </form>

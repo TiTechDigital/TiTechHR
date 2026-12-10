@@ -10,8 +10,10 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { type RecordItem } from '../api'
+import { low, tr, trf } from '../i18n/translate'
 import { FieldControl } from './field'
 import { useSaveRecord } from './hooks'
+import { T } from './i18n'
 import { useCan } from './session'
 
 /** Create / edit dialog generated from the shared resource definition. */
@@ -58,7 +60,7 @@ export function RecordDialog({
         (v === undefined || v === '' || v === null) &&
         f.type !== 'bool'
       ) {
-        setError(`${f.label} is required`)
+        setError(trf('{name} is required', { name: tr(f.label) }))
         return
       }
     }
@@ -83,13 +85,16 @@ export function RecordDialog({
       <DialogContent className='max-h-[90vh] overflow-y-auto sm:max-w-2xl'>
         <DialogHeader>
           <DialogTitle>
-            {title ??
-              `${record ? 'Edit' : 'New'} ${resource.label.toLowerCase()}`}
+            {title
+              ? tr(title)
+              : trf(record ? 'Edit {name}' : 'New {name}', {
+                  name: low(resource.label),
+                })}
           </DialogTitle>
           <DialogDescription>
             {record
-              ? 'Update the details and save your changes.'
-              : 'Fill in the details below. Fields marked * are required.'}
+              ? tr('Update the details and save your changes.')
+              : tr('Fill in the details below. Fields marked * are required.')}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className='space-y-4'>
@@ -104,7 +109,7 @@ export function RecordDialog({
                 }
               >
                 <Label htmlFor={`field-${f.key}`}>
-                  {f.label}
+                  {tr(f.label)}
                   {f.required && ' *'}
                 </Label>
                 <FieldControl
@@ -133,10 +138,10 @@ export function RecordDialog({
               onClick={close}
               disabled={save.isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button disabled={save.isPending}>
-              {save.isPending ? 'Saving…' : 'Save'}
+              {save.isPending ? tr('Saving…') : tr('Save')}
             </Button>
           </div>
         </form>

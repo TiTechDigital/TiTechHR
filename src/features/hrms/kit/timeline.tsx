@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/sheet'
 import { type RecordItem } from '../api'
 import { formatDateTime } from './format'
+import { T } from './i18n'
 import { StatusBadge } from './ui'
 
 /** Approval and status history for a record. */
@@ -32,7 +33,9 @@ export function ApprovalTimeline({ record }: { record: RecordItem }) {
           />
           <div className='flex flex-wrap items-center gap-2 text-sm'>
             {e.to === 'created' ? (
-              <span className='font-medium'>Created</span>
+              <span className='font-medium'>
+                <T>Created</T>
+              </span>
             ) : (
               <StatusBadge status={e.to} />
             )}
@@ -64,9 +67,11 @@ export function HistorySheet({
     <Sheet open={!!record} onOpenChange={(open) => !open && onClose()}>
       <SheetContent className='overflow-y-auto'>
         <SheetHeader>
-          <SheetTitle>Approval history</SheetTitle>
+          <SheetTitle>
+            <T>Approval history</T>
+          </SheetTitle>
           <SheetDescription>
-            Every status change, with who made it and why.
+            <T>Every status change, with who made it and why.</T>
           </SheetDescription>
         </SheetHeader>
         <div className='p-4'>

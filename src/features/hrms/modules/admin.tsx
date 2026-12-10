@@ -29,8 +29,10 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { api } from '../api'
+import { tr } from '../i18n/translate'
 import { formatDateTime, humanize } from '../kit/format'
 import { useEmployeeLookup } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { useSession } from '../kit/session'
 import { ErrorState, Section, Select } from '../kit/ui'
@@ -63,7 +65,7 @@ function AddMember({ close }: { close: () => void }) {
         employee_id: form.employee_id || null,
       }),
     onSuccess: () => {
-      toast.success('User created')
+      toast.success(tr('User created'))
       void client.invalidateQueries({ queryKey: ['hrms', 'members'] })
       close()
     },
@@ -72,10 +74,14 @@ function AddMember({ close }: { close: () => void }) {
     <Dialog open onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add user</DialogTitle>
+          <DialogTitle>
+            <T>Add user</T>
+          </DialogTitle>
           <DialogDescription>
-            Employees and department managers must be linked to an employee
-            record. Share the initial password through a secure channel.
+            <T>
+              Employees and department managers must be linked to an employee
+              record. Share the initial password through a secure channel.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <form
@@ -86,7 +92,9 @@ function AddMember({ close }: { close: () => void }) {
           }}
         >
           <div className='space-y-1'>
-            <Label htmlFor='m-email'>Email *</Label>
+            <Label htmlFor='m-email'>
+              <T>Email *</T>
+            </Label>
             <Input
               id='m-email'
               type='email'
@@ -96,7 +104,9 @@ function AddMember({ close }: { close: () => void }) {
             />
           </div>
           <div className='space-y-1'>
-            <Label htmlFor='m-pw'>Initial password * (min 14 characters)</Label>
+            <Label htmlFor='m-pw'>
+              <T>Initial password * (min 14 characters)</T>
+            </Label>
             <Input
               id='m-pw'
               type='password'
@@ -108,7 +118,9 @@ function AddMember({ close }: { close: () => void }) {
             />
           </div>
           <div className='space-y-1'>
-            <Label htmlFor='m-role'>Role *</Label>
+            <Label htmlFor='m-role'>
+              <T>Role *</T>
+            </Label>
             <Select
               id='m-role'
               label='Role'
@@ -118,7 +130,9 @@ function AddMember({ close }: { close: () => void }) {
             />
           </div>
           <div className='space-y-1'>
-            <Label htmlFor='m-emp'>Linked employee</Label>
+            <Label htmlFor='m-emp'>
+              <T>Linked employee</T>
+            </Label>
             <Select
               id='m-emp'
               label='Linked employee'
@@ -138,9 +152,11 @@ function AddMember({ close }: { close: () => void }) {
           )}
           <div className='flex justify-end gap-2'>
             <Button type='button' variant='outline' onClick={close}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button disabled={add.isPending}>Create user</Button>
+            <Button disabled={add.isPending}>
+              <T>Create user</T>
+            </Button>
           </div>
         </form>
       </DialogContent>
@@ -216,7 +232,9 @@ function MemberActionDialog({
         >
           {kind === 'password' && (
             <div className='space-y-2'>
-              <Label htmlFor='temp_password'>Temporary password</Label>
+              <Label htmlFor='temp_password'>
+                <T>Temporary password</T>
+              </Label>
               <Input
                 id='temp_password'
                 type='password'
@@ -228,7 +246,7 @@ function MemberActionDialog({
                 onChange={(e) => setPassword(e.target.value)}
               />
               <p className='text-xs text-muted-foreground'>
-                At least 14 characters.
+                <T>At least 14 characters.</T>
               </p>
             </div>
           )}
@@ -242,7 +260,7 @@ function MemberActionDialog({
             variant={kind === 'password' ? 'default' : 'destructive'}
             disabled={run.isPending}
           >
-            {run.isPending ? 'Working…' : title}
+            {run.isPending ? tr('Working…') : title}
           </Button>
         </form>
       </DialogContent>
@@ -263,7 +281,7 @@ function Members() {
     mutationFn: ({ id, role }: { id: string; role: string }) =>
       api(`/admin/members/${id}`, 'PATCH', { role }),
     onSuccess: () => {
-      toast.success('Role updated')
+      toast.success(tr('Role updated'))
       void client.invalidateQueries({ queryKey: ['hrms', 'members'] })
     },
     onError: (e: Error) => toast.error(e.message),
@@ -274,7 +292,7 @@ function Members() {
       description='Role-based access is enforced by the API. Role changes apply on the user’s next request.'
       actions={
         <Button size='sm' onClick={() => setAdding(true)}>
-          <UserPlus aria-hidden /> Add user
+          <UserPlus aria-hidden /> <T>Add user</T>
         </Button>
       }
     >
@@ -284,11 +302,19 @@ function Members() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>User</TableHead>
-              <TableHead>Employee</TableHead>
-              <TableHead>Role</TableHead>
               <TableHead>
-                <span className='sr-only'>Actions</span>
+                <T>User</T>
+              </TableHead>
+              <TableHead>
+                <T>Employee</T>
+              </TableHead>
+              <TableHead>
+                <T>Role</T>
+              </TableHead>
+              <TableHead>
+                <span className='sr-only'>
+                  <T>Actions</T>
+                </span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -299,12 +325,12 @@ function Members() {
                   {m.email}
                   {m.email === session.email && (
                     <span className='ms-2 text-xs text-muted-foreground'>
-                      (you)
+                      <T>(you)</T>
                     </span>
                   )}
                   {m.disabled && (
                     <span className='ms-2 rounded bg-destructive/10 px-1.5 py-0.5 text-xs text-destructive'>
-                      Disabled
+                      <T>Disabled</T>
                     </span>
                   )}
                 </TableCell>
@@ -336,12 +362,12 @@ function Members() {
                             setAction({ member: m, kind: 'password' })
                           }
                         >
-                          Reset password
+                          <T>Reset password</T>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => setAction({ member: m, kind: 'mfa' })}
                         >
-                          Reset two-factor
+                          <T>Reset two-factor</T>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           variant='destructive'
@@ -349,7 +375,7 @@ function Members() {
                             setAction({ member: m, kind: 'status' })
                           }
                         >
-                          {m.disabled ? 'Enable user' : 'Disable user'}
+                          {m.disabled ? tr('Enable user') : tr('Disable user')}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -392,8 +418,8 @@ function AuditLog() {
     >
       <div className='mb-3 flex gap-2'>
         <Input
-          aria-label='Filter audit actions'
-          placeholder='Filter by action, e.g. payroll'
+          aria-label={tr('Filter audit actions')}
+          placeholder={tr('Filter by action, e.g. payroll')}
           className='max-w-xs'
           value={q}
           onChange={(e) => {
@@ -409,10 +435,18 @@ function AuditLog() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Actor</TableHead>
-                <TableHead>Action</TableHead>
-                <TableHead>Detail</TableHead>
+                <TableHead>
+                  <T>When</T>
+                </TableHead>
+                <TableHead>
+                  <T>Actor</T>
+                </TableHead>
+                <TableHead>
+                  <T>Action</T>
+                </TableHead>
+                <TableHead>
+                  <T>Detail</T>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -437,7 +471,7 @@ function AuditLog() {
               disabled={page === 1}
               onClick={() => setPage(page - 1)}
             >
-              Previous
+              <T>Previous</T>
             </Button>
             <Button
               size='sm'
@@ -445,7 +479,7 @@ function AuditLog() {
               disabled={log.data.length < 50}
               onClick={() => setPage(page + 1)}
             >
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </>
@@ -475,9 +509,11 @@ function Company() {
         ))}
       </dl>
       <p className='mt-4 text-sm text-muted-foreground'>
-        Additional legal entities, branches and locations are managed under
-        Organization. To work in another company, sign out and sign in with that
-        company’s code.
+        <T>
+          Additional legal entities, branches and locations are managed under
+          Organization. To work in another company, sign out and sign in with
+          that company’s code.
+        </T>
       </p>
     </Section>
   )

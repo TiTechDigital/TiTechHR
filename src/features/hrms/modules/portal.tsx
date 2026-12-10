@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { useEmployeeLookup } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { ResourceTable } from '../kit/resource-table'
 import { useSession } from '../kit/session'
@@ -26,13 +27,14 @@ function Overview({ employeeId }: { employeeId: string }) {
         }
       >
         <p className='text-sm text-muted-foreground'>
-          Signed in to {session.company_name}. Your employment record is{' '}
+          <T>Signed in to</T> {session.company_name}
+          <T>. Your employment record is</T>{' '}
           <Link
             to='/employees/$employeeId'
             params={{ employeeId }}
             className='underline'
           >
-            available here
+            <T>available here</T>
           </Link>
           .
         </p>

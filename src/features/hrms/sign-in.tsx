@@ -12,6 +12,8 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ApiError, api } from './api'
+import { tr } from './i18n/translate'
+import { T } from './kit/i18n'
 
 export function HrSignIn() {
   const navigate = useNavigate()
@@ -50,22 +52,32 @@ export function HrSignIn() {
             <Building2 className='size-5' aria-hidden />
           </div>
           <div>
-            <p className='font-semibold'>TiTech HRMS</p>
-            <p className='text-sm text-muted-foreground'>TiTech Digital</p>
+            <p className='font-semibold'>
+              <T>TiTech HRMS</T>
+            </p>
+            <p className='text-sm text-muted-foreground'>
+              <T>TiTech Digital</T>
+            </p>
           </div>
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className='text-xl'>Sign in</CardTitle>
+            <CardTitle className='text-xl'>
+              <T>Sign in</T>
+            </CardTitle>
             <CardDescription>
-              Use the tenant and company codes provided by your administrator.
+              <T>
+                Use the tenant and company codes provided by your administrator.
+              </T>
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={submit} className='space-y-4'>
               <div className='grid gap-4 sm:grid-cols-2'>
                 <div className='space-y-2'>
-                  <Label htmlFor='tenant'>Tenant code</Label>
+                  <Label htmlFor='tenant'>
+                    <T>Tenant code</T>
+                  </Label>
                   <Input
                     id='tenant'
                     name='tenant'
@@ -75,7 +87,9 @@ export function HrSignIn() {
                   />
                 </div>
                 <div className='space-y-2'>
-                  <Label htmlFor='company'>Company code</Label>
+                  <Label htmlFor='company'>
+                    <T>Company code</T>
+                  </Label>
                   <Input
                     id='company'
                     name='company'
@@ -86,7 +100,9 @@ export function HrSignIn() {
                 </div>
               </div>
               <div className='space-y-2'>
-                <Label htmlFor='email'>Work email</Label>
+                <Label htmlFor='email'>
+                  <T>Work email</T>
+                </Label>
                 <Input
                   id='email'
                   name='email'
@@ -97,7 +113,9 @@ export function HrSignIn() {
                 />
               </div>
               <div className='space-y-2'>
-                <Label htmlFor='password'>Password</Label>
+                <Label htmlFor='password'>
+                  <T>Password</T>
+                </Label>
                 <Input
                   id='password'
                   name='password'
@@ -109,7 +127,9 @@ export function HrSignIn() {
               </div>
               {mfa && (
                 <div className='space-y-2'>
-                  <Label htmlFor='code'>Authenticator code</Label>
+                  <Label htmlFor='code'>
+                    <T>Authenticator code</T>
+                  </Label>
                   <Input
                     id='code'
                     name='code'
@@ -121,7 +141,7 @@ export function HrSignIn() {
                     autoFocus
                   />
                   <p className='text-xs text-muted-foreground'>
-                    Enter the 6-digit code from your authenticator app.
+                    <T>Enter the 6-digit code from your authenticator app.</T>
                   </p>
                 </div>
               )}
@@ -131,14 +151,14 @@ export function HrSignIn() {
                 </p>
               )}
               <Button className='w-full' disabled={pending}>
-                {pending ? 'Signing in…' : 'Sign in'}
+                {pending ? tr('Signing in…') : tr('Sign in')}
               </Button>
               <p className='text-center text-sm'>
                 <Link
                   to='/forgot-password'
                   className='text-muted-foreground underline underline-offset-4 hover:text-foreground'
                 >
-                  Forgot your password?
+                  <T>Forgot your password?</T>
                 </Link>
               </p>
             </form>

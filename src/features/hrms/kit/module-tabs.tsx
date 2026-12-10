@@ -2,6 +2,7 @@ import { type ReactNode } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Main } from '@/components/layout/main'
+import { tr } from '../i18n/translate'
 import { ResourceTable, type ResourceTableProps } from './resource-table'
 import { useSession } from './session'
 import { PageHeader } from './ui'
@@ -55,7 +56,7 @@ export function ModuleTabs({
         <TabsList className='h-auto flex-wrap justify-start'>
           {shown.map((t) => (
             <TabsTrigger key={t.id} value={t.id}>
-              {t.label}
+              {tr(t.label)}
             </TabsTrigger>
           ))}
         </TabsList>

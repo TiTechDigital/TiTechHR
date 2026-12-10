@@ -18,6 +18,7 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { T } from '@/features/hrms/kit/i18n'
 
 const appearanceFormSchema = z.object({
   theme: z.enum(['light', 'dark']),
@@ -56,7 +57,9 @@ export function AppearanceForm() {
           name='font'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Font</FormLabel>
+              <FormLabel>
+                <T>Font</T>
+              </FormLabel>
               <div className='relative w-max'>
                 <FormControl>
                   <select
@@ -77,7 +80,7 @@ export function AppearanceForm() {
                 <ChevronDownIcon className='absolute inset-e-3 top-2.5 h-4 w-4 opacity-50' />
               </div>
               <FormDescription className='font-manrope'>
-                Set the font you want to use in the dashboard.
+                <T>Set the font you want to use in the dashboard.</T>
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -88,9 +91,11 @@ export function AppearanceForm() {
           name='theme'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Theme</FormLabel>
+              <FormLabel>
+                <T>Theme</T>
+              </FormLabel>
               <FormDescription>
-                Select the theme for the dashboard.
+                <T>Select the theme for the dashboard.</T>
               </FormDescription>
               <FormMessage />
               <RadioGroup
@@ -120,7 +125,7 @@ export function AppearanceForm() {
                       </div>
                     </div>
                     <span className='block w-full p-2 text-center font-normal'>
-                      Light
+                      <T>Light</T>
                     </span>
                   </FormLabel>
                 </FormItem>
@@ -146,7 +151,7 @@ export function AppearanceForm() {
                       </div>
                     </div>
                     <span className='block w-full p-2 text-center font-normal'>
-                      Dark
+                      <T>Dark</T>
                     </span>
                   </FormLabel>
                 </FormItem>
@@ -155,7 +160,9 @@ export function AppearanceForm() {
           )}
         />
 
-        <Button type='submit'>Update preferences</Button>
+        <Button type='submit'>
+          <T>Update preferences</T>
+        </Button>
       </form>
     </Form>
   )

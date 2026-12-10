@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/table'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { api, type FieldDef, type RecordAction, type RecordItem } from '../api'
+import { low, tr, trf } from '../i18n/translate'
 import { fileUrl } from './field'
 import { displayValue, downloadBlob, humanize, toCsv } from './format'
 import {
@@ -44,6 +45,7 @@ import {
   useRefLabels,
   useTransition,
 } from './hooks'
+import { T } from './i18n'
 import { RecordDialog } from './record-form'
 import { useCan, useSession } from './session'
 import { HistorySheet } from './timeline'
@@ -81,7 +83,7 @@ export function Cell({
         rel='noreferrer'
         className='inline-flex items-center gap-1 underline'
       >
-        <Paperclip className='size-3' aria-hidden /> Open
+        <Paperclip className='size-3' aria-hidden /> <T>Open</T>
       </a>
     ) : (
       <>—</>
@@ -212,10 +214,13 @@ export function ResourceTable({
       downloadBlob(
         `${kind}.csv`,
         'text/csv',
-        toCsv(['Employee', ...columns.map((c) => c.label), 'Status'], rows)
+        toCsv(
+          [tr('Employee'), ...columns.map((c) => tr(c.label)), tr('Status')],
+          rows
+        )
       )
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Export failed')
+      toast.error(e instanceof Error ? e.message : tr('Export failed'))
     }
   }
 
@@ -248,9 +253,9 @@ export function ResourceTable({
       {(title || can.create) && (
         <div className='flex flex-wrap items-center justify-between gap-2'>
           <div>
-            {title && <h2 className='text-lg font-semibold'>{title}</h2>}
+            {title && <h2 className='text-lg font-semibold'>{tr(title)}</h2>}
             {description && (
-              <p className='text-sm text-muted-foreground'>{description}</p>
+              <p className='text-sm text-muted-foreground'>{tr(description)}</p>
             )}
           </div>
           <div className='flex flex-wrap gap-2'>
@@ -258,7 +263,9 @@ export function ResourceTable({
             {!readOnly && can.create && (
               <Button size='sm' onClick={() => setEditor(null)}>
                 <Plus aria-hidden />{' '}
-                {createLabel ?? `New ${resource.label.toLowerCase()}`}
+                {createLabel
+                  ? tr(createLabel)
+                  : trf('New {name}', { name: low(resource.label) })}
               </Button>
             )}
           </div>
@@ -271,9 +278,9 @@ export function ResourceTable({
             aria-hidden
           />
           <Input
-            aria-label={`Search ${resource.plural}`}
+            aria-label={trf('Search {name}', { name: low(resource.plural) })}
             className='w-56 ps-8'
-            placeholder='Search…'
+            placeholder={tr('Search…')}
             value={q}
             maxLength={120}
             onChange={(e) => {
@@ -284,10 +291,10 @@ export function ResourceTable({
         </div>
         {resource.statuses.length > 0 && (
           <Select
-            label='Filter by status'
+            label={tr('Filter by status')}
             className='w-auto'
             value={status}
-            placeholder='All statuses'
+            placeholder={tr('All statuses')}
             onChange={(v) => {
               setStatus(v)
               setPage(1)
@@ -301,10 +308,10 @@ export function ResourceTable({
         {filterFields.slice(0, 2).map((f) => (
           <Select
             key={f.key}
-            label={`Filter by ${f.label}`}
+            label={trf('Filter by {name}', { name: low(f.label) })}
             className='w-auto'
             value={filters[f.key] ?? ''}
-            placeholder={`All ${f.label.toLowerCase()}`}
+            placeholder={trf('All {name}', { name: low(f.label) })}
             onChange={(v) => {
               setFilters((c) => ({ ...c, [f.key]: v }))
               setPage(1)
@@ -315,11 +322,11 @@ export function ResourceTable({
           />
         ))}
         <Button variant='outline' size='sm' onClick={() => void exportCsv()}>
-          <Download aria-hidden /> CSV
+          <Download aria-hidden /> <T>CSV</T>
         </Button>
         {selected.size > 0 && (
           <div className='ms-auto flex items-center gap-2 text-sm'>
-            <span>{selected.size} selected</span>
+            <span>{trf('{n} selected', { n: selected.size })}</span>
             {common.map((a) => (
               <Button
                 key={a.to}
@@ -327,7 +334,7 @@ export function ResourceTable({
                 variant='secondary'
                 onClick={() => void bulk(a)}
               >
-                {a.label}
+                {tr(a.label)}
               </Button>
             ))}
             <Button
@@ -335,7 +342,7 @@ export function ResourceTable({
               variant='ghost'
               onClick={() => setSelected(new Set())}
             >
-              Clear
+              <T>Clear</T>
             </Button>
           </div>
         )}
@@ -353,7 +360,7 @@ export function ResourceTable({
                 {bulkEnabled && (
                   <TableHead className='w-8'>
                     <Checkbox
-                      aria-label='Select all rows'
+                      aria-label={tr('Select all rows')}
                       checked={
                         items.length > 0 &&
                         items.every((i) => selected.has(i.id))
@@ -366,7 +373,11 @@ export function ResourceTable({
                     />
                   </TableHead>
                 )}
-                {ownerColumn && <TableHead>Employee</TableHead>}
+                {ownerColumn && (
+                  <TableHead>
+                    <T>Employee</T>
+                  </TableHead>
+                )}
                 {columns.map((c) => (
                   <TableHead
                     key={c.key}
@@ -383,7 +394,7 @@ export function ResourceTable({
                       className='inline-flex items-center gap-1 font-medium'
                       onClick={() => toggleSort(c.key)}
                     >
-                      {c.label}
+                      {tr(c.label)}
                       {sort.key === c.key ? (
                         sort.dir === 'asc' ? (
                           <ArrowUp className='size-3' />
@@ -396,9 +407,15 @@ export function ResourceTable({
                     </button>
                   </TableHead>
                 ))}
-                {resource.statuses.length > 0 && <TableHead>Status</TableHead>}
+                {resource.statuses.length > 0 && (
+                  <TableHead>
+                    <T>Status</T>
+                  </TableHead>
+                )}
                 <TableHead className='w-10'>
-                  <span className='sr-only'>Actions</span>
+                  <span className='sr-only'>
+                    <T>Actions</T>
+                  </span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -410,19 +427,23 @@ export function ResourceTable({
                     className='p-4'
                   >
                     <EmptyState
-                      title={`No ${resource.plural.toLowerCase()} found`}
+                      title={trf('No {name} found', {
+                        name: low(resource.plural),
+                      })}
                       description={
                         q || status
-                          ? 'Try a different search or filter.'
+                          ? tr('Try a different search or filter.')
                           : can.create && !readOnly
-                            ? `Create the first ${resource.label.toLowerCase()} to get started.`
+                            ? trf('Create the first {name} to get started.', {
+                                name: low(resource.label),
+                              })
                             : undefined
                       }
                       action={
                         !q && !status && can.create && !readOnly ? (
                           <Button size='sm' onClick={() => setEditor(null)}>
-                            <Plus aria-hidden /> New{' '}
-                            {resource.label.toLowerCase()}
+                            <Plus aria-hidden />{' '}
+                            {trf('New {name}', { name: low(resource.label) })}
                           </Button>
                         ) : undefined
                       }
@@ -438,7 +459,7 @@ export function ResourceTable({
                   {bulkEnabled && (
                     <TableCell>
                       <Checkbox
-                        aria-label='Select row'
+                        aria-label={tr('Select row')}
                         checked={selected.has(item.id)}
                         onCheckedChange={(v) =>
                           setSelected((s) => {
@@ -478,7 +499,7 @@ export function ResourceTable({
                             variant='ghost'
                             size='icon'
                             className='size-8'
-                            aria-label='Row actions'
+                            aria-label={tr('Row actions')}
                           >
                             <MoreHorizontal aria-hidden />
                           </Button>
@@ -493,24 +514,28 @@ export function ResourceTable({
                                       { id: item.id, to: a.to },
                                       {
                                         onSuccess: () =>
-                                          toast.success(`${a.label} done`),
+                                          toast.success(
+                                            trf('{name} done', {
+                                              name: tr(a.label),
+                                            })
+                                          ),
                                       }
                                     )
                                   : setPending({ item, action: a })
                               }
                             >
-                              {a.label}
+                              {tr(a.label)}
                             </DropdownMenuItem>
                           ))}
                           {item.actions.length > 0 && <DropdownMenuSeparator />}
                           {item.can_edit && !readOnly && (
                             <DropdownMenuItem onClick={() => setEditor(item)}>
-                              <Pencil aria-hidden /> Edit
+                              <Pencil aria-hidden /> <T>Edit</T>
                             </DropdownMenuItem>
                           )}
                           {resource.statuses.length > 0 && (
                             <DropdownMenuItem onClick={() => setHistory(item)}>
-                              <History aria-hidden /> History
+                              <History aria-hidden /> <T>History</T>
                             </DropdownMenuItem>
                           )}
                           {item.can_edit && !readOnly && (
@@ -518,7 +543,7 @@ export function ResourceTable({
                               className='text-destructive'
                               onClick={() => setRemoving(item)}
                             >
-                              <Trash2 aria-hidden /> Delete
+                              <Trash2 aria-hidden /> <T>Delete</T>
                             </DropdownMenuItem>
                           )}
                         </DropdownMenuContent>
@@ -533,10 +558,7 @@ export function ResourceTable({
       )}
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm'>
         <p className='text-muted-foreground'>
-          {total}{' '}
-          {total === 1
-            ? resource.label.toLowerCase()
-            : resource.plural.toLowerCase()}
+          {total} {total === 1 ? low(resource.label) : low(resource.plural)}
         </p>
         <div className='flex items-center gap-2'>
           <Button
@@ -545,10 +567,10 @@ export function ResourceTable({
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           >
-            Previous
+            <T>Previous</T>
           </Button>
           <span>
-            Page {page} of {lastPage}
+            <T>Page</T> {page} <T>of</T> {lastPage}
           </span>
           <Button
             variant='outline'
@@ -556,7 +578,7 @@ export function ResourceTable({
             disabled={page >= lastPage}
             onClick={() => setPage(page + 1)}
           >
-            Next
+            <T>Next</T>
           </Button>
         </div>
       </div>
@@ -590,11 +612,13 @@ export function ResourceTable({
           del.mutate(removing.id, { onSuccess: () => setRemoving(null) })
         }
         onOpenChange={(o) => !o && setRemoving(null)}
-        title={`Delete this ${resource.label.toLowerCase()}?`}
-        desc='This cannot be undone. The deletion is recorded in the audit log.'
+        title={trf('Delete this {name}?', { name: low(resource.label) })}
+        desc={tr(
+          'This cannot be undone. The deletion is recorded in the audit log.'
+        )}
         destructive
         isLoading={del.isPending}
-        confirmText='Delete'
+        confirmText={tr('Delete')}
       />
     </div>
   )

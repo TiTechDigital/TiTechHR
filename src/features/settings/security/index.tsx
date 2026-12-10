@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { api } from '@/features/hrms/api'
-import { useT } from '@/features/hrms/kit/i18n'
+import { tr } from '@/features/hrms/i18n/translate'
+import { useT, T } from '@/features/hrms/kit/i18n'
 import { useSession } from '@/features/hrms/kit/session'
 import { ContentSection } from '../components/content-section'
 
@@ -33,7 +34,7 @@ function ChangePassword() {
         new_password: data.get('new_password'),
       })
       form.reset()
-      toast.success('Password changed. Other devices were signed out.')
+      toast.success(tr('Password changed. Other devices were signed out.'))
       await router.invalidate()
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Failed')
@@ -44,17 +45,23 @@ function ChangePassword() {
 
   return (
     <form onSubmit={submit} className='space-y-4'>
-      <h4 className='font-medium'>Password</h4>
+      <h4 className='font-medium'>
+        <T>Password</T>
+      </h4>
       {session.must_change_password && (
         <p
           role='alert'
           className='rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm'
         >
-          An administrator reset your password. Choose a new one to continue.
+          <T>
+            An administrator reset your password. Choose a new one to continue.
+          </T>
         </p>
       )}
       <div className='space-y-2'>
-        <Label htmlFor='current_password'>Current password</Label>
+        <Label htmlFor='current_password'>
+          <T>Current password</T>
+        </Label>
         <Input
           id='current_password'
           name='current_password'
@@ -64,7 +71,9 @@ function ChangePassword() {
         />
       </div>
       <div className='space-y-2'>
-        <Label htmlFor='new_password'>New password</Label>
+        <Label htmlFor='new_password'>
+          <T>New password</T>
+        </Label>
         <Input
           id='new_password'
           name='new_password'
@@ -73,10 +82,14 @@ function ChangePassword() {
           minLength={14}
           required
         />
-        <p className='text-xs text-muted-foreground'>At least 14 characters.</p>
+        <p className='text-xs text-muted-foreground'>
+          <T>At least 14 characters.</T>
+        </p>
       </div>
       <div className='space-y-2'>
-        <Label htmlFor='confirm'>Confirm new password</Label>
+        <Label htmlFor='confirm'>
+          <T>Confirm new password</T>
+        </Label>
         <Input
           id='confirm'
           name='confirm'
@@ -92,7 +105,7 @@ function ChangePassword() {
         </p>
       )}
       <Button disabled={pending}>
-        {pending ? 'Saving…' : 'Change password'}
+        {pending ? tr('Saving…') : tr('Change password')}
       </Button>
     </form>
   )
@@ -158,30 +171,38 @@ function TwoFactor() {
 
   return (
     <div className='space-y-4'>
-      <h4 className='font-medium'>Two-factor authentication</h4>
+      <h4 className='font-medium'>
+        <T>Two-factor authentication</T>
+      </h4>
       <p className='text-sm text-muted-foreground'>
         {session.mfa_enabled
-          ? 'On. Sign-in asks for a 6-digit code from your authenticator app.'
-          : 'Off. Add a time-based code from an authenticator app for a second sign-in step.'}
+          ? tr(
+              'On. Sign-in asks for a 6-digit code from your authenticator app.'
+            )
+          : tr(
+              'Off. Add a time-based code from an authenticator app for a second sign-in step.'
+            )}
       </p>
       {!session.mfa_enabled && !setup && (
         <Button type='button' variant='outline' onClick={start}>
-          Set up authenticator
+          <T>Set up authenticator</T>
         </Button>
       )}
       {setup && (
         <form onSubmit={enable} className='space-y-3'>
           <img
             src={setup.qr}
-            alt='QR code for your authenticator app'
+            alt={tr('QR code for your authenticator app')}
             className='size-44 rounded-md border bg-white p-2'
           />
           <p className='text-xs text-muted-foreground'>
-            Scan the code, or enter this key manually:{' '}
+            <T>Scan the code, or enter this key manually:</T>{' '}
             <code className='font-mono break-all'>{setup.secret}</code>
           </p>
           <div className='space-y-2'>
-            <Label htmlFor='code'>Code from the app</Label>
+            <Label htmlFor='code'>
+              <T>Code from the app</T>
+            </Label>
             <Input
               id='code'
               name='code'
@@ -193,13 +214,15 @@ function TwoFactor() {
             />
           </div>
           <div className='flex gap-2'>
-            <Button disabled={pending}>Turn on</Button>
+            <Button disabled={pending}>
+              <T>Turn on</T>
+            </Button>
             <Button
               type='button'
               variant='ghost'
               onClick={() => setSetup(null)}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
           </div>
         </form>
@@ -210,13 +233,15 @@ function TwoFactor() {
           variant='outline'
           onClick={() => setDisabling(true)}
         >
-          Turn off
+          <T>Turn off</T>
         </Button>
       )}
       {session.mfa_enabled && disabling && (
         <form onSubmit={disable} className='space-y-3'>
           <div className='space-y-2'>
-            <Label htmlFor='mfa_password'>Password</Label>
+            <Label htmlFor='mfa_password'>
+              <T>Password</T>
+            </Label>
             <Input
               id='mfa_password'
               name='password'
@@ -226,7 +251,9 @@ function TwoFactor() {
             />
           </div>
           <div className='space-y-2'>
-            <Label htmlFor='mfa_code'>Authenticator code</Label>
+            <Label htmlFor='mfa_code'>
+              <T>Authenticator code</T>
+            </Label>
             <Input
               id='mfa_code'
               name='code'
@@ -238,14 +265,14 @@ function TwoFactor() {
           </div>
           <div className='flex gap-2'>
             <Button variant='destructive' disabled={pending}>
-              Turn off
+              <T>Turn off</T>
             </Button>
             <Button
               type='button'
               variant='ghost'
               onClick={() => setDisabling(false)}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
           </div>
         </form>

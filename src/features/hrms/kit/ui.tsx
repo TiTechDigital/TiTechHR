@@ -5,7 +5,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { tr } from '../i18n/translate'
 import { humanize } from './format'
+import { T } from './i18n'
 
 export function PageHeader({
   title,
@@ -19,9 +21,11 @@ export function PageHeader({
   return (
     <div className='flex flex-wrap items-start justify-between gap-3'>
       <div className='min-w-0'>
-        <h1 className='text-3xl font-semibold tracking-tight'>{title}</h1>
+        <h1 className='text-3xl font-semibold tracking-tight'>{tr(title)}</h1>
         {description && (
-          <p className='mt-1 text-sm text-muted-foreground'>{description}</p>
+          <p className='mt-1 text-sm text-muted-foreground'>
+            {tr(description)}
+          </p>
         )}
       </div>
       {actions && (
@@ -122,9 +126,11 @@ export function EmptyState({
   return (
     <div className='flex flex-col items-center gap-2 rounded-md border border-dashed px-4 py-10 text-center'>
       <Icon className='size-8 text-muted-foreground' aria-hidden />
-      <p className='font-medium'>{title}</p>
+      <p className='font-medium'>{tr(title)}</p>
       {description && (
-        <p className='max-w-md text-sm text-muted-foreground'>{description}</p>
+        <p className='max-w-md text-sm text-muted-foreground'>
+          {tr(description)}
+        </p>
       )}
       {action}
     </div>
@@ -144,10 +150,10 @@ export function ErrorState({
       className='flex flex-wrap items-center gap-3 rounded-md border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive'
     >
       <AlertCircle className='size-4 shrink-0' aria-hidden />
-      <span className='min-w-0 flex-1'>{error.message}</span>
+      <span className='min-w-0 flex-1 text-foreground'>{error.message}</span>
       {retry && (
         <Button variant='outline' size='sm' onClick={retry}>
-          Retry
+          <T>Retry</T>
         </Button>
       )}
     </div>
@@ -171,7 +177,7 @@ export function StatCard({
     <Card>
       <CardHeader className='pb-2'>
         <CardTitle className='flex items-center justify-between gap-2 text-sm font-medium'>
-          {label}
+          {tr(label)}
           {Icon && (
             <Icon
               className='size-4 shrink-0 text-muted-foreground'
@@ -186,7 +192,9 @@ export function StatCard({
         ) : (
           <p className='text-3xl font-semibold tabular-nums'>{value}</p>
         )}
-        {hint && <p className='mt-1 text-xs text-muted-foreground'>{hint}</p>}
+        {hint && (
+          <p className='mt-1 text-xs text-muted-foreground'>{tr(hint)}</p>
+        )}
       </CardContent>
     </Card>
   )
@@ -207,11 +215,13 @@ export function Section({
 }) {
   return (
     <Card className={className}>
-      <CardHeader className='flex flex-row items-start justify-between gap-3'>
-        <div>
-          <CardTitle>{title}</CardTitle>
+      <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
+        <div className='min-w-0'>
+          <CardTitle>{tr(title)}</CardTitle>
           {description && (
-            <p className='mt-1 text-sm text-muted-foreground'>{description}</p>
+            <p className='mt-1 text-sm text-muted-foreground'>
+              {tr(description)}
+            </p>
           )}
         </div>
         {actions}
@@ -243,7 +253,7 @@ export function Select({
   return (
     <select
       id={id}
-      aria-label={label}
+      aria-label={tr(label)}
       disabled={disabled}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -252,10 +262,10 @@ export function Select({
         className
       )}
     >
-      {placeholder !== undefined && <option value=''>{placeholder}</option>}
+      {placeholder !== undefined && <option value=''>{tr(placeholder)}</option>}
       {options.map((o) => (
         <option key={o.value} value={o.value}>
-          {o.label}
+          {tr(o.label)}
         </option>
       ))}
     </select>

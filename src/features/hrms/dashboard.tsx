@@ -28,9 +28,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { Main } from '@/components/layout/main'
 import { api, type Session } from './api'
+import { tr } from './i18n/translate'
 import { BarSeries, Donut, LineSeries } from './kit/charts'
 import { formatMoney, humanize } from './kit/format'
-import { type Preferences, preferencesKey, usePreferences } from './kit/i18n'
+import { type Preferences, preferencesKey, usePreferences, T } from './kit/i18n'
 import {
   EmptyState,
   ErrorState,
@@ -119,14 +120,16 @@ function Customize({
     <Sheet>
       <SheetTrigger asChild>
         <Button variant='outline' size='sm'>
-          <Settings2 aria-hidden /> Customize
+          <Settings2 aria-hidden /> <T>Customize</T>
         </Button>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Dashboard widgets</SheetTitle>
+          <SheetTitle>
+            <T>Dashboard widgets</T>
+          </SheetTitle>
           <SheetDescription>
-            Show, hide and reorder widgets. Saved in this browser.
+            <T>Show, hide and reorder widgets. Saved to your account.</T>
           </SheetDescription>
         </SheetHeader>
         <ul className='space-y-2 p-4'>
@@ -178,7 +181,7 @@ function Customize({
               setLayout({ order: WIDGETS.map((w) => w.id), hidden: [] })
             }
           >
-            Reset to default
+            <T>Reset to default</T>
           </Button>
         </div>
       </SheetContent>
@@ -213,7 +216,7 @@ export function HrDashboard({ session }: { session: Session }) {
       dashboard: next,
     })
     api('/preferences', 'PUT', { dashboard: next }).catch(() =>
-      toast.error('Could not save the dashboard layout.')
+      toast.error(tr('Could not save the dashboard layout.'))
     )
   }
   const counts = useQuery({
@@ -247,7 +250,9 @@ export function HrDashboard({ session }: { session: Session }) {
         title='Pending approvals'
         actions={
           <Button asChild size='sm' variant='outline'>
-            <Link to='/approvals'>Open inbox</Link>
+            <Link to='/approvals'>
+              <T>Open inbox</T>
+            </Link>
           </Button>
         }
       >
@@ -255,7 +260,7 @@ export function HrDashboard({ session }: { session: Session }) {
           <Skeleton className='h-16' />
         ) : data.pending_approvals.length === 0 ? (
           <p className='text-sm text-muted-foreground'>
-            Nothing is waiting for your decision.
+            <T>Nothing is waiting for your decision.</T>
           </p>
         ) : (
           <ul className='space-y-1 text-sm'>
@@ -295,7 +300,7 @@ export function HrDashboard({ session }: { session: Session }) {
                   <div className='mb-1 flex justify-between'>
                     <span>{b.name}</span>
                     <span className='tabular-nums'>
-                      {b.available} / {b.allocated} days
+                      {b.available} / {b.allocated} <T>days</T>
                     </span>
                   </div>
                   <Progress
@@ -313,7 +318,7 @@ export function HrDashboard({ session }: { session: Session }) {
         <Section title='Upcoming birthdays'>
           {data.birthdays.length === 0 ? (
             <p className='text-sm text-muted-foreground'>
-              None in the next 30 days.
+              <T>None in the next 30 days.</T>
             </p>
           ) : (
             <ul className='space-y-1 text-sm'>
@@ -335,7 +340,7 @@ export function HrDashboard({ session }: { session: Session }) {
         <Section title='Work anniversaries'>
           {data.anniversaries.length === 0 ? (
             <p className='text-sm text-muted-foreground'>
-              None in the next 30 days.
+              <T>None in the next 30 days.</T>
             </p>
           ) : (
             <ul className='space-y-1 text-sm'>
@@ -395,7 +400,7 @@ export function HrDashboard({ session }: { session: Session }) {
             <LineSeries data={data.absence} x='month' series={['days']} />
           ) : (
             <p className='text-sm text-muted-foreground'>
-              No approved leave in the last six months.
+              <T>No approved leave in the last six months.</T>
             </p>
           )}
         </Section>
@@ -406,13 +411,15 @@ export function HrDashboard({ session }: { session: Session }) {
           title='Payroll summary'
           actions={
             <Button asChild size='sm' variant='outline'>
-              <Link to='/payroll'>Payroll</Link>
+              <Link to='/payroll'>
+                <T>Payroll</T>
+              </Link>
             </Button>
           }
         >
           {data.payroll.length === 0 ? (
             <p className='text-sm text-muted-foreground'>
-              No payroll periods yet.
+              <T>No payroll periods yet.</T>
             </p>
           ) : (
             <ul className='space-y-1 text-sm'>

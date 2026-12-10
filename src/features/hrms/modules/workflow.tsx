@@ -1,6 +1,7 @@
 import { BellRing, Eraser } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAction } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { Section } from '../kit/ui'
 
@@ -25,20 +26,30 @@ function Automation() {
             disabled={reminders.isPending}
             onClick={() => reminders.mutate({})}
           >
-            <BellRing aria-hidden /> Run reminders now
+            <BellRing aria-hidden /> <T>Run reminders now</T>
           </Button>
         }
       >
         <ul className='list-disc space-y-1 ps-5 text-sm text-muted-foreground'>
-          <li>Contract expiration (30 days) — HR</li>
-          <li>Probation ending (14 days) — HR</li>
           <li>
-            Document and certification expiry (30 days) — HR and the owner
+            <T>Contract expiration (30 days) — HR</T>
           </li>
-          <li>Birthdays — HR</li>
           <li>
-            Onboarding checklists are created automatically when a candidate is
-            hired or from the Onboarding tab
+            <T>Probation ending (14 days) — HR</T>
+          </li>
+          <li>
+            <T>
+              Document and certification expiry (30 days) — HR and the owner
+            </T>
+          </li>
+          <li>
+            <T>Birthdays — HR</T>
+          </li>
+          <li>
+            <T>
+              Onboarding checklists are created automatically when a candidate
+              is hired or from the Onboarding tab
+            </T>
           </li>
         </ul>
       </Section>
@@ -47,8 +58,10 @@ function Automation() {
         description='Every notification also queues an email in the outbox. Delivery requires an SMTP relay to be configured by your operator; until then messages stay queued and in-app notifications are the source of truth.'
       >
         <p className='text-sm text-muted-foreground'>
-          Approval chains are configured in the Approval chains tab: the listed
-          roles must approve in order before a request becomes final.
+          <T>
+            Approval chains are configured in the Approval chains tab: the
+            listed roles must approve in order before a request becomes final.
+          </T>
         </p>
       </Section>
       <Section
@@ -61,13 +74,15 @@ function Automation() {
             disabled={retention.isPending}
             onClick={() => retention.mutate({})}
           >
-            <Eraser aria-hidden /> Apply retention now
+            <Eraser aria-hidden /> <T>Apply retention now</T>
           </Button>
         }
       >
         <p className='text-sm text-muted-foreground'>
-          Hired candidates and all employee records are kept until you delete
-          them or an HR manager archives them.
+          <T>
+            Hired candidates and all employee records are kept until you delete
+            them or an HR manager archives them.
+          </T>
         </p>
       </Section>
     </div>

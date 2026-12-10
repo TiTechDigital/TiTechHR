@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { api } from '../api'
+import { tr } from '../i18n/translate'
 import { MonthCalendar, type CalendarEvent } from '../kit/calendar'
 import { formatDateTime } from '../kit/format'
 import { useAction, useEmployeeLookup, useRecords } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { RecordDialog } from '../kit/record-form'
 import { ResourceTable } from '../kit/resource-table'
@@ -73,7 +75,7 @@ export function ClockWidget() {
       description={
         open
           ? `Clocked in at ${formatDateTime(open.clock_in)}`
-          : 'You are not clocked in'
+          : tr('You are not clocked in')
       }
     >
       <div className='flex flex-wrap items-center gap-4'>
@@ -86,7 +88,7 @@ export function ClockWidget() {
         </div>
         {!open && (
           <Button disabled={clock.isPending} onClick={() => void press('in')}>
-            <LogIn aria-hidden /> Clock in
+            <LogIn aria-hidden /> <T>Clock in</T>
           </Button>
         )}
         {open && (
@@ -96,7 +98,7 @@ export function ClockWidget() {
               disabled={clock.isPending || !!open.break_started_at}
               onClick={() => void press('out')}
             >
-              <LogOut aria-hidden /> Clock out
+              <LogOut aria-hidden /> <T>Clock out</T>
             </Button>
             <Button
               variant='outline'
@@ -106,10 +108,10 @@ export function ClockWidget() {
               }
             >
               <Coffee aria-hidden />{' '}
-              {open.break_started_at ? 'End break' : 'Start break'}
+              {open.break_started_at ? tr('End break') : tr('Start break')}
             </Button>
             <span className='text-sm text-muted-foreground'>
-              Breaks today: {open.break_minutes} min
+              <T>Breaks today:</T> {open.break_minutes} <T>min</T>
             </span>
           </>
         )}
@@ -122,14 +124,16 @@ export function ClockWidget() {
             />
             <Label htmlFor='share-location' className='font-normal'>
               <MapPin className='me-1 inline size-3' aria-hidden />
-              Attach my approximate location (optional)
+              <T>Attach my approximate location (optional)</T>
             </Label>
           </div>
         )}
       </div>
       <p className='mt-3 text-xs text-muted-foreground'>
-        Location is only recorded when you opt in, is visible to HR only, and is
-        never tracked continuously.
+        <T>
+          Location is only recorded when you opt in, is visible to HR only, and
+          is never tracked continuously.
+        </T>
       </p>
     </Section>
   )
@@ -170,7 +174,7 @@ function MyAttendance() {
   if (!session.employee_id)
     return (
       <p className='text-sm text-muted-foreground'>
-        Your account is not linked to an employee record.
+        <T>Your account is not linked to an employee record.</T>
       </p>
     )
   return (
@@ -180,7 +184,7 @@ function MyAttendance() {
         title='My attendance calendar'
         actions={
           <Button size='sm' variant='outline' onClick={() => setAdding(true)}>
-            Manual entry
+            <T>Manual entry</T>
           </Button>
         }
       >
@@ -229,8 +233,10 @@ function Roster() {
         title='Shift roster'
         description={
           can.create
-            ? 'Click a day to assign a shift. Rotating patterns: assign the same employee to different shifts across weeks.'
-            : 'Your assigned shifts.'
+            ? tr(
+                'Click a day to assign a shift. Rotating patterns: assign the same employee to different shifts across weeks.'
+              )
+            : tr('Your assigned shifts.')
         }
       >
         <MonthCalendar

@@ -3,8 +3,10 @@ import { FilePlus2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { type RecordItem } from '../api'
+import { tr } from '../i18n/translate'
 import { formatDate } from '../kit/format'
 import { useRecords } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { RecordDialog } from '../kit/record-form'
 import { ResourceTable } from '../kit/resource-table'
@@ -29,7 +31,7 @@ export function DocumentList({
         rowExtra={(item) =>
           item.can_edit ? (
             <Button size='sm' variant='ghost' onClick={() => setVersion(item)}>
-              <FilePlus2 aria-hidden /> New version
+              <FilePlus2 aria-hidden /> <T>New version</T>
             </Button>
           ) : null
         }
@@ -112,7 +114,7 @@ function Expiring() {
             >
               <span className='font-medium'>{r.label}</span>
               <span className='text-muted-foreground'>
-                {r.type} · {r.owner_name ?? 'Company'}
+                {r.type} · {r.owner_name ?? tr('Company')}
               </span>
               <span className='ms-auto' />
               <Badge
@@ -122,7 +124,9 @@ function Expiring() {
                     : 'secondary'
                 }
               >
-                {String(r.data.expires_on) < today ? 'Expired ' : 'Expires '}
+                {String(r.data.expires_on) < today
+                  ? tr('Expired ')
+                  : tr('Expires ')}
                 {formatDate(r.data.expires_on)}
               </Badge>
             </li>

@@ -1,7 +1,9 @@
 import { type FieldDef, type RecordItem } from '../api'
+import { tr } from '../i18n/translate'
 
+/** "notice_period" -> "Notice period", in the user's language when a translation exists. */
 export const humanize = (value: string) =>
-  value.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase())
+  tr(value.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase()))
 
 let activeLocale: string | undefined
 let activeZone: string | undefined
@@ -20,6 +22,12 @@ const safeZone = () => {
   }
 }
 
+export function formatMonth(value: Date) {
+  return value.toLocaleDateString(activeLocale, {
+    month: 'long',
+    year: 'numeric',
+  })
+}
 export function formatDate(value: unknown) {
   if (typeof value !== 'string' || !value) return '—'
   const date = new Date(value.length === 10 ? `${value}T00:00:00` : value)

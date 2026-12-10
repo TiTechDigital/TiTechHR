@@ -25,8 +25,10 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Main } from '@/components/layout/main'
 import { api, type Employee, type Session } from './api'
+import { tr } from './i18n/translate'
 import { formatDate } from './kit/format'
 import { useEmployeeLookup } from './kit/hooks'
+import { T } from './kit/i18n'
 import { ResourceTable } from './kit/resource-table'
 import { StatusBadge } from './kit/ui'
 import { DocumentList } from './modules/documents'
@@ -145,10 +147,12 @@ function Contracts({
   return (
     <Card>
       <CardHeader className='flex flex-row items-center justify-between gap-3'>
-        <CardTitle>Contract history</CardTitle>
+        <CardTitle>
+          <T>Contract history</T>
+        </CardTitle>
         {editable && (
           <Button variant='outline' onClick={() => open({ mode: 'add' })}>
-            <Plus aria-hidden /> Add contract
+            <Plus aria-hidden /> <T>Add contract</T>
           </Button>
         )}
       </CardHeader>
@@ -161,21 +165,33 @@ function Contracts({
         )}
         {contracts.data?.length === 0 && (
           <p className='text-sm text-muted-foreground'>
-            No contracts recorded.
+            <T>No contracts recorded.</T>
           </p>
         )}
         {!!contracts.data?.length && (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Reference</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Starts</TableHead>
-                <TableHead>Ends</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>
+                  <T>Reference</T>
+                </TableHead>
+                <TableHead>
+                  <T>Type</T>
+                </TableHead>
+                <TableHead>
+                  <T>Starts</T>
+                </TableHead>
+                <TableHead>
+                  <T>Ends</T>
+                </TableHead>
+                <TableHead>
+                  <T>Status</T>
+                </TableHead>
                 {editable && (
                   <TableHead>
-                    <span className='sr-only'>Actions</span>
+                    <span className='sr-only'>
+                      <T>Actions</T>
+                    </span>
                   </TableHead>
                 )}
               </TableRow>
@@ -189,12 +205,12 @@ function Contracts({
                   <TableCell>
                     {contract.ends_on
                       ? formatDate(contract.ends_on)
-                      : 'Open-ended'}
+                      : tr('Open-ended')}
                   </TableCell>
                   <TableCell>
                     {contract.terminated_on ? (
                       <span title={contract.termination_reason ?? undefined}>
-                        Terminated {formatDate(contract.terminated_on)}
+                        <T>Terminated</T> {formatDate(contract.terminated_on)}
                         {contract.termination_reason && (
                           <span className='block text-xs text-muted-foreground'>
                             {contract.termination_reason}
@@ -214,7 +230,7 @@ function Contracts({
                             variant='ghost'
                             onClick={() => open({ mode: 'amend', contract })}
                           >
-                            Amend
+                            <T>Amend</T>
                           </Button>
                           <Button
                             size='sm'
@@ -223,7 +239,7 @@ function Contracts({
                               open({ mode: 'terminate', contract })
                             }
                           >
-                            Terminate
+                            <T>Terminate</T>
                           </Button>
                         </>
                       )}
@@ -232,7 +248,7 @@ function Contracts({
                         variant='ghost'
                         onClick={() => open({ mode: 'renew', contract })}
                       >
-                        Renew
+                        <T>Renew</T>
                       </Button>
                     </TableCell>
                   )}
@@ -255,10 +271,16 @@ function Contracts({
                 <DialogTitle>{TITLES[dialog.mode]}</DialogTitle>
                 <DialogDescription>
                   {dialog.mode === 'terminate'
-                    ? 'Ends the contract on the given date. The reason is kept in the audit log. This cannot be undone.'
+                    ? tr(
+                        'Ends the contract on the given date. The reason is kept in the audit log. This cannot be undone.'
+                      )
                     : dialog.mode === 'amend'
-                      ? 'Change the reference, type or end date. The start date and history are preserved.'
-                      : 'Fixed-term contracts and internships require an end date.'}
+                      ? tr(
+                          'Change the reference, type or end date. The start date and history are preserved.'
+                        )
+                      : tr(
+                          'Fixed-term contracts and internships require an end date.'
+                        )}
                 </DialogDescription>
               </DialogHeader>
               <form
@@ -269,7 +291,9 @@ function Contracts({
                 {dialog.mode === 'terminate' ? (
                   <>
                     <div className='space-y-2'>
-                      <Label htmlFor='terminated_on'>Termination date</Label>
+                      <Label htmlFor='terminated_on'>
+                        <T>Termination date</T>
+                      </Label>
                       <Input
                         id='terminated_on'
                         name='terminated_on'
@@ -279,7 +303,9 @@ function Contracts({
                       />
                     </div>
                     <div className='space-y-2'>
-                      <Label htmlFor='reason'>Reason</Label>
+                      <Label htmlFor='reason'>
+                        <T>Reason</T>
+                      </Label>
                       <Input
                         id='reason'
                         name='reason'
@@ -291,7 +317,9 @@ function Contracts({
                 ) : (
                   <>
                     <div className='space-y-2'>
-                      <Label htmlFor='reference'>Contract reference</Label>
+                      <Label htmlFor='reference'>
+                        <T>Contract reference</T>
+                      </Label>
                       <Input
                         id='reference'
                         name='reference'
@@ -303,7 +331,9 @@ function Contracts({
                       />
                     </div>
                     <div className='space-y-2'>
-                      <Label htmlFor='kind'>Contract type</Label>
+                      <Label htmlFor='kind'>
+                        <T>Contract type</T>
+                      </Label>
                       <select
                         id='kind'
                         name='kind'
@@ -320,7 +350,9 @@ function Contracts({
                     <div className='grid gap-4 sm:grid-cols-2'>
                       {dialog.mode !== 'amend' && (
                         <div className='space-y-2'>
-                          <Label htmlFor='starts_on'>Start date</Label>
+                          <Label htmlFor='starts_on'>
+                            <T>Start date</T>
+                          </Label>
                           <Input
                             id='starts_on'
                             name='starts_on'
@@ -335,7 +367,9 @@ function Contracts({
                         </div>
                       )}
                       <div className='space-y-2'>
-                        <Label htmlFor='ends_on'>End date</Label>
+                        <Label htmlFor='ends_on'>
+                          <T>End date</T>
+                        </Label>
                         <Input
                           id='ends_on'
                           name='ends_on'
@@ -363,10 +397,10 @@ function Contracts({
                   disabled={save.isPending}
                 >
                   {save.isPending
-                    ? 'Saving…'
+                    ? tr('Saving…')
                     : dialog.mode === 'terminate'
-                      ? 'Terminate contract'
-                      : 'Save contract'}
+                      ? tr('Terminate contract')
+                      : tr('Save contract')}
                 </Button>
               </form>
             </>
@@ -394,7 +428,7 @@ export function EmployeeProfile({
     <Main id='content' className='space-y-5'>
       <Button variant='outline' asChild>
         <Link to='/employees'>
-          <ArrowLeft aria-hidden /> Employees
+          <ArrowLeft aria-hidden /> <T>Employees</T>
         </Link>
       </Button>
       {employee.isPending && <Skeleton className='h-32 w-full' />}
@@ -413,41 +447,65 @@ export function EmployeeProfile({
           </div>
           <Tabs defaultValue='overview'>
             <TabsList className='h-auto flex-wrap justify-start'>
-              <TabsTrigger value='overview'>Overview</TabsTrigger>
-              <TabsTrigger value='personal'>Personal & contacts</TabsTrigger>
+              <TabsTrigger value='overview'>
+                <T>Overview</T>
+              </TabsTrigger>
+              <TabsTrigger value='personal'>
+                <T>Personal & contacts</T>
+              </TabsTrigger>
               {session.access.contract_read && (
-                <TabsTrigger value='contracts'>Contracts</TabsTrigger>
+                <TabsTrigger value='contracts'>
+                  <T>Contracts</T>
+                </TabsTrigger>
               )}
               {(session.resources.salary_record?.read ||
                 session.resources.compensation?.read) && (
-                <TabsTrigger value='pay'>Compensation</TabsTrigger>
+                <TabsTrigger value='pay'>
+                  <T>Compensation</T>
+                </TabsTrigger>
               )}
               {session.resources.document?.read && (
-                <TabsTrigger value='documents'>Documents</TabsTrigger>
+                <TabsTrigger value='documents'>
+                  <T>Documents</T>
+                </TabsTrigger>
               )}
               {session.resources.leave_request?.read && (
-                <TabsTrigger value='leave'>Leave</TabsTrigger>
+                <TabsTrigger value='leave'>
+                  <T>Leave</T>
+                </TabsTrigger>
               )}
               {session.resources.asset_assignment?.read && (
-                <TabsTrigger value='assets'>Assets</TabsTrigger>
+                <TabsTrigger value='assets'>
+                  <T>Assets</T>
+                </TabsTrigger>
               )}
               {session.resources.enrolment?.read && (
-                <TabsTrigger value='training'>Training</TabsTrigger>
+                <TabsTrigger value='training'>
+                  <T>Training</T>
+                </TabsTrigger>
               )}
               {session.resources.review?.read && (
-                <TabsTrigger value='performance'>Performance</TabsTrigger>
+                <TabsTrigger value='performance'>
+                  <T>Performance</T>
+                </TabsTrigger>
               )}
               {session.resources.checklist_task?.read && (
-                <TabsTrigger value='lifecycle'>Lifecycle</TabsTrigger>
+                <TabsTrigger value='lifecycle'>
+                  <T>Lifecycle</T>
+                </TabsTrigger>
               )}
               {session.resources.custom_value?.read && (
-                <TabsTrigger value='custom'>Custom fields</TabsTrigger>
+                <TabsTrigger value='custom'>
+                  <T>Custom fields</T>
+                </TabsTrigger>
               )}
             </TabsList>
             <TabsContent value='overview' className='mt-4'>
               <Card>
                 <CardHeader>
-                  <CardTitle>Employment details</CardTitle>
+                  <CardTitle>
+                    <T>Employment details</T>
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <dl className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
@@ -455,11 +513,11 @@ export function EmployeeProfile({
                       ['Employee ID', `EMP-${record.number}`],
                       ['Work email', record.work_email],
                       ['Job title', record.job_title],
-                      ['Department', record.department ?? 'Unassigned'],
+                      ['Department', record.department ?? tr('Unassigned')],
                       [
                         'Reports to',
                         people.data?.find((p) => p.id === record.manager_id)
-                          ?.name ?? 'No manager',
+                          ?.name ?? tr('No manager'),
                       ],
                       ['Hire date', record.hire_date],
                     ].map(([label, value]) => (

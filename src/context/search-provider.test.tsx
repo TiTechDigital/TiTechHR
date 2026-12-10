@@ -1,9 +1,12 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, type RenderResult } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { SearchProvider } from '@/context/search-provider'
+import { type Session } from '@/features/hrms/api'
+import { SessionProvider } from '@/features/hrms/kit/session'
 
-const COMMAND_MENU_PLACEHOLDER = 'Type a command or search...'
+const COMMAND_MENU_PLACEHOLDER = 'Search pages and people…'
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -18,6 +21,45 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   }
 })
 
+vi.mock('@/features/hrms/api', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/features/hrms/api')>()
+  return {
+    ...actual,
+    api: vi.fn(async () => [
+      {
+        id: 'e1',
+        name: 'Marco Bianchi',
+        job_title: 'Developer',
+        status: 'active',
+        manager_id: null,
+        department: null,
+      },
+    ]),
+  }
+})
+
+const session: Session = {
+  email: 'hr@example.test',
+  role: 'hr_manager',
+  company_name: 'Demo',
+  country: 'IT',
+  currency: 'EUR',
+  time_zone: 'Europe/Rome',
+  employee_id: null,
+  admin: false,
+  access: {
+    employee_read: true,
+    employee_write: true,
+    department_write: true,
+    contract_read: true,
+    contract_write: true,
+  },
+  resources: {
+    leave_request: { read: true, create: true, write: true },
+    document: { read: true, create: true, write: true },
+  },
+}
+
 vi.mock('@/context/theme-provider', () => ({
   useTheme: () => ({ setTheme: mocks.setTheme }),
 }))
@@ -25,7 +67,16 @@ vi.mock('@/context/theme-provider', () => ({
 type ShortcutModifier = 'Control' | 'Meta'
 
 async function renderWithSearchProvider() {
-  return await render(<SearchProvider>{null}</SearchProvider>)
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  return await render(
+    <QueryClientProvider client={client}>
+      <SessionProvider value={session}>
+        <SearchProvider>{null}</SearchProvider>
+      </SessionProvider>
+    </QueryClientProvider>
+  )
 }
 
 /**
@@ -109,26 +160,25 @@ describe('SearchProvider and CommandMenu', () => {
 
     await openCommandPalette(screen)
 
-    await userEvent.click(screen.getByText('Tasks'))
+    await userEvent.click(screen.getByRole('option', { name: /Leave/ }))
 
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/tasks' })
+    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/leave' })
     await expect
       .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
       .not.toBeInTheDocument()
   })
 
-  it('navigates for nested sidebar items (group with sub-items)', async () => {
+  it('finds an employee and opens their profile', async () => {
     const screen = await renderWithSearchProvider()
-    const { getByPlaceholder, getByRole } = screen
 
     await openCommandPalette(screen)
 
-    await userEvent.click(getByRole('option', { name: 'Settings Account' }))
+    await userEvent.click(screen.getByRole('option', { name: /Marco Bianchi/ }))
 
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/settings/account' })
-    await expect
-      .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-      .not.toBeInTheDocument()
+    expect(mocks.navigate).toHaveBeenCalledWith({
+      to: '/employees/$employeeId',
+      params: { employeeId: 'e1' },
+    })
   })
 
   it('applies theme and closes the palette when a theme command is chosen', async () => {

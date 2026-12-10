@@ -7,14 +7,18 @@ import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Main } from '@/components/layout/main'
 import { api, type Department, type Session } from './api'
+import { tr } from './i18n/translate'
+import { T } from './kit/i18n'
 
 export function DepartmentDirectory({ session }: { session: Session }) {
   return (
     <Main id='content' className='space-y-5'>
       <div>
-        <h1 className='text-3xl font-semibold tracking-tight'>Departments</h1>
+        <h1 className='text-3xl font-semibold tracking-tight'>
+          <T>Departments</T>
+        </h1>
         <p className='mt-1 text-sm text-muted-foreground'>
-          Organizational units at {session.company_name}.
+          <T>Organizational units at</T> {session.company_name}.
         </p>
       </div>
       <DepartmentsPanel session={session} />
@@ -43,12 +47,16 @@ export function DepartmentsPanel({ session }: { session: Session }) {
   return (
     <Card className='max-w-2xl'>
       <CardHeader>
-        <CardTitle>Company departments</CardTitle>
+        <CardTitle>
+          <T>Company departments</T>
+        </CardTitle>
       </CardHeader>
       <CardContent className='space-y-4'>
         {session.access.department_write && (
           <form onSubmit={submit} className='space-y-2'>
-            <Label htmlFor='department-name'>Department name</Label>
+            <Label htmlFor='department-name'>
+              <T>Department name</T>
+            </Label>
             <div className='flex max-w-md gap-2'>
               <Input
                 id='department-name'
@@ -58,7 +66,7 @@ export function DepartmentsPanel({ session }: { session: Session }) {
                 required
               />
               <Button disabled={add.isPending || name.trim().length === 0}>
-                {add.isPending ? 'Adding…' : 'Add department'}
+                {add.isPending ? tr('Adding…') : tr('Add department')}
               </Button>
             </div>
             {add.isError && (
@@ -73,13 +81,13 @@ export function DepartmentsPanel({ session }: { session: Session }) {
           <p role='alert' className='text-sm text-destructive'>
             {departments.error.message}{' '}
             <Button variant='link' onClick={() => void departments.refetch()}>
-              Retry
+              <T>Retry</T>
             </Button>
           </p>
         )}
         {departments.data?.length === 0 && (
           <p className='text-sm text-muted-foreground'>
-            No departments have been added.
+            <T>No departments have been added.</T>
           </p>
         )}
         {!!departments.data?.length && (

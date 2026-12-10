@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Main } from '@/components/layout/main'
 import { api } from '../api'
+import { tr } from '../i18n/translate'
 import { formatDateTime } from '../kit/format'
+import { T } from '../kit/i18n'
 import { EmptyState, ErrorState, PageHeader } from '../kit/ui'
 
 type Notice = {
@@ -36,7 +38,7 @@ export function BellLink() {
       <Link
         to='/notifications'
         aria-label={
-          unread ? `Notifications, ${unread} unread` : 'Notifications'
+          unread ? `Notifications, ${unread} unread` : tr('Notifications')
         }
       >
         <Bell aria-hidden />
@@ -72,7 +74,7 @@ export function NotificationsPage() {
             disabled={!inbox.data?.unread}
             onClick={() => read.mutate(undefined)}
           >
-            <CheckCheck aria-hidden /> Mark all read
+            <CheckCheck aria-hidden /> <T>Mark all read</T>
           </Button>
         }
       />
@@ -100,7 +102,7 @@ export function NotificationsPage() {
             >
               <span
                 className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? 'bg-transparent' : 'bg-primary'}`}
-                aria-label={n.read_at ? 'Read' : 'Unread'}
+                aria-label={n.read_at ? tr('Read') : tr('Unread')}
               />
               <span className='min-w-0 flex-1'>
                 <span className='block font-medium'>{n.title}</span>

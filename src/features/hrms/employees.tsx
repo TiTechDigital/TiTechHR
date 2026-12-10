@@ -32,8 +32,10 @@ import {
   type EmployeeStatus,
   type Session,
 } from './api'
+import { tr } from './i18n/translate'
 import { downloadBlob, humanize, parseCsv, toCsv } from './kit/format'
 import { useEmployeeLookup } from './kit/hooks'
+import { T } from './kit/i18n'
 import { StatusBadge } from './kit/ui'
 
 type Directory = { items: Employee[]; total: number; page_size: number }
@@ -96,10 +98,10 @@ function EmployeeEditor({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {employee ? 'Edit employee' : 'Add employee'}
+            {employee ? tr('Edit employee') : tr('Add employee')}
           </DialogTitle>
           <DialogDescription>
-            Enter the employee’s work and employment details.
+            <T>Enter the employee’s work and employment details.</T>
           </DialogDescription>
         </DialogHeader>
         <form className='space-y-4' onSubmit={submit}>
@@ -114,7 +116,7 @@ function EmployeeEditor({
               ] as const
             ).map(([field, label, type, maximum]) => (
               <div key={field} className='space-y-2'>
-                <Label htmlFor={field}>{label}</Label>
+                <Label htmlFor={field}>{tr(label)}</Label>
                 <Input
                   id={field}
                   name={field}
@@ -126,7 +128,9 @@ function EmployeeEditor({
               </div>
             ))}
             <div className='space-y-2'>
-              <Label htmlFor='employee-status'>Status</Label>
+              <Label htmlFor='employee-status'>
+                <T>Status</T>
+              </Label>
               <select
                 id='employee-status'
                 name='status'
@@ -141,14 +145,16 @@ function EmployeeEditor({
               </select>
             </div>
             <div className='space-y-2'>
-              <Label htmlFor='manager_id'>Reports to</Label>
+              <Label htmlFor='manager_id'>
+                <T>Reports to</T>
+              </Label>
               <select
                 id='manager_id'
                 name='manager_id'
                 className={selectClass}
                 defaultValue={employee?.manager_id ?? ''}
               >
-                <option value=''>No manager</option>
+                <option value=''>{tr('No manager')}</option>
                 {(people.data ?? [])
                   .filter(
                     (p) => p.id !== employee?.id && p.status !== 'terminated'
@@ -163,14 +169,16 @@ function EmployeeEditor({
           </div>
           {departments.isSuccess && (
             <div className='space-y-2'>
-              <Label htmlFor='department_id'>Department</Label>
+              <Label htmlFor='department_id'>
+                <T>Department</T>
+              </Label>
               <select
                 id='department_id'
                 name='department_id'
                 className={selectClass}
                 defaultValue={employee?.department_id ?? ''}
               >
-                <option value=''>Unassigned</option>
+                <option value=''>{tr('Unassigned')}</option>
                 {departments.data.map((department) => (
                   <option key={department.id} value={department.id}>
                     {department.name}
@@ -182,13 +190,13 @@ function EmployeeEditor({
           {departments.isPending && <Skeleton className='h-9 w-full' />}
           {departments.isError && (
             <p role='alert' className='text-sm text-destructive'>
-              Could not load departments.{' '}
+              <T>Could not load departments.</T>{' '}
               <Button
                 type='button'
                 variant='link'
                 onClick={() => void departments.refetch()}
               >
-                Retry
+                <T>Retry</T>
               </Button>
             </p>
           )}
@@ -204,10 +212,10 @@ function EmployeeEditor({
               onClick={close}
               disabled={save.isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button disabled={save.isPending || !departments.isSuccess}>
-              {save.isPending ? 'Saving…' : 'Save employee'}
+              {save.isPending ? tr('Saving…') : tr('Save employee')}
             </Button>
           </div>
         </form>
@@ -280,27 +288,29 @@ export function EmployeeDirectory({ session }: { session: Session }) {
     <Main id='content' className='space-y-5'>
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div>
-          <h1 className='text-3xl font-semibold tracking-tight'>Employees</h1>
+          <h1 className='text-3xl font-semibold tracking-tight'>
+            <T>Employees</T>
+          </h1>
           <p className='mt-1 text-sm text-muted-foreground'>
-            Workforce directory for {session.company_name}.
+            <T>Workforce directory for</T> {session.company_name}.
           </p>
         </div>
         {session.access.employee_write && (
           <div className='flex gap-2'>
             <Button variant='outline' onClick={() => setImporting(true)}>
-              <Upload aria-hidden /> Import CSV
+              <Upload aria-hidden /> <T>Import CSV</T>
             </Button>
             <Button onClick={() => setEditor(null)}>
-              <Plus aria-hidden /> Add employee
+              <Plus aria-hidden /> <T>Add employee</T>
             </Button>
           </div>
         )}
       </div>
       <div className='flex flex-wrap gap-2'>
         <Input
-          aria-label='Search employees'
+          aria-label={tr('Search employees')}
           className='max-w-xs'
-          placeholder='Search name, email or job title'
+          placeholder={tr('Search name, email or job title')}
           value={search}
           maxLength={120}
           onChange={(event) => {
@@ -309,7 +319,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
           }}
         />
         <select
-          aria-label='Filter by status'
+          aria-label={tr('Filter by status')}
           className={`${selectClass} w-auto`}
           value={status}
           onChange={(event) => {
@@ -317,7 +327,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
             setPage(1)
           }}
         >
-          <option value=''>All statuses</option>
+          <option value=''>{tr('All statuses')}</option>
           {EMPLOYEE_STATUSES.map((value) => (
             <option key={value} value={value}>
               {humanize(value)}
@@ -330,14 +340,14 @@ export function EmployeeDirectory({ session }: { session: Session }) {
           className='h-9'
           onClick={() => void exportCsv()}
         >
-          <Download aria-hidden /> Export CSV
+          <Download aria-hidden /> <T>Export CSV</T>
         </Button>
       </div>
       {directory.isError && (
         <div role='alert' className='text-sm text-destructive'>
           {directory.error.message}{' '}
           <Button variant='link' onClick={() => void directory.refetch()}>
-            Retry
+            <T>Retry</T>
           </Button>
         </div>
       )}
@@ -348,14 +358,26 @@ export function EmployeeDirectory({ session }: { session: Session }) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Employee</TableHead>
-                  <TableHead>Job title</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Hire date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>
+                    <T>Employee</T>
+                  </TableHead>
+                  <TableHead>
+                    <T>Job title</T>
+                  </TableHead>
+                  <TableHead>
+                    <T>Department</T>
+                  </TableHead>
+                  <TableHead>
+                    <T>Hire date</T>
+                  </TableHead>
+                  <TableHead>
+                    <T>Status</T>
+                  </TableHead>
                   {session.access.employee_write && (
                     <TableHead>
-                      <span className='sr-only'>Actions</span>
+                      <span className='sr-only'>
+                        <T>Actions</T>
+                      </span>
                     </TableHead>
                   )}
                 </TableRow>
@@ -367,7 +389,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                       colSpan={session.access.employee_write ? 6 : 5}
                       className='py-8 text-center text-muted-foreground'
                     >
-                      No employees found.
+                      <T>No employees found.</T>
                     </TableCell>
                   </TableRow>
                 )}
@@ -382,11 +404,14 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                         {employee.first_name} {employee.last_name}
                       </Link>
                       <p className='text-xs text-muted-foreground'>
-                        EMP-{employee.number} · {employee.work_email}
+                        <T>EMP-</T>
+                        {employee.number} · {employee.work_email}
                       </p>
                     </TableCell>
                     <TableCell>{employee.job_title}</TableCell>
-                    <TableCell>{employee.department ?? 'Unassigned'}</TableCell>
+                    <TableCell>
+                      {employee.department ?? tr('Unassigned')}
+                    </TableCell>
                     <TableCell>{employee.hire_date}</TableCell>
                     <TableCell>
                       <StatusBadge status={employee.status} />
@@ -399,7 +424,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                           aria-label={`Edit ${employee.first_name} ${employee.last_name}`}
                           onClick={() => setEditor(employee)}
                         >
-                          Edit
+                          <T>Edit</T>
                         </Button>
                       </TableCell>
                     )}
@@ -410,7 +435,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
           </div>
           <div className='flex flex-wrap items-center justify-between gap-2 text-sm'>
             <p className='text-muted-foreground'>
-              {directory.data.total} matching employees
+              {directory.data.total} <T>matching employees</T>
             </p>
             <div className='flex items-center gap-2'>
               <Button
@@ -419,10 +444,10 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                 disabled={page === 1}
                 onClick={() => setPage(page - 1)}
               >
-                Previous
+                <T>Previous</T>
               </Button>
               <span>
-                Page {page} of {lastPage}
+                <T>Page</T> {page} <T>of</T> {lastPage}
               </span>
               <Button
                 variant='outline'
@@ -430,7 +455,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                 disabled={page >= lastPage}
                 onClick={() => setPage(page + 1)}
               >
-                Next
+                <T>Next</T>
               </Button>
             </div>
           </div>
@@ -510,17 +535,21 @@ function ImportDialog({ close }: { close: () => void }) {
     <Dialog open onOpenChange={(open) => !open && !busy && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Import employees</DialogTitle>
+          <DialogTitle>
+            <T>Import employees</T>
+          </DialogTitle>
           <DialogDescription>
-            Columns in order: {IMPORT_COLUMNS.join(', ')}. The first row must be
-            a header. Dates use YYYY-MM-DD. Unknown departments are left
-            unassigned.
+            <T>Columns in order:</T> {IMPORT_COLUMNS.join(', ')}
+            <T>
+              . The first row must be a header. Dates use YYYY-MM-DD. Unknown
+              departments are left unassigned.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <Input
           type='file'
           accept='.csv,text/csv'
-          aria-label='CSV file'
+          aria-label={tr('CSV file')}
           onChange={async (event) => {
             const file = event.target.files?.[0]
             if (!file) return
@@ -529,17 +558,20 @@ function ImportDialog({ close }: { close: () => void }) {
           }}
         />
         {rows.length > 0 && results.length === 0 && (
-          <p className='text-sm'>{rows.length} rows ready to import.</p>
+          <p className='text-sm'>
+            {rows.length} <T>rows ready to import.</T>
+          </p>
         )}
         {results.length > 0 && (
           <div className='space-y-1 text-sm'>
             <p>
-              {results.length - failed.length} imported, {failed.length} failed.
+              {results.length - failed.length} <T>imported,</T> {failed.length}{' '}
+              <T>failed.</T>
             </p>
             <ul className='max-h-40 overflow-y-auto text-destructive'>
               {failed.map((r) => (
                 <li key={r.line}>
-                  Line {r.line}: {r.error}
+                  <T>Line</T> {r.line}: {r.error}
                 </li>
               ))}
             </ul>
@@ -547,14 +579,14 @@ function ImportDialog({ close }: { close: () => void }) {
         )}
         <div className='flex justify-end gap-2'>
           <Button variant='outline' onClick={close} disabled={busy}>
-            {results.length ? 'Done' : 'Cancel'}
+            {results.length ? tr('Done') : tr('Cancel')}
           </Button>
           {results.length === 0 && (
             <Button
               disabled={busy || rows.length === 0 || !departments.isSuccess}
               onClick={() => void run()}
             >
-              {busy ? 'Importing…' : 'Import'}
+              {busy ? tr('Importing…') : tr('Import')}
             </Button>
           )}
         </div>

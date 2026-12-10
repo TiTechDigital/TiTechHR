@@ -9,6 +9,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { useEmployeeLookup } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { useSession } from '../kit/session'
 import { EmptyState, StatusBadge } from '../kit/ui'
@@ -33,10 +34,18 @@ function TeamMembers() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Job title</TableHead>
-          <TableHead>Department</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>
+            <T>Name</T>
+          </TableHead>
+          <TableHead>
+            <T>Job title</T>
+          </TableHead>
+          <TableHead>
+            <T>Department</T>
+          </TableHead>
+          <TableHead>
+            <T>Status</T>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

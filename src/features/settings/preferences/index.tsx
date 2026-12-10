@@ -11,12 +11,14 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { api } from '@/features/hrms/api'
+import { tr } from '@/features/hrms/i18n/translate'
 import {
   LANGUAGES,
   type Language,
   type Preferences,
   preferencesKey,
   usePreferences,
+  T,
 } from '@/features/hrms/kit/i18n'
 import { useSession } from '@/features/hrms/kit/session'
 import { ContentSection } from '../components/content-section'
@@ -62,7 +64,7 @@ export function SettingsPreferences() {
         ...saved,
         ...(locale === 'default' ? { locale: undefined } : {}),
       })
-      toast.success('Preferences saved')
+      toast.success(tr('Preferences saved'))
     } catch (failure) {
       toast.error(failure instanceof Error ? failure.message : 'Could not save')
     } finally {
@@ -94,8 +96,10 @@ export function SettingsPreferences() {
             </SelectContent>
           </Select>
           <p className='text-xs text-muted-foreground'>
-            Navigation, common actions and statuses are translated. Record
-            content entered by people is never translated.
+            <T>
+              Navigation, common actions and statuses are translated. Record
+              content entered by people is never translated.
+            </T>
           </p>
         </div>
         <div className='space-y-2'>
@@ -128,11 +132,11 @@ export function SettingsPreferences() {
             </SelectContent>
           </Select>
           <p className='text-xs text-muted-foreground'>
-            Company default: {session.time_zone}.
+            <T>Company default:</T> {session.time_zone}.
           </p>
         </div>
         <Button onClick={save} disabled={saving}>
-          {saving ? 'Saving…' : t('Save')}
+          {saving ? tr('Saving…') : t('Save')}
         </Button>
       </div>
     </ContentSection>

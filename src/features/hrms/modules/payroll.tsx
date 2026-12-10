@@ -18,6 +18,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { type RecordItem } from '../api'
+import { tr } from '../i18n/translate'
 import { downloadBlob, formatMoney, humanize, toCsv } from '../kit/format'
 import {
   useAction,
@@ -25,6 +26,7 @@ import {
   useRecords,
   useRefLabels,
 } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { ResourceTable } from '../kit/resource-table'
 import { useSession } from '../kit/session'
@@ -63,7 +65,7 @@ export function PayslipView({
         <div className='print-area space-y-4'>
           <DialogHeader>
             <DialogTitle>
-              Payslip · {periods.map.get(String(slip.data.period)) ?? ''}
+              <T>Payslip ·</T> {periods.map.get(String(slip.data.period)) ?? ''}
             </DialogTitle>
             <DialogDescription>
               {name} · {session.company_name}
@@ -71,20 +73,32 @@ export function PayslipView({
           </DialogHeader>
           <Alert>
             <ShieldAlert aria-hidden />
-            <AlertTitle>Pre-statutory figures</AlertTitle>
+            <AlertTitle>
+              <T>Pre-statutory figures</T>
+            </AlertTitle>
             <AlertDescription>
-              Statutory ({humanize(String(slip.data.statutory))}): income tax
-              and social contributions are not calculated here. Amounts reflect
-              company-defined components only and must not be used as a legal
-              payslip until a verified regulatory package is connected.
+              <T>Statutory (</T>
+              {humanize(String(slip.data.statutory))}
+              <T>
+                ): income tax and social contributions are not calculated here.
+                Amounts reflect company-defined components only and must not be
+                used as a legal payslip until a verified regulatory package is
+                connected.
+              </T>
             </AlertDescription>
           </Alert>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Component</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className='text-end'>Amount</TableHead>
+                <TableHead>
+                  <T>Component</T>
+                </TableHead>
+                <TableHead>
+                  <T>Type</T>
+                </TableHead>
+                <TableHead className='text-end'>
+                  <T>Amount</T>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -99,7 +113,7 @@ export function PayslipView({
               ))}
               <TableRow>
                 <TableCell colSpan={2} className='font-medium'>
-                  Gross
+                  <T>Gross</T>
                 </TableCell>
                 <TableCell className='text-end font-medium tabular-nums'>
                   {money(slip.data.gross)}
@@ -107,7 +121,7 @@ export function PayslipView({
               </TableRow>
               <TableRow>
                 <TableCell colSpan={2} className='font-medium'>
-                  Deductions
+                  <T>Deductions</T>
                 </TableCell>
                 <TableCell className='text-end font-medium tabular-nums'>
                   {money(slip.data.deductions)}
@@ -115,7 +129,7 @@ export function PayslipView({
               </TableRow>
               <TableRow>
                 <TableCell colSpan={2} className='font-semibold'>
-                  Net (pre-statutory)
+                  <T>Net (pre-statutory)</T>
                 </TableCell>
                 <TableCell className='text-end font-semibold tabular-nums'>
                   {money(slip.data.net)}
@@ -126,7 +140,7 @@ export function PayslipView({
         </div>
         <div className='flex justify-end gap-2 print:hidden'>
           <Button variant='outline' onClick={() => window.print()}>
-            <Printer aria-hidden /> Print / save as PDF
+            <Printer aria-hidden /> <T>Print / save as PDF</T>
           </Button>
           <Button
             variant='outline'
@@ -146,7 +160,7 @@ export function PayslipView({
               )
             }
           >
-            CSV
+            <T>CSV</T>
           </Button>
         </div>
       </DialogContent>
@@ -165,7 +179,7 @@ export function PayslipList({ ownerId }: { ownerId?: string }) {
         title='Payslip history'
         rowExtra={(item) => (
           <Button variant='ghost' size='sm' onClick={() => setOpen(item)}>
-            <Eye aria-hidden /> View
+            <Eye aria-hidden /> <T>View</T>
           </Button>
         )}
       />
@@ -184,13 +198,17 @@ function Periods() {
     <div className='space-y-4'>
       <Alert>
         <ShieldAlert aria-hidden />
-        <AlertTitle>Company policy and national law are separate</AlertTitle>
+        <AlertTitle>
+          <T>Company policy and national law are separate</T>
+        </AlertTitle>
         <AlertDescription>
-          Runs calculate base pay, allowances, bonuses, overtime, adjustments
-          and company-defined deductions. Statutory tax and contributions
-          require a verified country regulatory package (see the Regulatory
-          tab); none is assumed. Approval requires explicit acknowledgement for
-          pre-statutory runs.
+          <T>
+            Runs calculate base pay, allowances, bonuses, overtime, adjustments
+            and company-defined deductions. Statutory tax and contributions
+            require a verified country regulatory package (see the Regulatory
+            tab); none is assumed. Approval requires explicit acknowledgement
+            for pre-statutory runs.
+          </T>
         </AlertDescription>
       </Alert>
       <ResourceTable
@@ -207,7 +225,7 @@ function Periods() {
                 onClick={() => run.mutate({ period_id: item.id })}
               >
                 <Calculator aria-hidden />{' '}
-                {item.status === 'draft' ? 'Calculate' : 'Recalculate'}
+                {item.status === 'draft' ? tr('Calculate') : tr('Recalculate')}
               </Button>
             )}
             {item.data.totals !== undefined && (
@@ -216,7 +234,7 @@ function Periods() {
                 variant='ghost'
                 onClick={() => setViewing(item)}
               >
-                <Eye aria-hidden /> Totals
+                <Eye aria-hidden /> <T>Totals</T>
               </Button>
             )}
           </>
@@ -279,11 +297,21 @@ function PeriodSummary({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Employee</TableHead>
-                <TableHead className='text-end'>Gross</TableHead>
-                <TableHead className='text-end'>Deductions</TableHead>
-                <TableHead className='text-end'>Net</TableHead>
-                <TableHead>Statutory</TableHead>
+                <TableHead>
+                  <T>Employee</T>
+                </TableHead>
+                <TableHead className='text-end'>
+                  <T>Gross</T>
+                </TableHead>
+                <TableHead className='text-end'>
+                  <T>Deductions</T>
+                </TableHead>
+                <TableHead className='text-end'>
+                  <T>Net</T>
+                </TableHead>
+                <TableHead>
+                  <T>Statutory</T>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -371,13 +399,13 @@ function Regulatory() {
                   {name}
                   {['IT', 'AL'].includes(code) && (
                     <span className='ms-1 text-xs text-muted-foreground'>
-                      (first)
+                      <T>(first)</T>
                     </span>
                   )}
                 </span>
                 {status === 'not_available' ? (
                   <span className='text-xs text-muted-foreground'>
-                    Not available
+                    <T>Not available</T>
                   </span>
                 ) : (
                   <StatusBadge status={status} />

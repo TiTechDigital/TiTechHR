@@ -76,8 +76,8 @@ No statutory rate is built in and no calculation engine is connected. A payroll 
 - Uploaded files are checked by type and signature but not scanned for malware.
 - Email is sent only when `SMTP_URL` is configured; otherwise the outbox just queues.
 - Two-factor needs `HR_MFA_KEY` set on the API.
-- Only navigation, actions and statuses are translated; the rest of the interface is English.
-- The e2e smoke test is a script, not yet wired into CI.
+- Server error messages and seeded sample data (for example default checklist tasks) are English; the interface itself is translated.
+- The e2e scripts (`smoke.cjs`, `workflows.cjs`, `ui-audit.cjs`) are not yet wired into CI.
 
 ## Verification for the first increment
 
@@ -85,3 +85,11 @@ No statutory rate is built in and no calculation engine is connected. A payroll 
 - The PostgreSQL integration test exercised organization and employee writes, version conflicts, strict field validation, session revocation, cross-company and cross-tenant checks, database row-level policies, contract conflicts and audited reads, employee provisioning, and manager/self visibility.
 - Chromium exercised sign-in, department creation, employee creation, contract creation, reload persistence, and logout through Vite and the API. Browser smoke fixtures were removed afterward.
 - The existing browser test suite passed all 130 tests. The production build completes with a Vite warning for generated chunks over 500 kB.
+
+## Frontend audit
+
+- English, Italian and Albanian cover every module. One system: English text is the key (`src/features/hrms/i18n`), `<T>`/`tr()`/`trf()` at the point of use. `pnpm i18n:check` fails on missing keys, one-sided keys and unwrapped literals; a Vitest test checks key parity and placeholders.
+- `e2e/workflows.cjs` runs the 12 required workflows and a backend-permission check at desktop, tablet and mobile (`E2E_VIEWPORT`).
+- `e2e/ui-audit.cjs` walks every page per role, viewport, language and theme: horizontal overflow, accessible names, one h1, duplicate ids, contrast, keyboard focus, leftover English, console and API errors.
+- Fixed: recruitment analytics called a report the role may not open (403); permission-message contrast; section headers overflowing on mobile; chart legend and muted-text contrast; onboarding strings; calendar month locale; template leftovers removed.
+- Not covered: screen-reader testing by hand, and axe-core (MPL-2.0, not adopted).

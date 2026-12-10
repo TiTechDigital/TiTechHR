@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { api } from '../api'
 import { MonthCalendar, type CalendarEvent } from '../kit/calendar'
 import { useAction, useEmployeeLookup, useRecords } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { RecordDialog } from '../kit/record-form'
 import { isHr, useCan, useSession } from '../kit/session'
@@ -44,7 +45,7 @@ export function BalanceCards({ employeeId }: { employeeId?: string }) {
   if (!tracked.length)
     return (
       <p className='text-sm text-muted-foreground'>
-        No leave has been allocated for {year} yet.
+        <T>No leave has been allocated for</T> {year} <T>yet.</T>
       </p>
     )
   return (
@@ -58,7 +59,7 @@ export function BalanceCards({ employeeId }: { employeeId?: string }) {
             <p className='text-2xl font-semibold tabular-nums'>
               {b.available}{' '}
               <span className='text-sm font-normal text-muted-foreground'>
-                days left
+                <T>days left</T>
               </span>
             </p>
             <Progress
@@ -69,7 +70,8 @@ export function BalanceCards({ employeeId }: { employeeId?: string }) {
               className='h-1.5'
             />
             <p className='text-xs text-muted-foreground'>
-              {b.allocated} allocated · {b.taken} taken · {b.pending} pending
+              {b.allocated} <T>allocated ·</T> {b.taken} <T>taken ·</T>{' '}
+              {b.pending} <T>pending</T>
             </p>
           </CardContent>
         </Card>
@@ -160,7 +162,8 @@ function AccrueButton() {
       disabled={accrue.isPending}
       onClick={() => accrue.mutate({ year: new Date().getFullYear() })}
     >
-      <CalendarPlus aria-hidden /> Run accrual for {new Date().getFullYear()}
+      <CalendarPlus aria-hidden /> <T>Run accrual for</T>{' '}
+      {new Date().getFullYear()}
     </Button>
   )
 }

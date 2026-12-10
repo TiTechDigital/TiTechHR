@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { tr } from '../i18n/translate'
+import { formatMonth } from './format'
+import { T } from './i18n'
 
 export type CalendarEvent = {
   id: string
@@ -59,18 +62,13 @@ export function MonthCalendar({
   return (
     <div className='space-y-2'>
       <div className='flex items-center justify-between'>
-        <h3 className='font-medium'>
-          {cursor.toLocaleDateString(undefined, {
-            month: 'long',
-            year: 'numeric',
-          })}
-        </h3>
+        <h3 className='font-medium'>{formatMonth(cursor)}</h3>
         <div className='flex gap-1'>
           <Button
             variant='outline'
             size='icon'
             className='size-8'
-            aria-label='Previous month'
+            aria-label={tr('Previous month')}
             onClick={() => move(-1)}
           >
             <ChevronLeft aria-hidden />
@@ -87,13 +85,13 @@ export function MonthCalendar({
               )
             }}
           >
-            Today
+            <T>Today</T>
           </Button>
           <Button
             variant='outline'
             size='icon'
             className='size-8'
-            aria-label='Next month'
+            aria-label={tr('Next month')}
             onClick={() => move(1)}
           >
             <ChevronRight aria-hidden />
@@ -103,7 +101,7 @@ export function MonthCalendar({
       <div
         className='grid grid-cols-7 overflow-hidden rounded-md border text-xs'
         role='grid'
-        aria-label='Calendar'
+        aria-label={tr('Calendar')}
       >
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
           <div
@@ -155,7 +153,7 @@ export function MonthCalendar({
                 ))}
                 {dayEvents.length > 3 && (
                   <div className='text-muted-foreground'>
-                    +{dayEvents.length - 3} more
+                    +{dayEvents.length - 3} <T>more</T>
                   </div>
                 )}
               </div>

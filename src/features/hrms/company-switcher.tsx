@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { api, type Session } from './api'
 import { humanize } from './kit/format'
-import { useT } from './kit/i18n'
+import { useT, T } from './kit/i18n'
 
 type Membership = {
   tenant: string
@@ -52,7 +52,9 @@ export function CompanySwitcher({ session }: { session: Session }) {
     <div className='flex w-full items-center gap-3 overflow-hidden rounded-lg p-2 text-start whitespace-nowrap'>
       <Building2 className='size-5 shrink-0 text-primary' aria-hidden />
       <div className='min-w-0 flex-1'>
-        <p className='truncate text-sm font-semibold'>TiTech HRMS</p>
+        <p className='truncate text-sm font-semibold'>
+          <T>TiTech HRMS</T>
+        </p>
         <p className='truncate text-xs text-muted-foreground'>
           {session.company_name}
         </p>

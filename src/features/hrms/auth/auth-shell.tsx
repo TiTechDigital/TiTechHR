@@ -6,6 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { tr } from '../i18n/translate'
+import { T } from '../kit/i18n'
 
 export function AuthShell({
   title,
@@ -24,14 +26,18 @@ export function AuthShell({
             <Building2 className='size-5' aria-hidden />
           </div>
           <div>
-            <p className='font-semibold'>TiTech HRMS</p>
-            <p className='text-sm text-muted-foreground'>TiTech Digital</p>
+            <p className='font-semibold'>
+              <T>TiTech HRMS</T>
+            </p>
+            <p className='text-sm text-muted-foreground'>
+              <T>TiTech Digital</T>
+            </p>
           </div>
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className='text-xl'>{title}</CardTitle>
-            <CardDescription>{description}</CardDescription>
+            <CardTitle className='text-xl'>{tr(title)}</CardTitle>
+            <CardDescription>{tr(description)}</CardDescription>
           </CardHeader>
           <CardContent>{children}</CardContent>
         </Card>

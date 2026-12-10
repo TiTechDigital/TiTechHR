@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
+import { low, tr, trf } from '../i18n/translate'
 import { formatDate } from '../kit/format'
 import {
   useAction,
@@ -17,6 +18,7 @@ import {
   useRecords,
   useTransition,
 } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { ModuleTabs } from '../kit/module-tabs'
 import { ResourceTable } from '../kit/resource-table'
 import { useCan } from '../kit/session'
@@ -28,6 +30,8 @@ import {
   Select,
   StatusBadge,
 } from '../kit/ui'
+
+const cap = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 
 function StartProcess({
   process,
@@ -46,14 +50,20 @@ function StartProcess({
     <Dialog open onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Start {process}</DialogTitle>
+          <DialogTitle>
+            {trf('Start {name}', { name: low(cap(process)) })}
+          </DialogTitle>
           <DialogDescription>
-            Creates the standard checklist (documents, equipment, accounts,
-            probation or asset return, exit interview) with due dates.
+            <T>
+              Creates the standard checklist (documents, equipment, accounts,
+              probation or asset return, exit interview) with due dates.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <div className='space-y-2'>
-          <Label htmlFor='start-employee'>Employee</Label>
+          <Label htmlFor='start-employee'>
+            <T>Employee</T>
+          </Label>
           <Select
             id='start-employee'
             label='Employee'
@@ -68,7 +78,7 @@ function StartProcess({
         </div>
         <div className='flex justify-end gap-2'>
           <Button variant='outline' onClick={close}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button
             disabled={!employee || start.isPending}
@@ -79,7 +89,7 @@ function StartProcess({
               )
             }
           >
-            Start {process}
+            {trf('Start {name}', { name: low(cap(process)) })}
           </Button>
         </div>
       </DialogContent>
@@ -116,17 +126,19 @@ function Checklists({ process }: { process: 'onboarding' | 'offboarding' }) {
             ) : (
               <LogOut aria-hidden />
             )}{' '}
-            Start {process}
+            {trf('Start {name}', { name: low(cap(process)) })}
           </Button>
         </div>
       )}
       {groups.size === 0 && (
         <EmptyState
-          title={`No ${process} checklists`}
+          title={trf('No {name} checklists', { name: low(cap(process)) })}
           description={
             can.create
-              ? `Start ${process} for an employee to generate tasks.`
-              : 'Nothing has been assigned to you.'
+              ? trf('Start {name} for an employee to generate tasks.', {
+                  name: low(cap(process)),
+                })
+              : tr('Nothing has been assigned to you.')
           }
         />
       )}
@@ -135,7 +147,7 @@ function Checklists({ process }: { process: 'onboarding' | 'offboarding' }) {
         const name =
           employees.data?.find((e) => e.id === employeeId)?.name ??
           list[0]?.owner_name ??
-          'Employee'
+          tr('Employee')
         return (
           <Section
             key={employeeId}
@@ -157,8 +169,8 @@ function Checklists({ process }: { process: 'onboarding' | 'offboarding' }) {
                   <span className='min-w-0 flex-1'>
                     <span className='font-medium'>{String(t.data.title)}</span>{' '}
                     <span className='text-muted-foreground'>
-                      · {String(t.data.category).replaceAll('_', ' ')} · due{' '}
-                      {formatDate(t.data.due_on)}
+                      · {String(t.data.category).replaceAll('_', ' ')}{' '}
+                      <T>· due</T> {formatDate(t.data.due_on)}
                     </span>
                   </span>
                   {canWrite &&

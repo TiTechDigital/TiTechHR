@@ -1,4 +1,5 @@
 import { DepartmentsPanel } from '../departments'
+import { trf } from '../i18n/translate'
 import { ModuleTabs } from '../kit/module-tabs'
 import { useSession } from '../kit/session'
 import { OrgChart } from './org-chart'
@@ -8,7 +9,9 @@ export function OrganizationPage() {
   return (
     <ModuleTabs
       title='Organization'
-      description={`Structure, locations and policies for ${session.company_name}.`}
+      description={trf('Structure, locations and policies for {name}.', {
+        name: session.company_name,
+      })}
       tabs={[
         {
           id: 'departments',

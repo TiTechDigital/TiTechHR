@@ -14,7 +14,7 @@ import {
   CommandSeparator,
 } from '@/components/ui/command'
 import { type EmployeeRef, api } from '@/features/hrms/api'
-import { useT } from '@/features/hrms/kit/i18n'
+import { useT, T } from '@/features/hrms/kit/i18n'
 import { useSession } from '@/features/hrms/kit/session'
 import { useNavGroups } from '@/features/hrms/nav'
 import { ScrollArea } from './ui/scroll-area'
@@ -93,15 +93,22 @@ export function CommandMenu() {
           <CommandSeparator />
           <CommandGroup heading='Theme'>
             <CommandItem onSelect={() => runCommand(() => setTheme('light'))}>
-              <Sun /> <span>Light</span>
+              <Sun />{' '}
+              <span>
+                <T>Light</T>
+              </span>
             </CommandItem>
             <CommandItem onSelect={() => runCommand(() => setTheme('dark'))}>
               <Moon className='scale-90' />
-              <span>Dark</span>
+              <span>
+                <T>Dark</T>
+              </span>
             </CommandItem>
             <CommandItem onSelect={() => runCommand(() => setTheme('system'))}>
               <Laptop />
-              <span>System</span>
+              <span>
+                <T>System</T>
+              </span>
             </CommandItem>
           </CommandGroup>
         </ScrollArea>

@@ -50,17 +50,17 @@ Every module beyond core employees, departments and contracts (organization, doc
 
 All routes are origin-checked for state changes and need a session cookie unless noted.
 
-| Route | Purpose |
-| --- | --- |
-| `POST /api/session` | Sign in. When the user has two-factor authentication on, a request without `code` returns 401 with `{ "mfa_required": true }`; resend with the 6-digit `code`. Codes cannot be replayed. |
-| `POST /api/password/forgot` (no session) | Body `tenant`, `company`, `email`. Always answers 200. A one-hour, single-use token is queued in the email outbox with a link to `/reset-password?token=`. |
-| `POST /api/password/reset` (no session) | Body `token`, `password` (14+ characters). Revokes every session of the user. |
-| `POST /api/me/password` | Change own password; signs out other devices. |
-| `POST /api/me/mfa/setup`, `/enable`, `/disable` | TOTP enrolment (RFC 6238). The secret is sealed with AES-256-GCM using `HR_MFA_KEY` (64 hex characters); without the key these routes answer 503. |
-| `GET` / `PUT /api/preferences` | Per-user `language` (`en`, `it`, `sq`), `locale`, `time_zone` and `dashboard` layout. |
-| `GET /api/session/companies`, `POST /api/session/switch` | List the user's companies and switch; switching issues a new session. |
-| `POST /api/admin/members/:id/reset-password`, `/status`, `/mfa-reset` | Administrators only. Reset sets a temporary password and forces a change at next sign-in; `status` takes `{ "disabled": boolean }`. All are audited. |
-| `PATCH /api/employees/:id/contracts/:contractId` | `{ "action": "amend", ... }` or `{ "action": "terminate", "terminated_on", "reason" }`. Renewal is a new contract through `POST`. |
+| Route                                                                 | Purpose                                                                                                                                                                                  |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/session`                                                   | Sign in. When the user has two-factor authentication on, a request without `code` returns 401 with `{ "mfa_required": true }`; resend with the 6-digit `code`. Codes cannot be replayed. |
+| `POST /api/password/forgot` (no session)                              | Body `tenant`, `company`, `email`. Always answers 200. A one-hour, single-use token is queued in the email outbox with a link to `/reset-password?token=`.                               |
+| `POST /api/password/reset` (no session)                               | Body `token`, `password` (14+ characters). Revokes every session of the user.                                                                                                            |
+| `POST /api/me/password`                                               | Change own password; signs out other devices.                                                                                                                                            |
+| `POST /api/me/mfa/setup`, `/enable`, `/disable`                       | TOTP enrolment (RFC 6238). The secret is sealed with AES-256-GCM using `HR_MFA_KEY` (64 hex characters); without the key these routes answer 503.                                        |
+| `GET` / `PUT /api/preferences`                                        | Per-user `language` (`en`, `it`, `sq`), `locale`, `time_zone` and `dashboard` layout.                                                                                                    |
+| `GET /api/session/companies`, `POST /api/session/switch`              | List the user's companies and switch; switching issues a new session.                                                                                                                    |
+| `POST /api/admin/members/:id/reset-password`, `/status`, `/mfa-reset` | Administrators only. Reset sets a temporary password and forces a change at next sign-in; `status` takes `{ "disabled": boolean }`. All are audited.                                     |
+| `PATCH /api/employees/:id/contracts/:contractId`                      | `{ "action": "amend", ... }` or `{ "action": "terminate", "terminated_on", "reason" }`. Renewal is a new contract through `POST`.                                                        |
 
 While `must_change_password` is set, every route except `/api/session`, `/api/me/password` and logout answers 403 with `{ "must_change_password": true }`.
 

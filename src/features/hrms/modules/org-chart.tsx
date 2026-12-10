@@ -3,7 +3,9 @@ import { Link } from '@tanstack/react-router'
 import { ChevronDown, ChevronRight, User } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { type EmployeeRef } from '../api'
+import { tr } from '../i18n/translate'
 import { useEmployeeLookup } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { EmptyState, ErrorState, StatusBadge } from '../kit/ui'
 
 function Node({
@@ -24,7 +26,7 @@ function Node({
           <button
             type='button'
             aria-expanded={open}
-            aria-label={`${open ? 'Collapse' : 'Expand'} ${person.name}`}
+            aria-label={`${open ? tr('Collapse') : tr('Expand')} ${person.name}`}
             onClick={() => setOpen(!open)}
           >
             {open ? (
@@ -51,7 +53,7 @@ function Node({
         </div>
         {reports.length > 0 && (
           <span className='ms-auto text-xs text-muted-foreground'>
-            {reports.length} direct
+            {reports.length} <T>direct</T>
           </span>
         )}
         <StatusBadge

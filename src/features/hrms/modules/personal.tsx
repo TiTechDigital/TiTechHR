@@ -3,7 +3,9 @@ import { BY_KIND } from '@shared/resources.mjs'
 import { Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { tr } from '../i18n/translate'
 import { useRecords } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { RecordDialog } from '../kit/record-form'
 import { Cell, ResourceTable } from '../kit/resource-table'
 import { useCan, useSession } from '../kit/session'
@@ -37,12 +39,14 @@ export function PersonalDetails({
       description={
         can.write
           ? undefined
-          : 'You can update your phone, personal email and address. Other details are managed by HR.'
+          : tr(
+              'You can update your phone, personal email and address. Other details are managed by HR.'
+            )
       }
       actions={
         editable && (
           <Button size='sm' variant='outline' onClick={() => setEditing(true)}>
-            <Pencil aria-hidden /> {record ? 'Edit' : 'Add details'}
+            <Pencil aria-hidden /> {record ? tr('Edit') : tr('Add details')}
           </Button>
         )
       }
@@ -60,7 +64,7 @@ export function PersonalDetails({
         </dl>
       ) : (
         <p className='text-sm text-muted-foreground'>
-          No personal details recorded yet.
+          <T>No personal details recorded yet.</T>
         </p>
       )}
       {editing && (
@@ -70,7 +74,9 @@ export function PersonalDetails({
           defaults={{ employee: employeeId }}
           close={() => setEditing(false)}
           title={
-            record ? 'Edit personal information' : 'Add personal information'
+            record
+              ? tr('Edit personal information')
+              : tr('Add personal information')
           }
         />
       )}

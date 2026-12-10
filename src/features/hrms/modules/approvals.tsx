@@ -11,8 +11,10 @@ import {
   type RecordItem,
   type RecordPage,
 } from '../api'
+import { tr } from '../i18n/translate'
 import { displayValue, formatDate } from '../kit/format'
 import { listQuery, useTransition } from '../kit/hooks'
+import { T } from '../kit/i18n'
 import { useSession } from '../kit/session'
 import { HistorySheet } from '../kit/timeline'
 import { TransitionDialog } from '../kit/transition-dialog'
@@ -95,20 +97,20 @@ export function ApprovalsInbox({ embedded }: { embedded?: boolean }) {
           >
             <div className='min-w-0 flex-1'>
               <p className='font-medium'>
-                {BY_KIND[kind].label} · {item.owner_name ?? 'Company'}
+                {BY_KIND[kind].label} · {item.owner_name ?? tr('Company')}
               </p>
               <p className='truncate text-muted-foreground'>
                 {summary(kind, item, session.currency)}
               </p>
               <p className='text-xs text-muted-foreground'>
-                Submitted {formatDate(item.updated_at)}{' '}
+                <T>Submitted</T> {formatDate(item.updated_at)}{' '}
                 <StatusBadge status={item.status} />
               </p>
             </div>
             <Button
               size='sm'
               variant='ghost'
-              aria-label='History'
+              aria-label={tr('History')}
               onClick={() => setHistory(item)}
             >
               <History aria-hidden />

@@ -1,8 +1,8 @@
 import { Outlet } from '@tanstack/react-router'
-import { Monitor, Palette, ShieldCheck, SlidersHorizontal } from 'lucide-react'
+import { Palette, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
 import { Main } from '@/components/layout/main'
-import { useT } from '@/features/hrms/kit/i18n'
+import { useT, T } from '@/features/hrms/kit/i18n'
 import { SidebarNav } from './components/sidebar-nav'
 
 export function Settings() {
@@ -23,11 +23,6 @@ export function Settings() {
       href: '/settings/appearance',
       icon: <Palette size={18} />,
     },
-    {
-      title: t('Display'),
-      href: '/settings/display',
-      icon: <Monitor size={18} />,
-    },
   ]
   return (
     <Main fixed>
@@ -36,8 +31,10 @@ export function Settings() {
           {t('Settings')}
         </h1>
         <p className='text-muted-foreground'>
-          Language, regional format, sign-in security and appearance for your
-          own account.
+          <T>
+            Language, regional format, sign-in security and appearance for your
+            own account.
+          </T>
         </p>
       </div>
       <Separator className='my-4 lg:my-6' />
