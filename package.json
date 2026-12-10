@@ -19,6 +19,7 @@
     "test:coverage": "vitest run --coverage --browser.headless",
     "test:browser:install": "playwright install chromium --with-deps",
     "dev:api": "node server/index.mjs",
+    "worker": "node server/worker.mjs",
     "db:migrate": "node server/migrate.mjs",
     "db:bootstrap": "node server/bootstrap.mjs",
     "test:api": "node --test server/*.test.mjs",

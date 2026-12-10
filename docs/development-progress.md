@@ -38,6 +38,32 @@ Phase 1 is complete for the existing application. Phase 2 delivers the session s
 
 Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, internal legal entities and positions, deeper employee lifecycle and profile fields, private files, retention and expanded self-service. Phases 4–9 remain planned. Original demonstration views and tests remain in the codebase; the main navigation exposes the implemented HR workflows.
 
+## Second increment: full module frontend and API
+
+Every module in the brief now has a working screen backed by the database and server-side permissions. Resources are declared once in `shared/resources.mjs` (fields, statuses, transitions, per-role access) and rendered by shared components in `src/features/hrms/kit`: a searchable, sortable, paginated table with filters, bulk actions and CSV export; create/edit dialogs; approval timeline; status badges; month calendars; charts; document upload.
+
+| Area                                    | What exists                                                                                                                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shell                                   | Role-aware navigation, notifications bell, session context, dashboard with customizable widgets (saved in the browser).                                                                                                 |
+| Employees                               | Tabbed profile (personal, contacts, bank, contracts, compensation, documents, leave, assets, training, performance, lifecycle, custom fields), lifecycle statuses, reporting lines, CSV import and export.              |
+| Organization                            | Departments, org chart from reporting lines, legal entities, branches, locations, teams, positions, cost centers, policies.                                                                                             |
+| Recruitment                             | Openings, candidates, drag-and-drop pipeline, interviews with feedback, communication log, hire-to-employee conversion, analytics.                                                                                      |
+| Lifecycle                               | Onboarding and offboarding checklists, resignations and terminations (approval and status effects), exit interviews.                                                                                                    |
+| Time                                    | Clock in/out with breaks and opt-in location, entries and approvals, corrections, timesheets, shifts and roster, schedules, holidays, reports.                                                                          |
+| Leave                                   | Types, accrual with carry-forward, balances, requests with server-computed working days, overlap and balance checks, approvals, calendar.                                                                               |
+| Payroll                                 | Structures, components, compensation, periods, run, adjustments, approval, payslips, payments, regulatory package registry for the 27 EU states and Albania, reports.                                                   |
+| Expenses, performance, training, assets | Claims and mileage with receipts and reimbursement; cycles, reviews, OKRs, competencies, feedback; courses, sessions, enrolments, certifications, skills, plans, budgets; inventory, assignments, maintenance, returns. |
+| Portals                                 | `My space` for employees and `My team` plus an approvals inbox for managers.                                                                                                                                            |
+| Control                                 | Users and roles, audit log, approval chains, reminders worker (`pnpm worker`), retention purge.                                                                                                                         |
+
+### Payroll boundary (unchanged by this increment)
+
+No statutory rate is built in and no calculation engine is connected. A payroll run produces **pre-statutory** figures from company-defined components and records `statutory = no_verified_package` (or `package_<version>_engine_not_connected` when a verified package exists). Approving such a run needs an explicit acknowledgement, and payslips are labelled accordingly. Connecting Italy and Albania means adding a versioned engine adapter that consumes a verified `regulatory_package` and fills the statutory lines.
+
+### Known gaps
+
+MFA and password recovery, private-object-storage scanning and quarantine (files are stored on local disk with type and signature checks), SMTP delivery for the email outbox, per-user language and time-zone preferences, user-defined dashboard layouts stored server-side, and the browser end-to-end suite in CI. Payroll country engines are not implemented. The API and database layers are tested in `server/*.test.mjs`; the browser walk-through was performed manually against a seeded database.
+
 ## Verification for the first increment
 
 - The migration runner applied both SQL migrations and accepted a repeat run with the same checksums.

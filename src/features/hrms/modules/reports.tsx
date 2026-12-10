@@ -1,0 +1,232 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Download, FileSpreadsheet } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { Main } from '@/components/layout/main'
+import { api } from '../api'
+import { BarSeries } from '../kit/charts'
+import { downloadBlob, humanize, toCsv, toExcelXml } from '../kit/format'
+import { EmptyState, ErrorState, PageHeader, Section, Select } from '../kit/ui'
+
+type Report = {
+  name: string
+  columns: string[]
+  rows: Record<string, unknown>[]
+}
+
+export const REPORTS = [
+  { id: 'headcount', label: 'Headcount', group: 'Workforce', dates: false },
+  {
+    id: 'departments',
+    label: 'Department analytics',
+    group: 'Workforce',
+    dates: false,
+  },
+  {
+    id: 'turnover',
+    label: 'Employee turnover',
+    group: 'Workforce',
+    dates: false,
+  },
+  {
+    id: 'recruitment',
+    label: 'Recruitment',
+    group: 'Recruitment',
+    dates: false,
+  },
+  {
+    id: 'attendance',
+    label: 'Attendance & overtime',
+    group: 'Time',
+    dates: true,
+  },
+  { id: 'absence', label: 'Absence', group: 'Time', dates: true },
+  { id: 'leave', label: 'Leave', group: 'Time', dates: true },
+  { id: 'payroll', label: 'Payroll summary', group: 'Finance', dates: false },
+  { id: 'salary', label: 'Salary analytics', group: 'Finance', dates: false },
+  { id: 'expenses', label: 'Expenses', group: 'Finance', dates: true },
+  {
+    id: 'accounting_export',
+    label: 'Accounting export',
+    group: 'Finance',
+    dates: true,
+  },
+  { id: 'training', label: 'Training', group: 'Development', dates: false },
+]
+
+/** Fetches a report and renders chart + table + CSV/Excel export. */
+export function ReportView({
+  name,
+  from,
+  to,
+  chart = 'bar',
+}: {
+  name: string
+  from?: string
+  to?: string
+  chart?: 'bar' | 'stack'
+}) {
+  const query = useQuery({
+    queryKey: ['hrms', 'report', name, from, to],
+    queryFn: () =>
+      api<Report>(
+        `/reports/${name}?${new URLSearchParams({ ...(from ? { from } : {}), ...(to ? { to } : {}) })}`
+      ),
+    retry: false,
+  })
+  if (query.isPending) return <Skeleton className='h-48 w-full' />
+  if (query.isError)
+    return <ErrorState error={query.error} retry={() => void query.refetch()} />
+  const { columns, rows } = query.data
+  if (!rows.length)
+    return (
+      <EmptyState
+        title='No data for this report'
+        description='Adjust the date range or add records first.'
+      />
+    )
+  const numeric = columns.filter(
+    (c) =>
+      rows.every(
+        (r) =>
+          r[c] === null ||
+          r[c] === undefined ||
+          (r[c] !== '' && !Number.isNaN(Number(r[c])))
+      ) && c !== columns[0]
+  )
+  const chartRows = rows.map((r) => ({
+    ...r,
+    ...Object.fromEntries(numeric.map((c) => [c, Number(r[c] ?? 0)])),
+  }))
+  const exportRows = rows.map((r) => columns.map((c) => r[c]))
+  return (
+    <div className='space-y-4'>
+      {numeric.length > 0 && rows.length <= 40 && (
+        <BarSeries
+          data={chartRows}
+          x={columns[0]}
+          series={chart === 'stack' ? numeric.slice(0, 1) : numeric.slice(0, 3)}
+        />
+      )}
+      <div className='flex flex-wrap justify-end gap-2'>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() =>
+            downloadBlob(
+              `${name}.csv`,
+              'text/csv',
+              toCsv(columns.map(humanize), exportRows)
+            )
+          }
+        >
+          <Download aria-hidden /> CSV
+        </Button>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() =>
+            downloadBlob(
+              `${name}.xls`,
+              'application/vnd.ms-excel',
+              toExcelXml(name, columns.map(humanize), exportRows)
+            )
+          }
+        >
+          <FileSpreadsheet aria-hidden /> Excel
+        </Button>
+      </div>
+      <div className='overflow-x-auto rounded-md border'>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {columns.map((c) => (
+                <TableHead key={c}>{humanize(c)}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((r, i) => (
+              <TableRow key={i}>
+                {columns.map((c) => (
+                  <TableCell key={c}>
+                    {r[c] === null || r[c] === undefined ? '—' : String(r[c])}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  )
+}
+
+export function ReportsPage() {
+  const [name, setName] = useState('headcount')
+  const year = new Date().getFullYear()
+  const [from, setFrom] = useState(`${year}-01-01`)
+  const [to, setTo] = useState(`${year}-12-31`)
+  const def = REPORTS.find((r) => r.id === name)!
+  return (
+    <Main id='content' className='space-y-5'>
+      <PageHeader
+        title='Reports & analytics'
+        description='Scoped to your role. Export any report to CSV or Excel.'
+      />
+      <div className='flex flex-wrap items-end gap-3'>
+        <div className='w-64'>
+          <Select
+            label='Report'
+            value={name}
+            onChange={setName}
+            options={REPORTS.map((r) => ({
+              value: r.id,
+              label: `${r.group} · ${r.label}`,
+            }))}
+          />
+        </div>
+        {def.dates && (
+          <>
+            <label className='text-sm'>
+              From{' '}
+              <Input
+                type='date'
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+                className='w-40'
+              />
+            </label>
+            <label className='text-sm'>
+              To{' '}
+              <Input
+                type='date'
+                value={to}
+                onChange={(e) => setTo(e.target.value)}
+                className='w-40'
+              />
+            </label>
+          </>
+        )}
+      </div>
+      <Section title={def.label}>
+        <ReportView
+          key={name}
+          name={name}
+          from={def.dates ? from : undefined}
+          to={def.dates ? to : undefined}
+        />
+      </Section>
+    </Main>
+  )
+}

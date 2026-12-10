@@ -12,7 +12,15 @@ const contractManagers = new Set([
   'company_administrator',
   'hr_manager',
 ])
-const status = z.enum(['active', 'inactive'])
+const status = z.enum([
+  'active',
+  'inactive',
+  'onboarding',
+  'probation',
+  'on_leave',
+  'notice_period',
+  'terminated',
+])
 const employeeInput = z.strictObject({
   first_name: z.string().trim().min(1).max(100),
   last_name: z.string().trim().min(1).max(100),
@@ -20,6 +28,7 @@ const employeeInput = z.strictObject({
   job_title: z.string().trim().min(1).max(120),
   hire_date: z.iso.date(),
   department_id: z.uuid().nullable(),
+  manager_id: z.uuid().nullable().optional(),
   status,
 })
 const employeeUpdate = employeeInput.extend({
@@ -112,7 +121,7 @@ export async function employees(db, session, parameters) {
   const offset = values.push((input.page - 1) * 25)
   const { rows } = await db.query(
     `SELECT e.id, e.number, e.first_name, e.last_name, e.work_email, e.job_title,
-            e.hire_date::text, e.status, e.revision, e.department_id, d.name AS department
+            e.hire_date::text, e.status, e.revision, e.department_id, e.manager_id, d.name AS department
      FROM hr.employees e LEFT JOIN hr.departments d ON d.id = e.department_id
      ${where} ORDER BY e.last_name, e.first_name, e.id LIMIT 25 OFFSET $${offset}`,
     values
@@ -141,7 +150,10 @@ export async function saveEmployee(db, session, body, id) {
     input.hire_date,
     input.status,
     input.department_id,
+    input.manager_id ?? null,
   ]
+  if (id && input.manager_id === id)
+    throw new HttpError(400, 'An employee cannot report to themselves')
   if (input.department_id) {
     const department = await db.query(
       'SELECT id FROM hr.departments WHERE id = $1',
@@ -153,14 +165,14 @@ export async function saveEmployee(db, session, body, id) {
   const result = id
     ? await db.query(
         `UPDATE hr.employees SET first_name = $1, last_name = $2, work_email = $3,
-          job_title = $4, hire_date = $5, status = $6, department_id = $7,
-          revision = revision + 1 WHERE id = $8 AND revision = $9 RETURNING id`,
+          job_title = $4, hire_date = $5, status = $6, department_id = $7, manager_id = $8,
+          revision = revision + 1 WHERE id = $9 AND revision = $10 RETURNING id`,
         [...values, id, input.revision]
       )
     : await db.query(
         `INSERT INTO hr.employees (first_name, last_name, work_email, job_title,
-          hire_date, status, department_id, tenant_id, company_id)
-          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+          hire_date, status, department_id, manager_id, tenant_id, company_id)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
         [...values, session.tenant_id, session.company_id]
       )
   const employee = result.rows[0]
@@ -214,7 +226,7 @@ export async function employeeProfile(db, session, id) {
     rows: [employee],
   } = await db.query(
     `SELECT e.id, e.number, e.first_name, e.last_name, e.work_email, e.job_title,
-            e.hire_date::text, e.status, e.revision, e.department_id, d.name AS department
+            e.hire_date::text, e.status, e.revision, e.department_id, e.manager_id, d.name AS department
      FROM hr.employees e LEFT JOIN hr.departments d ON d.id = e.department_id
      WHERE ${clause} AND e.id = $${idIndex}`,
     values

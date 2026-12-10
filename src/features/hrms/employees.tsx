@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Download, Plus, Upload } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -25,11 +25,16 @@ import {
 import { Main } from '@/components/layout/main'
 import {
   api,
+  EMPLOYEE_STATUSES,
   type Department,
   type Employee,
   type EmployeeInput,
+  type EmployeeStatus,
   type Session,
 } from './api'
+import { downloadBlob, humanize, parseCsv, toCsv } from './kit/format'
+import { useEmployeeLookup } from './kit/hooks'
+import { StatusBadge } from './kit/ui'
 
 type Directory = { items: Employee[]; total: number; page_size: number }
 const selectClass =
@@ -43,6 +48,7 @@ function EmployeeEditor({
   close: () => void
 }) {
   const queryClient = useQueryClient()
+  const people = useEmployeeLookup()
   const departments = useQuery({
     queryKey: ['hrms', 'departments'],
     queryFn: () => api<Department[]>('/departments'),
@@ -71,7 +77,12 @@ function EmployeeEditor({
       job_title: String(form.job_title),
       hire_date: String(form.hire_date),
       department_id: form.department_id ? String(form.department_id) : null,
-      status: form.status === 'inactive' ? 'inactive' : 'active',
+      status: (EMPLOYEE_STATUSES as readonly string[]).includes(
+        String(form.status)
+      )
+        ? (String(form.status) as EmployeeStatus)
+        : 'active',
+      manager_id: form.manager_id ? String(form.manager_id) : null,
     })
   }
 
@@ -122,8 +133,31 @@ function EmployeeEditor({
                 className={selectClass}
                 defaultValue={employee?.status ?? 'active'}
               >
-                <option value='active'>Active</option>
-                <option value='inactive'>Inactive</option>
+                {EMPLOYEE_STATUSES.map((value) => (
+                  <option key={value} value={value}>
+                    {humanize(value)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className='space-y-2'>
+              <Label htmlFor='manager_id'>Reports to</Label>
+              <select
+                id='manager_id'
+                name='manager_id'
+                className={selectClass}
+                defaultValue={employee?.manager_id ?? ''}
+              >
+                <option value=''>No manager</option>
+                {(people.data ?? [])
+                  .filter(
+                    (p) => p.id !== employee?.id && p.status !== 'terminated'
+                  )
+                  .map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
               </select>
             </div>
           </div>
@@ -187,6 +221,48 @@ export function EmployeeDirectory({ session }: { session: Session }) {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [editor, setEditor] = useState<Employee | null | undefined>(undefined)
+  const [importing, setImporting] = useState(false)
+  const queryClient = useQueryClient()
+  async function exportCsv() {
+    try {
+      const rows: Employee[] = []
+      for (let p = 1; p <= 40; p += 1) {
+        const batch = await api<Directory>(
+          `/employees?${new URLSearchParams({ page: String(p), q: search, ...(status ? { status } : {}) })}`
+        )
+        rows.push(...batch.items)
+        if (rows.length >= batch.total) break
+      }
+      downloadBlob(
+        'employees.csv',
+        'text/csv',
+        toCsv(
+          [
+            'Employee ID',
+            'First name',
+            'Last name',
+            'Work email',
+            'Job title',
+            'Department',
+            'Hire date',
+            'Status',
+          ],
+          rows.map((e) => [
+            `EMP-${e.number}`,
+            e.first_name,
+            e.last_name,
+            e.work_email,
+            e.job_title,
+            e.department ?? '',
+            e.hire_date,
+            e.status,
+          ])
+        )
+      )
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Export failed')
+    }
+  }
   const directory = useQuery({
     queryKey: ['hrms', 'employees', page, search, status],
     queryFn: () => {
@@ -210,9 +286,14 @@ export function EmployeeDirectory({ session }: { session: Session }) {
           </p>
         </div>
         {session.access.employee_write && (
-          <Button onClick={() => setEditor(null)}>
-            <Plus aria-hidden /> Add employee
-          </Button>
+          <div className='flex gap-2'>
+            <Button variant='outline' onClick={() => setImporting(true)}>
+              <Upload aria-hidden /> Import CSV
+            </Button>
+            <Button onClick={() => setEditor(null)}>
+              <Plus aria-hidden /> Add employee
+            </Button>
+          </div>
         )}
       </div>
       <div className='flex flex-wrap gap-2'>
@@ -237,9 +318,20 @@ export function EmployeeDirectory({ session }: { session: Session }) {
           }}
         >
           <option value=''>All statuses</option>
-          <option value='active'>Active</option>
-          <option value='inactive'>Inactive</option>
+          {EMPLOYEE_STATUSES.map((value) => (
+            <option key={value} value={value}>
+              {humanize(value)}
+            </option>
+          ))}
         </select>
+        <Button
+          variant='outline'
+          size='sm'
+          className='h-9'
+          onClick={() => void exportCsv()}
+        >
+          <Download aria-hidden /> Export CSV
+        </Button>
       </div>
       {directory.isError && (
         <div role='alert' className='text-sm text-destructive'>
@@ -297,14 +389,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
                     <TableCell>{employee.department ?? 'Unassigned'}</TableCell>
                     <TableCell>{employee.hire_date}</TableCell>
                     <TableCell>
-                      <Badge
-                        variant={
-                          employee.status === 'active' ? 'secondary' : 'outline'
-                        }
-                        className='capitalize'
-                      >
-                        {employee.status}
-                      </Badge>
+                      <StatusBadge status={employee.status} />
                     </TableCell>
                     {session.access.employee_write && (
                       <TableCell className='text-end'>
@@ -354,6 +439,126 @@ export function EmployeeDirectory({ session }: { session: Session }) {
       {editor !== undefined && (
         <EmployeeEditor employee={editor} close={() => setEditor(undefined)} />
       )}
+      {importing && (
+        <ImportDialog
+          close={() => {
+            setImporting(false)
+            void queryClient.invalidateQueries({ queryKey: ['hrms'] })
+          }}
+        />
+      )}
     </Main>
+  )
+}
+
+const IMPORT_COLUMNS = [
+  'first_name',
+  'last_name',
+  'work_email',
+  'job_title',
+  'hire_date',
+  'department',
+  'status',
+]
+
+/** CSV import: validated row by row through the same API as the form. */
+function ImportDialog({ close }: { close: () => void }) {
+  const departments = useQuery({
+    queryKey: ['hrms', 'departments'],
+    queryFn: () => api<Department[]>('/departments'),
+  })
+  const [rows, setRows] = useState<string[][]>([])
+  const [results, setResults] = useState<{ line: number; error?: string }[]>([])
+  const [busy, setBusy] = useState(false)
+  async function run() {
+    setBusy(true)
+    const out: { line: number; error?: string }[] = []
+    for (const [index, row] of rows.entries()) {
+      const record = Object.fromEntries(
+        IMPORT_COLUMNS.map((c, i) => [c, (row[i] ?? '').trim()])
+      )
+      const department = departments.data?.find(
+        (d) => d.name.toLowerCase() === record.department.toLowerCase()
+      )
+      try {
+        await api('/employees', 'POST', {
+          first_name: record.first_name,
+          last_name: record.last_name,
+          work_email: record.work_email,
+          job_title: record.job_title,
+          hire_date: record.hire_date,
+          department_id: department?.id ?? null,
+          status: (EMPLOYEE_STATUSES as readonly string[]).includes(
+            record.status
+          )
+            ? record.status
+            : 'active',
+        })
+        out.push({ line: index + 2 })
+      } catch (error) {
+        out.push({
+          line: index + 2,
+          error: error instanceof Error ? error.message : 'Failed',
+        })
+      }
+    }
+    setResults(out)
+    setBusy(false)
+  }
+  const failed = results.filter((r) => r.error)
+  return (
+    <Dialog open onOpenChange={(open) => !open && !busy && close()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Import employees</DialogTitle>
+          <DialogDescription>
+            Columns in order: {IMPORT_COLUMNS.join(', ')}. The first row must be
+            a header. Dates use YYYY-MM-DD. Unknown departments are left
+            unassigned.
+          </DialogDescription>
+        </DialogHeader>
+        <Input
+          type='file'
+          accept='.csv,text/csv'
+          aria-label='CSV file'
+          onChange={async (event) => {
+            const file = event.target.files?.[0]
+            if (!file) return
+            setResults([])
+            setRows(parseCsv(await file.text()).slice(1, 501))
+          }}
+        />
+        {rows.length > 0 && results.length === 0 && (
+          <p className='text-sm'>{rows.length} rows ready to import.</p>
+        )}
+        {results.length > 0 && (
+          <div className='space-y-1 text-sm'>
+            <p>
+              {results.length - failed.length} imported, {failed.length} failed.
+            </p>
+            <ul className='max-h-40 overflow-y-auto text-destructive'>
+              {failed.map((r) => (
+                <li key={r.line}>
+                  Line {r.line}: {r.error}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className='flex justify-end gap-2'>
+          <Button variant='outline' onClick={close} disabled={busy}>
+            {results.length ? 'Done' : 'Cancel'}
+          </Button>
+          {results.length === 0 && (
+            <Button
+              disabled={busy || rows.length === 0 || !departments.isSuccess}
+              onClick={() => void run()}
+            >
+              {busy ? 'Importing…' : 'Import'}
+            </Button>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }

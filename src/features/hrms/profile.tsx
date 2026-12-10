@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Plus } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -23,8 +22,15 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Main } from '@/components/layout/main'
 import { api, type Employee, type Session } from './api'
+import { useEmployeeLookup } from './kit/hooks'
+import { ResourceTable } from './kit/resource-table'
+import { StatusBadge } from './kit/ui'
+import { DocumentList } from './modules/documents'
+import { BalanceCards } from './modules/leave'
+import { ContactsAndBank, PersonalDetails } from './modules/personal'
 
 type Contract = {
   id: string
@@ -195,6 +201,7 @@ export function EmployeeProfile({
     queryFn: () => api<Employee>(`/employees/${employeeId}`),
   })
   const record = employee.data
+  const people = useEmployeeLookup()
   return (
     <Main id='content' className='space-y-5'>
       <Button variant='outline' asChild>
@@ -214,38 +221,168 @@ export function EmployeeProfile({
             <h1 className='text-3xl font-semibold tracking-tight'>
               {record.first_name} {record.last_name}
             </h1>
-            <Badge variant='outline' className='capitalize'>
-              {record.status}
-            </Badge>
+            <StatusBadge status={record.status} />
           </div>
-          <Card>
-            <CardHeader>
-              <CardTitle>Employment details</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <dl className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-                {[
-                  ['Employee ID', `EMP-${record.number}`],
-                  ['Work email', record.work_email],
-                  ['Job title', record.job_title],
-                  ['Department', record.department ?? 'Unassigned'],
-                  ['Hire date', record.hire_date],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt className='text-sm text-muted-foreground'>{label}</dt>
-                    <dd className='font-medium'>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </CardContent>
-          </Card>
-          {session.access.contract_read && (
-            <Contracts
-              key={employeeId}
-              employeeId={employeeId}
-              editable={session.access.contract_write}
-            />
-          )}
+          <Tabs defaultValue='overview'>
+            <TabsList className='h-auto flex-wrap justify-start'>
+              <TabsTrigger value='overview'>Overview</TabsTrigger>
+              <TabsTrigger value='personal'>Personal & contacts</TabsTrigger>
+              {session.access.contract_read && (
+                <TabsTrigger value='contracts'>Contracts</TabsTrigger>
+              )}
+              {(session.resources.salary_record?.read ||
+                session.resources.compensation?.read) && (
+                <TabsTrigger value='pay'>Compensation</TabsTrigger>
+              )}
+              {session.resources.document?.read && (
+                <TabsTrigger value='documents'>Documents</TabsTrigger>
+              )}
+              {session.resources.leave_request?.read && (
+                <TabsTrigger value='leave'>Leave</TabsTrigger>
+              )}
+              {session.resources.asset_assignment?.read && (
+                <TabsTrigger value='assets'>Assets</TabsTrigger>
+              )}
+              {session.resources.enrolment?.read && (
+                <TabsTrigger value='training'>Training</TabsTrigger>
+              )}
+              {session.resources.review?.read && (
+                <TabsTrigger value='performance'>Performance</TabsTrigger>
+              )}
+              {session.resources.checklist_task?.read && (
+                <TabsTrigger value='lifecycle'>Lifecycle</TabsTrigger>
+              )}
+              {session.resources.custom_value?.read && (
+                <TabsTrigger value='custom'>Custom fields</TabsTrigger>
+              )}
+            </TabsList>
+            <TabsContent value='overview' className='mt-4'>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Employment details</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <dl className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+                    {[
+                      ['Employee ID', `EMP-${record.number}`],
+                      ['Work email', record.work_email],
+                      ['Job title', record.job_title],
+                      ['Department', record.department ?? 'Unassigned'],
+                      [
+                        'Reports to',
+                        people.data?.find((p) => p.id === record.manager_id)
+                          ?.name ?? 'No manager',
+                      ],
+                      ['Hire date', record.hire_date],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt className='text-sm text-muted-foreground'>
+                          {label}
+                        </dt>
+                        <dd className='font-medium'>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value='personal' className='mt-4 space-y-6'>
+              <PersonalDetails employeeId={employeeId} />
+              <ContactsAndBank employeeId={employeeId} />
+            </TabsContent>
+            {session.access.contract_read && (
+              <TabsContent value='contracts' className='mt-4'>
+                <Contracts
+                  key={employeeId}
+                  employeeId={employeeId}
+                  editable={session.access.contract_write}
+                />
+              </TabsContent>
+            )}
+            <TabsContent value='pay' className='mt-4 space-y-6'>
+              <ResourceTable
+                kind='compensation'
+                ownerId={employeeId}
+                title='Current compensation'
+                pageSize={5}
+              />
+              <ResourceTable
+                kind='salary_record'
+                ownerId={employeeId}
+                title='Salary history'
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='documents' className='mt-4'>
+              <DocumentList ownerId={employeeId} />
+            </TabsContent>
+            <TabsContent value='leave' className='mt-4 space-y-4'>
+              <BalanceCards employeeId={employeeId} />
+              <ResourceTable
+                kind='leave_request'
+                ownerId={employeeId}
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='assets' className='mt-4'>
+              <ResourceTable
+                kind='asset_assignment'
+                ownerId={employeeId}
+                title='Equipment assignment history'
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='training' className='mt-4 space-y-6'>
+              <ResourceTable
+                kind='enrolment'
+                ownerId={employeeId}
+                title='Enrolments'
+                pageSize={10}
+              />
+              <ResourceTable
+                kind='certification'
+                ownerId={employeeId}
+                title='Certifications'
+                pageSize={10}
+              />
+              <ResourceTable
+                kind='employee_skill'
+                ownerId={employeeId}
+                title='Skills'
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='performance' className='mt-4 space-y-6'>
+              <ResourceTable
+                kind='review'
+                ownerId={employeeId}
+                title='Performance history'
+                pageSize={10}
+              />
+              <ResourceTable
+                kind='objective'
+                ownerId={employeeId}
+                title='Objectives'
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='lifecycle' className='mt-4'>
+              <ResourceTable
+                kind='checklist_task'
+                ownerId={employeeId}
+                title='Onboarding and offboarding tasks'
+                pageSize={10}
+              />
+            </TabsContent>
+            <TabsContent value='custom' className='mt-4'>
+              <ResourceTable
+                kind='custom_value'
+                ownerId={employeeId}
+                title='Custom fields'
+                pageSize={10}
+              />
+            </TabsContent>
+          </Tabs>
         </>
       )}
     </Main>

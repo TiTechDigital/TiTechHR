@@ -1,9 +1,29 @@
 import { z } from 'zod'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { RESOURCES, ROLE_GROUPS } from '../shared/resources.mjs'
+import { actions, clockState } from './actions.mjs'
+import { auditLog, changeRole, createMember, members } from './admin.mjs'
 import { currentSession, sessionInfo, signIn, signOut } from './auth.mjs'
 import { database, transaction } from './db.mjs'
+import { download, upload } from './files.mjs'
 import { HttpError, json, readJson, validate } from './http.mjs'
+import {
+  deleteRecord,
+  getRecord,
+  listRecords,
+  me,
+  saveRecord,
+  transition,
+} from './records.mjs'
+import {
+  balances,
+  insights,
+  lookupEmployees,
+  markRead,
+  notifications,
+  report,
+} from './reports.mjs'
 import {
   access,
   createContract,
@@ -15,6 +35,32 @@ import {
   employees,
   saveEmployee,
 } from './workforce.mjs'
+
+function capabilities(session, employee) {
+  const dm = session.role === 'department_manager'
+  const caps = {}
+  for (const r of RESOURCES) {
+    const a = r.access
+    const read = !!(
+      a.all?.includes(session.role) ||
+      a.public ||
+      (a.own && employee) ||
+      (a.team && dm) ||
+      a.readStatus ||
+      a.companyVisibleField
+    )
+    const create =
+      !r.readonlyApi &&
+      !!(
+        a.write?.includes(session.role) ||
+        (a.selfWrite && employee) ||
+        (a.teamWrite && dm)
+      )
+    if (read || create)
+      caps[r.kind] = { read, create, write: !!a.write?.includes(session.role) }
+  }
+  return caps
+}
 
 export function createApi(pool, { origin }) {
   const secure = origin.startsWith('https://')
@@ -28,7 +74,7 @@ export function createApi(pool, { origin }) {
         )
         const method = request.method
         if (
-          ['POST', 'PATCH'].includes(method) &&
+          ['POST', 'PATCH', 'DELETE'].includes(method) &&
           request.headers.origin !== origin
         ) {
           throw new HttpError(403, 'Request origin is not allowed')
@@ -47,19 +93,93 @@ export function createApi(pool, { origin }) {
 
         const session = await currentSession(pool, request)
         if (method === 'GET' && pathname === '/api/session') {
+          const employee = await transaction(pool, session, (db) =>
+            me(db, session)
+          )
           return json(response, 200, {
             ...sessionInfo(session),
             access: access(session.role),
+            employee_id: employee?.id ?? null,
+            resources: capabilities(session, employee),
+            admin: ROLE_GROUPS.ADM.includes(session.role),
           })
         }
         const employeeRoute = pathname.match(/^\/api\/employees\/([^/]+)$/)
         const contractRoute = pathname.match(
           /^\/api\/employees\/([^/]+)\/contracts$/
         )
-        const body = ['POST', 'PATCH'].includes(method)
-          ? await readJson(request)
-          : undefined
+        const fileRoute = pathname.match(/^\/api\/files(?:\/([^/]+))?$/)
+        if (fileRoute && method === 'POST' && !fileRoute[1]) {
+          return json(
+            response,
+            201,
+            await transaction(pool, session, (db) =>
+              upload(db, session, request)
+            )
+          )
+        }
+        if (fileRoute?.[1] && method === 'GET') {
+          const id = validate(z.uuid(), fileRoute[1])
+          return await transaction(pool, session, (db) =>
+            download(db, session, id, response)
+          )
+        }
+        const body =
+          ['POST', 'PATCH', 'DELETE'].includes(method) && method !== 'DELETE'
+            ? await readJson(request)
+            : undefined
         const result = await transaction(pool, session, async (db) => {
+          const recordRoute = pathname.match(
+            /^\/api\/records\/([a-z_]+)(?:\/([^/]+)(?:\/(transition))?)?$/
+          )
+          if (recordRoute) {
+            const [, kind, rid, sub] = recordRoute
+            const id = rid ? validate(z.uuid(), rid) : undefined
+            if (!id && method === 'GET')
+              return listRecords(db, session, kind, searchParams)
+            if (!id && method === 'POST')
+              return saveRecord(db, session, kind, body)
+            if (id && !sub && method === 'GET')
+              return (await getRecord(db, session, kind, id)).item
+            if (id && !sub && method === 'PATCH')
+              return saveRecord(db, session, kind, body, id)
+            if (id && !sub && method === 'DELETE')
+              return deleteRecord(db, session, kind, id)
+            if (id && sub && method === 'POST')
+              return transition(db, session, kind, id, body)
+          }
+          const actionRoute = pathname.match(/^\/api\/actions\/([a-z-]+)$/)
+          if (actionRoute && method === 'POST' && actions[actionRoute[1]])
+            return actions[actionRoute[1]](db, session, body)
+          if (method === 'GET' && pathname === '/api/clock')
+            return clockState(db, session)
+          if (method === 'GET' && pathname === '/api/lookup/employees')
+            return lookupEmployees(db)
+          if (method === 'GET' && pathname === '/api/notifications')
+            return notifications(db, session)
+          if (method === 'POST' && pathname === '/api/notifications/read')
+            return markRead(db, session, body)
+          if (method === 'GET' && pathname === '/api/leave/balances')
+            return balances(db, session, searchParams)
+          if (method === 'GET' && pathname === '/api/insights')
+            return insights(db, session)
+          const reportRoute = pathname.match(/^\/api\/reports\/([a-z_]+)$/)
+          if (reportRoute && method === 'GET')
+            return report(db, session, reportRoute[1], searchParams)
+          if (method === 'GET' && pathname === '/api/admin/members')
+            return members(db, session)
+          if (method === 'POST' && pathname === '/api/admin/members')
+            return createMember(db, session, body)
+          const memberRoute = pathname.match(/^\/api\/admin\/members\/([^/]+)$/)
+          if (memberRoute && method === 'PATCH')
+            return changeRole(
+              db,
+              session,
+              validate(z.uuid(), memberRoute[1]),
+              body
+            )
+          if (method === 'GET' && pathname === '/api/audit')
+            return auditLog(db, session, searchParams)
           if (method === 'GET' && pathname === '/api/dashboard')
             return dashboard(db, session)
           if (method === 'GET' && pathname === '/api/employees')
@@ -92,7 +212,16 @@ export function createApi(pool, { origin }) {
             return createDepartment(db, session, body)
           throw new HttpError(404, 'Endpoint not found')
         })
-        return json(response, method === 'POST' ? 201 : 200, result)
+        return json(
+          response,
+          method === 'POST' &&
+            !pathname.startsWith('/api/actions') &&
+            !pathname.endsWith('/transition') &&
+            pathname !== '/api/notifications/read'
+            ? 201
+            : 200,
+          result
+        )
       } catch (error) {
         if (error instanceof HttpError)
           return json(response, error.status, { message: error.message })
