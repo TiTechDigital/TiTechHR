@@ -23,6 +23,7 @@ import {
   markRead,
   notifications,
   report,
+  availableReports,
 } from './reports.mjs'
 import {
   adminResetMfa,
@@ -250,6 +251,8 @@ export function createApi(pool, { origin }) {
             return balances(db, session, searchParams)
           if (method === 'GET' && pathname === '/api/insights')
             return insights(db, session)
+          if (method === 'GET' && pathname === '/api/reports')
+            return { items: availableReports(session) }
           const reportRoute = pathname.match(/^\/api\/reports\/([a-z_]+)$/)
           if (reportRoute && method === 'GET')
             return report(db, session, reportRoute[1], searchParams)

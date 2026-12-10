@@ -173,11 +173,19 @@ export function ReportView({
 }
 
 export function ReportsPage() {
-  const [name, setName] = useState('headcount')
+  const allowed = useQuery({
+    queryKey: ['hrms', 'report-list'],
+    queryFn: () => api<{ items: string[] }>('/reports'),
+  })
+  const available = REPORTS.filter((r) => allowed.data?.items.includes(r.id))
+  const [chosen, setName] = useState('')
+  const name = available.some((r) => r.id === chosen)
+    ? chosen
+    : (available[0]?.id ?? '')
   const year = new Date().getFullYear()
   const [from, setFrom] = useState(`${year}-01-01`)
   const [to, setTo] = useState(`${year}-12-31`)
-  const def = REPORTS.find((r) => r.id === name)!
+  const def = REPORTS.find((r) => r.id === name)
   return (
     <Main id='content' className='space-y-5'>
       <PageHeader
@@ -190,13 +198,13 @@ export function ReportsPage() {
             label='Report'
             value={name}
             onChange={setName}
-            options={REPORTS.map((r) => ({
+            options={available.map((r) => ({
               value: r.id,
               label: `${r.group} · ${r.label}`,
             }))}
           />
         </div>
-        {def.dates && (
+        {def?.dates && (
           <>
             <label className='text-sm'>
               From{' '}
@@ -219,14 +227,23 @@ export function ReportsPage() {
           </>
         )}
       </div>
-      <Section title={def.label}>
-        <ReportView
-          key={name}
-          name={name}
-          from={def.dates ? from : undefined}
-          to={def.dates ? to : undefined}
-        />
-      </Section>
+      {def ? (
+        <Section title={def.label}>
+          <ReportView
+            key={name}
+            name={name}
+            from={def.dates ? from : undefined}
+            to={def.dates ? to : undefined}
+          />
+        </Section>
+      ) : (
+        !allowed.isPending && (
+          <EmptyState
+            title='No reports available'
+            description='Your role has no reports.'
+          />
+        )
+      )}
     </Main>
   )
 }

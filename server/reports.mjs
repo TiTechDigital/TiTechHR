@@ -306,7 +306,16 @@ const REPORTS = {
     dates: true,
   },
 }
-export const reportNames = Object.keys(REPORTS)
+/** Names of the reports this role may open (managers get team-scoped ones). */
+export function availableReports(session) {
+  return Object.entries(REPORTS)
+    .filter(
+      ([, def]) =>
+        def.roles.includes(session.role) ||
+        (def.team && session.role === 'department_manager')
+    )
+    .map(([name]) => name)
+}
 
 export async function report(db, session, name, parameters) {
   const def = REPORTS[name]
