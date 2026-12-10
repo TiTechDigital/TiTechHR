@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { LeavePage } from '@/features/hrms/leave/page'
+import { LeavePage } from '@/features/hrms/modules/leave'
 
 export const Route = createFileRoute('/_authenticated/leave')({
-  component: function LeaveRoute() {
-    const { session } = Route.useRouteContext()
-    return <LeavePage session={session} />
-  },
+  validateSearch: (search: Record<string, unknown>): { tab?: string } => ({
+    tab: typeof search.tab === 'string' ? search.tab : undefined,
+  }),
+  component: LeavePage,
 })

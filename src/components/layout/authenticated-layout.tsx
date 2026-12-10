@@ -4,12 +4,11 @@ import { cn } from '@/lib/utils'
 import { LayoutProvider } from '@/context/layout-provider'
 import { SearchProvider } from '@/context/search-provider'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
-import { AppSidebar } from '@/components/layout/app-sidebar'
 import { SkipToMain } from '@/components/skip-to-main'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
-  sidebar?: React.ReactNode
+  sidebar: React.ReactNode
 }
 
 export function AuthenticatedLayout({
@@ -22,7 +21,7 @@ export function AuthenticatedLayout({
       <LayoutProvider>
         <SidebarProvider defaultOpen={defaultOpen}>
           <SkipToMain />
-          {sidebar ?? <AppSidebar />}
+          {sidebar}
           <SidebarInset
             className={cn(
               // Set content container, so we can use container queries

@@ -21,7 +21,52 @@ Responses use `{ "message": "…" }` for errors. Expect 400 for invalid input, 4
 
 Company administrators, HR managers, and explicitly company-assigned super administrators can manage employees, departments and contracts. HR employees can manage basic employee records. Department managers have read access to their own and direct report profiles. Employees can view their linked profile and contracts. Payroll, finance and recruitment roles have no workforce API access in this phase. Company scope comes from the session's database membership, with PostgreSQL row-level policies on workforce data.
 
-## Leave
+## Module API (resource records)
+
+Every module beyond core employees, departments and contracts (organization, documents, recruitment, onboarding, attendance, leave, payroll, expenses, performance, training, assets, workflow) is a **resource kind** defined once in `shared/resources.mjs`. The same definition drives API validation, permissions and workflow on the server and the tables and forms in the frontend. Records live in `hr.records` (JSONB `data`, `status`, `history`), protected by row-level security on tenant and company.
+
+| Method and path                                                      | Purpose                                                                                                                                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /records/{kind}`                                                | Query `page`, `page_size` (≤500), `q`, `status`, `owner`, `sort`, `dir`, `f_{field}`. Each item includes `actions` (transitions you may run now), `can_edit` and `history`.        |
+| `POST /records/{kind}`                                               | Creates a record. Self-service kinds force the owner to the caller. Validation is derived from the field definitions.                                                              |
+| `GET/PATCH/DELETE /records/{kind}/{id}`                              | Read, update (with `revision`) or delete within scope. Final records are immutable except for administrators.                                                                      |
+| `POST /records/{kind}/{id}/transition`                               | `to`, optional `note`, `acknowledge`. Enforces allowed transitions, approver rules (never the owner), team-manager scope, approval chains and notes where required.                |
+| `GET /session`                                                       | Also returns `employee_id`, `admin` and `resources` (per-kind `read`, `create`, `write`) so the UI only offers what the API will allow.                                            |
+| `POST /actions/clock`                                                | `action`: `in`, `out`, `break_start`, `break_end`; optional opt-in `location`. `GET /clock` returns the open entry.                                                                |
+| `POST /actions/start-process`                                        | `employee_id`, `process` (onboarding or offboarding). Creates the checklist with due dates.                                                                                        |
+| `POST /actions/hire`                                                 | `application_id`, `work_email`, `hire_date`. Converts an application in the offer stage into an employee and starts onboarding.                                                    |
+| `POST /actions/accrue-leave`                                         | `year`. Idempotently allocates leave from each leave type's accrual policy, with carry-forward caps. HR managers and administrators.                                               |
+| `POST /actions/payroll-run`                                          | `period_id`. Calculates payroll entries in one transaction. See the payroll boundary in `development-progress.md`.                                                                 |
+| `POST /actions/reminders`, `/retention`                              | Run reminder generation or the 24-month candidate retention purge on demand.                                                                                                       |
+| `GET /leave/balances/summary`                                        | `year`, optional `employee`. Allocated, taken, pending and available days per leave type, scoped to self, team or HR.                                                              |
+| `GET /insights`                                                      | Role-scoped dashboard data: birthdays, anniversaries, attendance today, absence trend, departments, turnover, payroll, pending approvals.                                          |
+| `GET /reports/{name}`                                                | `headcount`, `departments`, `recruitment`, `attendance`, `absence`, `leave`, `turnover`, `payroll`, `salary`, `training`, `expenses`, `accounting_export`. Role-scoped.            |
+| `GET /lookup/employees`                                              | Minimal directory (id, name, title, department, manager, status) for pickers and the org chart.                                                                                    |
+| `GET /notifications`, `POST /notifications/read`                     | In-app inbox and mark-as-read. Each notification also queues an email in `hr.email_outbox`.                                                                                        |
+| `POST /files`, `GET /files/{id}`                                     | Raw upload (≤5 MB; PDF, PNG, JPEG, DOCX, XLSX, TXT, CSV; magic bytes checked) and authorised download. Download is allowed only if you can read a record that references the file. |
+| `GET/POST /admin/members`, `PATCH /admin/members/{id}`, `GET /audit` | Company administrators: users, roles and the audit log.                                                                                                                            |
+
+## Security, preferences and company switching
+
+All routes are origin-checked for state changes and need a session cookie unless noted.
+
+| Route                                                                 | Purpose                                                                                                                                                                                  |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/session`                                                   | Sign in. When the user has two-factor authentication on, a request without `code` returns 401 with `{ "mfa_required": true }`; resend with the 6-digit `code`. Codes cannot be replayed. |
+| `POST /api/password/forgot` (no session)                              | Body `tenant`, `company`, `email`. Always answers 200. A one-hour, single-use token is queued in the email outbox with a link to `/reset-password?token=`.                               |
+| `POST /api/password/reset` (no session)                               | Body `token`, `password` (14+ characters). Revokes every session of the user.                                                                                                            |
+| `POST /api/me/password`                                               | Change own password; signs out other devices.                                                                                                                                            |
+| `POST /api/me/mfa/setup`, `/enable`, `/disable`                       | TOTP enrolment (RFC 6238). The secret is sealed with AES-256-GCM using `HR_MFA_KEY` (64 hex characters); without the key these routes answer 503.                                        |
+| `GET` / `PUT /api/preferences`                                        | Per-user `language` (`en`, `it`, `sq`), `locale`, `time_zone` and `dashboard` layout.                                                                                                    |
+| `GET /api/session/companies`, `POST /api/session/switch`              | List the user's companies and switch; switching issues a new session.                                                                                                                    |
+| `POST /api/admin/members/:id/reset-password`, `/status`, `/mfa-reset` | Administrators only. Reset sets a temporary password and forces a change at next sign-in; `status` takes `{ "disabled": boolean }`. All are audited.                                     |
+| `PATCH /api/employees/:id/contracts/:contractId`                      | `{ "action": "amend", ... }` or `{ "action": "terminate", "terminated_on", "reason" }`. Renewal is a new contract through `POST`.                                                        |
+
+While `must_change_password` is set, every route except `/api/session`, `/api/me/password` and logout answers 403 with `{ "must_change_password": true }`.
+
+Email in the outbox is delivered by `pnpm worker` through SMTP only when `SMTP_URL` is set (`HR_MAIL_FROM` is optional). Without it messages stay queued.
+
+## Legacy leave API
 
 All dates are ISO calendar dates. Allocations cover one calendar year and use whole calendar days. Pending requests reserve days. Approval consumes the reservation, and rejection or withdrawal releases it.
 
@@ -35,7 +80,7 @@ All dates are ISO calendar dates. Allocations cover one calendar year and use wh
 | `GET /leave/types`, `POST /leave/types`             | Lists company leave types or creates a type with `name`. Available to HR administrators.                                                                                       |
 | `GET /leave/allocations`, `POST /leave/allocations` | Reads balances for `employee_id` and `year`, or sets the total `days` for `employee_id`, `type_id`, and `year`. Available to HR administrators.                                |
 
-## Attendance
+## Legacy attendance API
 
 | Method and path              | Request and result                                                                                                                                              |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |

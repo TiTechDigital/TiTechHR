@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AttendancePage } from '@/features/hrms/attendance'
+import { AttendancePage } from '@/features/hrms/modules/attendance'
 
 export const Route = createFileRoute('/_authenticated/attendance')({
-  component: function AttendanceRoute() {
-    const { session } = Route.useRouteContext()
-    return <AttendancePage session={session} />
-  },
+  validateSearch: (search: Record<string, unknown>): { tab?: string } => ({
+    tab: typeof search.tab === 'string' ? search.tab : undefined,
+  }),
+  component: AttendancePage,
 })

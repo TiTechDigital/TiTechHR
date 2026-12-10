@@ -36,7 +36,48 @@ Separate company compensation policy from statutory rules. Key each supported pa
 
 Phase 1 is complete for the existing application. Phase 2 delivers the session system, company-scoped permission checks, migration runner, transactional audit, operator provisioning, and reuse of the Shadcn layout and form primitives. Phase 3 delivers employee create/edit/search/filter/pagination, profile reads, departments, contract creation and history, self and manager profile scope, and headcount/hiring/contract-expiry indicators. Contracts currently record metadata and reject overlaps. They have no amendment/termination or document workflow.
 
-Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, internal legal entities and positions, deeper employee lifecycle and profile fields, private files, retention and expanded self-service. Phase 4 has started with leave and time clock workflows. Phases 5–9 remain planned. Original demonstration views and tests remain in the codebase; the main navigation exposes the implemented HR workflows.
+Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, internal legal entities and positions, deeper employee lifecycle and profile fields, private files, retention and expanded self-service. Phases 4–9 remain planned. Original demonstration views and tests remain in the codebase; the main navigation exposes the implemented HR workflows.
+
+## Second increment: full module frontend and API
+
+Every module in the brief now has a working screen backed by the database and server-side permissions. Resources are declared once in `shared/resources.mjs` (fields, statuses, transitions, per-role access) and rendered by shared components in `src/features/hrms/kit`: a searchable, sortable, paginated table with filters, bulk actions and CSV export; create/edit dialogs; approval timeline; status badges; month calendars; charts; document upload.
+
+| Area                                    | What exists                                                                                                                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shell                                   | Role-aware navigation, notifications bell, session context, dashboard with customizable widgets (saved in the browser).                                                                                                 |
+| Employees                               | Tabbed profile (personal, contacts, bank, contracts, compensation, documents, leave, assets, training, performance, lifecycle, custom fields), lifecycle statuses, reporting lines, CSV import and export.              |
+| Organization                            | Departments, org chart from reporting lines, legal entities, branches, locations, teams, positions, cost centers, policies.                                                                                             |
+| Recruitment                             | Openings, candidates, drag-and-drop pipeline, interviews with feedback, communication log, hire-to-employee conversion, analytics.                                                                                      |
+| Lifecycle                               | Onboarding and offboarding checklists, resignations and terminations (approval and status effects), exit interviews.                                                                                                    |
+| Time                                    | Clock in/out with breaks and opt-in location, entries and approvals, corrections, timesheets, shifts and roster, schedules, holidays, reports.                                                                          |
+| Leave                                   | Types, accrual with carry-forward, balances, requests with server-computed working days, overlap and balance checks, approvals, calendar.                                                                               |
+| Payroll                                 | Structures, components, compensation, periods, run, adjustments, approval, payslips, payments, regulatory package registry for the 27 EU states and Albania, reports.                                                   |
+| Expenses, performance, training, assets | Claims and mileage with receipts and reimbursement; cycles, reviews, OKRs, competencies, feedback; courses, sessions, enrolments, certifications, skills, plans, budgets; inventory, assignments, maintenance, returns. |
+| Portals                                 | `My space` for employees and `My team` plus an approvals inbox for managers.                                                                                                                                            |
+| Control                                 | Users and roles, audit log, approval chains, reminders worker (`pnpm worker`), retention purge.                                                                                                                         |
+
+### Payroll boundary (unchanged by this increment)
+
+No statutory rate is built in and no calculation engine is connected. A payroll run produces **pre-statutory** figures from company-defined components and records `statutory = no_verified_package` (or `package_<version>_engine_not_connected` when a verified package exists). Approving such a run needs an explicit acknowledgement, and payslips are labelled accordingly. Connecting Italy and Albania means adding a versioned engine adapter that consumes a verified `regulatory_package` and fills the statutory lines.
+
+### Third increment: security, preferences and cleanup
+
+- Sign-in has a two-factor step and a password-recovery flow (`/forgot-password`, `/reset-password`). Administrators can reset passwords, disable users and reset two-factor from the Administration page. A reset password forces a change before anything else loads.
+- Settings now holds Preferences (language en/it/sq, date and number format, time zone), Security (password, authenticator with QR code) and the existing Appearance and Display pages. The dashboard layout is stored with the user's preferences on the server.
+- A company switcher appears in the sidebar for users with several memberships, and Ctrl+K opens a global search over pages and employees.
+- Contracts can be amended, terminated with a reason and renewed from the employee profile.
+- Translations cover navigation, shell, common actions and statuses; record content and module pages that are not in the dictionary stay in English.
+- Removed the demo template features (tasks, apps, chats, users, help centre, template sign-up/OTP/sign-in-2, template profile/account/notification settings) and their unused components and dependencies.
+- `e2e/` holds a seeding script and `smoke.cjs`, which signs in as each role and opens every page of that role's sidebar.
+
+### Known gaps
+
+- No country payroll engine: payroll stays pre-statutory (see the boundary above).
+- Uploaded files are checked by type and signature but not scanned for malware.
+- Email is sent only when `SMTP_URL` is configured; otherwise the outbox just queues.
+- Two-factor needs `HR_MFA_KEY` set on the API.
+- Server error messages and seeded sample data (for example default checklist tasks) are English; the interface itself is translated.
+- The e2e scripts (`smoke.cjs`, `workflows.cjs`, `ui-audit.cjs`) are not yet wired into CI.
 
 ## Verification for the first increment
 
@@ -45,11 +86,14 @@ Remaining Phase 2 and 3 work includes administrative role lifecycle, MFA, intern
 - Chromium exercised sign-in, department creation, employee creation, contract creation, reload persistence, and logout through Vite and the API. Browser smoke fixtures were removed afterward.
 - The existing browser test suite passed all 130 tests. The production build completes with a Vite warning for generated chunks over 500 kB.
 
-## Phase 4 · Workforce workflows
+## Frontend audit
 
-- Leave includes company-defined types, annual allocations, balances, employee applications and withdrawals, HR and direct manager decisions, and scoped request history. The current policy uses calendar days, including holidays and weekends. Half days, accrual, carry-forward, work schedules, and configurable approval chains remain pending.
-- Attendance includes server-timestamped clock-in/out, a single open entry per employee, filterable history in company time, and scoped team attendance. Breaks, corrections, shifts, timesheet submissions, and overtime policies remain pending.
-- These screens reuse the existing Shadcn layout and require the Node API and PostgreSQL. Apply migrations 003 and 004 before starting the API. No new package dependencies were added.
+- English, Italian and Albanian cover every module. One system: English text is the key (`src/features/hrms/i18n`), `<T>`/`tr()`/`trf()` at the point of use. `pnpm i18n:check` fails on missing keys, one-sided keys and unwrapped literals; a Vitest test checks key parity and placeholders.
+- `e2e/workflows.cjs` runs the 12 required workflows and a backend-permission check at desktop, tablet and mobile (`E2E_VIEWPORT`).
+- `e2e/ui-audit.cjs` walks every page per role, viewport, language and theme: horizontal overflow, accessible names, one h1, duplicate ids, contrast, keyboard focus, leftover English, console and API errors.
+- Fixed: recruitment analytics called a report the role may not open (403); permission-message contrast; section headers overflowing on mobile; chart legend and muted-text contrast; onboarding strings; calendar month locale; template leftovers removed.
+- Not covered: screen-reader testing by hand, and axe-core (MPL-2.0, not adopted).
 
-- The workforce dashboard includes current clock-ins and pending leave approvals within the viewer's authorized scope.
-- PostgreSQL tests cover concurrent leave reservations and clock-ins, request overlap, balance consistency, audit records, and cross-company and role boundaries. Chromium smoke checks cover HR setup, mobile employee requests and clock entries, manager approval and team attendance, and persistence after reload.
+## Integration note
+
+The demonstration frontend uses the resource-based leave and attendance modules. The earlier dedicated API routes and migration files remain available for existing clients. Demo databases should be seeded independently of operational data.

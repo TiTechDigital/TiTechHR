@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { tr } from '@/features/hrms/i18n/translate'
 
 function Command({
   className,
@@ -27,7 +28,7 @@ function Command({
 }
 
 function CommandDialog({
-  title = 'Command Palette',
+  title = 'Command palette',
   description = 'Search for a command to run...',
   children,
   className,
@@ -42,8 +43,8 @@ function CommandDialog({
   return (
     <Dialog {...props}>
       <DialogHeader className='sr-only'>
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogTitle>{tr(title)}</DialogTitle>
+        <DialogDescription>{tr(description)}</DialogDescription>
       </DialogHeader>
       <DialogContent
         className={cn('overflow-hidden p-0', className)}
