@@ -7,6 +7,8 @@ export type Session = {
   time_zone: string
   employee_id: string | null
   admin: boolean
+  must_change_password?: boolean
+  mfa_enabled?: boolean
   resources: Record<string, { read: boolean; create: boolean; write: boolean }>
   access: {
     employee_read: boolean
@@ -51,7 +53,8 @@ export type Employee = EmployeeInput & {
 export class ApiError extends Error {
   constructor(
     public status: number,
-    message: string
+    message: string,
+    public extra: Record<string, unknown> = {}
   ) {
     super(message)
   }
@@ -73,7 +76,8 @@ export async function api<T>(
   if (!response.ok || data === null) {
     throw new ApiError(
       response.status,
-      data?.message ?? 'Could not reach TiTech HRMS.'
+      data?.message ?? 'Could not reach TiTech HRMS.',
+      data ?? {}
     )
   }
   return data

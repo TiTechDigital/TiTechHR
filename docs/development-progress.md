@@ -60,9 +60,24 @@ Every module in the brief now has a working screen backed by the database and se
 
 No statutory rate is built in and no calculation engine is connected. A payroll run produces **pre-statutory** figures from company-defined components and records `statutory = no_verified_package` (or `package_<version>_engine_not_connected` when a verified package exists). Approving such a run needs an explicit acknowledgement, and payslips are labelled accordingly. Connecting Italy and Albania means adding a versioned engine adapter that consumes a verified `regulatory_package` and fills the statutory lines.
 
+### Third increment: security, preferences and cleanup
+
+- Sign-in has a two-factor step and a password-recovery flow (`/forgot-password`, `/reset-password`). Administrators can reset passwords, disable users and reset two-factor from the Administration page. A reset password forces a change before anything else loads.
+- Settings now holds Preferences (language en/it/sq, date and number format, time zone), Security (password, authenticator with QR code) and the existing Appearance and Display pages. The dashboard layout is stored with the user's preferences on the server.
+- A company switcher appears in the sidebar for users with several memberships, and Ctrl+K opens a global search over pages and employees.
+- Contracts can be amended, terminated with a reason and renewed from the employee profile.
+- Translations cover navigation, shell, common actions and statuses; record content and module pages that are not in the dictionary stay in English.
+- Removed the demo template features (tasks, apps, chats, users, help centre, template sign-up/OTP/sign-in-2, template profile/account/notification settings) and their unused components and dependencies.
+- `e2e/` holds a seeding script and `smoke.cjs`, which signs in as each role and opens every page of that role's sidebar.
+
 ### Known gaps
 
-MFA and password recovery, private-object-storage scanning and quarantine (files are stored on local disk with type and signature checks), SMTP delivery for the email outbox, per-user language and time-zone preferences, user-defined dashboard layouts stored server-side, and the browser end-to-end suite in CI. Payroll country engines are not implemented. The API and database layers are tested in `server/*.test.mjs`; the browser walk-through was performed manually against a seeded database.
+- No country payroll engine: payroll stays pre-statutory (see the boundary above).
+- Uploaded files are checked by type and signature but not scanned for malware.
+- Email is sent only when `SMTP_URL` is configured; otherwise the outbox just queues.
+- Two-factor needs `HR_MFA_KEY` set on the API.
+- Only navigation, actions and statuses are translated; the rest of the interface is English.
+- The e2e smoke test is a script, not yet wired into CI.
 
 ## Verification for the first increment
 

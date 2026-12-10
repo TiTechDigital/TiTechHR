@@ -129,11 +129,18 @@ export async function employees(db, session, parameters) {
   return { items: rows, total: count.total, page_size: 25 }
 }
 
-async function audit(db, session, action, resourceId) {
+async function audit(db, session, action, resourceId, detail = null) {
   await db.query(
-    `INSERT INTO hr.audit_events (tenant_id, company_id, actor_id, action, resource_id)
-     VALUES ($1, $2, $3, $4, $5)`,
-    [session.tenant_id, session.company_id, session.user_id, action, resourceId]
+    `INSERT INTO hr.audit_events (tenant_id, company_id, actor_id, action, resource_id, detail)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      session.tenant_id,
+      session.company_id,
+      session.user_id,
+      action,
+      resourceId,
+      detail,
+    ]
   )
 }
 
@@ -256,7 +263,7 @@ export async function employeeContracts(db, session, employeeId) {
   requirePermission(access(session.role).contract_read)
   await employeeProfile(db, session, employeeId)
   const { rows } = await db.query(
-    `SELECT id, reference, kind, starts_on::text, ends_on::text
+    `SELECT id, reference, kind, starts_on::text, ends_on::text, terminated_on::text, termination_reason
      FROM hr.contracts WHERE employee_id = $1 ORDER BY starts_on DESC`,
     [employeeId]
   )
@@ -285,4 +292,67 @@ export async function createContract(db, session, employeeId, body) {
   )
   await audit(db, session, 'contract.created', contract.id)
   return contract
+}
+
+const contractChange = z.discriminatedUnion('action', [
+  z.strictObject({
+    action: z.literal('amend'),
+    reference: z.string().trim().min(1).max(120).optional(),
+    kind: z.enum(['permanent', 'fixed_term', 'internship']).optional(),
+    ends_on: z.iso.date().nullable().optional(),
+  }),
+  z.strictObject({
+    action: z.literal('terminate'),
+    terminated_on: z.iso.date(),
+    reason: z.string().trim().min(1).max(500),
+  }),
+])
+
+/** Amend a contract or terminate it early; both are audited. */
+export async function changeContract(
+  db,
+  session,
+  employeeId,
+  contractId,
+  body
+) {
+  requirePermission(access(session.role).contract_write)
+  const input = validate(contractChange, body)
+  await employeeProfile(db, session, employeeId)
+  const {
+    rows: [contract],
+  } = await db.query(
+    `SELECT id, reference, kind, starts_on::text, ends_on::text, terminated_on FROM hr.contracts
+     WHERE id = $1 AND employee_id = $2 FOR UPDATE`,
+    [contractId, employeeId]
+  )
+  if (!contract) throw new HttpError(404, 'Contract not found')
+  if (contract.terminated_on)
+    throw new HttpError(409, 'This contract has already been terminated')
+  if (input.action === 'terminate') {
+    if (input.terminated_on < contract.starts_on)
+      throw new HttpError(
+        400,
+        'terminated_on: must be on or after the contract start date'
+      )
+    await db.query(
+      `UPDATE hr.contracts SET terminated_on = $1, termination_reason = $2,
+         ends_on = least($1::date, coalesce(ends_on, $1::date)) WHERE id = $3`,
+      [input.terminated_on, input.reason, contractId]
+    )
+    await audit(db, session, 'contract.terminated', contractId, input.reason)
+    return { id: contractId }
+  }
+  const kind = input.kind ?? contract.kind
+  const endsOn = input.ends_on === undefined ? contract.ends_on : input.ends_on
+  if (kind !== 'permanent' && !endsOn)
+    throw new HttpError(400, 'ends_on: time-limited contracts need an end date')
+  if (endsOn && endsOn < contract.starts_on)
+    throw new HttpError(400, 'ends_on: must be on or after the start date')
+  await db.query(
+    'UPDATE hr.contracts SET reference = $1, kind = $2, ends_on = $3 WHERE id = $4',
+    [input.reference ?? contract.reference, kind, endsOn, contractId]
+  )
+  await audit(db, session, 'contract.amended', contractId)
+  return { id: contractId }
 }

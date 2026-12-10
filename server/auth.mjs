@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { transaction } from './db.mjs'
 import { HttpError, readJson, validate } from './http.mjs'
 import { verifyPassword } from './password.mjs'
+import { open, verifyTotp } from './totp.mjs'
 
 const cookieName = 'titech_session'
 const maxAge = 8 * 60 * 60
@@ -13,10 +14,14 @@ const credentials = z.strictObject({
   company: slug,
   email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
   password: z.string().min(1).max(256),
+  code: z
+    .string()
+    .regex(/^\d{6}$/)
+    .optional(),
 })
 
 const membershipProjection = `
-  m.tenant_id, m.company_id, m.user_id, m.role, u.email,
+  m.tenant_id, m.company_id, m.user_id, m.role, u.email, u.must_change_password, u.totp_enabled,
   c.name AS company_name, c.country, c.currency, c.time_zone
 `
 
@@ -34,8 +39,26 @@ function tokenHash(request) {
 }
 
 export function sessionInfo(session) {
-  const { email, role, company_name, country, currency, time_zone } = session
-  return { email, role, company_name, country, currency, time_zone }
+  const {
+    email,
+    role,
+    company_name,
+    country,
+    currency,
+    time_zone,
+    must_change_password,
+    totp_enabled,
+  } = session
+  return {
+    email,
+    role,
+    company_name,
+    country,
+    currency,
+    time_zone,
+    must_change_password,
+    mfa_enabled: totp_enabled,
+  }
 }
 
 export async function currentSession(pool, request) {
@@ -91,7 +114,7 @@ export async function signIn(pool, request, response, secure) {
   const {
     rows: [membership],
   } = await pool.query(
-    `SELECT ${membershipProjection}, u.password_hash
+    `SELECT ${membershipProjection}, u.password_hash, u.totp_secret, u.totp_last_step
      FROM hr.memberships m
      JOIN hr.users u ON u.id = m.user_id
      JOIN hr.companies c ON c.id = m.company_id
@@ -105,8 +128,31 @@ export async function signIn(pool, request, response, secure) {
   )
   if (!membership || !matches)
     throw new HttpError(401, 'Invalid sign-in credentials')
+  let step = null
+  if (membership.totp_enabled) {
+    if (!input.code)
+      throw new HttpError(
+        401,
+        'Enter the 6-digit code from your authenticator app',
+        { mfa_required: true }
+      )
+    step = verifyTotp(
+      open(membership.totp_secret),
+      input.code,
+      membership.totp_last_step
+    )
+    if (step === null)
+      throw new HttpError(401, 'Invalid or already used authentication code', {
+        mfa_required: true,
+      })
+  }
 
   const token = randomBytes(32).toString('hex')
+  if (step !== null)
+    await pool.query('UPDATE hr.users SET totp_last_step = $1 WHERE id = $2', [
+      step,
+      membership.user_id,
+    ])
   await transaction(pool, membership, async (db) => {
     await db.query(
       'DELETE FROM hr.sessions WHERE expires_at <= now() OR token_hash = $1',
@@ -135,6 +181,43 @@ export async function signIn(pool, request, response, secure) {
   response.setHeader('Set-Cookie', cookie(token, maxAge, secure))
   return sessionInfo(membership)
 }
+
+export async function startSession(
+  pool,
+  membership,
+  request,
+  response,
+  secure,
+  action
+) {
+  const token = randomBytes(32).toString('hex')
+  await transaction(pool, membership, async (db) => {
+    await db.query(
+      'DELETE FROM hr.sessions WHERE expires_at <= now() OR token_hash = $1',
+      [tokenHash(request) ?? null]
+    )
+    await db.query(
+      `INSERT INTO hr.sessions (token_hash, tenant_id, company_id, user_id, expires_at)
+       VALUES ($1,$2,$3,$4, now() + $5::integer * interval '1 second')`,
+      [
+        digest(token),
+        membership.tenant_id,
+        membership.company_id,
+        membership.user_id,
+        maxAge,
+      ]
+    )
+    await db.query(
+      `INSERT INTO hr.audit_events (tenant_id, company_id, actor_id, action, resource_id) VALUES ($1,$2,$3,$4,$3)`,
+      [membership.tenant_id, membership.company_id, membership.user_id, action]
+    )
+  })
+  response.setHeader('Set-Cookie', cookie(token, maxAge, secure))
+  return sessionInfo(membership)
+}
+
+export const currentTokenHash = tokenHash
+export const hashToken = digest
 
 export async function signOut(pool, request, response, secure) {
   const hash = tokenHash(request)

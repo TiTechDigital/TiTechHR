@@ -25,6 +25,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Main } from '@/components/layout/main'
 import { api, type Employee, type Session } from './api'
+import { formatDate } from './kit/format'
 import { useEmployeeLookup } from './kit/hooks'
 import { ResourceTable } from './kit/resource-table'
 import { StatusBadge } from './kit/ui'
@@ -38,11 +39,30 @@ type Contract = {
   kind: 'permanent' | 'fixed_term' | 'internship'
   starts_on: string
   ends_on: string | null
+  terminated_on?: string | null
+  termination_reason?: string | null
 }
 const kinds = {
   permanent: 'Permanent',
   fixed_term: 'Fixed term',
   internship: 'Internship',
+}
+type Dialog =
+  | { mode: 'add' }
+  | { mode: 'renew' | 'amend' | 'terminate'; contract: Contract }
+
+const nextDay = (iso: string | null) => {
+  if (!iso) return ''
+  const d = new Date(`${iso}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + 1)
+  return d.toISOString().slice(0, 10)
+}
+
+const TITLES = {
+  add: 'Add employment contract',
+  renew: 'Renew contract',
+  amend: 'Amend contract',
+  terminate: 'Terminate contract',
 }
 
 function Contracts({
@@ -52,7 +72,7 @@ function Contracts({
   employeeId: string
   editable: boolean
 }) {
-  const [open, setOpen] = useState(false)
+  const [dialog, setDialog] = useState<Dialog | null>(null)
   const queryClient = useQueryClient()
   const path = `/employees/${employeeId}/contracts`
   const key = ['hrms', 'contracts', employeeId]
@@ -60,38 +80,74 @@ function Contracts({
     queryKey: key,
     queryFn: () => api<Contract[]>(`/employees/${employeeId}/contracts`),
   })
-  const add = useMutation({
-    mutationFn: (body: Omit<Contract, 'id'>) => api(path, 'POST', body),
+  const save = useMutation({
+    mutationFn: ({
+      method,
+      url,
+      body,
+    }: {
+      method: string
+      url: string
+      body: unknown
+    }) => api(url, method, body),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: key }),
         queryClient.invalidateQueries({ queryKey: ['hrms', 'dashboard'] }),
       ])
-      setOpen(false)
+      setDialog(null)
     },
   })
+  const open = (next: Dialog) => {
+    save.reset()
+    setDialog(next)
+  }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!dialog) return
     const form = new FormData(event.currentTarget)
-    add.mutate({
-      reference: String(form.get('reference')),
-      kind: String(form.get('kind')) as Contract['kind'],
-      starts_on: String(form.get('starts_on')),
-      ends_on: String(form.get('ends_on')) || null,
-    })
+    const text = (name: string) => String(form.get(name) ?? '')
+    if (dialog.mode === 'add' || dialog.mode === 'renew') {
+      save.mutate({
+        method: 'POST',
+        url: path,
+        body: {
+          reference: text('reference'),
+          kind: text('kind'),
+          starts_on: text('starts_on'),
+          ends_on: text('ends_on') || null,
+        },
+      })
+    } else if (dialog.mode === 'amend') {
+      save.mutate({
+        method: 'PATCH',
+        url: `${path}/${dialog.contract.id}`,
+        body: {
+          action: 'amend',
+          reference: text('reference'),
+          kind: text('kind'),
+          ends_on: text('ends_on') || null,
+        },
+      })
+    } else {
+      save.mutate({
+        method: 'PATCH',
+        url: `${path}/${dialog.contract.id}`,
+        body: {
+          action: 'terminate',
+          terminated_on: text('terminated_on'),
+          reason: text('reason'),
+        },
+      })
+    }
   }
+  const current = dialog && 'contract' in dialog ? dialog.contract : undefined
   return (
     <Card>
       <CardHeader className='flex flex-row items-center justify-between gap-3'>
         <CardTitle>Contract history</CardTitle>
         {editable && (
-          <Button
-            variant='outline'
-            onClick={() => {
-              add.reset()
-              setOpen(true)
-            }}
-          >
+          <Button variant='outline' onClick={() => open({ mode: 'add' })}>
             <Plus aria-hidden /> Add contract
           </Button>
         )}
@@ -116,6 +172,12 @@ function Contracts({
                 <TableHead>Type</TableHead>
                 <TableHead>Starts</TableHead>
                 <TableHead>Ends</TableHead>
+                <TableHead>Status</TableHead>
+                {editable && (
+                  <TableHead>
+                    <span className='sr-only'>Actions</span>
+                  </TableHead>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -123,8 +185,57 @@ function Contracts({
                 <TableRow key={contract.id}>
                   <TableCell>{contract.reference}</TableCell>
                   <TableCell>{kinds[contract.kind]}</TableCell>
-                  <TableCell>{contract.starts_on}</TableCell>
-                  <TableCell>{contract.ends_on ?? 'Open-ended'}</TableCell>
+                  <TableCell>{formatDate(contract.starts_on)}</TableCell>
+                  <TableCell>
+                    {contract.ends_on
+                      ? formatDate(contract.ends_on)
+                      : 'Open-ended'}
+                  </TableCell>
+                  <TableCell>
+                    {contract.terminated_on ? (
+                      <span title={contract.termination_reason ?? undefined}>
+                        Terminated {formatDate(contract.terminated_on)}
+                        {contract.termination_reason && (
+                          <span className='block text-xs text-muted-foreground'>
+                            {contract.termination_reason}
+                          </span>
+                        )}
+                      </span>
+                    ) : (
+                      'Active'
+                    )}
+                  </TableCell>
+                  {editable && (
+                    <TableCell className='space-x-1 text-end whitespace-nowrap'>
+                      {!contract.terminated_on && (
+                        <>
+                          <Button
+                            size='sm'
+                            variant='ghost'
+                            onClick={() => open({ mode: 'amend', contract })}
+                          >
+                            Amend
+                          </Button>
+                          <Button
+                            size='sm'
+                            variant='ghost'
+                            onClick={() =>
+                              open({ mode: 'terminate', contract })
+                            }
+                          >
+                            Terminate
+                          </Button>
+                        </>
+                      )}
+                      <Button
+                        size='sm'
+                        variant='ghost'
+                        onClick={() => open({ mode: 'renew', contract })}
+                      >
+                        Renew
+                      </Button>
+                    </TableCell>
+                  )}
                 </TableRow>
               ))}
             </TableBody>
@@ -132,57 +243,134 @@ function Contracts({
         )}
       </CardContent>
       <Dialog
-        open={open}
+        open={!!dialog}
         onOpenChange={(value) => {
-          if (!add.isPending) setOpen(value)
+          if (!save.isPending && !value) setDialog(null)
         }}
       >
         <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Add employment contract</DialogTitle>
-            <DialogDescription>
-              Record the contract reference and effective dates. Fixed-term
-              contracts and internships require an end date.
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={submit} className='grid gap-4'>
-            <div className='space-y-2'>
-              <Label htmlFor='reference'>Contract reference</Label>
-              <Input id='reference' name='reference' maxLength={120} required />
-            </div>
-            <div className='space-y-2'>
-              <Label htmlFor='kind'>Contract type</Label>
-              <select
-                id='kind'
-                name='kind'
-                className='h-9 w-full rounded-md border border-input bg-background px-2 text-sm'
+          {dialog && (
+            <>
+              <DialogHeader>
+                <DialogTitle>{TITLES[dialog.mode]}</DialogTitle>
+                <DialogDescription>
+                  {dialog.mode === 'terminate'
+                    ? 'Ends the contract on the given date. The reason is kept in the audit log. This cannot be undone.'
+                    : dialog.mode === 'amend'
+                      ? 'Change the reference, type or end date. The start date and history are preserved.'
+                      : 'Fixed-term contracts and internships require an end date.'}
+                </DialogDescription>
+              </DialogHeader>
+              <form
+                onSubmit={submit}
+                className='grid gap-4'
+                key={`${dialog.mode}-${current?.id ?? 'new'}`}
               >
-                {Object.entries(kinds).map(([value, name]) => (
-                  <option key={value} value={value}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className='grid gap-4 sm:grid-cols-2'>
-              <div className='space-y-2'>
-                <Label htmlFor='starts_on'>Start date</Label>
-                <Input id='starts_on' name='starts_on' type='date' required />
-              </div>
-              <div className='space-y-2'>
-                <Label htmlFor='ends_on'>End date</Label>
-                <Input id='ends_on' name='ends_on' type='date' />
-              </div>
-            </div>
-            {add.isError && (
-              <p role='alert' className='text-sm text-destructive'>
-                {add.error.message}
-              </p>
-            )}
-            <Button className='justify-self-end' disabled={add.isPending}>
-              {add.isPending ? 'Saving…' : 'Save contract'}
-            </Button>
-          </form>
+                {dialog.mode === 'terminate' ? (
+                  <>
+                    <div className='space-y-2'>
+                      <Label htmlFor='terminated_on'>Termination date</Label>
+                      <Input
+                        id='terminated_on'
+                        name='terminated_on'
+                        type='date'
+                        min={current?.starts_on}
+                        required
+                      />
+                    </div>
+                    <div className='space-y-2'>
+                      <Label htmlFor='reason'>Reason</Label>
+                      <Input
+                        id='reason'
+                        name='reason'
+                        maxLength={500}
+                        required
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className='space-y-2'>
+                      <Label htmlFor='reference'>Contract reference</Label>
+                      <Input
+                        id='reference'
+                        name='reference'
+                        maxLength={120}
+                        defaultValue={
+                          dialog.mode === 'amend' ? current?.reference : ''
+                        }
+                        required
+                      />
+                    </div>
+                    <div className='space-y-2'>
+                      <Label htmlFor='kind'>Contract type</Label>
+                      <select
+                        id='kind'
+                        name='kind'
+                        defaultValue={current?.kind ?? 'permanent'}
+                        className='h-9 w-full rounded-md border border-input bg-background px-2 text-sm'
+                      >
+                        {Object.entries(kinds).map(([value, name]) => (
+                          <option key={value} value={value}>
+                            {name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className='grid gap-4 sm:grid-cols-2'>
+                      {dialog.mode !== 'amend' && (
+                        <div className='space-y-2'>
+                          <Label htmlFor='starts_on'>Start date</Label>
+                          <Input
+                            id='starts_on'
+                            name='starts_on'
+                            type='date'
+                            defaultValue={
+                              dialog.mode === 'renew'
+                                ? nextDay(current?.ends_on ?? null)
+                                : ''
+                            }
+                            required
+                          />
+                        </div>
+                      )}
+                      <div className='space-y-2'>
+                        <Label htmlFor='ends_on'>End date</Label>
+                        <Input
+                          id='ends_on'
+                          name='ends_on'
+                          type='date'
+                          defaultValue={
+                            dialog.mode === 'amend'
+                              ? (current?.ends_on ?? '')
+                              : ''
+                          }
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+                {save.isError && (
+                  <p role='alert' className='text-sm text-destructive'>
+                    {save.error.message}
+                  </p>
+                )}
+                <Button
+                  className='justify-self-end'
+                  variant={
+                    dialog.mode === 'terminate' ? 'destructive' : 'default'
+                  }
+                  disabled={save.isPending}
+                >
+                  {save.isPending
+                    ? 'Saving…'
+                    : dialog.mode === 'terminate'
+                      ? 'Terminate contract'
+                      : 'Save contract'}
+                </Button>
+              </form>
+            </>
+          )}
         </DialogContent>
       </Dialog>
     </Card>

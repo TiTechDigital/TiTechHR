@@ -29,6 +29,10 @@ Run `pnpm db:bootstrap` once for a new company with these variables in the proce
 
 Start the API with `DATABASE_URL` set to the **hr_app** connection string and `HR_ORIGIN=http://localhost:3000` using `pnpm dev:api`. Start Vite in another terminal with `pnpm dev --port 3000 --strictPort`. Use the exact configured origin in your browser. The API binds to loopback on port 3001 and Vite proxies `/api` to it. Sign in with the credentials you provisioned.
 
+Optional environment variables for the API and worker: `HR_MFA_KEY` (64 hex characters, e.g. `openssl rand -hex 32`) enables two-factor enrolment; `SMTP_URL` (and optionally `HR_MAIL_FROM`) lets `pnpm worker` deliver queued email, including password-reset links; `HR_STORAGE_DIR` sets where uploaded files are kept.
+
+Browser smoke test: with the API and Vite running and a seeded demo company, run `node e2e/seed-roles.mjs` once and then `NODE_PATH=$(npm root -g) node e2e/smoke.cjs` (set `E2E_CHROMIUM` to a Chromium binary if Playwright cannot find one). It signs in as each role and opens every page that role's sidebar offers.
+
 ## Provision employees and managers
 
 Use `pnpm db:member` with `DATABASE_ADMIN_URL`, tenant and company slugs, `HR_MEMBER_EMAIL`, and `HR_MEMBER_ROLE`. Pass `HR_MEMBER_PASSWORD` through the operator's private environment for a new account. An existing account can be granted another company membership without resetting its password. For roles `employee` and `department_manager`, supply `HR_EMPLOYEE_ID` from the employee profile URL. Set `HR_MANAGER_ID` to an employee record UUID in the same company to assign a direct reporting relationship during provisioning. The operator CLI provisions new memberships. Role changes, password recovery, and a web-based administration workflow are pending.

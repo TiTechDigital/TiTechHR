@@ -25,7 +25,23 @@ import {
   report,
 } from './reports.mjs'
 import {
+  adminResetMfa,
+  adminResetPassword,
+  adminSetDisabled,
+  changePassword,
+  companies,
+  forgotPassword,
+  getPreferences,
+  mfaDisable,
+  mfaEnable,
+  mfaSetup,
+  resetPassword,
+  setPreferences,
+  switchCompany,
+} from './security.mjs'
+import {
   access,
+  changeContract,
   createContract,
   createDepartment,
   dashboard,
@@ -74,7 +90,7 @@ export function createApi(pool, { origin }) {
         )
         const method = request.method
         if (
-          ['POST', 'PATCH', 'DELETE'].includes(method) &&
+          ['POST', 'PATCH', 'PUT', 'DELETE'].includes(method) &&
           request.headers.origin !== origin
         ) {
           throw new HttpError(403, 'Request origin is not allowed')
@@ -91,7 +107,78 @@ export function createApi(pool, { origin }) {
           return json(response, 200, { signed_out: true })
         }
 
+        if (method === 'POST' && pathname === '/api/password/forgot')
+          return json(
+            response,
+            200,
+            await forgotPassword(pool, origin, await readJson(request))
+          )
+        if (method === 'POST' && pathname === '/api/password/reset')
+          return json(
+            response,
+            200,
+            await resetPassword(pool, await readJson(request))
+          )
+
         const session = await currentSession(pool, request)
+        if (
+          session.must_change_password &&
+          !['/api/session', '/api/me/password', '/api/session/logout'].includes(
+            pathname
+          )
+        ) {
+          throw new HttpError(403, 'Change your password to continue', {
+            must_change_password: true,
+          })
+        }
+        if (method === 'POST' && pathname === '/api/me/password')
+          return json(
+            response,
+            200,
+            await changePassword(
+              pool,
+              session,
+              request,
+              await readJson(request)
+            )
+          )
+        if (method === 'POST' && pathname === '/api/me/mfa/setup')
+          return json(response, 200, await mfaSetup(pool, session))
+        if (method === 'POST' && pathname === '/api/me/mfa/enable')
+          return json(
+            response,
+            200,
+            await mfaEnable(pool, session, await readJson(request))
+          )
+        if (method === 'POST' && pathname === '/api/me/mfa/disable')
+          return json(
+            response,
+            200,
+            await mfaDisable(pool, session, await readJson(request))
+          )
+        if (method === 'GET' && pathname === '/api/preferences')
+          return json(response, 200, await getPreferences(pool, session))
+        if (method === 'PUT' && pathname === '/api/preferences')
+          return json(
+            response,
+            200,
+            await setPreferences(pool, session, await readJson(request))
+          )
+        if (method === 'GET' && pathname === '/api/session/companies')
+          return json(response, 200, await companies(pool, session))
+        if (method === 'POST' && pathname === '/api/session/switch')
+          return json(
+            response,
+            200,
+            await switchCompany(
+              pool,
+              session,
+              request,
+              response,
+              secure,
+              await readJson(request)
+            )
+          )
         if (method === 'GET' && pathname === '/api/session') {
           const employee = await transaction(pool, session, (db) =>
             me(db, session)
@@ -171,6 +258,17 @@ export function createApi(pool, { origin }) {
           if (method === 'POST' && pathname === '/api/admin/members')
             return createMember(db, session, body)
           const memberRoute = pathname.match(/^\/api\/admin\/members\/([^/]+)$/)
+          const memberAction = pathname.match(
+            /^\/api\/admin\/members\/([^/]+)\/(reset-password|mfa-reset|status)$/
+          )
+          if (memberAction && method === 'POST') {
+            const uid = validate(z.uuid(), memberAction[1])
+            if (memberAction[2] === 'reset-password')
+              return adminResetPassword(db, session, uid, body)
+            if (memberAction[2] === 'mfa-reset')
+              return adminResetMfa(db, session, uid)
+            return adminSetDisabled(db, session, uid, body)
+          }
           if (memberRoute && method === 'PATCH')
             return changeRole(
               db,
@@ -198,6 +296,17 @@ export function createApi(pool, { origin }) {
             if (method === 'GET') return employeeContracts(db, session, id)
             if (method === 'POST') return createContract(db, session, id, body)
           }
+          const contractItem = pathname.match(
+            /^\/api\/employees\/([^/]+)\/contracts\/([^/]+)$/
+          )
+          if (contractItem && method === 'PATCH')
+            return changeContract(
+              db,
+              session,
+              validate(z.uuid(), contractItem[1]),
+              validate(z.uuid(), contractItem[2]),
+              body
+            )
           if (method === 'PATCH' && employeeRoute) {
             return saveEmployee(
               db,
@@ -217,14 +326,18 @@ export function createApi(pool, { origin }) {
           method === 'POST' &&
             !pathname.startsWith('/api/actions') &&
             !pathname.endsWith('/transition') &&
-            pathname !== '/api/notifications/read'
+            pathname !== '/api/notifications/read' &&
+            !/\/(reset-password|mfa-reset|status)$/.test(pathname)
             ? 201
             : 200,
           result
         )
       } catch (error) {
         if (error instanceof HttpError)
-          return json(response, error.status, { message: error.message })
+          return json(response, error.status, {
+            message: error.message,
+            ...error.extra,
+          })
         if (error.code === '23505')
           return json(response, 409, {
             message: 'A record with that email or name already exists',

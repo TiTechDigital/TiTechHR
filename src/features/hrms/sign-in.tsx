@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useRouter } from '@tanstack/react-router'
+import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { Building2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -11,17 +11,19 @@ import {
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { api } from './api'
+import { ApiError, api } from './api'
 
 export function HrSignIn() {
   const navigate = useNavigate()
   const router = useRouter()
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const [mfa, setMfa] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(event.currentTarget))
+    if (!values.code) delete values.code
     setError('')
     setPending(true)
     try {
@@ -29,6 +31,11 @@ export function HrSignIn() {
       await router.invalidate()
       await navigate({ to: '/', replace: true })
     } catch (failure) {
+      if (failure instanceof ApiError && failure.extra.mfa_required) {
+        setMfa(true)
+        setError(mfa ? failure.message : '')
+        return
+      }
       setError(failure instanceof Error ? failure.message : 'Sign-in failed.')
     } finally {
       setPending(false)
@@ -100,6 +107,24 @@ export function HrSignIn() {
                   maxLength={256}
                 />
               </div>
+              {mfa && (
+                <div className='space-y-2'>
+                  <Label htmlFor='code'>Authenticator code</Label>
+                  <Input
+                    id='code'
+                    name='code'
+                    inputMode='numeric'
+                    autoComplete='one-time-code'
+                    pattern='[0-9]{6}'
+                    maxLength={6}
+                    required
+                    autoFocus
+                  />
+                  <p className='text-xs text-muted-foreground'>
+                    Enter the 6-digit code from your authenticator app.
+                  </p>
+                </div>
+              )}
               {error && (
                 <p role='alert' className='text-sm text-destructive'>
                   {error}
@@ -108,6 +133,14 @@ export function HrSignIn() {
               <Button className='w-full' disabled={pending}>
                 {pending ? 'Signing in…' : 'Sign in'}
               </Button>
+              <p className='text-center text-sm'>
+                <Link
+                  to='/forgot-password'
+                  className='text-muted-foreground underline underline-offset-4 hover:text-foreground'
+                >
+                  Forgot your password?
+                </Link>
+              </p>
             </form>
           </CardContent>
         </Card>

@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { type ReactNode } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowDown,
@@ -14,6 +14,7 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -29,6 +30,7 @@ import { Main } from '@/components/layout/main'
 import { api, type Session } from './api'
 import { BarSeries, Donut, LineSeries } from './kit/charts'
 import { formatMoney, humanize } from './kit/format'
+import { type Preferences, preferencesKey, usePreferences } from './kit/i18n'
 import {
   EmptyState,
   ErrorState,
@@ -83,19 +85,18 @@ const WIDGETS = [
   { id: 'absence', label: 'Absence trend' },
   { id: 'payroll', label: 'Payroll summary' },
 ]
-const STORE = 'titech.dashboard.layout.v1'
 type Layout = { order: string[]; hidden: string[] }
-function loadLayout(): Layout {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE) ?? '') as Layout
-    const known = new Set(WIDGETS.map((w) => w.id))
-    const order = [
+/** Merge the saved layout with the current widget list (new widgets appear at the end). */
+function normalizeLayout(saved?: Layout): Layout {
+  const ids = WIDGETS.map((w) => w.id)
+  if (!saved) return { order: ids, hidden: [] }
+  const known = new Set(ids)
+  return {
+    order: [
       ...saved.order.filter((id) => known.has(id)),
-      ...WIDGETS.map((w) => w.id).filter((id) => !saved.order.includes(id)),
-    ]
-    return { order, hidden: saved.hidden.filter((id) => known.has(id)) }
-  } catch {
-    return { order: WIDGETS.map((w) => w.id), hidden: [] }
+      ...ids.filter((id) => !saved.order.includes(id)),
+    ],
+    hidden: saved.hidden.filter((id) => known.has(id)),
   }
 }
 
@@ -202,8 +203,19 @@ function dayLabel(n: number) {
 }
 
 export function HrDashboard({ session }: { session: Session }) {
-  const [layout, setLayoutState] = useState<Layout>(loadLayout)
-  useEffect(() => localStorage.setItem(STORE, JSON.stringify(layout)), [layout])
+  const queryClient = useQueryClient()
+  const { prefs } = usePreferences()
+  const layout = normalizeLayout(prefs.dashboard)
+  // The layout is stored with the user's preferences on the server.
+  const setLayoutState = (next: Layout) => {
+    queryClient.setQueryData<Preferences>(preferencesKey, {
+      ...prefs,
+      dashboard: next,
+    })
+    api('/preferences', 'PUT', { dashboard: next }).catch(() =>
+      toast.error('Could not save the dashboard layout.')
+    )
+  }
   const counts = useQuery({
     queryKey: ['hrms', 'dashboard'],
     queryFn: () => api<Counts>('/dashboard'),

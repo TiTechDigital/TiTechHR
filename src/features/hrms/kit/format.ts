@@ -3,12 +3,29 @@ import { type FieldDef, type RecordItem } from '../api'
 export const humanize = (value: string) =>
   value.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase())
 
+let activeLocale: string | undefined
+let activeZone: string | undefined
+/** Set by the preferences provider; used by every formatter below. */
+export function setFormatPrefs(locale?: string, timeZone?: string) {
+  activeLocale = locale
+  activeZone = timeZone
+}
+const safeZone = () => {
+  if (!activeZone) return undefined
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: activeZone })
+    return activeZone
+  } catch {
+    return undefined
+  }
+}
+
 export function formatDate(value: unknown) {
   if (typeof value !== 'string' || !value) return '—'
   const date = new Date(value.length === 10 ? `${value}T00:00:00` : value)
   return Number.isNaN(date.getTime())
     ? value
-    : date.toLocaleDateString(undefined, { dateStyle: 'medium' })
+    : date.toLocaleDateString(activeLocale, { dateStyle: 'medium' })
 }
 
 export function formatDateTime(value: unknown) {
@@ -16,9 +33,10 @@ export function formatDateTime(value: unknown) {
   const date = new Date(value)
   return Number.isNaN(date.getTime())
     ? value
-    : date.toLocaleString(undefined, {
+    : date.toLocaleString(activeLocale, {
         dateStyle: 'medium',
         timeStyle: 'short',
+        timeZone: safeZone(),
       })
 }
 
@@ -27,7 +45,7 @@ export function formatMoney(value: unknown, currency: string) {
   if (value === null || value === undefined || value === '' || Number.isNaN(n))
     return '—'
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(activeLocale, {
       style: 'currency',
       currency,
     }).format(n)

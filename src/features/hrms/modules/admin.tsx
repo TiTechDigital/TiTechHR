@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ROLES } from '@shared/resources.mjs'
-import { UserPlus } from 'lucide-react'
+import { MoreHorizontal, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -11,6 +11,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -142,10 +148,113 @@ function AddMember({ close }: { close: () => void }) {
   )
 }
 
+type MemberAction = { member: Member; kind: 'password' | 'status' | 'mfa' }
+
+function MemberActionDialog({
+  action,
+  close,
+}: {
+  action: MemberAction
+  close: () => void
+}) {
+  const client = useQueryClient()
+  const { member, kind } = action
+  const [password, setPassword] = useState('')
+  const run = useMutation({
+    mutationFn: () => {
+      const base = `/admin/members/${member.id}`
+      if (kind === 'password')
+        return api(`${base}/reset-password`, 'POST', { password })
+      if (kind === 'mfa') return api(`${base}/mfa-reset`, 'POST', {})
+      return api(`${base}/status`, 'POST', { disabled: !member.disabled })
+    },
+    onSuccess: () => {
+      toast.success(
+        kind === 'password'
+          ? 'Password reset. The user must choose a new one at next sign-in.'
+          : kind === 'mfa'
+            ? 'Two-factor authentication reset'
+            : member.disabled
+              ? 'User enabled'
+              : 'User disabled and signed out'
+      )
+      void client.invalidateQueries({ queryKey: ['hrms', 'members'] })
+      close()
+    },
+  })
+  const title =
+    kind === 'password'
+      ? 'Reset password'
+      : kind === 'mfa'
+        ? 'Reset two-factor authentication'
+        : member.disabled
+          ? 'Enable user'
+          : 'Disable user'
+  const text =
+    kind === 'password'
+      ? 'Set a temporary password and share it through a secure channel. All sessions of this user are signed out and a new password is required at next sign-in.'
+      : kind === 'mfa'
+        ? 'Removes the authenticator for this user, for example after a lost phone. They can enrol again from Settings.'
+        : member.disabled
+          ? 'Allows this user to sign in again.'
+          : 'Signs the user out everywhere and blocks sign-in. Their records are kept.'
+  return (
+    <Dialog open onOpenChange={(open) => !open && !run.isPending && close()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            {title}: {member.email}
+          </DialogTitle>
+          <DialogDescription>{text}</DialogDescription>
+        </DialogHeader>
+        <form
+          className='grid gap-4'
+          onSubmit={(e) => {
+            e.preventDefault()
+            run.mutate()
+          }}
+        >
+          {kind === 'password' && (
+            <div className='space-y-2'>
+              <Label htmlFor='temp_password'>Temporary password</Label>
+              <Input
+                id='temp_password'
+                type='password'
+                autoComplete='new-password'
+                minLength={14}
+                maxLength={256}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <p className='text-xs text-muted-foreground'>
+                At least 14 characters.
+              </p>
+            </div>
+          )}
+          {run.isError && (
+            <p role='alert' className='text-sm text-destructive'>
+              {run.error.message}
+            </p>
+          )}
+          <Button
+            className='justify-self-end'
+            variant={kind === 'password' ? 'default' : 'destructive'}
+            disabled={run.isPending}
+          >
+            {run.isPending ? 'Working…' : title}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 function Members() {
   const session = useSession()
   const client = useQueryClient()
   const [adding, setAdding] = useState(false)
+  const [action, setAction] = useState<MemberAction | null>(null)
   const members = useQuery({
     queryKey: ['hrms', 'members'],
     queryFn: () => api<Member[]>('/admin/members'),
@@ -178,6 +287,9 @@ function Members() {
               <TableHead>User</TableHead>
               <TableHead>Employee</TableHead>
               <TableHead>Role</TableHead>
+              <TableHead>
+                <span className='sr-only'>Actions</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -188,6 +300,11 @@ function Members() {
                   {m.email === session.email && (
                     <span className='ms-2 text-xs text-muted-foreground'>
                       (you)
+                    </span>
+                  )}
+                  {m.disabled && (
+                    <span className='ms-2 rounded bg-destructive/10 px-1.5 py-0.5 text-xs text-destructive'>
+                      Disabled
                     </span>
                   )}
                 </TableCell>
@@ -201,10 +318,50 @@ function Members() {
                     options={roleOptions}
                   />
                 </TableCell>
+                <TableCell className='w-12 text-end'>
+                  {m.email !== session.email && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant='ghost'
+                          size='icon'
+                          aria-label={`Account actions for ${m.email}`}
+                        >
+                          <MoreHorizontal aria-hidden />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align='end'>
+                        <DropdownMenuItem
+                          onClick={() =>
+                            setAction({ member: m, kind: 'password' })
+                          }
+                        >
+                          Reset password
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => setAction({ member: m, kind: 'mfa' })}
+                        >
+                          Reset two-factor
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          variant='destructive'
+                          onClick={() =>
+                            setAction({ member: m, kind: 'status' })
+                          }
+                        >
+                          {m.disabled ? 'Enable user' : 'Disable user'}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
+      )}
+      {action && (
+        <MemberActionDialog action={action} close={() => setAction(null)} />
       )}
       {adding && <AddMember close={() => setAdding(false)} />}
     </Section>

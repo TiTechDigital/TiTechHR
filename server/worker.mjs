@@ -1,5 +1,6 @@
 import { reminders } from './actions.mjs'
 import { database, transaction } from './db.mjs'
+import { deliverOutbox } from './mailer.mjs'
 
 /** Hourly background job: generates deduplicated reminders for every company. */
 const pool = database(process.env.DATABASE_URL)
@@ -19,6 +20,13 @@ async function tick() {
     } catch (error) {
       console.error('Reminder run failed', { code: error.code ?? error.name })
     }
+  }
+  try {
+    const mail = await deliverOutbox(pool)
+    if (mail.sent || mail.failed)
+      console.log(`Email: ${mail.sent} sent, ${mail.failed} failed`)
+  } catch (error) {
+    console.error('Email run failed', { code: error.code ?? error.name })
   }
 }
 
