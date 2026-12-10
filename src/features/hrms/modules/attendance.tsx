@@ -14,7 +14,7 @@ import { ModuleTabs } from '../kit/module-tabs'
 import { RecordDialog } from '../kit/record-form'
 import { ResourceTable } from '../kit/resource-table'
 import { useCan, useSession } from '../kit/session'
-import { Section } from '../kit/ui'
+import { EmptyState, Section } from '../kit/ui'
 import { ReportView } from './reports'
 
 type ClockState = {
@@ -173,9 +173,11 @@ function MyAttendance() {
   )
   if (!session.employee_id)
     return (
-      <p className='text-sm text-muted-foreground'>
-        <T>Your account is not linked to an employee record.</T>
-      </p>
+      <EmptyState
+        icon={Clock}
+        title='Your account is not linked to an employee record.'
+        description='Ask HR to link your account to an employee record to clock in and track your time.'
+      />
     )
   return (
     <div className='space-y-4'>

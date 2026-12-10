@@ -85,7 +85,12 @@ for (const file of files) {
 }
 
 // Strings that come from the shared resource model.
-const human = (v) => v.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase())
+const ACRONYMS = /\b(hr|id|cv|kpi|ceo|cfo|vat|iban|ip|mfa|pto)\b/gi
+const human = (v) =>
+  v
+    .replaceAll('_', ' ')
+    .replace(/^./, (c) => c.toUpperCase())
+    .replace(ACRONYMS, (m) => m.toUpperCase())
 for (const r of RESOURCES) {
   add(r.label, `resource ${r.kind}`)
   add(r.plural, `resource ${r.kind}`)

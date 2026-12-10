@@ -174,9 +174,9 @@ export function StatCard({
   loading?: boolean
 }) {
   return (
-    <Card>
+    <Card className='h-full justify-between'>
       <CardHeader className='pb-2'>
-        <CardTitle className='flex items-center justify-between gap-2 text-sm font-medium'>
+        <CardTitle className='flex items-start justify-between gap-2 text-sm leading-snug font-medium'>
           {tr(label)}
           {Icon && (
             <Icon

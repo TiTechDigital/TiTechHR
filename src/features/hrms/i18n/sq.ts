@@ -752,8 +752,8 @@ export const sq: Record<string, string> = {
   File: 'Skedari',
   'Expires on': 'Skadon më',
   Visibility: 'Dukshmëria',
-  'Employee and hr': 'Punonjësi dhe HR',
-  'Hr only': 'Vetëm HR',
+  'Employee and HR': 'Punonjësi dhe HR',
+  'HR only': 'Vetëm HR',
   Version: 'Versioni',
   'Previous version': 'Versioni i mëparshëm',
   'Job opening': 'Vend i lirë pune',
@@ -1076,4 +1076,6 @@ export const sq: Record<string, string> = {
   'No {name} checklists': 'Asnjë listë kontrolli për {name}',
   'Start {name} for an employee to generate tasks.':
     'Nis {name} për një punonjës për të krijuar detyrat.',
+  'Ask HR to link your account to an employee record to clock in and track your time.':
+    'Kërkoji HR-së ta lidhë llogarinë tënde me një dosje punonjësi për të regjistruar hyrjen dhe kohën.',
 }

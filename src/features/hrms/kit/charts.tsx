@@ -31,11 +31,13 @@ export function BarSeries({
   x,
   series,
   height = 240,
+  stacked = false,
 }: {
   data: Record<string, unknown>[]
   x: string
   series: string[]
   height?: number
+  stacked?: boolean
 }) {
   return (
     <div
@@ -58,6 +60,7 @@ export function BarSeries({
             <Bar
               key={s}
               dataKey={s}
+              stackId={stacked ? 'a' : undefined}
               fill={COLORS[i % COLORS.length]}
               radius={[3, 3, 0, 0]}
             />

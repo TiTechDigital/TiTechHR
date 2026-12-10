@@ -70,12 +70,10 @@ export function ReportView({
   name,
   from,
   to,
-  chart = 'bar',
 }: {
   name: string
   from?: string
   to?: string
-  chart?: 'bar' | 'stack'
 }) {
   const query = useQuery({
     queryKey: ['hrms', 'report', name, from, to],
@@ -105,10 +103,41 @@ export function ReportView({
           (r[c] !== '' && !Number.isNaN(Number(r[c])))
       ) && c !== columns[0]
   )
-  const chartRows = rows.map((r) => ({
-    ...r,
-    ...Object.fromEntries(numeric.map((c) => [c, Number(r[c] ?? 0)])),
-  }))
+  // A report shaped "label, group, count" is pivoted so each group becomes a series.
+  const groupColumn = columns[1]
+  const groups = groupColumn
+    ? [...new Set(rows.map((r) => String(r[groupColumn] ?? '')))]
+    : []
+  const pivot =
+    numeric.length === 1 &&
+    columns.length === 3 &&
+    columns[1] !== numeric[0] &&
+    groups.length > 1 &&
+    groups.length <= 8
+  const pretty = (value: unknown) =>
+    typeof value === 'string' && /^[a-z]+(_[a-z]+)*$/.test(value)
+      ? humanize(value)
+      : String(value)
+  let chartRows: Record<string, unknown>[]
+  let chartSeries: string[]
+  if (pivot) {
+    const byLabel = new Map<string, Record<string, unknown>>()
+    for (const r of rows) {
+      const label = String(r[columns[0]] ?? '')
+      const row = byLabel.get(label) ?? { [columns[0]]: label }
+      const key = pretty(r[groupColumn])
+      row[key] = Number(row[key] ?? 0) + Number(r[numeric[0]] ?? 0)
+      byLabel.set(label, row)
+    }
+    chartRows = [...byLabel.values()]
+    chartSeries = groups.map(pretty)
+  } else {
+    chartRows = rows.map((r) => ({
+      ...r,
+      ...Object.fromEntries(numeric.map((c) => [c, Number(r[c] ?? 0)])),
+    }))
+    chartSeries = numeric.slice(0, 3)
+  }
   const exportRows = rows.map((r) => columns.map((c) => r[c]))
   return (
     <div className='space-y-4'>
@@ -116,7 +145,8 @@ export function ReportView({
         <BarSeries
           data={chartRows}
           x={columns[0]}
-          series={chart === 'stack' ? numeric.slice(0, 1) : numeric.slice(0, 3)}
+          series={chartSeries}
+          stacked={pivot}
         />
       )}
       <div className='flex flex-wrap justify-end gap-2'>
@@ -161,7 +191,7 @@ export function ReportView({
               <TableRow key={i}>
                 {columns.map((c) => (
                   <TableCell key={c}>
-                    {r[c] === null || r[c] === undefined ? '—' : String(r[c])}
+                    {r[c] === null || r[c] === undefined ? '—' : pretty(r[c])}
                   </TableCell>
                 ))}
               </TableRow>

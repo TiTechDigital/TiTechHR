@@ -233,7 +233,7 @@ export function HrDashboard({ session }: { session: Session }) {
   const widgets: Record<string, () => ReactNode> = {
     counts: () =>
       session.access.employee_write ? (
-        <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-5'>
+        <div className='grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5'>
           {counters.map(({ key, label, icon }) => (
             <StatCard
               key={key}

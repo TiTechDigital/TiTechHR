@@ -16,6 +16,7 @@ import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { api, type Session } from './api'
 import { CompanySwitcher } from './company-switcher'
+import { humanize } from './kit/format'
 import { PreferencesProvider, useT } from './kit/i18n'
 import { SessionProvider } from './kit/session'
 import { BellLink } from './modules/notifications'
@@ -77,9 +78,15 @@ function Shell({ session }: { session: Session }) {
             {session.company_name}
           </p>
           <Search className='me-auto' placeholder={t('Search')} />
-          <span className='hidden max-w-48 truncate text-sm text-muted-foreground sm:inline'>
-            {session.email} · {session.role.replaceAll('_', ' ')}
-          </span>
+          <div
+            className='hidden max-w-56 min-w-0 text-end leading-tight sm:block'
+            title={session.email}
+          >
+            <p className='truncate text-sm font-medium'>{session.email}</p>
+            <p className='truncate text-xs text-muted-foreground'>
+              {humanize(session.role)}
+            </p>
+          </div>
           <BellLink />
           <ThemeSwitch />
           <Button

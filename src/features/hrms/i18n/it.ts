@@ -752,8 +752,8 @@ export const it: Record<string, string> = {
   File: 'File',
   'Expires on': 'Scade il',
   Visibility: 'Visibilità',
-  'Employee and hr': 'Dipendente e HR',
-  'Hr only': 'Solo HR',
+  'Employee and HR': 'Dipendente e HR',
+  'HR only': 'Solo HR',
   Version: 'Versione',
   'Previous version': 'Versione precedente',
   'Job opening': 'Posizione aperta',
@@ -1075,4 +1075,6 @@ export const it: Record<string, string> = {
   'No {name} checklists': 'Nessuna checklist di {name}',
   'Start {name} for an employee to generate tasks.':
     'Avvia {name} per un dipendente per generare le attività.',
+  'Ask HR to link your account to an employee record to clock in and track your time.':
+    'Chiedi all’HR di collegare il tuo account a una scheda dipendente per timbrare e registrare il tuo tempo.',
 }

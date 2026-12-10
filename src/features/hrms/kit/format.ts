@@ -2,8 +2,14 @@ import { type FieldDef, type RecordItem } from '../api'
 import { tr } from '../i18n/translate'
 
 /** "notice_period" -> "Notice period", in the user's language when a translation exists. */
+const ACRONYMS = /\b(hr|id|cv|kpi|ceo|cfo|vat|iban|ip|mfa|pto)\b/gi
 export const humanize = (value: string) =>
-  tr(value.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase()))
+  tr(
+    value
+      .replaceAll('_', ' ')
+      .replace(/^./, (c) => c.toUpperCase())
+      .replace(ACRONYMS, (m) => m.toUpperCase())
+  )
 
 let activeLocale: string | undefined
 let activeZone: string | undefined

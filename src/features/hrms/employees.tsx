@@ -309,7 +309,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
       <div className='flex flex-wrap gap-2'>
         <Input
           aria-label={tr('Search employees')}
-          className='max-w-xs'
+          className='w-64'
           placeholder={tr('Search name, email or job title')}
           value={search}
           maxLength={120}
@@ -320,7 +320,7 @@ export function EmployeeDirectory({ session }: { session: Session }) {
         />
         <select
           aria-label={tr('Filter by status')}
-          className={`${selectClass} w-auto`}
+          className='h-9 w-auto rounded-md border border-input bg-background px-2 text-sm shadow-xs'
           value={status}
           onChange={(event) => {
             setStatus(event.target.value)

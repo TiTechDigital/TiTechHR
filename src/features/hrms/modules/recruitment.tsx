@@ -162,7 +162,7 @@ function Pipeline() {
             <section
               key={stage}
               aria-label={`${humanize(stage)} stage`}
-              className='min-w-44 rounded-lg bg-muted/40 p-2'
+              className='min-w-44 self-start rounded-lg bg-muted/40 p-2'
               onDragOver={(e) => e.preventDefault()}
               onDrop={() => {
                 const item = items.find((i) => i.id === dragging)
@@ -180,7 +180,7 @@ function Pipeline() {
                     key={item.id}
                     draggable={can.create}
                     onDragStart={() => setDragging(item.id)}
-                    className='cursor-grab'
+                    className='cursor-grab gap-0 py-0'
                   >
                     <CardContent className='space-y-2 p-3 text-sm'>
                       <p className='font-medium'>
@@ -281,7 +281,7 @@ function Analytics() {
         />
       </div>
       {allowed.data?.items.includes('recruitment') && (
-        <ReportView name='recruitment' chart='stack' />
+        <ReportView name='recruitment' />
       )}
     </div>
   )
