@@ -24,7 +24,9 @@
     "db:bootstrap": "node server/bootstrap.mjs",
     "test:api": "node --test server/*.test.mjs",
     "db:member": "node server/member.mjs",
-    "i18n:check": "node scripts/i18n-audit.mjs"
+    "i18n:check": "node scripts/i18n-audit.mjs",
+    "build:demo": "tsc -b && vite build --config vite.demo.config.ts",
+    "preview:demo": "vite preview --config vite.demo.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

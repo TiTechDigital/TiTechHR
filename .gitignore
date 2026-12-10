@@ -39,3 +39,6 @@ storage/
 
 # TanStack Router temporary files
 /.tanstack/
+
+/dist-demo/
+/.vercel/
