@@ -1,44 +1,23 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-.env
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.pyc
+*.egg-info
+*.swp
+tags
+hrms/public/dist
+hrms/public/app_builds
+hrms/public/node_modules
+hrms/docs/current
+node_modules/
+dist/
+__pycache__/
 
-# Test coverage
-/coverage
-
-# Vitest artifacts (browser screenshots/attachments)
-**/__screenshots__/
-.vitest-attachments/
-
-# Cloud-only Vitest configuration
-/vitest.cloud.local.mts
-storage/
-
-# TanStack Router temporary files
-/.tanstack/
-
-/dist-demo/
-/.vercel/
+# build/
+.vscode
+.vs
+node_modules
+*debug.log
+hrms/docs/current
+hrms/public/frontend
+hrms/www/hrms.html
+hrms/public/roster
+hrms/www/roster.html

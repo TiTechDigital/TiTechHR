@@ -1,29 +1,33 @@
-## Description
+<!--
 
-<!-- A clear and concise description of what the pull request does. Include any relevant motivation and background. -->
+Some key notes before you open a PR:
 
-## Types of changes
+ 1. Select which branch should this PR be merged in?
+ 2. PR name follows [convention](http://karma-runner.github.io/4.0/dev/git-commit-msg.html)
+ 3. All tests pass locally, UI and Unit tests
+ 4. All business logic and validations must be on the server-side
+ 5. Update necessary Documentation
+ 6. Put `closes #XXXX` in your comment to auto-close the issue that your PR fixes
 
-<!-- What types of changes does your code introduce to shadcn-admin? Put an `x` in the boxes that apply -->
 
-- [ ] Bug Fix (fixes an issue)
-- [ ] New Feature (adds functionality)
-- [ ] Refactor (improves code structure without changing behavior)
-- [ ] Breaking Change (incompatible change to existing behavior or public API)
-- [ ] Others (any other types not listed above)
+Also, if you're new here
 
-## Checklist
+- Documentation Guidelines => https://github.com/frappe/erpnext/wiki/Page-format-for-ERPNext-docs
 
-<!-- Please follow this checklist and put an x in each of the boxes, like this: [x]. You can also fill these out after creating the PR. This is simply a reminder of what we are going to look for before merging your code. -->
+- Contribution Guide => https://github.com/frappe/erpnext/wiki/Contribution-Guidelines
 
-- [ ] I have read the [Contributing Guide](https://github.com/satnaing/shadcn-admin/blob/main/.github/CONTRIBUTING.md)
+- Pull Request Checklist => https://github.com/frappe/erpnext/wiki/Pull-Request-Checklist
 
-## Further comments
+-->
 
-<!-- If this is a relatively large or complex change, kick off the discussion by explaining why you chose the solution you did and what alternatives you considered, etc... -->
+> Please provide enough information so that others can review your pull request:
 
-## Related Issue
+<!-- You can skip this if you're fixing a typo or updating existing documentation -->
 
-<!-- If this PR is related to an existing issue, link to it here. -->
+> Explain the **details** for making this change. What existing problem does the pull request solve?
 
-Closes: #<!-- Issue number, if applicable -->
+<!-- Example: When "Adding a function to do X", explain why it is necessary to have a way to do X. -->
+
+> Screenshots/GIFs
+
+<!-- Add images/recordings to better visualize the change: expected/current behviour -->
