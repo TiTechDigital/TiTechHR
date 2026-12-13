@@ -1,6 +1,5 @@
 <div align="center">
-	<img src=".github/titech-hr-logo.png" height="80px" width="80px" alt="TiTech HR">
-	<h2>TiTech HR</h2>
+	<img src=".github/titech-hr-wordmark.png" height="64px" alt="TiTech HR">
 	<p>HR and payroll software by <a href="https://www.titechdigital.it">TiTech Digital</a></p>
 </div>
 
