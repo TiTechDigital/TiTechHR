@@ -3,13 +3,13 @@
 # Usage:  FRAPPE_DOCKER_REF=<commit> ./bootstrap-server.sh <public-hostname>
 # <public-hostname> must be a name Let's Encrypt accepts, e.g. 3-70-0-1.sslip.io (AWS hostnames *.compute.amazonaws.com are REFUSED).
 # Ports 80 and 443 must already be open in the security group.
-# You will be asked for the admin password. It is never written to Git or sent anywhere.
+# The admin password is asked on the terminal, or taken from the ADMIN_PW environment variable (never written to Git).
 set -euo pipefail
 DOMAIN="${1:?usage: bootstrap-server.sh <public-hostname>}"
 : "${FRAPPE_DOCKER_REF:?set FRAPPE_DOCKER_REF to the frappe_docker commit used for the TiTechERP image}"
 HR_BRANCH="${HR_BRANCH:-main}"
 ERP_BRANCH="${ERP_BRANCH:-titecherp-staging}"
-read -rsp "Choose the admin password for the new site: " ADMIN_PW; echo
+if [ -z "${ADMIN_PW:-}" ]; then read -rsp "Choose the admin password for the new site: " ADMIN_PW; echo; fi
 
 apt-get update -y
 apt-get install -y docker.io docker-compose-v2 git jq curl unzip
