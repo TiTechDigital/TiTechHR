@@ -34,7 +34,8 @@ cp /opt/titechhr-src/TiTechHR/deploy/{compose.override.yml,Caddyfile,deploy.sh} 
 
 HR_SHA="$(git -C /opt/titechhr-src/TiTechHR rev-parse HEAD)"
 ERP_SHA="$(git -C /opt/titechhr-src/ERPTiTech rev-parse HEAD)"
-jq --arg e "$ERP_SHA" --arg h "$HR_SHA" '.[0].branch = $e | .[1].branch = $h' /opt/titechhr-src/TiTechHR/deploy/apps.json > /tmp/apps.json
+# bench clones with --branch, so apps.json needs branch NAMES (not commit ids); the commit ids go into CACHE_BUST.
+jq --arg e "$ERP_BRANCH" --arg h "$HR_BRANCH" '.[0].branch = $e | .[1].branch = $h' /opt/titechhr-src/TiTechHR/deploy/apps.json > /tmp/apps.json
 # Same build settings as the TiTechERP image (see ERPTiTech/deploy). Compare before the first build.
 docker buildx build --load \
   --build-arg FRAPPE_BRANCH=develop --build-arg PYTHON_VERSION=3.14 --build-arg NODE_VERSION=24 \
