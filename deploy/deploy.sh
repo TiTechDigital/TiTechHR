@@ -4,7 +4,7 @@
 set -euo pipefail
 TAG="$1"; SITE="$2"; DOMAIN="$3"; BUCKET="$4"
 cd /opt/titechhr
-COMPOSE="docker compose -p titechhr -f compose.yaml -f compose.mariadb.yaml -f compose.redis.yaml -f compose.override.yml --env-file .env"
+COMPOSE="docker compose -p titechhr -f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml -f compose.override.yml --env-file .env"
 
 PREV_TAG="$(grep '^CUSTOM_TAG=' .env | cut -d= -f2)"
 echo "Current tag: $PREV_TAG -> new tag: $TAG"

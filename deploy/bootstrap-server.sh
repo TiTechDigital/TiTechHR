@@ -52,7 +52,7 @@ FRAPPE_SITE_NAME_HEADER=$DOMAIN
 ENV
 chmod 600 .env
 
-COMPOSE="docker compose -p titechhr -f compose.yaml -f compose.mariadb.yaml -f compose.redis.yaml -f compose.override.yml --env-file .env"
+COMPOSE="docker compose -p titechhr -f compose.yaml -f overrides/compose.mariadb.yaml -f overrides/compose.redis.yaml -f compose.override.yml --env-file .env"
 $COMPOSE up -d
 sleep 20
 # TiTech HR needs the ERP base app (erpnext) on the same site.
