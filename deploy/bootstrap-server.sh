@@ -36,9 +36,9 @@ HR_SHA="$(git -C /opt/titechhr-src/TiTechHR rev-parse HEAD)"
 ERP_SHA="$(git -C /opt/titechhr-src/ERPTiTech rev-parse HEAD)"
 jq --arg e "$ERP_SHA" --arg h "$HR_SHA" '.[0].branch = $e | .[1].branch = $h' /opt/titechhr-src/TiTechHR/deploy/apps.json > /tmp/apps.json
 # Same build settings as the TiTechERP image (see ERPTiTech/deploy). Compare before the first build.
-DOCKER_BUILDKIT=1 docker build \
+docker buildx build --load \
   --build-arg FRAPPE_BRANCH=develop --build-arg PYTHON_VERSION=3.14 --build-arg NODE_VERSION=24 \
-  --build-arg APPS_JSON_BASE64="$(base64 -w0 /tmp/apps.json)" --build-arg CACHE_BUST="$HR_SHA" \
+  --build-arg CACHE_BUST="${ERP_SHA}${HR_SHA}" --secret id=apps_json,src=/tmp/apps.json \
   -f images/custom/Containerfile -t titechhr:"${HR_SHA::12}" .
 
 DB_PW="$(openssl rand -hex 16)"
