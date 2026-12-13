@@ -9,11 +9,20 @@ DOMAIN="${1:?usage: bootstrap-server.sh <public-hostname>}"
 : "${FRAPPE_DOCKER_REF:?set FRAPPE_DOCKER_REF to the frappe_docker commit used for the TiTechERP image}"
 HR_BRANCH="${HR_BRANCH:-main}"
 ERP_BRANCH="${ERP_BRANCH:-titecherp-staging}"
-if [ -z "${ADMIN_PW:-}" ]; then read -rsp "Choose the admin password for the new site: " ADMIN_PW; echo; fi
+if [ -z "${ADMIN_PW:-}" ]; then
+  if [ -t 0 ]; then read -rsp "Choose the admin password for the new site: " ADMIN_PW; echo
+  else
+    # Non-interactive start (for example through SSM): generate it here and keep it only on this server.
+    ADMIN_PW="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
+    umask 077; printf '%s\n' "$ADMIN_PW" > /root/titechhr-admin-password
+    echo "Admin password generated and saved in /root/titechhr-admin-password (read it through Session Manager, then change it)."
+  fi
+fi
 
 apt-get update -y
 apt-get install -y docker.io docker-compose-v2 git jq curl unzip
 systemctl enable --now docker
+command -v aws >/dev/null || snap install aws-cli --classic
 
 mkdir -p /opt/titechhr-src
 [ -d /opt/titechhr-src/TiTechHR ] || git clone --branch "$HR_BRANCH" https://github.com/TiTechDigital/TiTechHR.git /opt/titechhr-src/TiTechHR
