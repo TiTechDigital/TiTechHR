@@ -20,7 +20,7 @@ if [ -z "${ADMIN_PW:-}" ]; then
 fi
 
 apt-get update -y
-apt-get install -y docker.io docker-compose-v2 git jq curl unzip
+apt-get install -y docker.io docker-compose-v2 docker-buildx git jq curl unzip
 systemctl enable --now docker
 command -v aws >/dev/null || snap install aws-cli --classic
 
@@ -36,7 +36,7 @@ HR_SHA="$(git -C /opt/titechhr-src/TiTechHR rev-parse HEAD)"
 ERP_SHA="$(git -C /opt/titechhr-src/ERPTiTech rev-parse HEAD)"
 jq --arg e "$ERP_SHA" --arg h "$HR_SHA" '.[0].branch = $e | .[1].branch = $h' /opt/titechhr-src/TiTechHR/deploy/apps.json > /tmp/apps.json
 # Same build settings as the TiTechERP image (see ERPTiTech/deploy). Compare before the first build.
-docker build \
+DOCKER_BUILDKIT=1 docker build \
   --build-arg FRAPPE_BRANCH=develop --build-arg PYTHON_VERSION=3.14 --build-arg NODE_VERSION=24 \
   --build-arg APPS_JSON_BASE64="$(base64 -w0 /tmp/apps.json)" --build-arg CACHE_BUST="$HR_SHA" \
   -f images/custom/Containerfile -t titechhr:"${HR_SHA::12}" .
