@@ -16,7 +16,7 @@
 		   in the dark theme its hover fill is within a few levels of the resting light tone, so there
 		   the light tone moves up one token.
 
-		   Every value is a frappe-ui ink token (https://ui.frappe.io/docs/foundations/colors).
+		   Every value is a frappe-ui ink token .
 		     rest           light: ink-gray-3 / ink-gray-5     dark: ink-gray-3 / ink-gray-6
 		     dock hover     as rest
 		     header hover   light: as rest                     dark: ink-gray-4 / ink-gray-6

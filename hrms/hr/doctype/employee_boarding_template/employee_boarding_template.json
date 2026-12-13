@@ -4,7 +4,6 @@
  "autoname": "HR-EMP-BRT-.#####",
  "creation": "2018-05-09 05:27:02.393377",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/hr/employee-onboarding",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

@@ -53,8 +53,8 @@
              "componentId": "pb-avatar-1",
              "componentName": "Avatar",
              "componentProps": {
-              "image": "/assets/hrms/images/frappe-hr-logo.svg",
-              "label": "Frappe HR",
+              "image": "/assets/hrms/images/titech-hr-logo.svg",
+              "label": "TiTech HR",
               "shape": "square",
               "size": "md"
              },
@@ -69,7 +69,7 @@
              "componentName": "TextBlock",
              "componentProps": {
               "fontSize": "text-base",
-              "text": "Frappe HR"
+              "text": "TiTech HR"
              },
              "componentSlots": {}
             },

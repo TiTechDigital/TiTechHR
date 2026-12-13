@@ -4,7 +4,6 @@
  "autoname": "HR-APP-LETTER-.#####",
  "creation": "2019-12-26 12:35:49.574828",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/hr/appointment-letter",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

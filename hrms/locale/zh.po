@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
-"Report-Msgid-Bugs-To: contact@frappe.io\n"
+"Report-Msgid-Bugs-To: info@titechdigital.it\n"
 "POT-Creation-Date: 2026-07-05 10:16+0000\n"
 "PO-Revision-Date: 2026-07-09 10:41\n"
-"Last-Translator: contact@frappe.io\n"
+"Last-Translator: info@titechdigital.it\n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4450,8 +4450,8 @@ msgstr "分摊成本"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
-msgstr "Frappe HR系统"
+msgid "TiTech HR"
+msgstr "TiTech HR系统"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
@@ -5131,8 +5131,8 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr "设置后，该职位空缺将在该日期后自动关闭"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr "若在工资条中使用贷款功能，请从Frappe云端市场或GitHub安装{0}应用以继续使用薪资集成贷款功能。"
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
+msgstr ""
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
 #. Attendance'
@@ -5306,8 +5306,8 @@ msgstr "安装"
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
-msgstr "安装Frappe HR系统"
+msgid "Install TiTech HR"
+msgstr "安装TiTech HR系统"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:482
 msgid "Insufficient Balance"
@@ -6503,8 +6503,8 @@ msgid "Login Failed"
 msgstr "登录失败"
 
 #: frontend/src/views/Login.vue:38
-msgid "Login to Frappe HR"
-msgstr "登录Frappe HR系统"
+msgid "Login to TiTech HR"
+msgstr "登录TiTech HR系统"
 
 #: frontend/src/components/CheckInPanel.vue:129
 msgid "Longitude: {0}°"

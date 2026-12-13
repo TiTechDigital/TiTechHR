@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
-"Report-Msgid-Bugs-To: contact@frappe.io\n"
+"Report-Msgid-Bugs-To: info@titechdigital.it\n"
 "POT-Creation-Date: 2026-07-05 10:16+0000\n"
 "PO-Revision-Date: 2026-07-09 10:41\n"
-"Last-Translator: contact@frappe.io\n"
+"Last-Translator: info@titechdigital.it\n"
 "Language-Team: Italian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4422,8 +4422,8 @@ msgstr ""
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
-msgstr "Frappe HR"
+msgid "TiTech HR"
+msgstr "TiTech HR"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
@@ -5103,7 +5103,7 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr ""
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
 msgstr ""
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
@@ -5278,7 +5278,7 @@ msgstr ""
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
+msgid "Install TiTech HR"
 msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:482
@@ -6475,7 +6475,7 @@ msgid "Login Failed"
 msgstr ""
 
 #: frontend/src/views/Login.vue:38
-msgid "Login to Frappe HR"
+msgid "Login to TiTech HR"
 msgstr ""
 
 #: frontend/src/components/CheckInPanel.vue:129

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://github.com/TiTechDigital/ERPTiTech",
+    "branch": "REPLACED_AT_BUILD_ERP"
+  },
+  {
+    "url": "https://github.com/TiTechDigital/TiTechHR",
+    "branch": "REPLACED_AT_BUILD_HR"
+  }
+]

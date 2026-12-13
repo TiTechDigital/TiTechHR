@@ -5,7 +5,6 @@
  "autoname": "Prompt",
  "creation": "2024-10-12 23:46:31.408000",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/hr/overtime",
  "engine": "InnoDB",
  "field_order": [
   "section_break_pai1",

@@ -1,16 +1,16 @@
-# Translations template for Frappe HR.
+# Translations template for TiTech HR.
 # Copyright (C) 2026 Frappe Technologies Pvt. Ltd.
-# This file is distributed under the same license as the Frappe HR project.
+# This file is distributed under the same license as the TiTech HR project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Frappe HR VERSION\n"
-"Report-Msgid-Bugs-To: contact@frappe.io\n"
+"Project-Id-Version: TiTech HR VERSION\n"
+"Report-Msgid-Bugs-To: info@titechdigital.it\n"
 "POT-Creation-Date: 2026-12-06 09:34+0000\n"
 "PO-Revision-Date: 2026-12-06 09:34+0000\n"
-"Last-Translator: contact@frappe.io\n"
-"Language-Team: contact@frappe.io\n"
+"Last-Translator: info@titechdigital.it\n"
+"Language-Team: info@titechdigital.it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -206,7 +206,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Pay a one-off amount'
 #: hrms/payroll/onboarding_step/create_additional_salary/create_additional_salary.json:5
-msgid "A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary)."
+msgid "A bonus, arrear or deduction for one payroll period."
 msgstr ""
 
 #. Description of the 'Proof' (Attach) field in DocType 'Bank Details Change
@@ -221,7 +221,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Plan a training program'
 #: hrms/tenure/onboarding_step/create_training_program/create_training_program.json:5
-msgid "A course you run for employees, with its trainer and what it covers. See [Training Program](https://docs.frappe.io/hr/training-program)."
+msgid "A course you run for employees, with its trainer and what it covers."
 msgstr ""
 
 #: hrms/hr/page/employee_profile/employee_profile.py:833
@@ -235,12 +235,12 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Add a leave type'
 #: hrms/leaves/onboarding_step/create_leave_type/create_leave_type.json:5
-msgid "A kind of leave, such as casual or sick, and its rules. See [Leave Type](https://docs.frappe.io/hr/leave-type)."
+msgid "A kind of leave, such as casual or sick, and its rules."
 msgstr ""
 
 #. Description of the Onboarding Step 'Set a goal'
 #: hrms/performance/onboarding_step/create_goal/create_goal.json:5
-msgid "A measurable target for an employee, tracked against a KRA. See [Goal](https://docs.frappe.io/hr/goal)."
+msgid "A measurable target for an employee, tracked against a KRA."
 msgstr ""
 
 #: hrms/hr/page/employee_profile/employee_profile.py:610
@@ -250,27 +250,27 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Record a check-in'
 #: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json:5
-msgid "A punch from a biometric device or the mobile app. Auto attendance turns these into attendance. See [Employee Checkin](https://docs.frappe.io/hr/employee-checkin)."
+msgid "A punch from a biometric device or the mobile app. Auto attendance turns these into attendance."
 msgstr ""
 
 #. Description of the Onboarding Step 'Give feedback'
 #: hrms/performance/onboarding_step/create_employee_performance_feedback/create_employee_performance_feedback.json:5
-msgid "A reviewer's ratings and comments on an employee for the cycle. See [Employee Performance Feedback](https://docs.frappe.io/hr/employee-performance-feedback)."
+msgid "A reviewer's ratings and comments on an employee for the cycle."
 msgstr ""
 
 #. Description of the Onboarding Step 'Open a job'
 #: hrms/recruitment/onboarding_step/create_job_opening/create_job_opening.json:5
-msgid "A role you are hiring for, which you can publish on your job portal. See [Job Opening](https://docs.frappe.io/hr/job-opening)."
+msgid "A role you are hiring for, which you can publish on your job portal."
 msgstr ""
 
 #. Description of the Onboarding Step 'Schedule a training'
 #: hrms/tenure/onboarding_step/create_training_event/create_training_event.json:5
-msgid "A session of a training program and the employees attending it. See [Training Event](https://docs.frappe.io/hr/training-event)."
+msgid "A session of a training program and the employees attending it."
 msgstr ""
 
 #. Description of the Onboarding Step 'Define a shift'
 #: hrms/shift_and_attendance/onboarding_step/create_shift_type/create_shift_type.json:5
-msgid "A shift's working hours and the rules for marking attendance from check-ins. See [Shift Type](https://docs.frappe.io/hr/shift-type)."
+msgid "A shift's working hours and the rules for marking attendance from check-ins."
 msgstr ""
 
 #: hrms/hr/utils.py:245
@@ -968,7 +968,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Add a key result area'
 #: hrms/performance/onboarding_step/create_kra/create_kra.json:5
-msgid "An area an employee is measured on, such as quality or delivery. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template)."
+msgid "An area an employee is measured on, such as quality or delivery."
 msgstr ""
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin.py:83
@@ -977,22 +977,22 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Add a salary component'
 #: hrms/payroll/onboarding_step/create_salary_component/create_salary_component.json:5
-msgid "An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component)."
+msgid "An earning or deduction on the salary slip, such as Basic or Provident Fund."
 msgstr ""
 
 #. Description of the Onboarding Step 'Approve an expense claim'
 #: hrms/expenses/onboarding_step/create_expense_claim/create_expense_claim.json:5
-msgid "An employee's claim for money they spent on work. The expense approver approves and submits it. See [Expense Claim](https://docs.frappe.io/hr/expense-claim)."
+msgid "An employee's claim for money they spent on work. The expense approver approves and submits it."
 msgstr ""
 
 #. Description of the Onboarding Step 'Approve a leave request'
 #: hrms/leaves/onboarding_step/create_leave_application/create_leave_application.json:5
-msgid "An employee's request for time off. Their leave approver approves and submits it. See [Leave Application](https://docs.frappe.io/hr/leave-application)."
+msgid "An employee's request for time off. Their leave approver approves and submits it."
 msgstr ""
 
 #. Description of the Onboarding Step 'Request attendance'
 #: hrms/shift_and_attendance/onboarding_step/create_attendance_request/create_attendance_request.json:5
-msgid "An employee's request to be marked present for days on duty or working from home. See [Attendance Request](https://docs.frappe.io/hr/attendance-request)."
+msgid "An employee's request to be marked present for days on duty or working from home."
 msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.py:185
@@ -1006,7 +1006,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Schedule an interview'
 #: hrms/recruitment/onboarding_step/create_interview/create_interview.json:5
-msgid "An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview)."
+msgid "An interview round with the applicant and the people interviewing them."
 msgstr ""
 
 #: hrms/public/js/utils/index.js:219
@@ -1344,7 +1344,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Plan a work trip'
 #: hrms/expenses/onboarding_step/create_travel_request/create_travel_request.json:5
-msgid "Approval and funding for a work trip before it happens. See [Travel Request](https://docs.frappe.io/hr/travel-request)."
+msgid "Approval and funding for a work trip before it happens."
 msgstr ""
 
 #. Title of an Onboarding Step
@@ -3101,7 +3101,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Run payroll'
 #: hrms/payroll/onboarding_step/create_payroll_entry/create_payroll_entry.json:5
-msgid "Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry)."
+msgid "Creates salary slips for everyone in a period and books the salary."
 msgstr ""
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:218
@@ -5722,7 +5722,7 @@ msgstr ""
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json:9
-msgid "Frappe HR"
+msgid "TiTech HR"
 msgstr ""
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
@@ -5899,7 +5899,7 @@ msgstr ""
 
 #. Title of the Module Onboarding 'HR Onboarding'
 #: hrms/hr_setup/module_onboarding/hr_onboarding/hr_onboarding.json:58
-msgid "Get to know Frappe HR"
+msgid "Get to know TiTech HR"
 msgstr ""
 
 #. Label of an action in the Onboarding Step 'Give feedback'
@@ -6448,17 +6448,17 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Choose flexible benefits'
 #: hrms/tax_and_benefits/onboarding_step/create_employee_benefit_application/create_employee_benefit_application.json:5
-msgid "How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application)."
+msgid "How an employee splits their flexible benefit amount across components."
 msgstr ""
 
 #. Description of the Onboarding Step 'Set up a gratuity rule'
 #: hrms/tax_and_benefits/onboarding_step/create_gratuity_rule/create_gratuity_rule.json:5
-msgid "How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule)."
+msgid "How gratuity is calculated from years of service."
 msgstr ""
 
 #. Description of the Onboarding Step 'Bundle leave types into a policy'
 #: hrms/leaves/onboarding_step/create_leave_policy/create_leave_policy.json:5
-msgid "How many days of each leave type an employee gets in a year. See [Leave Policy](https://docs.frappe.io/hr/leave-policy)."
+msgid "How many days of each leave type an employee gets in a year."
 msgstr ""
 
 #: hrms/public/js/setup_wizard.js:47
@@ -6644,7 +6644,7 @@ msgstr ""
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:18
 #, python-brace-format
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
 msgstr ""
 
 #. Label of the in_time (Datetime) field in DocType 'Attendance'
@@ -6821,7 +6821,7 @@ msgstr ""
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
+msgid "Install TiTech HR"
 msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:496
@@ -8283,7 +8283,7 @@ msgid "Login Failed"
 msgstr ""
 
 #: frontend/src/views/Login.vue:38
-msgid "Login to Frappe HR"
+msgid "Login to TiTech HR"
 msgstr ""
 
 #: frontend/src/components/CheckInPanel.vue:130
@@ -8664,7 +8664,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Give an employee an advance'
 #: hrms/expenses/onboarding_step/create_employee_advance/create_employee_advance.json:5
-msgid "Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance)."
+msgid "Money paid before the expense, settled later against the claim."
 msgstr ""
 
 #. Label of the month_to_date (Currency) field in DocType 'Salary Slip'
@@ -9463,7 +9463,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Appraise an employee'
 #: hrms/performance/onboarding_step/create_appraisal/create_appraisal.json:5
-msgid "One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal)."
+msgid "One employee's ratings for a cycle. The cycle can create these for everyone in it."
 msgstr ""
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:170
@@ -10350,7 +10350,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Pay the employee back'
 #: hrms/expenses/onboarding_step/pay_expense_claim/pay_expense_claim.json:5
-msgid "Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim)."
+msgid "Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid."
 msgstr ""
 
 #. Description of the 'Appointment Letter Template' (Link) field in DocType
@@ -10900,7 +10900,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Submit proof of exemptions'
 #: hrms/tax_and_benefits/onboarding_step/create_employee_tax_exemption_proof_submission/create_employee_tax_exemption_proof_submission.json:5
-msgid "Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission)."
+msgid "Proof of what was declared, so the exemption counts in the final tax."
 msgstr ""
 
 #: hrms/hr/employee_property_update.js:172
@@ -10979,12 +10979,12 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Assign it to an employee'
 #: hrms/payroll/onboarding_step/create_salary_structure_assignment/create_salary_structure_assignment.json:5
-msgid "Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment)."
+msgid "Puts an employee on a salary structure with their base pay from a date."
 msgstr ""
 
 #. Description of the Onboarding Step 'Assign a shift'
 #: hrms/shift_and_attendance/onboarding_step/create_shift_assignment/create_shift_assignment.json:5
-msgid "Puts an employee on a shift from a date. See [Shift Assignment](https://docs.frappe.io/hr/shift-assignment)."
+msgid "Puts an employee on a shift from a date."
 msgstr ""
 
 #. Label of the questionnaire_email_sent (Check) field in DocType 'Exit
@@ -12998,7 +12998,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Add an applicant'
 #: hrms/recruitment/onboarding_step/create_job_applicant/create_job_applicant.json:5
-msgid "Someone who applied for a job opening. Applications from the job portal arrive here. See [Job Applicant](https://docs.frappe.io/hr/job-applicant)."
+msgid "Someone who applied for a job opening. Applications from the job portal arrive here."
 msgstr ""
 
 #: hrms/public/js/erpnext/employee_overview.js:242
@@ -13459,7 +13459,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Build an appraisal template'
 #: hrms/performance/onboarding_step/create_appraisal_template/create_appraisal_template.json:5
-msgid "The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template)."
+msgid "The KRAs and rating criteria for a role, with their weightage."
 msgstr ""
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:301
@@ -13493,7 +13493,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Give an employee leave'
 #: hrms/leaves/onboarding_step/create_leave_allocation/create_leave_allocation.json:5
-msgid "The days an employee can take of a leave type in a period. See [Leave Allocation](https://docs.frappe.io/hr/leave-allocation)."
+msgid "The days an employee can take of a leave type in a period."
 msgstr ""
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:85
@@ -13503,7 +13503,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Build a salary structure'
 #: hrms/payroll/onboarding_step/create_salary_structure/create_salary_structure.json:5
-msgid "The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure)."
+msgid "The earnings and deductions that make up a salary, and how each is calculated."
 msgstr ""
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:261
@@ -13521,7 +13521,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Set your payroll period'
 #: hrms/tax_and_benefits/onboarding_step/create_payroll_period/create_payroll_period.json:5
-msgid "The financial year that tax is calculated over. See [Payroll Period](https://docs.frappe.io/hr/payroll-period)."
+msgid "The financial year that tax is calculated over."
 msgstr ""
 
 #: hrms/setup.py:303
@@ -13530,7 +13530,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Send an appointment letter'
 #: hrms/recruitment/onboarding_step/create_appointment_letter/create_appointment_letter.json:5
-msgid "The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter)."
+msgid "The formal letter that confirms the role and its terms."
 msgstr ""
 
 #: hrms/hr/doctype/leave_type/leave_type.py:84
@@ -13545,7 +13545,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Declare tax exemptions'
 #: hrms/tax_and_benefits/onboarding_step/create_employee_tax_exemption_declaration/create_employee_tax_exemption_declaration.json:5
-msgid "The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration)."
+msgid "The investments and expenses an employee plans to claim against tax."
 msgstr ""
 
 #: hrms/hr/report/project_profitability/project_profitability.py:110
@@ -13568,12 +13568,12 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Add your employees'
 #: hrms/hr_setup/onboarding_step/create_employee/create_employee.json:5
-msgid "The people you manage, with their joining date, department and reporting manager. See [Employee](https://docs.frappe.io/hr/employee)."
+msgid "The people you manage, with their joining date, department and reporting manager."
 msgstr ""
 
 #. Description of the Onboarding Step 'Start an appraisal cycle'
 #: hrms/performance/onboarding_step/create_appraisal_cycle/create_appraisal_cycle.json:5
-msgid "The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle)."
+msgid "The review period, and the employees and templates in it."
 msgstr ""
 
 #. Description of the 'Encrypt Salary Slips in Emails' (Check) field in DocType
@@ -13584,17 +13584,17 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Write a boarding checklist'
 #: hrms/tenure/onboarding_step/create_employee_boarding_template/create_employee_boarding_template.json:5
-msgid "The tasks to finish before and after someone joins, and when they leave, reused for every employee. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding)."
+msgid "The tasks to finish before and after someone joins, and when they leave, reused for every employee."
 msgstr ""
 
 #. Description of the Onboarding Step 'Add income tax slabs'
 #: hrms/tax_and_benefits/onboarding_step/create_income_tax_slab/create_income_tax_slab.json:5
-msgid "The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab)."
+msgid "The tax rate for each range of income."
 msgstr ""
 
 #. Description of the Onboarding Step 'Make an offer'
 #: hrms/recruitment/onboarding_step/create_job_offer/create_job_offer.json:5
-msgid "The terms you offer the applicant. Submit it once they accept. See [Job Offer](https://docs.frappe.io/hr/job-offer)."
+msgid "The terms you offer the applicant. Submit it once they accept."
 msgstr ""
 
 #. Description of the 'Late Entry Grace Period' (Int) field in DocType 'Shift
@@ -13617,7 +13617,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Set your holidays'
 #: hrms/leaves/onboarding_step/create_holiday_list/create_holiday_list.json:5
-msgid "The weekly offs and public holidays your employees get. See [Holiday List](https://docs.frappe.io/hr/holiday-list)."
+msgid "The weekly offs and public holidays your employees get."
 msgstr ""
 
 #. Option for the 'Type' (Select) field in DocType 'Training Event'
@@ -14262,12 +14262,12 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Handle an exit'
 #: hrms/tenure/onboarding_step/create_employee_separation/create_employee_separation.json:5
-msgid "Tracks the exit tasks when an employee leaves. Submit it once they are done. See [Employee Separation](https://docs.frappe.io/hr/employee-separation)."
+msgid "Tracks the exit tasks when an employee leaves. Submit it once they are done."
 msgstr ""
 
 #. Description of the Onboarding Step 'Preboard a new hire'
 #: hrms/tenure/onboarding_step/create_employee_onboarding/create_employee_onboarding.json:5
-msgid "Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding)."
+msgid "Tracks the joining tasks for one new employee. Submit it once they are done."
 msgstr ""
 
 #. Option for the 'Mode of Travel' (Select) field in DocType 'Travel Itinerary'
@@ -14965,7 +14965,7 @@ msgstr ""
 
 #. Description of the Onboarding Step 'Mark attendance'
 #: hrms/shift_and_attendance/onboarding_step/create_attendance/create_attendance.json:5
-msgid "Whether an employee was present, absent or on leave on a day. See [Attendance](https://docs.frappe.io/hr/attendance)."
+msgid "Whether an employee was present, absent or on leave on a day."
 msgstr ""
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:478
