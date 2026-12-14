@@ -6,7 +6,7 @@ sostituiscono i punti di aggancio `apply_regional_deductions` e
 """
 
 import frappe
-from frappe.utils import add_days, cint, date_diff, flt, getdate
+from frappe.utils import cint, date_diff, flt, get_last_day, getdate
 
 from hrms.regional.italy import engine
 
@@ -49,16 +49,26 @@ def _set_row(slip, table: str, component: str, amount: float, default_amount=Non
 	row.statistical_component = 0
 
 
-def _period_days(slip) -> int:
+def _period_days(slip) -> float:
+	"""Giorni del periodo per il calcolo fiscale.
+
+	Un mese intero vale 365/12 giorni, così la ritenuta è uguale tutti i mesi (come nei
+	software paghe); un mese parziale (assunzione o cessazione) vale i giorni effettivi.
+	"""
 	start = getdate(slip.start_date)
 	end = getdate(slip.end_date)
+	full_month = start.day == 1 and end == getdate(get_last_day(start))
 	joining = getdate(slip.joining_date) if slip.joining_date else None
 	relieving = getdate(slip.relieving_date) if slip.relieving_date else None
 	if joining and joining > start:
 		start = joining
+		full_month = False
 	if relieving and relieving < end:
 		end = relieving
-	return max(0, date_diff(end, start) + 1)
+		full_month = False
+	if full_month:
+		return 365 / 12
+	return float(max(0, date_diff(end, start) + 1))
 
 
 def _months_worked_in_year(slip, joining) -> int:
