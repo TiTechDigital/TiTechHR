@@ -13595,3 +13595,4149 @@ msgstr "Accantonamento TFR"
 #: hrms/regional/italy
 msgid "Total employer cost"
 msgstr "Costo totale azienda"
+
+#. Label of the column_break_32 (Column Break) field in DocType 'Email Digest'
+msgid "  "
+msgstr "  "
+
+msgid ""
+"\"SN-01::10\" for \"SN-01\" to \"SN-10\". Leave empty for the selected rows,"
+" or all rows."
+msgstr ""
+"\"SN-01::10\" per da \"SN-01\" a \"SN-10\". Lascia vuoto per le righe "
+"selezionate, o tutte le righe."
+
+msgid "% of Lost Quotations"
+msgstr "% di preventivi persi"
+
+msgid "'Days Since Last Order' must be greater than zero"
+msgstr "'Giorni dall'ultimo ordine' deve essere maggiore di zero"
+
+msgid ""
+"'Set Component Quantities Based On Percentage' cannot be used together with "
+"'Produce Item per Operation', as the component rows are derived from the "
+"operation BOMs."
+msgstr ""
+"'Imposta le quantità dei componenti in base alla percentuale' non può essere"
+" usato insieme a 'Produci articolo per operazione', perché le righe dei "
+"componenti derivano dalle distinte base delle operazioni."
+
+msgid "(A) Balance Qty"
+msgstr "(A) Quantità a saldo"
+
+msgid "(B) Expected Balance Qty"
+msgstr "(B) Quantità a saldo prevista"
+
+msgid "(C) Change in Stock Value"
+msgstr "(C) Variazione del valore di magazzino"
+
+msgid "(D) Expected Change in Stock Value"
+msgstr "(D) Variazione prevista del valore di magazzino"
+
+msgid "(E) Valuation Rate"
+msgstr "(E) Tasso di valorizzazione"
+
+msgid "(F) Expected Valuation Rate"
+msgstr "(F) Tasso di valorizzazione previsto"
+
+msgid "(G) Balance Stock Value"
+msgstr "(G) Valore di magazzino a saldo"
+
+msgid "(H) Expected Balance Stock Value"
+msgstr "(H) Valore di magazzino a saldo previsto"
+
+msgid "1 BOM will be created"
+msgstr "Verrà creata 1 distinta base"
+
+msgid "1 batch that shares one value"
+msgstr "1 lotto con un unico valore"
+
+msgid "1 bill"
+msgstr "1 fattura"
+
+msgid "1 day early"
+msgstr "1 giorno in anticipo"
+
+msgid "1 day late"
+msgstr "1 giorno in ritardo"
+
+msgid "1 entry"
+msgstr "1 registrazione"
+
+msgid "1 entry below was recalculated because of it."
+msgstr "1 registrazione qui sotto è stata ricalcolata a causa di questo."
+
+msgid "1 entry has figures that don't add up"
+msgstr "1 registrazione ha importi che non quadrano"
+
+msgid "1 entry was posted with an earlier date"
+msgstr "1 registrazione è stata registrata con una data precedente"
+
+msgid "1 item"
+msgstr "1 articolo"
+
+msgid "1 notice"
+msgstr "1 avviso"
+
+msgid "1 operation"
+msgstr "1 operazione"
+
+msgid "1 part"
+msgstr "1 parte"
+
+msgid "1 raw material"
+msgstr "1 materia prima"
+
+msgid "1 serial number"
+msgstr "1 numero di serie"
+
+msgid "1 task finished late"
+msgstr "1 attività terminata in ritardo"
+
+msgid "3D"
+msgstr "3D"
+
+#. Label of the model_section (Section Break) field in DocType 'BOM Creator
+#. Item'
+#. L
+msgid "3D Model"
+msgstr "Modello 3D"
+
+#. Content of the 'Help Text' (HTML) field in DocType 'Process Statement Of
+#. Account
+msgid ""
+"<br>\n"
+"<h4>Note</h4>\n"
+"<ul>\n"
+"<li>\n"
+"You can use <a href=\"https://jinja.palletsprojects.com/en/2.11.x/\" target=\"_blank\">Jinja tags</a> in <b>Subject</b> and <b>Body</b> fields for dynamic values.\n"
+"</li><li>\n"
+"    All fields in this doctype are available under the <b>doc</b> object and all fields for the customer to whom the mail will go to is available under the  <b>customer</b> object.\n"
+"</li></ul>\n"
+"<h4> Examples</h4>\n"
+"<!-- {% raw %} -->\n"
+"<ul>\n"
+"    <li><b>Subject</b>:<br><br><pre><code>Statement Of Accounts for {{ customer.customer_name }}</code></pre><br></li>\n"
+"    <li><b>Body</b>: <br><br>\n"
+"<pre><code>Hello {{ customer.customer_name }},<br>PFA your Statement Of Accounts from {{ doc.from_date }} to {{ doc.to_date }}.</code> </pre></li>\n"
+"</ul>\n"
+"<!-- {% endraw %} -->"
+msgstr ""
+"<br>\n"
+"<h4>Nota</h4>\n"
+"<ul>\n"
+"<li>\n"
+"Puoi usare i <a href=\"https://jinja.palletsprojects.com/en/2.11.x/\" target=\"_blank\">tag Jinja</a> nei campi <b>Oggetto</b> e <b>Corpo</b> per valori dinamici.\n"
+"</li><li>\n"
+"    Tutti i campi di questo tipo di documento sono disponibili nell'oggetto <b>doc</b> e tutti i campi del cliente a cui verrà inviata l'email sono disponibili nell'oggetto <b>customer</b>.\n"
+"</li></ul>\n"
+"<h4> Esempi</h4>\n"
+"<!-- {% raw %} -->\n"
+"<ul>\n"
+"    <li><b>Oggetto</b>:<br><br><pre><code>Estratto conto di {{ customer.customer_name }}</code></pre><br></li>\n"
+"    <li><b>Corpo</b>: <br><br>\n"
+"<pre><code>Buongiorno {{ customer.customer_name }},<br>in allegato il tuo estratto conto dal {{ doc.from_date }} al {{ doc.to_date }}.</code> </pre></li>\n"
+"</ul>\n"
+"<!-- {% endraw %} --> "
+
+#. Content of the 'Body and Closing Text Help' (HTML) field in DocType
+#. 'Dunning
+#. Let
+msgid ""
+"<h4>Body Text and Closing Text Example</h4>\n"
+"\n"
+"<div>We have noticed that the following payments, totaling {{ currency }} {{ total_outstanding }}, are overdue:</div>\n"
+"<ul>\n"
+"{% for row in overdue_payments %}\n"
+"<li>Invoice {{ row.sales_invoice }}: {{ currency }} {{ row.outstanding }}, due on {{ row.due_date }}.</li>\n"
+"{% endfor %}\n"
+"</ul>\n"
+"<div>Please pay the amount due immediately to avoid any further dunning cost.</div>\n"
+"\n"
+"<h4>How to get fieldnames</h4>\n"
+"\n"
+"<p>The fieldnames you can use in your template are the fields in the document. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting Dunning or Overdue Payment for the payment rows</p>\n"
+"\n"
+"<h4>Templating</h4>\n"
+"\n"
+"<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=\"strong\" href=\"http://jinja.pocoo.org/docs/dev/templates/\">read this documentation.</a></p>"
+msgstr ""
+"<h4>Esempio di testo del corpo e di chiusura</h4>\n"
+"\n"
+"<div>Abbiamo notato che i seguenti pagamenti, per un totale di {{ currency }} {{ total_outstanding }}, sono scaduti:</div>\n"
+"<ul>\n"
+"{% for row in overdue_payments %}\n"
+"<li>Fattura {{ row.sales_invoice }}: {{ currency }} {{ row.outstanding }}, scaduta il {{ row.due_date }}.</li>\n"
+"{% endfor %}\n"
+"</ul>\n"
+"<div>Ti preghiamo di pagare subito l'importo dovuto per evitare ulteriori costi di sollecito.</div>\n"
+"\n"
+"<h4>Come ottenere i nomi dei campi</h4>\n"
+"\n"
+"<p>I nomi dei campi che puoi usare nel modello sono i campi del documento. Puoi vedere i campi di qualsiasi documento da Impostazioni &gt; Personalizza vista modulo, selezionando Sollecito o Pagamento scaduto per le righe dei pagamenti</p>\n"
+"\n"
+"<h4>Modelli</h4>\n"
+"\n"
+"<p>I modelli vengono compilati con il linguaggio Jinja. Per saperne di più su Jinja, <a class=\"strong\" href=\"http://jinja.pocoo.org/docs/dev/templates/\">leggi questa documentazione.</a></p> "
+
+msgid ""
+"<strong>Total qty</strong> of the rows (<strong>{0}</strong>) does not match"
+" the <strong>Item Qty</strong> (<strong>{1}</strong>). Qty of the item will "
+"be changed to <strong>{0}</strong>. Are you sure want to proceed?"
+msgstr ""
+"Il <strong>totale delle quantità</strong> delle righe (<strong>{0}</strong>)"
+" non corrisponde alla <strong>quantità dell'articolo</strong> "
+"(<strong>{1}</strong>). La quantità dell'articolo verrà modificata in "
+"<strong>{0}</strong>. Vuoi procedere?"
+
+msgid "A Customer exists with the same name: {0}"
+msgstr "Esiste già un cliente con lo stesso nome: {0}"
+
+msgid "A Process Period Closing Voucher already exists for {0}"
+msgstr "Esiste già una chiusura periodo contabile in elaborazione per {0}"
+
+msgid "A Serial No Range cannot have more than {0} Serial Nos"
+msgstr ""
+"Un intervallo di numeri di serie non può contenere più di {0} numeri di "
+"serie"
+
+#. Description of a DocType
+msgid "A band of scores, and what happens to suppliers in it."
+msgstr "Una fascia di punteggi e cosa succede ai fornitori che vi rientrano."
+
+#. Description of a DocType
+msgid "A bank account of yours or of a customer or supplier."
+msgstr "Un tuo conto bancario o quello di un cliente o fornitore."
+
+#. Description of a DocType
+msgid "A bank you or your customers and suppliers hold accounts with."
+msgstr "Una banca presso cui tu, i tuoi clienti e i fornitori avete conti."
+
+#. Description of a DocType
+msgid "A batch of payments to send to your bank."
+msgstr "Un gruppo di pagamenti da inviare alla banca."
+
+msgid ""
+"A batch valued batch by batch keeps its own value per unit, and stock leaves"
+" it at that value."
+msgstr ""
+"Un lotto valorizzato lotto per lotto mantiene il proprio valore unitario e "
+"il magazzino esce a quel valore."
+
+#. Description of a DocType
+msgid "A bill from a supplier for what you bought."
+msgstr "Una fattura di un fornitore per ciò che hai acquistato."
+
+#. Description of a DocType
+msgid "A bill to a customer for what you sold."
+msgstr "Una fattura a un cliente per ciò che hai venduto."
+
+#. Description of a DocType
+msgid "A branch of your company."
+msgstr "Una filiale della tua azienda."
+
+#. Description of a DocType
+msgid "A brand your items are sold under."
+msgstr "Un marchio con cui vendi i tuoi articoli."
+
+#. Description of a DocType
+msgid "A certificate that lets you withhold less tax from a supplier."
+msgstr ""
+"Un certificato che permette di trattenere meno imposta a un fornitore."
+
+#. Description of a DocType
+msgid "A channel customers reach you on, like a phone line."
+msgstr "Un canale con cui i clienti ti contattano, come una linea telefonica."
+
+#. Description of a DocType
+msgid "A class of shares, like equity or preference."
+msgstr "Una classe di azioni, come ordinarie o privilegiate."
+
+msgid "A closing balance already exists for Bank Account {0} on {1}."
+msgstr "Esiste già un saldo di chiusura per il conto bancario {0} al {1}."
+
+#. Description of a DocType
+msgid "A code customers enter to get a discount from a pricing rule."
+msgstr ""
+"Un codice che i clienti inseriscono per ottenere uno sconto da una regola di"
+" prezzo."
+
+#. Description of a DocType
+msgid "A code from a code list and what it maps to."
+msgstr "Un codice di un elenco di codici e ciò a cui corrisponde."
+
+#. Description of a DocType
+msgid "A company or person you buy goods or services from."
+msgstr "Un'azienda o una persona da cui acquisti beni o servizi."
+
+#. Description of a DocType
+msgid "A company or person you sell goods or services to."
+msgstr "Un'azienda o una persona a cui vendi beni o servizi."
+
+#. Description of a DocType
+msgid "A company that makes the items you buy or sell."
+msgstr "Un'azienda che produce gli articoli che acquisti o vendi."
+
+#. Description of a DocType
+msgid "A company you are trying to win as a customer, with its leads."
+msgstr "Un'azienda che vuoi acquisire come cliente, con i suoi contatti."
+
+msgid "A conversion factor already exists between these UOMs."
+msgstr "Esiste già un fattore di conversione tra queste unità di misura."
+
+msgid "A customer or supplier is required"
+msgstr "È richiesto un cliente o un fornitore"
+
+#. Description of a DocType
+msgid "A customer's claim to repair or replace an item under warranty."
+msgstr ""
+"La richiesta di un cliente di riparare o sostituire un articolo in garanzia."
+
+#. Description of a DocType
+msgid "A customer's confirmed order."
+msgstr "L'ordine confermato di un cliente."
+
+#. Description of a DocType
+msgid "A date range you can close so no one posts into it."
+msgstr ""
+"Un intervallo di date che puoi chiudere affinché nessuno registri al suo "
+"interno."
+
+#. Description of a DocType
+msgid "A department of your company."
+msgstr "Un reparto della tua azienda."
+
+msgid ""
+"A design with the status {0} cannot be changed. Make a new revision to "
+"change it."
+msgstr ""
+"Un disegno con stato {0} non può essere modificato. Crea una nuova revisione"
+" per modificarlo."
+
+#. Description of a DocType
+msgid "A direct entry in your books, for anything without its own form."
+msgstr ""
+"Una registrazione diretta nei tuoi libri, per tutto ciò che non ha un modulo"
+" dedicato."
+
+#. Description of a DocType
+msgid "A distributor, dealer or reseller who sells for you on commission."
+msgstr ""
+"Un distributore, rivenditore o agente che vende per te su commissione."
+
+#. Description of a DocType
+msgid "A finer grouping of bank accounts, like savings or current."
+msgstr ""
+"Un raggruppamento più preciso dei conti bancari, come risparmio o corrente."
+
+#. Description of a DocType
+msgid "A group of tax withholding categories that apply together."
+msgstr ""
+"Un gruppo di categorie di ritenuta d'acconto che si applicano insieme."
+
+#. Description of a DocType
+msgid "A group of units of an item made or received together."
+msgstr "Un gruppo di unità di un articolo prodotte o ricevute insieme."
+
+#. Description of a DocType
+msgid "A grouping of bank accounts, like checking or credit card."
+msgstr ""
+"Un raggruppamento di conti bancari, come conto corrente o carta di credito."
+
+#. Description of a DocType
+msgid "A grouping of calls, like sales or support."
+msgstr "Un raggruppamento di chiamate, come vendite o assistenza."
+
+#. Description of a DocType
+msgid "A grouping of inspection parameters."
+msgstr "Un raggruppamento di parametri di controllo."
+
+#. Description of a DocType
+msgid "A grouping of issues, like billing or technical."
+msgstr "Un raggruppamento di segnalazioni, come fatturazione o tecniche."
+
+#. Description of a DocType
+msgid "A grouping of projects, like internal or external."
+msgstr "Un raggruppamento di progetti, come interni o esterni."
+
+#. Description of a DocType
+msgid "A grouping of tasks, like bug or feature."
+msgstr "Un raggruppamento di attività, come difetti o funzionalità."
+
+#. Description of a DocType
+msgid "A grouping of units, like weight or length."
+msgstr "Un raggruppamento di unità, come peso o lunghezza."
+
+#. Description of a DocType
+msgid "A grouping of warehouses, like transit or store."
+msgstr "Un raggruppamento di magazzini, come transito o punto vendita."
+
+#. Description of a DocType
+msgid ""
+"A guarantee a bank gives on your behalf, or on a customer's or supplier's."
+msgstr ""
+"Una garanzia che una banca rilascia per tuo conto, o per un cliente o "
+"fornitore."
+
+#. Description of a DocType
+msgid "A job title, like manager or accountant."
+msgstr "Una qualifica professionale, come responsabile o contabile."
+
+#. Description of a DocType
+msgid "A kind of stock entry, like material transfer or manufacture."
+msgstr ""
+"Un tipo di movimento di magazzino, come trasferimento materiale o "
+"produzione."
+
+#. Description of a DocType
+msgid "A kind of work you track time against, like design or support."
+msgstr ""
+"Un tipo di lavoro su cui registri il tempo, come progettazione o assistenza."
+
+#. Description of a DocType
+msgid "A kind of workstation, with its costs."
+msgstr "Un tipo di postazione di lavoro, con i suoi costi."
+
+msgid ""
+"A later entry against {0} moved the stock this entry reserved. Cancel it "
+"first."
+msgstr ""
+"Una registrazione successiva su {0} ha spostato il magazzino riservato da "
+"questa registrazione. Annullala prima."
+
+#. Description of a DocType
+msgid "A ledger in your chart of accounts that entries are posted to."
+msgstr ""
+"Un conto del tuo piano dei conti su cui vengono registrate le scritture."
+
+#. Description of a DocType
+msgid "A legal entity with its own books, like your business or a subsidiary."
+msgstr ""
+"Un'entità legale con la propria contabilità, come la tua azienda o una "
+"controllata."
+
+#. Description of a DocType
+msgid "A line from your bank statement, ready to be matched with a payment."
+msgstr ""
+"Una riga dell'estratto conto bancario, pronta per essere abbinata a un "
+"pagamento."
+
+#. Description of a DocType
+msgid "A machine or place where operations are done."
+msgstr "Una macchina o un luogo in cui si eseguono le operazioni."
+
+#. Description of a DocType
+msgid "A marketing campaign, to see which leads and sales it brought in."
+msgstr ""
+"Una campagna di marketing, per vedere quali contatti e vendite ha portato."
+
+#. Description of a DocType
+msgid "A meeting booked with a lead or customer."
+msgstr "Un incontro fissato con un contatto o un cliente."
+
+#. Description of a DocType
+msgid "A meeting to review quality, with its agenda and minutes."
+msgstr ""
+"Una riunione per rivedere la qualità, con ordine del giorno e verbale."
+
+msgid "A newer revision of this design already exists."
+msgstr "Esiste già una revisione più recente di questo disegno."
+
+#. Description of a DocType
+msgid "A parcel size you ship often."
+msgstr "Una dimensione di collo che spedisci spesso."
+
+#. Description of a DocType
+msgid "A parcel you send through a carrier."
+msgstr "Un collo che invii tramite un corriere."
+
+#. Description of a DocType
+msgid ""
+"A part of your business you track income and expenses for, like a branch or "
+"product line."
+msgstr ""
+"Una parte della tua attività di cui monitori ricavi e spese, come una "
+"filiale o una linea di prodotto."
+
+#. Description of a DocType
+msgid "A periodic check of how a quality goal is going."
+msgstr "Un controllo periodico dell'andamento di un obiettivo di qualità."
+
+#. Description of a DocType
+msgid "A person or company that owns shares in your company."
+msgstr "Una persona o un'azienda che possiede azioni della tua azienda."
+
+msgid "A phantom BOM cannot have operations or use process manufacturing."
+msgstr ""
+"Una distinta base fantasma non può avere operazioni né usare la produzione a"
+" processo."
+
+#. Description of a DocType
+msgid "A phone call made or received."
+msgstr "Una telefonata effettuata o ricevuta."
+
+#. Description of a DocType
+msgid "A piece of work to be done, often part of a project."
+msgstr "Un lavoro da svolgere, spesso parte di un progetto."
+
+#. Description of a DocType
+msgid "A piece of work with tasks, time and costs."
+msgstr "Un lavoro con attività, tempi e costi."
+
+#. Description of a DocType
+msgid "A place where you keep stock."
+msgstr "Un luogo in cui conservi la merce."
+
+#. Description of a DocType
+msgid "A place where your assets are kept."
+msgstr "Un luogo in cui sono conservati i tuoi cespiti."
+
+#. Description of a DocType
+msgid "A potential sale to a lead or customer."
+msgstr "Una vendita potenziale a un contatto o a un cliente."
+
+#. Description of a DocType
+msgid "A problem or question raised by a customer."
+msgstr "Un problema o una domanda sollevata da un cliente."
+
+#. Description of a DocType
+msgid "A product or service you buy, sell or keep in stock."
+msgstr "Un prodotto o servizio che acquisti, vendi o tieni a magazzino."
+
+#. Description of a DocType
+msgid "A progress update collected from the project team."
+msgstr "Un aggiornamento sull'avanzamento raccolto dal team di progetto."
+
+#. Description of a DocType
+msgid "A property item variants differ by, like size or colour."
+msgstr ""
+"Una caratteristica per cui le varianti di un articolo differiscono, come "
+"taglia o colore."
+
+#. Description of a DocType
+msgid ""
+"A published list of codes, like units or tax categories, used in "
+"e-invoicing."
+msgstr ""
+"Un elenco pubblicato di codici, come unità o categorie fiscali, usato nella "
+"fatturazione elettronica."
+
+msgid "A purchase return goes out at the rate on the receipt it reverses."
+msgstr ""
+"Un reso d'acquisto esce al prezzo del documento di ricevimento che storna."
+
+msgid ""
+"A recalculation is queued for this item and warehouse. The rates below may "
+"change once it finishes."
+msgstr ""
+"Un ricalcolo è in coda per questo articolo e magazzino. I prezzi qui sotto "
+"potrebbero cambiare al termine."
+
+#. Description of a DocType
+msgid "A record of maintenance done on an asset."
+msgstr "Un registro della manutenzione eseguita su un cespite."
+
+#. Description of a DocType
+msgid "A record of shares issued, bought back or moved between shareholders."
+msgstr "Un registro delle azioni emesse, riacquistate o trasferite tra soci."
+
+msgid "A refund cannot be more than {0}."
+msgstr "Un rimborso non può essere superiore a {0}."
+
+#. Description of a DocType
+msgid "A region you sell in, to group customers and set targets."
+msgstr ""
+"Una zona in cui vendi, per raggruppare i clienti e fissare gli obiettivi."
+
+#. Description of a DocType
+msgid "A regular email summing up how the business is doing."
+msgstr "Un'email periodica che riepiloga l'andamento dell'attività."
+
+#. Description of a DocType
+msgid "A reminder to a customer about an overdue invoice."
+msgstr "Un promemoria a un cliente su una fattura scaduta."
+
+#. Description of a DocType
+msgid "A repair made to an asset, and what it cost."
+msgstr "Una riparazione eseguita su un cespite e il suo costo."
+
+msgid "A repost is already queued for this item and warehouse."
+msgstr "Una rielaborazione è già in coda per questo articolo e magazzino."
+
+#. Description of a DocType
+msgid "A request to buy, transfer or make items."
+msgstr "Una richiesta di acquistare, trasferire o produrre articoli."
+
+msgid ""
+"A return goes out at the rate on the document it reverses, {0}. Taking out a"
+" value different from the average changes the average of the stock left. If "
+"stock values are recalculated later, for example after a backdated entry or "
+"a Landed Cost Voucher, this return is valued at the average instead."
+msgstr ""
+"Un reso esce al prezzo del documento che storna, {0}. Prelevare un valore "
+"diverso dalla media modifica la media del magazzino rimasto. Se i valori di "
+"magazzino vengono ricalcolati in seguito, ad esempio dopo una registrazione "
+"retrodatata o un documento di costi accessori, questo reso verrà valorizzato"
+" alla media."
+
+msgid "A return takes the lot that came in at the same rate"
+msgstr "Un reso prende il lotto entrato allo stesso prezzo"
+
+msgid ""
+"A row in {0} was removed because its design part is not in the new design "
+"file."
+msgstr ""
+"Una riga in {0} è stata rimossa perché la sua parte del disegno non è nel "
+"nuovo file di disegno."
+
+#. Description of a DocType
+msgid "A sale made at the point of sale."
+msgstr "Una vendita effettuata al punto vendita."
+
+#. Description of a DocType
+msgid "A saved set of accounts to start journal entries from."
+msgstr "Un insieme di conti salvato da cui avviare le scritture contabili."
+
+#. Description of a DocType
+msgid ""
+"A separate set of books, for example to depreciate assets under another "
+"rule."
+msgstr ""
+"Un libro contabile separato, ad esempio per ammortizzare i cespiti con "
+"un'altra regola."
+
+#. Description of a DocType
+msgid "A series of emails sent to leads or contacts on a schedule."
+msgstr ""
+"Una serie di email inviate a contatti o clienti potenziali con una cadenza "
+"prestabilita."
+
+#. Description of a DocType
+msgid "A set of discounts and free items, like buy two get one free."
+msgstr ""
+"Un insieme di sconti e articoli gratuiti, come prendi due e paghi uno."
+
+#. Description of a DocType
+msgid "A set of item prices for buying, selling or both."
+msgstr "Un insieme di prezzi degli articoli per acquisto, vendita o entrambi."
+
+#. Description of a DocType
+msgid "A set of payment terms to apply to invoices and orders."
+msgstr "Un insieme di termini di pagamento da applicare a fatture e ordini."
+
+#. Description of a DocType
+msgid "A set of tasks to start new projects from."
+msgstr "Un insieme di attività da cui avviare nuovi progetti."
+
+#. Description of a DocType
+msgid "A single unit of an item, tracked by its own number."
+msgstr "Una singola unità di un articolo, tracciata con il proprio numero."
+
+#. Description of a DocType
+msgid "A step in making an item, like cutting or assembly."
+msgstr "Una fase della produzione di un articolo, come taglio o assemblaggio."
+
+#. Description of a DocType
+msgid "A step in your sales process, like qualification or negotiation."
+msgstr ""
+"Una fase del tuo processo di vendita, come qualificazione o trattativa."
+
+#. Description of the 'Subcontracted' (Check) field in DocType 'BOM Creator
+#. Operati
+msgid ""
+"A subcontractor does this operation. Its output item is bought with a "
+"Subcontracting Purchase Order made from the Job Card."
+msgstr ""
+"Un terzista esegue questa operazione. Il suo articolo prodotto viene "
+"acquistato con un ordine d'acquisto per lavorazione esterna creato dalla "
+"scheda lavoro."
+
+msgid ""
+"A task shared by several people counts for each of them. Group tasks are "
+"left out, as their subtasks carry the work."
+msgstr ""
+"Un'attività condivisa da più persone conta per ciascuna di loro. Le attività"
+" di gruppo sono escluse, perché il lavoro è nelle sottoattività."
+
+msgid ""
+"A transaction for customer {0} is blocked by its credit limit. Current "
+"outstanding: {1}, credit limit: {2}"
+msgstr ""
+"Un'operazione per il cliente {0} è bloccata dal suo limite di credito. "
+"Esposizione attuale: {1}, limite di credito: {2}"
+
+#. Description of a DocType
+msgid "A unit you measure items in, like kg or box."
+msgstr "Un'unità in cui misuri gli articoli, come kg o scatola."
+
+msgid ""
+"A user with email {0} already exists. Link that user to the Employee "
+"instead."
+msgstr ""
+"Esiste già un utente con email {0}. Collega invece quell'utente al "
+"dipendente."
+
+#. Description of a DocType
+msgid "A value a scorecard criterion is calculated from."
+msgstr ""
+"Un valore da cui viene calcolato un criterio della scheda di valutazione."
+
+#. Description of a DocType
+msgid "A vehicle's route to deliver to several customers."
+msgstr "Il percorso di un veicolo per consegnare a più clienti."
+
+#. Description of a DocType
+msgid "A view of your workstations and what each is doing."
+msgstr ""
+"Una vista delle tue postazioni di lavoro e di cosa sta facendo ciascuna."
+
+#. Description of a DocType
+msgid "A visit to service or repair what a customer bought."
+msgstr "Una visita per assistere o riparare ciò che un cliente ha acquistato."
+
+#. Description of a DocType
+msgid "A way you pay or get paid, like cash, bank transfer or card."
+msgstr "Un modo in cui paghi o vieni pagato, come contanti, bonifico o carta."
+
+msgid "A {0} cannot be made from a {1} Blanket Order"
+msgstr "Non è possibile creare un {0} da un ordine quadro {1}"
+
+msgid "About {0}% of the weight is lost here."
+msgstr "Circa il {0}% del peso viene perso qui."
+
+#. Label of the stock_value_difference (Currency) field in DocType 'Period
+#. Closing
+msgid "Accepted Stock Value Difference"
+msgstr "Differenza sul valore di magazzino accettato"
+
+msgid "Account Name cannot be empty"
+msgstr "Il nome del conto non può essere vuoto"
+
+msgid "Account for Return Entries"
+msgstr "Conto per le registrazioni di reso"
+
+msgid "Account the money is transferred from."
+msgstr "Conto da cui viene trasferito il denaro."
+
+msgid "Account the money is transferred to."
+msgstr "Conto su cui viene trasferito il denaro."
+
+msgid "Account {0} and Party Type {1} have different account types"
+msgstr "Il conto {0} e il tipo di controparte {1} hanno tipi di conto diversi"
+
+msgid "Account {0} must be a non-group account of type Bank"
+msgstr "Il conto {0} deve essere un conto non di gruppo di tipo Banca"
+
+msgid "Account {0} must be a non-group account of type Stock"
+msgstr "Il conto {0} deve essere un conto non di gruppo di tipo Magazzino"
+
+msgid "Across 1 purchase order"
+msgstr "Su 1 ordine d'acquisto"
+
+msgid "Across {0} purchase orders"
+msgstr "Su {0} ordini d'acquisto"
+
+#. Label of the actual_end_date (Date) field in DocType 'Project'
+msgid "Actual End date (via Timesheet)"
+msgstr "Data di fine effettiva (da foglio ore)"
+
+#. Label of the actual_start_date (Date) field in DocType 'Project'
+msgid "Actual Start date (via Timesheet)"
+msgstr "Data di inizio effettiva (da foglio ore)"
+
+#. Label of the actual_time (Float) field in DocType 'Project'
+msgid "Actual Time in hours (via Timesheet)"
+msgstr "Tempo effettivo in ore (da foglio ore)"
+
+msgid "Actual qty in all warehouses of {0}"
+msgstr "Quantità effettiva in tutti i magazzini di {0}"
+
+msgid "Add 3D Model"
+msgstr "Aggiungi modello 3D"
+
+msgid "Add Account"
+msgstr "Aggiungi conto"
+
+msgid "Add Another Batch"
+msgstr "Aggiungi un altro lotto"
+
+msgid "Add Back to BOM"
+msgstr "Aggiungi di nuovo alla distinta base"
+
+msgid "Add Customer Specific Item"
+msgstr "Aggiungi articolo specifico del cliente"
+
+msgid "Add Holidays"
+msgstr "Aggiungi festività"
+
+msgid "Add Materials"
+msgstr "Aggiungi materiali"
+
+msgid "Add Operation"
+msgstr "Aggiungi operazione"
+
+msgid "Add Operations"
+msgstr "Aggiungi operazioni"
+
+msgid "Add Shape"
+msgstr "Aggiungi forma"
+
+msgid "Add Supplier Specific Item"
+msgstr "Aggiungi articolo specifico del fornitore"
+
+msgid "Add Task"
+msgstr "Aggiungi attività"
+
+msgid "Add at least one packing material"
+msgstr "Aggiungi almeno un materiale di imballaggio"
+
+msgid "Add at least one process operation before packing"
+msgstr "Aggiungi almeno un'operazione di processo prima dell'imballaggio"
+
+msgid "Add at least one raw material"
+msgstr "Aggiungi almeno una materia prima"
+
+msgid "Add budget"
+msgstr "Aggiungi budget"
+
+msgid "Add raw material"
+msgstr "Aggiungi materia prima"
+
+msgid "Add raw material to {0}"
+msgstr "Aggiungi materia prima a {0}"
+
+msgid "Add raw materials to the finished good."
+msgstr "Aggiungi le materie prime al prodotto finito."
+
+msgid "Add the items of each sub-assembly BOM under the sub-assembly."
+msgstr ""
+"Aggiungi gli articoli di ogni distinta base di semilavorato sotto il "
+"semilavorato."
+
+msgid ""
+"Add to Transit cannot be enabled on the standard Stock Entry Type {0}. "
+"Create a separate Stock Entry Type for transit transfers."
+msgstr ""
+"'Aggiungi al transito' non può essere attivato sul tipo di movimento di "
+"magazzino standard {0}. Crea un tipo di movimento di magazzino separato per "
+"i trasferimenti in transito."
+
+msgid ""
+"Additional Discount has been removed as Pricing Rule {0} is no longer "
+"applicable"
+msgstr ""
+"Lo sconto aggiuntivo è stato rimosso perché la regola di prezzo {0} non è "
+"più applicabile"
+
+#. Label of the mapped_additional_discount_amount (Currency) field in DocType
+#. 'POS
+msgid "Additional Discount per Stock Unit"
+msgstr "Sconto aggiuntivo per unità di magazzino"
+
+#. Description of a DocType
+msgid "Adds freight, duty and other charges to the cost of received items."
+msgstr ""
+"Aggiunge trasporto, dazi e altri oneri al costo degli articoli ricevuti."
+
+msgid "Adds up to"
+msgstr "Somma a"
+
+msgid "Adjusted By"
+msgstr "Rettificato da"
+
+msgid "Adjustment Date"
+msgstr "Data della rettifica"
+
+#. Option for the 'Purpose' (Select) field in DocType 'Stock Reconciliation'
+msgid "Adjustment Entry"
+msgstr "Registrazione di rettifica"
+
+msgid ""
+"Adjustment Entry can only be used by the system from the Stock Valuation "
+"Comparison report. Users can only select the purpose Opening Stock to add "
+"opening stock, or Stock Reconciliation to update stock quantity or valuation"
+" rate."
+msgstr ""
+"La registrazione di rettifica può essere usata dal sistema solo dal report "
+"di confronto della valorizzazione di magazzino. Gli utenti possono "
+"selezionare solo lo scopo Magazzino iniziale per aggiungere giacenze "
+"iniziali, o Riconciliazione di magazzino per aggiornare quantità o prezzo di"
+" valorizzazione."
+
+msgid "Adjustment Time"
+msgstr "Ora della rettifica"
+
+msgid "Adjustment during the period"
+msgstr "Rettifica nel periodo"
+
+#. Label of the section_break_34 (Section Break) field in DocType 'Payment
+#. Entry'
+msgid "Adjustments and Deductions"
+msgstr "Rettifiche e trattenute"
+
+msgid "Advances Paid"
+msgstr "Anticipi pagati"
+
+msgid "After deducting {0} of taxes and charges."
+msgstr "Dopo aver detratto {0} di imposte e oneri."
+
+msgid ""
+"After the adjustment, Item {0} in Warehouse {1} would hold a qty of {2} "
+"worth {3}, instead of {4} worth {5}."
+msgstr ""
+"Dopo la rettifica, l'articolo {0} nel magazzino {1} avrebbe una quantità di "
+"{2} per un valore di {3}, invece di {4} per un valore di {5}."
+
+msgid ""
+"After this, only items in Customer Specific Items can be sold to this "
+"customer."
+msgstr ""
+"Dopo questo, a questo cliente si potranno vendere solo gli articoli presenti"
+" in Articoli specifici del cliente."
+
+msgid ""
+"After this, only items in Supplier Specific Items can be bought from this "
+"supplier."
+msgstr ""
+"Dopo questo, da questo fornitore si potranno acquistare solo gli articoli "
+"presenti in Articoli specifici del fornitore."
+
+#. Option for the 'Shape' (Select) field in DocType 'Workstation Type Shape'
+msgid "Agitator"
+msgstr "Agitatore"
+
+msgid "All Differences"
+msgstr "Tutte le differenze"
+
+msgid "All Entries"
+msgstr "Tutte le registrazioni"
+
+msgid "All Operations"
+msgstr "Tutte le operazioni"
+
+msgid ""
+"All Stock Ledger Entries and Serial and Batch Bundles of the selected "
+"vouchers will be cancelled and reposting will be queued. Continue?"
+msgstr ""
+"Tutte le registrazioni del registro di magazzino e i pacchetti di numeri di "
+"serie e lotti dei documenti selezionati verranno annullati e la "
+"rielaborazione verrà messa in coda. Continuare?"
+
+msgid "All batches share one value per unit."
+msgstr "Tutti i lotti condividono un unico valore per unità."
+
+msgid "All batches together"
+msgstr "Tutti i lotti insieme"
+
+msgid "All billable time invoiced"
+msgstr "Tutte le ore fatturabili sono state fatturate"
+
+msgid "All items have already been delivered"
+msgstr "Tutti gli articoli sono già stati consegnati"
+
+msgid "All milestones met"
+msgstr "Tutte le tappe raggiunte"
+
+msgid "All parts are mapped to items"
+msgstr "Tutte le parti sono associate ad articoli"
+
+msgid ""
+"All populated defaults are copied to items without Item Defaults. Group "
+"changes do not replace copied values. Empty defaults still inherit."
+msgstr ""
+"Tutti i valori predefiniti compilati vengono copiati sugli articoli senza "
+"valori predefiniti. Le modifiche di gruppo non sostituiscono i valori "
+"copiati. I valori predefiniti vuoti vengono comunque ereditati."
+
+msgid "All quantities of Item {0} in {1} are already linked to Assets."
+msgstr ""
+"Tutte le quantità dell'articolo {0} in {1} sono già collegate a cespiti."
+
+msgid "All rejected qty of {0} {1} is already returned."
+msgstr "Tutta la quantità scartata di {0} {1} è già stata restituita."
+
+msgid "All serial numbers together"
+msgstr "Tutti i numeri di serie insieme"
+
+msgid "All tasks completed"
+msgstr "Tutte le attività completate"
+
+msgid "All tasks were cancelled"
+msgstr "Tutte le attività sono state annullate"
+
+msgid "All units share one average rate."
+msgstr "Tutte le unità condividono un unico prezzo medio."
+
+msgid "All without a budget"
+msgstr "Tutti senza budget"
+
+#. Label of the allocate_by_item_wise_tax (Check) field in DocType 'Purchase
+#. Taxes
+msgid "Allocate by Item-wise Tax"
+msgstr "Ripartisci in base all'imposta per articolo"
+
+msgid "Allocate to Invoices"
+msgstr "Assegna alle fatture"
+
+#. Description of the 'Enable Operations & Job Cards' (Check) field in DocType
+#. 'Man
+msgid ""
+"Allows operations in a BOM. Work Orders make Job Cards for these operations."
+msgstr ""
+"Consente le operazioni in una distinta base. Gli ordini di lavoro creano "
+"schede lavoro per queste operazioni."
+
+msgid "Already Paused"
+msgstr "Già in pausa"
+
+msgid "Already Started"
+msgstr "Già avviato"
+
+msgid "Ambiguous Company Field"
+msgstr "Campo azienda ambiguo"
+
+msgid "Ambiguous Exchange Journal"
+msgstr "Registrazione di cambio ambigua"
+
+msgid "Amount Paid"
+msgstr "Importo pagato"
+
+msgid "Amount Received"
+msgstr "Importo ricevuto"
+
+msgid "Amount per period"
+msgstr "Importo per periodo"
+
+msgid "Amounts Don't Match"
+msgstr "Gli importi non corrispondono"
+
+msgid "An Active employee must report to an Active employee."
+msgstr "Un dipendente attivo deve rispondere a un dipendente attivo."
+
+#. Description of a DocType
+msgid "An agreement to buy or sell an item at a fixed price over a period."
+msgstr ""
+"Un accordo per acquistare o vendere un articolo a un prezzo fisso per un "
+"periodo."
+
+#. Description of a DocType
+msgid "An agreement with a customer, supplier or employee."
+msgstr "Un accordo con un cliente, un fornitore o un dipendente."
+
+msgid ""
+"An early payment discount applies on this reference date. Use Edit Full Form"
+" to record it."
+msgstr ""
+"A questa data di riferimento si applica uno sconto per pagamento anticipato."
+" Usa Modifica modulo completo per registrarlo."
+
+msgid "An employee can only appear once in an Employee Group"
+msgstr "Un dipendente può comparire una sola volta in un gruppo di dipendenti"
+
+#. Description of a DocType
+msgid ""
+"An extra way to tag entries, like branch or region, beyond cost centers."
+msgstr ""
+"Un modo in più per etichettare le registrazioni, come filiale o regione, "
+"oltre ai centri di costo."
+
+#. Description of a DocType
+msgid "An extra way to tag stock, like a rack or bin."
+msgstr "Un modo in più per etichettare la merce, come scaffale o contenitore."
+
+#. Description of a DocType
+msgid "An item you can use in place of another."
+msgstr "Un articolo che puoi usare al posto di un altro."
+
+#. Description of a DocType
+msgid "An order for a subcontractor to make items from your materials."
+msgstr "Un ordine a un terzista per produrre articoli con i tuoi materiali."
+
+#. Description of a DocType
+msgid "An order to make a quantity of an item."
+msgstr "Un ordine per produrre una quantità di un articolo."
+
+#. Description of a DocType
+msgid "An order to make items for a customer from materials they send."
+msgstr ""
+"Un ordine per produrre articoli per un cliente con i materiali che invia."
+
+#. Description of a DocType
+msgid "An order you place with a supplier."
+msgstr "Un ordine che emetti a un fornitore."
+
+msgid "Animate Machines"
+msgstr "Anima le macchine"
+
+msgid ""
+"Another transaction changed the committed amount of Budget {0}. Please try "
+"again."
+msgstr ""
+"Un'altra operazione ha modificato l'importo impegnato del budget {0}. "
+"Riprova."
+
+msgid "Any debit transaction with the keyword 'Bank Fee'."
+msgstr "Qualsiasi addebito con la parola chiave 'Commissione bancaria'."
+
+#. Description of a DocType
+msgid "Applies a tax template automatically when its conditions match."
+msgstr ""
+"Applica automaticamente un modello di imposta quando le sue condizioni "
+"corrispondono."
+
+#. Description of the 'Consider for Tax Withholding' (Check) field in DocType
+#. 'Paym
+msgid ""
+"Applies only to the advance part of this payment: the unallocated amount and"
+" any amount allocated to orders."
+msgstr ""
+"Si applica solo alla parte di anticipo di questo pagamento: l'importo non "
+"allocato e l'importo allocato agli ordini."
+
+msgid "Applies to withdrawals and deposits"
+msgstr "Si applica a prelievi e versamenti"
+
+msgid "Applies {0} to these invoices, oldest due first."
+msgstr "Applica {0} a queste fatture, partendo dalla scadenza più vecchia."
+
+msgid "Applies {0} to these orders, oldest first."
+msgstr "Applica {0} a questi ordini, partendo dal più vecchio."
+
+msgid "Apply Batch to Rows"
+msgstr "Applica il lotto alle righe"
+
+msgid "Appointment Duration must be greater than 0 minutes."
+msgstr "La durata dell'appuntamento deve essere maggiore di 0 minuti."
+
+msgid "Appointment With must be a Customer or a Lead"
+msgstr "'Appuntamento con' deve essere un cliente o un contatto"
+
+msgid "Appointment must start at the beginning of an available slot."
+msgstr "L'appuntamento deve iniziare all'inizio di una fascia disponibile."
+
+msgid "Ask a Stock Manager to repost from this entry."
+msgstr ""
+"Chiedi a un responsabile di magazzino di rielaborare da questa "
+"registrazione."
+
+#. Description of a DocType
+msgid "Ask a customer to pay, by email with a payment link."
+msgstr "Chiedi a un cliente di pagare, via email con un link di pagamento."
+
+#. Description of a DocType
+msgid "Ask suppliers for prices on the items you need."
+msgstr "Chiedi ai fornitori i prezzi degli articoli che ti servono."
+
+msgid "Assemblies"
+msgstr "Gruppi di montaggio"
+
+msgid ""
+"Assemblies {0} and {1} are mapped to item {2} but have different raw "
+"materials."
+msgstr ""
+"I gruppi {0} e {1} sono associati all'articolo {2} ma hanno materie prime "
+"diverse."
+
+#. Label of the asset_gross_value (Currency) field in DocType 'Sales Invoice
+#. Item'
+msgid "Asset Gross Value"
+msgstr "Valore lordo del cespite"
+
+msgid "Asset Repair {0} deleted"
+msgstr "Riparazione del cespite {0} eliminata"
+
+msgid "Asset Repair {0} discarded"
+msgstr "Riparazione del cespite {0} scartata"
+
+msgid "Asset Repair {0} marked as Cancelled"
+msgstr "Riparazione del cespite {0} segnata come annullata"
+
+msgid "Asset Repair {0} marked as Completed"
+msgstr "Riparazione del cespite {0} segnata come completata"
+
+msgid "Asset Split"
+msgstr "Divisione del cespite"
+
+msgid ""
+"Asset Value Adjustment cannot be posted before the last depreciation entry "
+"dated {0}"
+msgstr ""
+"La rettifica di valore del cespite non può essere registrata prima "
+"dell'ultima registrazione di ammortamento del {0}"
+
+#. Label of the asset_value_after_depreciation (Currency) field in DocType
+#. 'Sales I
+msgid "Asset Value After Depreciation"
+msgstr "Valore del cespite dopo l'ammortamento"
+
+#. Label of the asset_value_updated (Check) field in DocType 'Asset Repair'
+msgid "Asset Value Updated"
+msgstr "Valore del cespite aggiornato"
+
+msgid "Asset returned by Employee {0}"
+msgstr "Cespite restituito dal dipendente {0}"
+
+msgid "Asset {0} cannot be restored, as it is not scrapped"
+msgstr ""
+"Il cespite {0} non può essere ripristinato, perché non è stato dismesso"
+
+msgid "Asset {0} cannot be split, as it is {1}"
+msgstr "Il cespite {0} non può essere diviso, perché è {1}"
+
+msgid "Asset {0} is disposed, its value cannot be adjusted"
+msgstr ""
+"Il cespite {0} è stato ceduto, il suo valore non può essere rettificato"
+
+msgid "Asset {0} is {1} and cannot be moved"
+msgstr "Il cespite {0} è {1} e non può essere spostato"
+
+msgid ""
+"Asset {0} was split into Asset {1} after this adjustment, so it cannot be "
+"cancelled. Adjust the value of each asset instead."
+msgstr ""
+"Il cespite {0} è stato diviso nel cespite {1} dopo questa rettifica, quindi "
+"non può essere annullato. Rettifica invece il valore di ciascun cespite."
+
+msgid "Assign Batch to Serial Nos"
+msgstr "Assegna il lotto ai numeri di serie"
+
+msgid "Assigned to"
+msgstr "Assegnato a"
+
+msgid "At most {0} pts behind, on {1}"
+msgstr "Al massimo {0} punti indietro, il {1}"
+
+msgid "Attach a STEP file (.step or .stp) or a CSV file."
+msgstr "Allega un file STEP (.step o .stp) o un file CSV."
+
+#. Label of the auto_reserve_serial_and_batch (Check) field in DocType 'Stock
+#. Setti
+msgid "Auto reserve Serial and Batch Nos"
+msgstr "Riserva automaticamente numeri di serie e lotti"
+
+#. Label of the auto_reserve_stock_for_sales_order_on_purchase (Check) field
+#. in
+#. Doc
+msgid "Auto reserve Stock for Sales Order on Purchase"
+msgstr "Riserva automaticamente la merce per l'ordine di vendita all'acquisto"
+
+#. Label of the auto_reserve_stock (Check) field in DocType 'Stock Settings'
+msgid "Auto reserve stock"
+msgstr "Riserva automaticamente la merce"
+
+msgid "Availability"
+msgstr "Disponibilità"
+
+msgid "Availability slots for {0} cannot overlap: rows {1} and {2}"
+msgstr ""
+"Le fasce di disponibilità per {0} non possono sovrapporsi: righe {1} e {2}"
+
+msgid "Average Commission Rate"
+msgstr "Percentuale media di provvigione"
+
+msgid "Average per unit"
+msgstr "Media per unità"
+
+msgid "BOM Browser"
+msgstr "Esplora distinte base"
+
+#. Name of a DocType
+msgid "BOM Creator Material"
+msgstr "Materiale del creatore di distinte base"
+
+#. Name of a DocType
+msgid "BOM Creator Operation"
+msgstr "Operazione del creatore di distinte base"
+
+#. Label of the bom_node_id (Int) field in DocType 'BOM Creator Material'
+#. Label of
+msgid "BOM Node"
+msgstr "Nodo della distinta base"
+
+msgid "BOM Operations"
+msgstr "Operazioni della distinta base"
+
+msgid "BOM {0} does not belong to company {1}"
+msgstr "La distinta base {0} non appartiene all'azienda {1}"
+
+msgid ""
+"BOM {0} is the BOM of an operation in {1}, which track semi-finished goods. "
+"Amend those BOMs to use the new BOM so their operation materials are fetched"
+" again."
+msgstr ""
+"La distinta base {0} è la distinta di un'operazione in {1}, che tracciano "
+"semilavorati. Modifica quelle distinte base per usare la nuova, così i "
+"materiali delle operazioni vengono recuperati di nuovo."
+
+msgid "BOM {0} must be active and submitted."
+msgstr "La distinta base {0} deve essere attiva e confermata."
+
+msgid "BOM {0} not found"
+msgstr "Distinta base {0} non trovata"
+
+msgid "BOM {0} uses itself as a raw material."
+msgstr "La distinta base {0} usa se stessa come materia prima."
+
+msgid ""
+"BOMs are already created from this design. Cancel them to create them again."
+msgstr ""
+"Le distinte base sono già state create da questo disegno. Annullale per "
+"crearle di nuovo."
+
+msgid "Backdated"
+msgstr "Retrodatata"
+
+msgid "Backdated Entry Before Adjustment Entry"
+msgstr "Registrazione retrodatata prima della registrazione di rettifica"
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Bagging Line"
+msgstr "Linea di insacco"
+
+#. Label of the is_balance_item (Check) field in DocType 'BOM Creator
+#. Material'
+msgid "Balance Item"
+msgstr "Articolo di saldo"
+
+msgid "Balance item"
+msgstr "Articolo di saldo"
+
+msgid "Balance, tops the batch up"
+msgstr "Saldo, completa il lotto"
+
+#. Option for the 'Shape' (Select) field in DocType 'Workstation Type Shape'
+msgid "Band"
+msgstr "Fascia"
+
+#. Label of the paid_from_bank_account (Link) field in DocType 'Payment Entry'
+msgid "Bank Account (From)"
+msgstr "Conto bancario (da)"
+
+#. Label of the paid_to_bank_account (Link) field in DocType 'Payment Entry'
+msgid "Bank Account (To)"
+msgstr "Conto bancario (a)"
+
+msgid "Bank Account {0} does not belong to Company {1}"
+msgstr "Il conto bancario {0} non appartiene all'azienda {1}"
+
+msgid "Bank Account {0} does not belong to {1} {2}"
+msgstr "Il conto bancario {0} non appartiene a {1} {2}"
+
+msgid "Bank Account {0} is missing or disabled"
+msgstr "Il conto bancario {0} è mancante o disattivato"
+
+msgid "Bank Account {0} must be a company account belonging to {1}"
+msgstr ""
+"Il conto bancario {0} deve essere un conto aziendale appartenente a {1}"
+
+msgid "Bank Charges and Tax Withheld"
+msgstr "Commissioni bancarie e ritenute"
+
+#. Description of the 'Payment Deductions or Loss' (Table) field in DocType
+#. 'Paymen
+msgid ""
+"Bank charges, discounts or rounding that make up the difference between the "
+"amount paid and the invoices settled. Each row is booked to its own account."
+msgstr ""
+"Commissioni bancarie, sconti o arrotondamenti che formano la differenza tra "
+"l'importo pagato e le fatture saldate. Ogni riga viene registrata sul "
+"proprio conto."
+
+msgid "Bank or cash account the money is paid from."
+msgstr "Conto di banca o cassa da cui viene effettuato il pagamento."
+
+msgid "Bank or cash account the money is received into."
+msgstr "Conto di banca o cassa su cui viene incassato il denaro."
+
+msgid "Bank {0} is not linked with Plaid"
+msgstr "La banca {0} non è collegata a Plaid"
+
+#. Label of the batch_capacity (Float) field in DocType 'Workstation'
+msgid "Batch Capacity"
+msgstr "Capacità del lotto"
+
+msgid "Batch Nos {0} does not belong to Item {1}"
+msgstr "I numeri di lotto {0} non appartengono all'articolo {1}"
+
+msgid "Batch Size cannot be negative."
+msgstr "La dimensione del lotto non può essere negativa."
+
+msgid "Batch genealogy"
+msgstr "Genealogia del lotto"
+
+msgid "Batch value"
+msgstr "Valore del lotto"
+
+msgid "Batch {0} applied to {1} row(s)"
+msgstr "Lotto {0} applicato a {1} riga/righe"
+
+msgid "Batch {0} does not belong to Item {1}"
+msgstr "Il lotto {0} non appartiene all'articolo {1}"
+
+msgid "Batch {0} has no stock left in {1}."
+msgstr "Il lotto {0} non ha più giacenza in {1}."
+
+msgid "Batch {0} in {1} holds {2} worth {3}, so each unit is valued at {4}."
+msgstr ""
+"Il lotto {0} in {1} contiene {2} per un valore di {3}, quindi ogni unità è "
+"valorizzata a {4}."
+
+msgid "Batch {0} is not available in the selected warehouse {1}"
+msgstr "Il lotto {0} non è disponibile nel magazzino selezionato {1}"
+
+msgid "Batch {0} went out at {1}, not its own {2}."
+msgstr "Il lotto {0} è uscito a {1}, non al proprio {2}."
+
+msgid "Batches Exists In Future Transaction(s)"
+msgstr "Esistono lotti in operazioni future"
+
+msgid ""
+"Batches not valued batch by batch share one value per unit, and stock leaves"
+" them at that shared value."
+msgstr ""
+"I lotti non valorizzati lotto per lotto condividono un unico valore per "
+"unità e la merce esce a quel valore condiviso."
+
+msgid "Batches share one value"
+msgstr "I lotti condividono un unico valore"
+
+msgid "Billable time not invoiced"
+msgstr "Ore fatturabili non fatturate"
+
+msgid ""
+"Billed is the amount on Sales Invoices for this project. Cost is the time "
+"logged at costing rates, plus purchases and consumed material. Gross margin "
+"is Billed less Cost."
+msgstr ""
+"Fatturato è l'importo delle fatture di vendita di questo progetto. Costo è "
+"il tempo registrato alle tariffe di costo, più acquisti e materiale "
+"consumato. Margine lordo è Fatturato meno Costo."
+
+msgid "Billed − cost"
+msgstr "Fatturato − costo"
+
+msgid "Billed − cost incurred"
+msgstr "Fatturato − costo sostenuto"
+
+msgid "Billed − cost · Planned: sales orders − estimated cost"
+msgstr "Fatturato − costo · Pianificato: ordini di vendita − costo stimato"
+
+#. Description of a DocType
+msgid "Bills a customer or supplier for the same things on a schedule."
+msgstr ""
+"Fattura a un cliente o fornitore le stesse cose con una cadenza "
+"prestabilita."
+
+msgid "Blanket Order Not Started"
+msgstr "Ordine quadro non ancora iniziato"
+
+msgid "Blanket Order {0} is a {1} order and cannot be used on a {2}"
+msgstr "L'ordine quadro {0} è un ordine {1} e non può essere usato su un {2}"
+
+msgid "Blanket Order {0} is for {1}, not {2}"
+msgstr "L'ordine quadro {0} è per {1}, non per {2}"
+
+msgid "Blanket Order {0} is in {1}, not {2}"
+msgstr "L'ordine quadro {0} è in {1}, non in {2}"
+
+msgid "Blanket Order {0} is valid from {1}"
+msgstr "L'ordine quadro {0} è valido dal {1}"
+
+#. Label of the body (Text Editor) field in DocType 'Process Statement Of
+#. Accounts'
+msgid "Body"
+msgstr "Corpo"
+
+msgid "Book advance payments in separate party account"
+msgstr "Registra gli anticipi in un conto della controparte separato"
+
+msgid "Booking the expense"
+msgstr "Registrazione della spesa"
+
+msgid "Books Closed Through"
+msgstr "Libri chiusi fino al"
+
+#. Description of a DocType
+msgid "Books deferred revenue or expense for a period."
+msgstr "Registra ricavi o costi differiti per un periodo."
+
+msgid "Bought once, on {0}"
+msgstr "Acquistato una volta, il {0}"
+
+msgid "Bought {0} times, last on {1}"
+msgstr "Acquistato {0} volte, l'ultima il {1}"
+
+#. Label of the branch (Link) field in DocType 'SMS Center'
+#. Name of a DocType
+#. Label
+msgid "Branch"
+msgstr "Filiale"
+
+msgid "Brands"
+msgstr "Marchi"
+
+#. Description of a DocType
+msgid "Bring in a bank statement to match its lines against your books."
+msgstr ""
+"Importa un estratto conto per abbinare le sue righe alla tua contabilità."
+
+#. Description of a DocType
+msgid "Bring in your chart of accounts from a spreadsheet."
+msgstr "Importa il tuo piano dei conti da un foglio di calcolo."
+
+msgid "Browse {0}"
+msgstr "Sfoglia {0}"
+
+#. Option for the 'Shape' (Select) field in DocType 'Workstation Type Shape'
+msgid "Bubbles"
+msgstr "Bolle"
+
+msgid "Budget added"
+msgstr "Budget aggiunto"
+
+msgid "Budget left"
+msgstr "Budget residuo"
+
+msgid "Budget records"
+msgstr "Registrazioni di budget"
+
+msgid "Budget to date"
+msgstr "Budget a oggi"
+
+msgid "Budget vs spend by account"
+msgstr "Budget e spesa per conto"
+
+msgid "Budget − spent − committed"
+msgstr "Budget − speso − impegnato"
+
+#. Description of a DocType
+msgid ""
+"Build a multi-level BOM by hand or from a CAD design, plan its operations, "
+"and create the BOMs."
+msgstr ""
+"Crea una distinta base a più livelli a mano o da un disegno CAD, pianifica "
+"le sue operazioni e crea le distinte base."
+
+msgid "By month"
+msgstr "Per mese"
+
+msgid "C - D"
+msgstr "C - D"
+
+#. Option for the 'Source' (Select) field in DocType 'BOM Creator Item'
+msgid "CAD File"
+msgstr "File CAD"
+
+msgid "Calendar Event is set by the appointment and cannot be set by hand."
+msgstr ""
+"L'evento di calendario è impostato dall'appuntamento e non può essere "
+"impostato a mano."
+
+msgid ""
+"Call Schedule Row {0}: To time slot should always be ahead of From time "
+"slot. Split overnight slots by day."
+msgstr ""
+"Riga del programma chiamate {0}: la fascia 'A' deve essere sempre successiva"
+" alla fascia 'Da'. Dividi le fasce notturne per giorno."
+
+msgid "Call Type {0} is not submitted."
+msgstr "Il tipo di chiamata {0} non è confermato."
+
+msgid "Came back through {0} {1} on {2} at {3}"
+msgstr "Rientrato tramite {0} {1} il {2} alle {3}"
+
+msgid "Came back through {0} {1} on {2} at {3}, but went out at {4}"
+msgstr "Rientrato tramite {0} {1} il {2} alle {3}, ma uscito a {4}"
+
+msgid "Came in through {0} {1} on {2} at {3}"
+msgstr "Entrato tramite {0} {1} il {2} alle {3}"
+
+msgid "Came in through {0} {1} on {2} at {3}, but went out at {4}"
+msgstr "Entrato tramite {0} {1} il {2} alle {3}, ma uscito a {4}"
+
+msgid "Cancel Asset Repair {0} instead, it cancels this Stock Entry"
+msgstr ""
+"Annulla invece la riparazione del cespite {0}, che annulla questo movimento "
+"di magazzino"
+
+msgid "Cancel Maintenance Visits {0} before cancelling this Maintenance Visit"
+msgstr ""
+"Annulla le visite di manutenzione {0} prima di annullare questa visita di "
+"manutenzione"
+
+msgid "Cancel Stock Ledger Entries"
+msgstr "Annulla le registrazioni del registro di magazzino"
+
+msgid ""
+"Cancel or delete the deferred revenue entries for Sales Invoice {0} before "
+"cancelling this credit note."
+msgstr ""
+"Annulla o elimina le registrazioni dei ricavi differiti della fattura di "
+"vendita {0} prima di annullare questa nota di credito."
+
+msgid "Cancel task {0}?"
+msgstr "Annullare l'attività {0}?"
+
+msgid "Cancel the Process Period Closing Voucher document to stop processing"
+msgstr ""
+"Annulla il documento di chiusura periodo contabile in elaborazione per "
+"interrompere l'elaborazione"
+
+msgid "Cancel {0} first. They carry the cost of {1} into the finished good."
+msgstr "Annulla prima {0}. Portano il costo di {1} nel prodotto finito."
+
+msgid ""
+"Cancelled transactions cannot be deleted when Immutable Ledger is enabled."
+msgstr ""
+"Le operazioni annullate non possono essere eliminate quando il registro "
+"immutabile è attivo."
+
+msgid "Cannot Cancel Timesheet"
+msgstr "Impossibile annullare il foglio ore"
+
+msgid "Cannot Combine Orders"
+msgstr "Impossibile unire gli ordini"
+
+msgid "Cannot Deactivate Employee"
+msgstr "Impossibile disattivare il dipendente"
+
+msgid "Cannot Retry Deletion"
+msgstr "Impossibile riprovare l'eliminazione"
+
+msgid "Cannot activate BOM {0} because sub-assembly BOMs {1} are not active"
+msgstr ""
+"Impossibile attivare la distinta base {0} perché le distinte base dei "
+"semilavorati {1} non sono attive"
+
+msgid ""
+"Cannot add Quotation {0}: its {1} {2} does not match {3} already in this "
+"document."
+msgstr ""
+"Impossibile aggiungere il preventivo {0}: il suo {1} {2} non corrisponde a "
+"{3} già presente in questo documento."
+
+msgid "Cannot add an open task under completed Parent Task {0}."
+msgstr ""
+"Impossibile aggiungere un'attività aperta sotto l'attività principale "
+"completata {0}."
+
+msgid "Cannot assign a disabled Department"
+msgstr "Impossibile assegnare un reparto disattivato"
+
+msgid ""
+"Cannot cancel since the asset's depreciation schedule has changed or "
+"depreciation has been posted after this allocation was submitted"
+msgstr ""
+"Impossibile annullare perché il piano di ammortamento del cespite è cambiato"
+" o l'ammortamento è stato registrato dopo la conferma di questa assegnazione"
+
+msgid ""
+"Cannot cancel the depreciation schedule of submitted Asset {0}. Cancel the "
+"Asset instead."
+msgstr ""
+"Impossibile annullare il piano di ammortamento del cespite confermato {0}. "
+"Annulla invece il cespite."
+
+msgid ""
+"Cannot cancel this Manufacturing Stock Entry as its Finished Good is already"
+" delivered against {0}. Cancel that Subcontracting Delivery first."
+msgstr ""
+"Impossibile annullare questo movimento di magazzino di produzione perché il "
+"suo prodotto finito è già stato consegnato con {0}. Annulla prima quella "
+"consegna di lavorazione esterna."
+
+msgid ""
+"Cannot cancel {0} {1} because it withheld tax for {2} {3}, and the return "
+"{4} reversed that tax. Cancel the return first."
+msgstr ""
+"Impossibile annullare {0} {1} perché ha trattenuto imposta per {2} {3} e il "
+"reso {4} ha stornato quell'imposta. Annulla prima il reso."
+
+msgid ""
+"Cannot cancel: receipts of {0} {1} already consumed the stock this entry "
+"reserved at the supplier. Cancel those receipts first."
+msgstr ""
+"Impossibile annullare: i ricevimenti di {0} {1} hanno già consumato la merce"
+" che questa registrazione ha riservato presso il fornitore. Annulla prima "
+"quei ricevimenti."
+
+msgid ""
+"Cannot cancel: {0} {1} would then supply {2} less of Batch {3} of Item {4} "
+"than its receipts already consumed."
+msgstr ""
+"Impossibile annullare: {0} {1} fornirebbe {2} in meno del lotto {3} "
+"dell'articolo {4} di quanto i suoi ricevimenti abbiano già consumato."
+
+msgid ""
+"Cannot cancel: {0} {1} would then supply {2} less of Item {3} than its "
+"receipts already consumed and its returns took back."
+msgstr ""
+"Impossibile annullare: {0} {1} fornirebbe {2} in meno dell'articolo {3} di "
+"quanto i suoi ricevimenti abbiano già consumato e i suoi resi ripreso."
+
+msgid "Cannot change Account Type for {0} after ledger entries exist"
+msgstr ""
+"Impossibile cambiare il tipo di conto per {0} dopo che esistono "
+"registrazioni contabili"
+
+msgid ""
+"Cannot change Report Type of {0} from {1} to {2} because the account or its "
+"child accounts have ledger entries."
+msgstr ""
+"Impossibile cambiare il tipo di report di {0} da {1} a {2} perché il conto o"
+" i suoi conti figli hanno registrazioni contabili."
+
+msgid ""
+"Cannot change the company or company shareholder status while shares or "
+"submitted share transfers exist"
+msgstr ""
+"Impossibile cambiare l'azienda o lo stato di socio dell'azienda finché "
+"esistono azioni o trasferimenti di azioni confermati"
+
+msgid ""
+"Cannot change {0} for company {1} since it has active assets in this "
+"category"
+msgstr ""
+"Impossibile cambiare {0} per l'azienda {1} perché ha cespiti attivi in "
+"questa categoria"
+
+msgid ""
+"Cannot change {0} of a certificate that is used in Tax Withholding Entries"
+msgstr ""
+"Impossibile cambiare {0} di un certificato usato nelle registrazioni di "
+"ritenuta d'acconto"
+
+msgid ""
+"Cannot create Intercompany Sales Invoice. Purchase Invoice {0} already has "
+"Sales Invoice {1}."
+msgstr ""
+"Impossibile creare la fattura di vendita intercompany. La fattura d'acquisto"
+" {0} ha già la fattura di vendita {1}."
+
+msgid ""
+"Cannot create Intercompany {0}. All items in the source {1} have already "
+"been fully ordered. Please check the existing linked {2}s."
+msgstr ""
+"Impossibile creare {0} intercompany. Tutti gli articoli di {1} di origine "
+"sono già stati ordinati per intero. Controlla i {2} collegati esistenti."
+
+msgid "Cannot create Intercompany {0}. {1} {2} was created from {0} {3}."
+msgstr ""
+"Impossibile creare {0} intercompany. {1} {2} è stato creato da {0} {3}."
+
+msgid "Cannot create a Sales Invoice against Lost Quotation {0}."
+msgstr "Impossibile creare una fattura di vendita da un preventivo perso {0}."
+
+msgid ""
+"Cannot create a Subcontracting Order against Purchase Order {0} because it "
+"is {1}."
+msgstr ""
+"Impossibile creare un ordine di lavorazione esterna dall'ordine d'acquisto "
+"{0} perché è {1}."
+
+msgid ""
+"Cannot create recurring document: no exchange rate found for {0} to {1} on "
+"{2}. Please create a Currency Exchange record."
+msgstr ""
+"Impossibile creare il documento ricorrente: nessun tasso di cambio trovato "
+"da {0} a {1} al {2}. Crea una registrazione di cambio valuta."
+
+msgid ""
+"Cannot deactivate or cancel BOM as it is used in the active Subcontracting "
+"BOM {0}"
+msgstr ""
+"Impossibile disattivare o annullare la distinta base perché è usata nella "
+"distinta base di lavorazione esterna attiva {0}"
+
+msgid "Cannot delete a certificate that is used in Tax Withholding Entries"
+msgstr ""
+"Impossibile eliminare un certificato usato nelle registrazioni di ritenuta "
+"d'acconto"
+
+msgid "Cannot delete a shareholder with shares or submitted share transfers"
+msgstr ""
+"Impossibile eliminare un socio con azioni o trasferimenti di azioni "
+"confermati"
+
+msgid "Cannot delete {0} while {1} records exist"
+msgstr "Impossibile eliminare {0} finché esistono record {1}"
+
+msgid "Cannot delete {0}, it is in the Excluded DocTypes list"
+msgstr ""
+"Impossibile eliminare {0}, è nell'elenco dei tipi di documento esclusi"
+
+msgid "Cannot determine the owning company field for {0}"
+msgstr "Impossibile determinare il campo azienda proprietaria per {0}"
+
+msgid "Cannot disable {0}, as there are BOMs with operations."
+msgstr ""
+"Impossibile disattivare {0}, perché esistono distinte base con operazioni."
+
+msgid ""
+"Cannot disassemble more than the produced quantity that is not converted to "
+"an alternative item."
+msgstr ""
+"Impossibile smontare più della quantità prodotta non convertita in un "
+"articolo alternativo."
+
+msgid ""
+"Cannot distribute Additional Costs based on {0}, as the finished goods have "
+"zero {0}."
+msgstr ""
+"Impossibile distribuire i costi aggiuntivi in base a {0}, perché i prodotti "
+"finiti hanno {0} pari a zero."
+
+msgid "Cannot find {0} for Item {1}"
+msgstr "Impossibile trovare {0} per l'articolo {1}"
+
+msgid ""
+"Cannot generate the closing balance of Stock Closing Entry {0} while Repost "
+"Item Valuation entries dated on or before {1} are pending. Try again once "
+"they are completed."
+msgstr ""
+"Impossibile generare il saldo di chiusura della chiusura di magazzino {0} "
+"finché sono in sospeso rielaborazioni di valorizzazione articoli con data "
+"pari o precedente a {1}. Riprova al loro completamento."
+
+msgid "Cannot log time against cancelled Tasks: {0}"
+msgstr "Impossibile registrare tempo su attività annullate: {0}"
+
+msgid "Cannot make Customer Group {0} a group while it has customers"
+msgstr "Impossibile rendere il gruppo clienti {0} un gruppo finché ha clienti"
+
+msgid ""
+"Cannot map items from multiple Delivery Notes into a single internal "
+"Purchase Receipt."
+msgstr ""
+"Impossibile mappare articoli da più documenti di trasporto in un unico "
+"ricevimento interno."
+
+msgid ""
+"Cannot mark the category as Non Depreciable since it has assets being "
+"depreciated"
+msgstr ""
+"Impossibile segnare la categoria come non ammortizzabile perché ha cespiti "
+"in ammortamento"
+
+msgid "Cannot merge Unit of Measure {0} into {1} because Item {2} uses both."
+msgstr ""
+"Impossibile unire l'unità di misura {0} in {1} perché l'articolo {2} usa "
+"entrambe."
+
+msgid ""
+"Cannot merge into {0}. Its balance after the merge would be in {1}, but its "
+"Balance must be is {2}."
+msgstr ""
+"Impossibile unire in {0}. Il suo saldo dopo l'unione sarebbe in {1}, ma il "
+"saldo deve essere {2}."
+
+msgid ""
+"Cannot pay {0} against a net negative outstanding. Receive the balance "
+"against the negative documents on their own."
+msgstr ""
+"Impossibile pagare {0} a fronte di un'esposizione netta negativa. Incassa il"
+" saldo a fronte dei documenti negativi separatamente."
+
+msgid ""
+"Cannot plan {0} {1} of Item {2} against Sales Order {3}. Only {4} {1} is "
+"left to plan."
+msgstr ""
+"Impossibile pianificare {0} {1} dell'articolo {2} a fronte dell'ordine di "
+"vendita {3}. Resta da pianificare solo {4} {1}."
+
+msgid ""
+"Cannot regenerate Stock Closing Entry {0} because the later Stock Closing "
+"Entry {1} is built on it. Cancel {1} first."
+msgstr ""
+"Impossibile rigenerare la chiusura di magazzino {0} perché la chiusura "
+"successiva {1} si basa su di essa. Annulla prima {1}."
+
+msgid ""
+"Cannot repost item valuation from {0} because {1} {2} falls in the closed "
+"Accounting Period {3}"
+msgstr ""
+"Impossibile rielaborare la valorizzazione degli articoli da {0} perché {1} "
+"{2} cade nel periodo contabile chiuso {3}"
+
+msgid ""
+"Cannot select a Group type Supplier Group. Please select a non-group "
+"Supplier Group."
+msgstr ""
+"Impossibile selezionare un gruppo fornitori di tipo gruppo. Seleziona un "
+"gruppo fornitori non di gruppo."
+
+msgid "Cannot set Project to Completed"
+msgstr "Impossibile impostare il progetto come completato"
+
+msgid "Cannot set the status of a Purchase Order to {0}."
+msgstr "Impossibile impostare lo stato di un ordine d'acquisto su {0}."
+
+msgid "Cannot set the status of a Subcontracting Order to {0}."
+msgstr ""
+"Impossibile impostare lo stato di un ordine di lavorazione esterna su {0}."
+
+msgid ""
+"Cannot uniquely match exchange journals {0} to {1}. Review and cancel the "
+"matching exchange journal and reconciliation journal instead."
+msgstr ""
+"Impossibile abbinare in modo univoco le registrazioni di cambio {0} a {1}. "
+"Controlla e annulla invece la registrazione di cambio e la registrazione di "
+"riconciliazione corrispondenti."
+
+msgid "Cannot update items of Purchase Order {0} because it is {1}."
+msgstr ""
+"Impossibile aggiornare gli articoli dell'ordine d'acquisto {0} perché è {1}."
+
+msgid "Cannot update items of Quotation {0} because it has expired."
+msgstr ""
+"Impossibile aggiornare gli articoli del preventivo {0} perché è scaduto."
+
+msgid "Cannot update items of Quotation {0} because it is not active."
+msgstr ""
+"Impossibile aggiornare gli articoli del preventivo {0} perché non è attivo."
+
+msgid "Cannot update items of Quotation {0} because it is {1}."
+msgstr "Impossibile aggiornare gli articoli del preventivo {0} perché è {1}."
+
+msgid "Cannot update items of Supplier Quotation {0} because it is {1}."
+msgstr ""
+"Impossibile aggiornare gli articoli dell'offerta del fornitore {0} perché è "
+"{1}."
+
+msgid "Cannot use {0} as {1} is disabled in {2}"
+msgstr "Impossibile usare {0} perché {1} è disattivato in {2}"
+
+msgid "Certificate Limit must be greater than 0"
+msgstr "Il limite del certificato deve essere maggiore di 0"
+
+msgid "Change Existing BOM"
+msgstr "Modifica distinta base esistente"
+
+#. Description of a DocType
+msgid "Changes a price or gives a discount when its conditions are met."
+msgstr ""
+"Cambia un prezzo o applica uno sconto quando le sue condizioni sono "
+"soddisfatte."
+
+#. Description of a DocType
+msgid "Changes an asset's value outside its depreciation."
+msgstr "Cambia il valore di un cespite al di fuori del suo ammortamento."
+
+msgid "Changes from {0}"
+msgstr "Modifiche da {0}"
+
+#. Description of a DocType
+msgid ""
+"Changes how many shifts an asset works, which changes its depreciation."
+msgstr ""
+"Cambia il numero di turni di lavoro di un cespite, il che modifica il suo "
+"ammortamento."
+
+msgid "Charging"
+msgstr "Carica"
+
+msgid "Charging {0}"
+msgstr "Carica {0}"
+
+msgid "Check Serial No"
+msgstr "Controlla numero di serie"
+
+msgid "Check from"
+msgstr "Controlla da"
+
+#. Description of a DocType
+msgid "Checks an item against its quality parameters."
+msgstr "Controlla un articolo rispetto ai suoi parametri di qualità."
+
+#. Description of the 'Cheque/Reference No' (Data) field in DocType 'Payment
+#. Entry'
+msgid "Cheque Number, UTR or Bank Transaction ID."
+msgstr "Numero di assegno, UTR o ID dell'operazione bancaria."
+
+msgid "Cheque Print Format Requires Review"
+msgstr "Il formato di stampa dell'assegno richiede una revisione"
+
+msgid "Choose an item and a warehouse"
+msgstr "Scegli un articolo e un magazzino"
+
+msgid "Choose what happens when spending goes over, and where it is checked"
+msgstr ""
+"Scegli cosa succede quando la spesa supera il budget e dove viene verificato"
+
+msgid "Circular reference found for account {0}"
+msgstr "Riferimento circolare trovato per il conto {0}"
+
+msgid ""
+"Claimed amount {0} for Vendor Invoice {1} exceeds its unclaimed amount {2}"
+msgstr ""
+"L'importo richiesto {0} della fattura fornitore {1} supera il suo importo "
+"non richiesto {2}"
+
+msgid "Click on the model where {0} goes."
+msgstr "Clicca sul modello dove va {0}."
+
+#. Option for the 'Lead Type' (Select) field in DocType 'Lead'
+msgid "Client"
+msgstr "Cliente"
+
+msgid ""
+"Closed rows stop being expected. Their pending quantity is written off, "
+"stock is no longer reserved for them, and they are skipped when creating a "
+"Delivery Note, Sales Invoice or Work Order."
+msgstr ""
+"Le righe chiuse non sono più attese. La loro quantità in sospeso viene "
+"stornata, la merce non è più riservata per esse e vengono saltate nella "
+"creazione di un documento di trasporto, una fattura di vendita o un ordine "
+"di lavoro."
+
+#. Description of a DocType
+msgid "Closes a POS shift and totals what was collected."
+msgstr "Chiude un turno di cassa e somma quanto incassato."
+
+#. Description of a DocType
+msgid "Closes a fiscal year by moving its profit or loss to equity."
+msgstr ""
+"Chiude un esercizio spostando il suo utile o la sua perdita nel patrimonio "
+"netto."
+
+#. Description of a DocType
+msgid "Closes stock balances for a period so reports run faster."
+msgstr "Chiude i saldi di magazzino di un periodo per velocizzare i report."
+
+msgid "Closing Account {0} cannot be a group account"
+msgstr "Il conto di chiusura {0} non può essere un conto di gruppo"
+
+msgid "Closing Account {0} does not belong to Company {1}"
+msgstr "Il conto di chiusura {0} non appartiene all'azienda {1}"
+
+msgid "Closing Account {0} is disabled"
+msgstr "Il conto di chiusura {0} è disattivato"
+
+msgid "Closing balances can only be recorded for company bank accounts."
+msgstr ""
+"I saldi di chiusura possono essere registrati solo per i conti bancari "
+"aziendali."
+
+msgid "Collapse {0}"
+msgstr "Comprimi {0}"
+
+#. Description of a DocType
+msgid "Combine two or more accounts into one."
+msgstr "Unisci due o più conti in uno."
+
+#. Label of the commitment_version (Int) field in DocType 'Budget'
+msgid "Commitment Version"
+msgstr "Versione dell'impegno"
+
+msgid "Company Field Required"
+msgstr "Campo azienda obbligatorio"
+
+msgid "Company cannot be changed for Warehouse {0} as it has child warehouses"
+msgstr ""
+"L'azienda non può essere cambiata per il magazzino {0} perché ha magazzini "
+"figli"
+
+msgid ""
+"Company cannot be changed for Warehouse {0} as it has stock transactions"
+msgstr ""
+"L'azienda non può essere cambiata per il magazzino {0} perché ha movimenti "
+"di magazzino"
+
+msgid "Company cannot be changed for an existing Cost Center"
+msgstr "L'azienda non può essere cambiata per un centro di costo esistente"
+
+msgid ""
+"Company cannot be changed, create South Africa VAT Settings for {0} instead"
+msgstr ""
+"L'azienda non può essere cambiata, crea invece le impostazioni IVA Sudafrica"
+" per {0}"
+
+msgid "Company is mandatory when Based On is Amount"
+msgstr "L'azienda è obbligatoria quando 'Basato su' è Importo"
+
+msgid "Company is mandatory when Data Based On is Amount"
+msgstr "L'azienda è obbligatoria quando 'Dati basati su' è Importo"
+
+msgid "Company must be text"
+msgstr "L'azienda deve essere testo"
+
+msgid "Company {0} does not exist or has no abbreviation"
+msgstr "L'azienda {0} non esiste o non ha un'abbreviazione"
+
+msgid "Company {0} does not match the company of Maintenance Schedule {1}"
+msgstr ""
+"L'azienda {0} non corrisponde all'azienda del programma di manutenzione {1}"
+
+msgid "Company {0} does not match the company {1} of {2} {3}"
+msgstr "L'azienda {0} non corrisponde all'azienda {1} di {2} {3}"
+
+msgid "Company {0} is not in United Arab Emirates."
+msgstr "L'azienda {0} non è negli Emirati Arabi Uniti."
+
+msgid "Compare with Previous Revision"
+msgstr "Confronta con la revisione precedente"
+
+#. Label of the complete_work_order_based_on (Select) field in DocType
+#. 'Manufacturi
+msgid "Complete Work Order Based On"
+msgstr "Completa l'ordine di lavoro in base a"
+
+msgid "Complete in Job Card"
+msgstr "Completa nella scheda lavoro"
+
+msgid "Complete {0}"
+msgstr "Completa {0}"
+
+msgid "Completed by Assignee"
+msgstr "Completato dall'assegnatario"
+
+msgid "Completed by Completed On"
+msgstr "Completato da data di completamento"
+
+msgid "Completed over Time"
+msgstr "Completato nel tempo"
+
+msgid "Completed {0}"
+msgstr "Completato {0}"
+
+msgid "Completion Date cannot be in the future"
+msgstr "La data di completamento non può essere nel futuro"
+
+msgid "Completion Date is mandatory for a completed Asset Repair"
+msgstr ""
+"La data di completamento è obbligatoria per una riparazione di cespite "
+"completata"
+
+msgid "Components Returned"
+msgstr "Componenti restituiti"
+
+msgid ""
+"Components can be returned only against a draft Job Card, or after Work "
+"Order {0} is Completed or Closed"
+msgstr ""
+"I componenti possono essere restituiti solo a fronte di una scheda lavoro in"
+" bozza, o dopo che l'ordine di lavoro {0} è Completato o Chiuso"
+
+msgid "Computer-generated document · Printed on {0}"
+msgstr "Documento generato dal computer · Stampato il {0}"
+
+msgid "Consider for tax withholding"
+msgstr "Considera per la ritenuta d'acconto"
+
+msgid "Consume Materials"
+msgstr "Consuma materiali"
+
+msgid "Consume the materials of this operation first"
+msgstr "Consuma prima i materiali di questa operazione"
+
+msgid "Consumption · {0}"
+msgstr "Consumo · {0}"
+
+msgid "Continue to Transfer"
+msgstr "Continua con il trasferimento"
+
+msgid "Contra"
+msgstr "Contropartita"
+
+msgid "Conversion"
+msgstr "Conversione"
+
+msgid "Conversion Rate from {0} to {1} must be greater than zero."
+msgstr "Il tasso di conversione da {0} a {1} deve essere maggiore di zero."
+
+msgid "Conversion Rate must be greater than zero."
+msgstr "Il tasso di conversione deve essere maggiore di zero."
+
+msgid "Convert at Reporting Date Exchange Rate"
+msgstr "Converti al tasso di cambio della data del report"
+
+msgid ""
+"Convert company currency amounts to account currency at the exchange rate on"
+" To Date"
+msgstr ""
+"Converti gli importi nella valuta aziendale nella valuta del conto al tasso "
+"di cambio alla data finale"
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Cooler"
+msgstr "Raffreddatore"
+
+msgid "Copy Preset"
+msgstr "Copia preimpostazione"
+
+msgid "Copy Preset Shapes"
+msgstr "Copia forme preimpostate"
+
+msgid "Cost Carried Forward"
+msgstr "Costo riportato"
+
+msgid "Cost Center Allocation {0} for {1} is already valid from {2}"
+msgstr "L'allocazione del centro di costo {0} per {1} è già valida dal {2}"
+
+msgid ""
+"Cost Center {0} is a group cost center and cannot be used in an allocation"
+msgstr ""
+"Il centro di costo {0} è un centro di costo di gruppo e non può essere usato"
+" in un'allocazione"
+
+msgid "Cost Center {0} is disabled"
+msgstr "Il centro di costo {0} è disattivato"
+
+msgid "Cost by month"
+msgstr "Costo per mese"
+
+msgid "Cost by source"
+msgstr "Costo per fonte"
+
+msgid "Cost carried from {0}"
+msgstr "Costo riportato da {0}"
+
+msgid "Cost for {0} {1}"
+msgstr "Costo per {0} {1}"
+
+msgid "Cost goes to the Last Step"
+msgstr "Il costo va all'ultima fase"
+
+msgid "Cost incurred"
+msgstr "Costo sostenuto"
+
+msgid "Cost over time"
+msgstr "Costo nel tempo"
+
+msgid "Cost to date"
+msgstr "Costo a oggi"
+
+#. Label of the costing_dashboard (Vue Component) field in DocType 'Project'
+msgid "Costing Dashboard"
+msgstr "Cruscotto dei costi"
+
+msgid "Could not be created from:"
+msgstr "Non è stato possibile creare da:"
+
+msgid "Could not find a YouTube video ID in the URL"
+msgstr "Impossibile trovare un ID video YouTube nell'URL"
+
+msgid "Could not get directions from Google Maps. Please check the Error Log."
+msgstr ""
+"Impossibile ottenere le indicazioni da Google Maps. Controlla il registro "
+"errori."
+
+msgid "Could not load BOM {0}"
+msgstr "Impossibile caricare la distinta base {0}"
+
+msgid "Could not load older entries"
+msgstr "Impossibile caricare le registrazioni precedenti"
+
+msgid "Could not load payables"
+msgstr "Impossibile caricare i debiti"
+
+msgid "Could not load purchases"
+msgstr "Impossibile caricare gli acquisti"
+
+msgid "Could not load tasks"
+msgstr "Impossibile caricare le attività"
+
+msgid "Could not load the accounts"
+msgstr "Impossibile caricare i conti"
+
+msgid "Could not load the breakdown"
+msgstr "Impossibile caricare il dettaglio"
+
+msgid "Could not load the costing"
+msgstr "Impossibile caricare i costi"
+
+msgid ""
+"Could not load the overview. Project details are still on the other tabs."
+msgstr ""
+"Impossibile caricare il riepilogo. I dettagli del progetto sono ancora nelle"
+" altre schede."
+
+msgid "Could not move asset {0} out of CWIP"
+msgstr "Impossibile spostare il cespite {0} fuori dai lavori in corso (CWIP)"
+
+msgid ""
+"Could not work out what the stock is made of. Reload the page to try again."
+msgstr ""
+"Impossibile capire di cosa è fatta la merce. Ricarica la pagina e riprova."
+
+msgid "Covers"
+msgstr "Copre"
+
+msgid "Covers every item in this group and its sub-groups."
+msgstr "Copre ogni articolo di questo gruppo e dei suoi sottogruppi."
+
+msgid "Covers every item of this brand."
+msgstr "Copre ogni articolo di questo marchio."
+
+#. Option for the 'Finish' (Select) field in DocType 'Workstation Type Shape'
+msgid "Cream"
+msgstr "Crema"
+
+msgid "Create BOMs"
+msgstr "Crea distinte base"
+
+msgid "Create Contact"
+msgstr "Crea contatto"
+
+msgid "Create Items for Parts Without an Item"
+msgstr "Crea articoli per le parti senza articolo"
+
+msgid "Create Missing Items"
+msgstr "Crea articoli mancanti"
+
+msgid "Create Visit"
+msgstr "Crea visita"
+
+msgid "Create invoice"
+msgstr "Crea fattura"
+
+msgid "Create sales order"
+msgstr "Crea ordine di vendita"
+
+#. Label of the created_by_scheduler (Check) field in DocType 'Repost Item
+#. Valuatio
+msgid "Created by Scheduler"
+msgstr "Creato dallo scheduler"
+
+msgid ""
+"Creation of {0} partially successful.\n"
+"\t\t\t\tCheck <b><a href=\"/app/bulk-transaction-log\">Bulk Transaction Log</a></b>"
+msgstr ""
+"Creazione di {0} riuscita solo in parte.\n"
+"\t\t\t\tControlla il <b><a href=\"/app/bulk-transaction-log\">registro delle operazioni di massa</a></b>"
+
+msgid "Credit Manager"
+msgstr "Responsabile del credito"
+
+msgid "Cumulative"
+msgstr "Cumulato"
+
+msgid "Cumulative % of task progress"
+msgstr "% cumulata di avanzamento delle attività"
+
+msgid "Cumulative % of task weight"
+msgstr "% cumulata del peso delle attività"
+
+msgid "Cumulative % of tasks closed"
+msgstr "% cumulata di attività chiuse"
+
+msgid "Currency must be {0} to match {1} {2}"
+msgstr "La valuta deve essere {0} per corrispondere a {1} {2}"
+
+msgid ""
+"Currency of Price List {0} cannot be changed because it has {1} Item Prices "
+"in {2}. Create a new Price List for {3} instead."
+msgstr ""
+"La valuta del listino {0} non può essere cambiata perché ha {1} prezzi "
+"articolo in {2}. Crea invece un nuovo listino per {3}."
+
+#. Description of the 'Currency' (Link) field in DocType 'Opening Invoice
+#. Creation
+msgid "Currency of the outstanding amount. Defaults to the Company currency."
+msgstr ""
+"Valuta dell'importo in sospeso. Per impostazione predefinita è la valuta "
+"dell'azienda."
+
+msgid "Current BOM and New BOM must have the same company and currency"
+msgstr ""
+"La distinta base attuale e la nuova devono avere la stessa azienda e valuta"
+
+msgid "Custom remarks"
+msgstr "Note personalizzate"
+
+msgid "Customer Group is mandatory to merge invoices based on Customer Group"
+msgstr ""
+"Il gruppo clienti è obbligatorio per unire le fatture in base al gruppo "
+"clienti"
+
+msgid "Customer Name is mandatory"
+msgstr "Il nome del cliente è obbligatorio"
+
+#. Label of the customer_overview_section (Section Break) field in DocType
+#. 'Selling
+msgid "Customer Overview"
+msgstr "Panoramica cliente"
+
+msgid "Customer Specific Items"
+msgstr "Articoli specifici del cliente"
+
+msgid ""
+"Customer cannot be changed for Warehouse {0} as it has stock transactions"
+msgstr ""
+"Il cliente non può essere cambiato per il magazzino {0} perché ha movimenti "
+"di magazzino"
+
+msgid "Customer {0} already exists for this Opportunity"
+msgstr "Il cliente {0} esiste già per questa opportunità"
+
+msgid "Customer {0} does not match the customer of Maintenance Schedule {1}"
+msgstr ""
+"Il cliente {0} non corrisponde al cliente del programma di manutenzione {1}"
+
+msgid "Customer {0} is not enrolled in a Loyalty Program"
+msgstr "Il cliente {0} non è iscritto a un programma fedeltà"
+
+msgid "Customers can be notified only for a submitted Delivery Trip"
+msgstr ""
+"I clienti possono essere avvisati solo per un viaggio di consegna confermato"
+
+#. Label of the daily_time_to_send (Time) field in DocType 'Project'
+msgid "Daily time to send"
+msgstr "Orario giornaliero di invio"
+
+#. Description of the 'Clearance Date' (Date) field in DocType 'Payment Entry'
+msgid ""
+"Date the payment cleared in the bank. Set from Bank Clearance or the Bank "
+"Reconciliation Tool."
+msgstr ""
+"Data in cui il pagamento è stato accreditato in banca. Impostata dalla "
+"liquidazione bancaria o dallo strumento di riconciliazione bancaria."
+
+#. Name of a report
+msgid "Day Book"
+msgstr "Prima nota"
+
+msgid "Days Since Last {0}"
+msgstr "Giorni dall'ultimo {0}"
+
+msgid "Debit balance, no bills to apply it to"
+msgstr "Saldo a debito, nessuna fattura a cui applicarlo"
+
+msgid "Default Common Code {0} does not belong to Code List {1}"
+msgstr "Il codice comune predefinito {0} non appartiene all'elenco codici {1}"
+
+msgid ""
+"Default In-Transit Warehouse {0} must be a Transit ledger warehouse of "
+"Company {1}"
+msgstr ""
+"Il magazzino di transito predefinito {0} deve essere un magazzino di "
+"transito dell'azienda {1}"
+
+msgid "Default Price List {0} is not applicable for {1}"
+msgstr "Il listino predefinito {0} non è applicabile a {1}"
+
+msgid ""
+"Default Quotation Validity Days must be a whole number of days, 0 or more."
+msgstr ""
+"I giorni di validità predefiniti del preventivo devono essere un numero "
+"intero di giorni, 0 o più."
+
+msgid "Defaults to the company's Stock Adjustment Account"
+msgstr ""
+"Per impostazione predefinita usa il conto di rettifica di magazzino "
+"dell'azienda"
+
+msgid "Delayed By"
+msgstr "In ritardo di"
+
+#. Label of the delete_leads_and_addresses_status (Select) field in DocType
+#. 'Transa
+msgid "Delete Leads, Addresses and Contacts"
+msgstr "Elimina contatti potenziali, indirizzi e contatti"
+
+msgid "Deleted custom fields related to the dimension {0}"
+msgstr "Campi personalizzati relativi alla dimensione {0} eliminati"
+
+#. Description of a DocType
+msgid "Deletes a company's transactions, keeping its masters."
+msgstr "Elimina le operazioni di un'azienda, mantenendo le anagrafiche."
+
+msgid "Delivered {0}"
+msgstr "Consegnato {0}"
+
+msgid "Delivery Note {0} is cancelled"
+msgstr "Il documento di trasporto {0} è annullato"
+
+msgid "Delivery Note {0} is closed and cannot be invoiced"
+msgstr "Il documento di trasporto {0} è chiuso e non può essere fatturato"
+
+msgid "Delivery Notes are already on another Delivery Trip: {0}"
+msgstr ""
+"I documenti di trasporto sono già in un altro viaggio di consegna: {0}"
+
+msgid "Delivery Notes can only be fetched for internal suppliers."
+msgstr ""
+"I documenti di trasporto possono essere recuperati solo per fornitori "
+"interni."
+
+msgid "Delivery Notes {0} do not belong to Company {1}"
+msgstr "I documenti di trasporto {0} non appartengono all'azienda {1}"
+
+msgid "Delivery Performance"
+msgstr "Puntualità delle consegne"
+
+#. Name of a Dashboard Chart
+msgid "Delivery Trends"
+msgstr "Andamento delle consegne"
+
+#. Name of a UOM Category
+msgid "Density"
+msgstr "Densità"
+
+msgid "Department company cannot be changed"
+msgstr "L'azienda del reparto non può essere cambiata"
+
+msgid "Department {0} does not belong to Company {1}"
+msgstr "Il reparto {0} non appartiene all'azienda {1}"
+
+msgid "Deposit To"
+msgstr "Versa su"
+
+msgid "Depreciation After Sale"
+msgstr "Ammortamento dopo la vendita"
+
+#. Label of the design_tab (Tab Break) field in DocType 'BOM Creator'
+msgid "Design"
+msgstr "Disegno"
+
+#. Label of the design_file (Attach) field in DocType 'BOM Creator'
+msgid "Design File"
+msgstr "File del disegno"
+
+#. Label of the design_name (Data) field in DocType 'BOM Creator'
+msgid "Design Name"
+msgstr "Nome del disegno"
+
+#. Label of the design_quantity (Float) field in DocType 'BOM Creator Item'
+msgid "Design Quantity"
+msgstr "Quantità del disegno"
+
+#. Label of the design_view (HTML) field in DocType 'BOM Creator'
+msgid "Design View"
+msgstr "Vista del disegno"
+
+msgid "Design file: {0}"
+msgstr "File del disegno: {0}"
+
+msgid "Detached attachments are retained in {0} for review."
+msgstr "Gli allegati scollegati vengono conservati in {0} per la revisione."
+
+msgid "Detailed"
+msgstr "Dettagliato"
+
+msgid "Did you mean {0}?"
+msgstr "Intendevi {0}?"
+
+msgid "Difference Account {0} cannot be a Stock account"
+msgstr "Il conto di differenza {0} non può essere un conto di magazzino"
+
+msgid ""
+"Difference Amount is {0}. Use Write Off Difference Amount, add a row under "
+"Deductions or Loss, or change the amounts until it is zero."
+msgstr ""
+"L'importo di differenza è {0}. Usa 'Stralcia importo di differenza', "
+"aggiungi una riga sotto Trattenute o Perdita, oppure modifica gli importi "
+"finché è zero."
+
+#. Description of the 'Accepted Stock Value Difference' (Currency) field in
+#. DocType
+msgid ""
+"Difference between the Stock Asset accounts balance and the Stock Balance "
+"value accepted while submitting"
+msgstr ""
+"Differenza tra il saldo dei conti di magazzino e il valore di magazzino "
+"accettato alla conferma"
+
+msgid "Different Customer"
+msgstr "Cliente diverso"
+
+msgid "Disabled Item Tax Template"
+msgstr "Modello di imposta articolo disattivato"
+
+msgid "Discount Removed"
+msgstr "Sconto rimosso"
+
+#. Description of the 'Payment Term Discount' (Currency) field in DocType
+#. 'Payment
+msgid "Discount applied in the reference document currency."
+msgstr "Sconto applicato nella valuta del documento di riferimento."
+
+msgid "Discount must be between 0 and 100"
+msgstr "Lo sconto deve essere compreso tra 0 e 100"
+
+msgid "Discounts Cannot Be Combined"
+msgstr "Gli sconti non possono essere combinati"
+
+#. Option for the 'Type of Manufacturing' (Select) field in DocType 'BOM
+#. Creator'
+msgid "Discrete"
+msgstr "Discreta"
+
+#. Description of the 'Type of Manufacturing' (Select) field in DocType 'BOM
+#. Creato
+msgid ""
+"Discrete: build the finished good from parts, by hand or from a design file."
+" Process: make it in operations from a formula. Each operation is one "
+"machine that makes a semi-finished good from its own raw materials and the "
+"output of the operations before it, and the last operation packs the "
+"finished good."
+msgstr ""
+"Discreta: costruisci il prodotto finito da parti, a mano o da un file di "
+"disegno. Processo: producilo in operazioni da una formula. Ogni operazione è"
+" una macchina che produce un semilavorato dalle proprie materie prime e "
+"dall'output delle operazioni precedenti, e l'ultima operazione confeziona il"
+" prodotto finito."
+
+msgid "Dispatch Attachment {0} must be a Print Format for Delivery Note"
+msgstr ""
+"L'allegato di spedizione {0} deve essere un formato di stampa per documento "
+"di trasporto"
+
+#. Description of the 'Y' (Float) field in DocType 'Workstation Type Shape'
+msgid "Distance from the machine centre, from back to front."
+msgstr "Distanza dal centro della macchina, da dietro a davanti."
+
+#. Description of the 'X' (Float) field in DocType 'Workstation Type Shape'
+msgid "Distance from the machine centre, from left to right."
+msgstr "Distanza dal centro della macchina, da sinistra a destra."
+
+msgid "Distribute equally"
+msgstr "Distribuisci in parti uguali"
+
+msgid "Distribution frequency"
+msgstr "Frequenza di distribuzione"
+
+msgid "Do you want to continue?"
+msgstr "Vuoi continuare?"
+
+msgid "Done {0} {1}"
+msgstr "Fatto {0} {1}"
+
+msgid ""
+"Done, Process Loss and Pending must add up to the lot quantity of {0} {1}"
+msgstr ""
+"Fatto, scarto di processo e in sospeso devono sommare alla quantità del "
+"lotto di {0} {1}"
+
+msgid "Downtime overlaps with {0} for workstation {1}"
+msgstr "Il fermo si sovrappone a {0} per la postazione di lavoro {1}"
+
+msgid "Draft {0} saved"
+msgstr "Bozza di {0} salvata"
+
+msgid "Drag to rotate · Shift + drag to move · Scroll to zoom"
+msgstr ""
+"Trascina per ruotare · Maiusc + trascina per spostare · Scorri per "
+"ingrandire"
+
+#. Description of the 'Small' (Check) field in DocType 'Workstation Type
+#. Shape'
+msgid "Draw a small steam plume."
+msgstr "Disegna un piccolo pennacchio di vapore."
+
+msgid "Drawn from the {0} preset. Change it and save to make your own."
+msgstr ""
+"Ricavato dalla preimpostazione {0}. Modificalo e salva per creare la tua."
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Dryer"
+msgstr "Essiccatore"
+
+msgid "Due Soon"
+msgstr "In scadenza a breve"
+
+msgid "Dunning Letter Text of Dunning Type {0} could not be rendered: {1}"
+msgstr ""
+"Impossibile elaborare il testo della lettera di sollecito del tipo di "
+"sollecito {0}: {1}"
+
+msgid "Dunning {0} has already been settled through Dunning {1}."
+msgstr "Il sollecito {0} è già stato saldato tramite il sollecito {1}."
+
+msgid "Duplicate Additional Cost"
+msgstr "Costo aggiuntivo duplicato"
+
+msgid "E - F"
+msgstr "E - F"
+
+msgid ""
+"Each batch keeps its own value per unit, so the stock value is the sum of "
+"the batches."
+msgstr ""
+"Ogni lotto mantiene il proprio valore per unità, quindi il valore di "
+"magazzino è la somma dei lotti."
+
+msgid "Each batch keeps its own value per unit."
+msgstr "Ogni lotto mantiene il proprio valore per unità."
+
+#. Description of the 'Produce Item per Operation' (Check) field in DocType
+#. 'BOM'
+#. D
+msgid ""
+"Each operation produces its own output item and puts it in stock, for "
+"example Cut Sheet, then Painted Sheet, then the final Box."
+msgstr ""
+"Ogni operazione produce il proprio articolo di output e lo mette a "
+"magazzino, ad esempio Lamiera tagliata, poi Lamiera verniciata, poi la "
+"Scatola finale."
+
+msgid ""
+"Each serial number keeps the value it came in at, so the stock value is the "
+"sum of those values."
+msgstr ""
+"Ogni numero di serie mantiene il valore con cui è entrato, quindi il valore "
+"di magazzino è la somma di quei valori."
+
+msgid "Each serial number keeps the value it came in at."
+msgstr "Ogni numero di serie mantiene il valore con cui è entrato."
+
+msgid "Earlier lots are replaced by this one lot."
+msgstr "I lotti precedenti vengono sostituiti da questo unico lotto."
+
+msgid "Early Payment Discount"
+msgstr "Sconto per pagamento anticipato"
+
+msgid "Edit in Full Page"
+msgstr "Modifica a pagina intera"
+
+msgid "Edit tax withholding entries"
+msgstr "Modifica le registrazioni di ritenuta d'acconto"
+
+#. Label of the effective_date (Date) field in DocType 'Item Standard Cost'
+msgid "Effective Date"
+msgstr "Data di decorrenza"
+
+#. Name of a UOM Category
+msgid "Electric Current"
+msgstr "Corrente elettrica"
+
+#. Name of a UOM Category
+msgid "Electrical Charge"
+msgstr "Carica elettrica"
+
+msgid "Email payment advice to {0}"
+msgstr "Invia per email l'avviso di pagamento a {0}"
+
+msgid "Email receipt to {0}"
+msgstr "Invia per email la ricevuta a {0}"
+
+#. Label of the collect_progress (Check) field in DocType 'Project'
+msgid "Email users for progress updates"
+msgstr "Invia email agli utenti per gli aggiornamenti di avanzamento"
+
+#. Description of a DocType
+msgid "Emails customers their statements on a schedule."
+msgstr ""
+"Invia per email ai clienti i loro estratti conto con una cadenza "
+"prestabilita."
+
+#. Description of the 'Email users for progress updates' (Check) field in
+#. DocType '
+msgid ""
+"Emails the users in Portal users on the schedule below, asking for a status "
+"update. Needs email accounts set up for sending and receiving."
+msgstr ""
+"Invia email agli utenti del portale con la cadenza qui sotto, chiedendo un "
+"aggiornamento di stato. Richiede account email configurati per invio e "
+"ricezione."
+
+msgid "Empty"
+msgstr "Vuoto"
+
+msgid ""
+"Enable Automatically Create New Batch when entering Opening Stock for a "
+"batched item."
+msgstr ""
+"Attiva la creazione automatica di un nuovo lotto quando si inserisce il "
+"magazzino iniziale di un articolo gestito a lotti."
+
+#. Label of the load_customer_overview (Check) field in DocType 'Selling
+#. Settings'
+msgid "Enable Customer Overview Dashboard"
+msgstr "Attiva il cruscotto panoramica cliente"
+
+#. Label of the enable_operations_and_job_cards (Check) field in DocType
+#. 'Manufactu
+msgid "Enable Operations & Job Cards"
+msgstr "Attiva operazioni e schede lavoro"
+
+#. Label of the load_supplier_overview (Check) field in DocType 'Buying
+#. Settings'
+msgid "Enable Supplier Overview Dashboard"
+msgstr "Attiva il cruscotto panoramica fornitore"
+
+#. Description of the 'Edit Tax Withholding Entries' (Check) field in DocType
+#. 'Paym
+msgid ""
+"Enable to edit the entries below manually. Otherwise, they are calculated "
+"automatically on save."
+msgstr ""
+"Attiva per modificare manualmente le registrazioni qui sotto. Altrimenti "
+"vengono calcolate automaticamente al salvataggio."
+
+#. Description of the 'Custom Remarks' (Check) field in DocType 'Payment
+#. Entry'
+msgid ""
+"Enable to write your own remarks. Otherwise, remarks are generated "
+"automatically on save."
+msgstr ""
+"Attiva per scrivere le tue note. Altrimenti le note vengono generate "
+"automaticamente al salvataggio."
+
+#. Description of the 'Book Advance Payments in Separate Party Account'
+#. (Check)
+#. fie
+msgid ""
+"Enabled when the Company books advances in a separate account and this "
+"payment is an advance."
+msgstr ""
+"Attivo quando l'azienda registra gli anticipi in un conto separato e questo "
+"pagamento è un anticipo."
+
+msgid ""
+"End with exactly one packing operation, a Filling Line or a Bagging Line"
+msgstr ""
+"Termina con esattamente un'operazione di confezionamento, una linea di "
+"riempimento o una linea di insacco"
+
+msgid "Enter a number for each quantity"
+msgstr "Inserisci un numero per ogni quantità"
+
+msgid "Enter a valid http or https URL"
+msgstr "Inserisci un URL http o https valido"
+
+msgid "Enter an amount above zero."
+msgstr "Inserisci un importo superiore a zero."
+
+msgid "Enter an amount for each of the {0} periods"
+msgstr "Inserisci un importo per ciascuno dei {0} periodi"
+
+msgid "Enter an amount greater than zero."
+msgstr "Inserisci un importo maggiore di zero."
+
+msgid "Enter the Incoming Rate (Costing) in the {0} Item table."
+msgstr "Inserisci il prezzo di entrata (costo) nella tabella articoli {0}."
+
+msgid "Enter the quantity made"
+msgstr "Inserisci la quantità prodotta"
+
+msgid "Enter the {0} reading"
+msgstr "Inserisci la lettura {0}"
+
+msgid "Entered on {0}, after {1} with a later date. {2}"
+msgstr "Inserito il {0}, dopo {1} con una data successiva. {2}"
+
+msgid "Entered on {0}. Changed later by: {1}."
+msgstr "Inserito il {0}. Modificato successivamente da: {1}."
+
+msgid ""
+"Entered on {0}. Until the recalculation runs, the figures above are not "
+"final. It will take these into account: {1}."
+msgstr ""
+"Inserito il {0}. Finché il ricalcolo non viene eseguito, i valori sopra non "
+"sono definitivi. Terrà conto di: {1}."
+
+msgid "Entries added or cancelled with an earlier date changed {0} below."
+msgstr ""
+"Le registrazioni aggiunte o annullate con una data precedente hanno "
+"modificato {0} qui sotto."
+
+msgid ""
+"Entries with an earlier date were added later, but this rate did not change"
+msgstr ""
+"Registrazioni con data precedente sono state aggiunte dopo, ma questo prezzo"
+" non è cambiato"
+
+msgid "Estimate {0}"
+msgstr "Stima {0}"
+
+msgid "Estimated Cost field on the Details tab"
+msgstr "Campo costo stimato nella scheda Dettagli"
+
+msgid "Estimated cost"
+msgstr "Costo stimato"
+
+msgid "Estimated cost used · {0}"
+msgstr "Costo stimato usato · {0}"
+
+msgid "Every day from {0} to {1} is a holiday for Sales Person {2}."
+msgstr ""
+"Ogni giorno dal {0} al {1} è una festività per l'agente di vendita {2}."
+
+msgid "Every raw material needs a quantity above zero"
+msgstr "Ogni materia prima richiede una quantità superiore a zero"
+
+msgid "Every receipt is kept as its own lot, with its own rate."
+msgstr ""
+"Ogni ricevimento viene conservato come lotto a sé, con il proprio prezzo."
+
+msgid "Every row of Item {0} in {1} {2} already has a Quality Inspection"
+msgstr "Ogni riga dell'articolo {0} in {1} {2} ha già un controllo qualità"
+
+msgid "Every task finished on time"
+msgstr "Tutte le attività terminate in tempo"
+
+msgid "Every unit is valued at one fixed standard cost."
+msgstr "Ogni unità è valorizzata a un unico costo standard fisso."
+
+msgid "Excess Return"
+msgstr "Reso in eccesso"
+
+msgid "Exchange Journal Mismatch"
+msgstr "Registrazione di cambio non corrispondente"
+
+msgid "Exchange Rate Missing"
+msgstr "Tasso di cambio mancante"
+
+msgid "Exchange Rate Not Found"
+msgstr "Tasso di cambio non trovato"
+
+msgid ""
+"Exchange journal {0} could not be matched to reconciliation journal {1}."
+msgstr ""
+"Impossibile abbinare la registrazione di cambio {0} alla registrazione di "
+"riconciliazione {1}."
+
+msgid ""
+"Exchange rate from {0} to {1} on {2} is required to create Journal Entries"
+msgstr ""
+"Il tasso di cambio da {0} a {1} al {2} è necessario per creare le scritture "
+"contabili"
+
+msgid ""
+"Exchange rate from {0} to {1} on {2} not found. Create a {3} record and run "
+"the report again."
+msgstr ""
+"Tasso di cambio da {0} a {1} al {2} non trovato. Crea un record {3} ed "
+"esegui di nuovo il report."
+
+#. Label of the exclude_from_bom (Check) field in DocType 'BOM Creator Item'
+msgid "Exclude from BOM"
+msgstr "Escludi dalla distinta base"
+
+msgid "Excluded DocType"
+msgstr "Tipo di documento escluso"
+
+msgid "Expand {0}"
+msgstr "Espandi {0}"
+
+msgid ""
+"Expected End Date cannot be before the Expected End Date of child tasks {0}."
+msgstr ""
+"La data di fine prevista non può essere precedente alla data di fine "
+"prevista delle attività figlie {0}."
+
+#. Label of the expected_end_date (Date) field in DocType 'Project'
+msgid "Expected End date"
+msgstr "Data di fine prevista"
+
+#. Label of the expected_start_date (Date) field in DocType 'Project'
+msgid "Expected Start date"
+msgstr "Data di inizio prevista"
+
+msgid "Expected Value Based On"
+msgstr "Valore atteso basato su"
+
+msgid "Expected end"
+msgstr "Fine prevista"
+
+msgid "Expected hours"
+msgstr "Ore previste"
+
+msgid "Expected start"
+msgstr "Inizio previsto"
+
+msgid "Exploded Materials"
+msgstr "Materiali esplosi"
+
+#. Description of a DocType
+msgid "Feedback on your quality from a customer or employee."
+msgstr "Feedback sulla tua qualità da parte di un cliente o dipendente."
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Fermenter"
+msgstr "Fermentatore"
+
+msgid "Fetch Value From {0} is not a {1} field of the parent document"
+msgstr "'Recupera valore da' {0} non è un campo {1} del documento padre"
+
+#. Description of the 'Bank' (Read Only) field in DocType 'Payment Entry'
+#. Descripti
+msgid "Fetched from the Company Bank Account."
+msgstr "Recuperato dal conto bancario aziendale."
+
+msgid "Fill in Order"
+msgstr "Compila in ordine"
+
+#. Description of the 'Show Batch Level' (Check) field in DocType 'Workstation
+#. Type
+msgid "Fill the tank up to the batch level."
+msgstr "Riempi il serbatoio fino al livello del lotto."
+
+msgid "Filled into {0}"
+msgstr "Riempito in {0}"
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Filling Line"
+msgstr "Linea di riempimento"
+
+msgid "Final cost"
+msgstr "Costo finale"
+
+msgid "Final cost − estimated cost"
+msgstr "Costo finale − costo stimato"
+
+msgid "Final gross margin"
+msgstr "Margine lordo finale"
+
+msgid "Final variance"
+msgstr "Scostamento finale"
+
+msgid "Finance Book {0} is not set on Asset {1}"
+msgstr "Il registro contabile {0} non è impostato sul cespite {1}"
+
+#. Description of the 'Recipients' (Table MultiSelect) field in DocType 'Email
+#. Dige
+msgid ""
+"Financial digests are sent only to enabled System Users with read access to "
+"the company and all records behind the enabled financial sections."
+msgstr ""
+"I riepiloghi finanziari vengono inviati solo agli utenti di sistema attivi "
+"con accesso in lettura all'azienda e a tutti i record alla base delle "
+"sezioni finanziarie attive."
+
+msgid "Find in tree"
+msgstr "Trova nell'albero"
+
+msgid "Find item or BOM"
+msgstr "Trova articolo o distinta base"
+
+msgid "Finish some of the quantity in the operations before this one first"
+msgstr ""
+"Termina prima una parte della quantità nelle operazioni precedenti a questa"
+
+msgid "Finished 1 day after plan"
+msgstr "Terminato 1 giorno dopo il piano"
+
+msgid "Finished 1 day ahead of plan"
+msgstr "Terminato 1 giorno prima del piano"
+
+msgid "Finished Good Quantity Exceeded"
+msgstr "Quantità di prodotto finito superata"
+
+msgid "Finished goods"
+msgstr "Prodotti finiti"
+
+msgid "Finished in a new lot"
+msgstr "Terminato in un nuovo lotto"
+
+msgid "Finished on plan"
+msgstr "Terminato come da piano"
+
+msgid "Finished {0}"
+msgstr "Terminato {0}"
+
+msgid "Finished {0} days after plan"
+msgstr "Terminato {0} giorni dopo il piano"
+
+msgid "Finished {0} days ahead of plan"
+msgstr "Terminato {0} giorni prima del piano"
+
+msgid "First Difference per Item-Warehouse"
+msgstr "Prima differenza per articolo-magazzino"
+
+#. Label of the first_email (Time) field in DocType 'Project'
+msgid "First email"
+msgstr "Prima email"
+
+msgid "First in, first out. The oldest lot is used first."
+msgstr ""
+"Primo entrato, primo uscito (FIFO). Si usa prima il lotto più vecchio."
+
+msgid "Fiscal year"
+msgstr "Esercizio"
+
+msgid "Fit machine"
+msgstr "Adatta la macchina"
+
+msgid "Fit plant"
+msgstr "Adatta l'impianto"
+
+msgid "Fix Differences"
+msgstr "Correggi le differenze"
+
+msgid "Fix These Before Creating BOMs"
+msgstr "Correggi questi punti prima di creare le distinte base"
+
+msgid "Fix These Steps"
+msgstr "Correggi questi passaggi"
+
+msgid "Fix these before creating BOMs"
+msgstr "Correggi questi punti prima di creare le distinte base"
+
+#. Option for the 'Shape' (Select) field in DocType 'Workstation Type Shape'
+msgid "Fizz"
+msgstr "Effervescente"
+
+#. Option for the 'Shape' (Select) field in DocType 'Workstation Type Shape'
+msgid "Flow Strip"
+msgstr "Striscia di flusso"
+
+msgid ""
+"For Quantity ({0}) cannot be more than {1}, the qty transferred to Work "
+"Order {2} that is not yet produced."
+msgstr ""
+"La quantità ({0}) non può essere maggiore di {1}, la quantità trasferita "
+"all'ordine di lavoro {2} e non ancora prodotta."
+
+msgid "For Warehouse {0} must be a non-group warehouse under {1}."
+msgstr "Il magazzino {0} deve essere un magazzino non di gruppo sotto {1}."
+
+msgid "For {0} {1}"
+msgstr "Per {0} {1}"
+
+msgid "Forecast: cost to date ÷ % complete, drawn to the expected end date"
+msgstr ""
+"Previsione: costo a oggi ÷ % completamento, proiettato alla data di fine "
+"prevista"
+
+msgid "Formula Error"
+msgstr "Errore nella formula"
+
+#. Label of the formula_tolerance (Percent) field in DocType 'BOM'
+#. Label of the for
+msgid "Formula Tolerance"
+msgstr "Tolleranza della formula"
+
+msgid "Formula Tolerance (%)"
+msgstr "Tolleranza della formula (%)"
+
+msgid "Formula exceeds maximum recursion depth."
+msgstr "La formula supera la profondità massima di ricorsione."
+
+msgid "Formula for {0} {1}"
+msgstr "Formula per {0} {1}"
+
+msgid "Formula has invalid syntax: {0}."
+msgstr "La formula ha una sintassi non valida: {0}."
+
+msgid "Formula is not allowed: {0}."
+msgstr "La formula non è consentita: {0}."
+
+msgid "Formula references undefined codes: {0}."
+msgstr "La formula fa riferimento a codici non definiti: {0}."
+
+msgid "Formula uses unknown functions: {0}."
+msgstr "La formula usa funzioni sconosciute: {0}."
+
+#. Name of a UOM Category
+msgid "Frequency and Wavelength"
+msgstr "Frequenza e lunghezza d'onda"
+
+#. Label of the frequency (Select) field in DocType 'Project'
+msgid "Frequency to collect progress"
+msgstr "Frequenza di raccolta dell'avanzamento"
+
+msgid "Frequently Bought"
+msgstr "Acquistati di frequente"
+
+#. Label of the frequently_bought_html (HTML) field in DocType 'Supplier'
+#. Label of 
+msgid "Frequently Bought HTML"
+msgstr "HTML degli acquistati di frequente"
+
+msgid "From UOM and To UOM must be different."
+msgstr ""
+"L'unità di misura di partenza e quella di arrivo devono essere diverse."
+
+msgid "From fiscal year"
+msgstr "Dall'esercizio"
+
+#. Label of the from_time (Time) field in DocType 'Project'
+msgid "From time"
+msgstr "Dall'ora"
+
+msgid "From {0}"
+msgstr "Da {0}"
+
+msgid "Front"
+msgstr "Fronte"
+
+msgid "Fulfilment terms cannot be added or removed after submission."
+msgstr ""
+"I termini di evasione non possono essere aggiunti o rimossi dopo la "
+"conferma."
+
+msgid "G - H"
+msgstr "G - H"
+
+msgid "GL Balance (Account Currency)"
+msgstr "Saldo contabile (valuta del conto)"
+
+msgid "GSTIN"
+msgstr "GSTIN"
+
+msgid "Get"
+msgstr "Recupera"
+
+msgid "Get Orders"
+msgstr "Recupera ordini"
+
+msgid "Get Outstanding"
+msgstr "Recupera gli importi in sospeso"
+
+msgid "Good {0}"
+msgstr "Buono {0}"
+
+msgid "Google Maps directions request failed"
+msgstr "Richiesta delle indicazioni di Google Maps non riuscita"
+
+msgid "Gross Margin {0}%"
+msgstr "Margine lordo {0}%"
+
+msgid "Gross margin"
+msgstr "Margine lordo"
+
+msgid "Group Account Not Allowed"
+msgstr "Conto di gruppo non consentito"
+
+#. Description of a DocType
+msgid "Groups accounts into the lines your financial statements show."
+msgstr "Raggruppa i conti nelle righe che mostrano i tuoi bilanci."
+
+#. Description of a DocType
+msgid "Groups assets that share accounts and depreciation rules."
+msgstr "Raggruppa i cespiti che condividono conti e regole di ammortamento."
+
+#. Description of a DocType
+msgid "Groups customers, for pricing and reporting."
+msgstr "Raggruppa i clienti, per prezzi e report."
+
+#. Description of a DocType
+msgid "Groups items, for pricing, defaults and reporting."
+msgstr "Raggruppa gli articoli, per prezzi, valori predefiniti e report."
+
+#. Description of a DocType
+msgid "Groups suppliers, for terms and reporting."
+msgstr "Raggruppa i fornitori, per condizioni e report."
+
+#. Label of the has_carried_cost (Check) field in DocType 'Landed Cost Taxes
+#. and Ch
+msgid "Has Carried Cost"
+msgstr "Ha un costo riportato"
+
+msgid "Has paid {0} in advance"
+msgstr "Ha pagato {0} in anticipo"
+
+#. Option for the 'Finish' (Select) field in DocType 'Workstation Type Shape'
+msgid "Heat"
+msgstr "Calore"
+
+#. Description of the 'Z' (Float) field in DocType 'Workstation Type Shape'
+msgid "Height of the bottom of the shape above the floor."
+msgstr "Altezza della base della forma sopra il pavimento."
+
+msgid "Hidden by your permissions: {0}."
+msgstr "Nascosto dai tuoi permessi: {0}."
+
+msgid "Hide calculation"
+msgstr "Nascondi il calcolo"
+
+msgid "Hours Logged"
+msgstr "Ore registrate"
+
+msgid "Hours logged"
+msgstr "Ore registrate"
+
+msgid "Hours on submitted timesheets"
+msgstr "Ore dei fogli ore confermati"
+
+msgid "Hours only: amounts need access to costing rates"
+msgstr "Solo ore: gli importi richiedono l'accesso alle tariffe di costo"
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How far along your open projects are."
+msgstr "A che punto sono i tuoi progetti aperti."
+
+#. Description of the 'Formula Tolerance' (Percent) field in DocType 'BOM
+#. Creator'
+msgid ""
+"How far, in percent, the quantity used of each raw material can be from the "
+"formula when an operation runs."
+msgstr ""
+"Di quanto, in percentuale, la quantità usata di ogni materia prima può "
+"discostarsi dalla formula quando viene eseguita un'operazione."
+
+#. Description of the 'Formula Tolerance' (Percent) field in DocType 'BOM'
+msgid ""
+"How far, in percent, the quantity used of each raw material can be from this"
+" BOM when a stage runs in the Plant Builder."
+msgstr ""
+"Di quanto, in percentuale, la quantità usata di ogni materia prima può "
+"discostarsi da questa distinta base quando una fase viene eseguita nel "
+"costruttore di impianti."
+
+#. Description of a DocType
+msgid "How fast issues must be answered and resolved."
+msgstr ""
+"Quanto velocemente le segnalazioni devono ricevere risposta e risoluzione."
+
+msgid "How it works:"
+msgstr "Come funziona:"
+
+#. Description of a DocType
+msgid "How items, warehouses and stock transactions work."
+msgstr "Come funzionano articoli, magazzini e movimenti di magazzino."
+
+#. Description of a DocType
+msgid "How leads, opportunities and appointments work."
+msgstr "Come funzionano contatti potenziali, opportunità e appuntamenti."
+
+#. Description of a DocType
+msgid "How long it takes to get or make an item."
+msgstr "Quanto tempo serve per procurarsi o produrre un articolo."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How long your customers' unpaid invoices have been due."
+msgstr "Da quanto tempo sono scadute le fatture non pagate dei tuoi clienti."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How long your open work orders have been waiting."
+msgstr "Da quanto tempo aspettano i tuoi ordini di lavoro aperti."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How long your unpaid supplier bills have been due."
+msgstr "Da quanto tempo sono scadute le fatture non pagate dei fornitori."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How long your workstations were down last month."
+msgstr ""
+"Quanto tempo sono state ferme le tue postazioni di lavoro il mese scorso."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How many inspections you run each month."
+msgstr "Quante ispezioni esegui ogni mese."
+
+#. Description of a DocType
+msgid "How many of one unit make another, like 1000 g in a kg."
+msgstr "Quante unità di una fanno un'altra, ad esempio 1000 g in un kg."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How many of your inspections pass or fail."
+msgstr "Quante delle tue ispezioni superano o falliscono."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How many opportunities each territory brings in."
+msgstr "Quante opportunità porta ogni territorio."
+
+#. Description of a DocType
+msgid "How much a cost center or project may spend over a fiscal year."
+msgstr "Quanto può spendere in un esercizio un centro di costo o un progetto."
+
+#. Description of a DocType
+msgid "How much faster an asset depreciates on a given shift."
+msgstr "Di quanto più velocemente si ammortizza un cespite su un dato turno."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How much money sits in your bank accounts, month by month."
+msgstr "Quanto denaro c'è sui tuoi conti bancari, mese per mese."
+
+#. Description of a DocType
+msgid "How much of each item to make, and when."
+msgstr "Quanto produrre di ogni articolo e quando."
+
+#. Description of a DocType
+msgid "How much you expect to sell, to plan production."
+msgstr "Quanto prevedi di vendere, per pianificare la produzione."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How much you order from suppliers each month."
+msgstr "Quanto ordini ai fornitori ogni mese."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How much you produce each month."
+msgstr "Quanto produci ogni mese."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "How much your customers order each month."
+msgstr "Quanto ordinano i tuoi clienti ogni mese."
+
+#. Description of a DocType
+msgid "How quotations, sales orders and pricing work."
+msgstr "Come funzionano preventivi, ordini di vendita e prezzi."
+
+#. Description of the 'Storage' (Select) field in DocType 'BOM Creator
+#. Material'
+msgid "How the raw material is drawn in the plant view."
+msgstr "Come viene disegnata la materia prima nella vista dell'impianto."
+
+#. Description of a DocType
+msgid "How urgent an issue is."
+msgstr "Quanto è urgente una segnalazione."
+
+msgid "How was this calculated?"
+msgstr "Come è stato calcolato?"
+
+msgid "How we got here, newest first"
+msgstr "Come siamo arrivati qui, dal più recente"
+
+#. Description of the 'Auto Repost Incorrect Valuation Entries (Weekly)'
+#. (Check) fi
+msgid ""
+"If enabled, a weekly job checks the stock ledger entries of the current "
+"fiscal year. For each item and warehouse with an incorrect entry, it creates"
+" a Repost Item Valuation from that entry."
+msgstr ""
+"Se attivo, un'attività settimanale controlla le registrazioni del registro "
+"di magazzino dell'esercizio corrente. Per ogni articolo e magazzino con una "
+"registrazione errata, crea una rielaborazione della valorizzazione degli "
+"articoli da quella registrazione."
+
+msgid ""
+"If you want auto pick batch bundle, then kindly set Batch Number Series in "
+"Item {0}"
+msgstr ""
+"Per scegliere automaticamente il pacchetto di lotti, imposta la serie di "
+"numeri di lotto nell'articolo {0}"
+
+msgid ""
+"If you want auto pick serial bundle, then kindly set Serial No Series in "
+"Item {0}"
+msgstr ""
+"Per scegliere automaticamente il pacchetto di numeri di serie, imposta la "
+"serie di numeri di serie nell'articolo {0}"
+
+msgid ""
+"If you want auto pick serial/batch bundle, then kindly enable 'Auto Create "
+"Serial and Batch Bundle' in Stock Settings."
+msgstr ""
+"Per scegliere automaticamente il pacchetto di numeri di serie/lotti, attiva "
+"'Crea automaticamente pacchetto di numeri di serie e lotti' nelle "
+"impostazioni di magazzino."
+
+msgid "Ignore Differences Below"
+msgstr "Ignora le differenze inferiori a"
+
+msgid "Ignore tax withholding threshold"
+msgstr "Ignora la soglia di ritenuta d'acconto"
+
+msgid "Immutable Ledger Enabled"
+msgstr "Registro immutabile attivo"
+
+msgid "In BOM"
+msgstr "Nella distinta base"
+
+#. Description of the 'Time' (Float) field in DocType 'Work Order Operation'
+msgid "In Minutes"
+msgstr "In minuti"
+
+msgid "Include Existing BOM"
+msgstr "Includi distinta base esistente"
+
+msgid "Include Item in Manufacturing"
+msgstr "Includi l'articolo nella produzione"
+
+msgid "Include Items of Sub-Assemblies"
+msgstr "Includi gli articoli dei semilavorati"
+
+msgid "Includes {0} of taxes and charges."
+msgstr "Include {0} di imposte e oneri."
+
+msgid "Income Account is required to collect dunning fees or interest."
+msgstr ""
+"Il conto dei ricavi è necessario per incassare le spese di sollecito o gli "
+"interessi."
+
+#. Name of a Dashboard Chart
+msgid "Incoming Bills (Purchase Invoice)"
+msgstr "Fatture in arrivo (fattura d'acquisto)"
+
+msgid ""
+"Incompatible Payments app version detected. Please update the Payments app."
+msgstr ""
+"Rilevata una versione incompatibile dell'app Payments. Aggiorna l'app "
+"Payments."
+
+msgid "Incorrect Stock Entry"
+msgstr "Movimento di magazzino errato"
+
+msgid "Increment must be greater than 0"
+msgstr "L'incremento deve essere maggiore di 0"
+
+msgid "Inter Company Purchase Invoice"
+msgstr "Fattura d'acquisto intercompany"
+
+msgid "Internal Purchase Invoice"
+msgstr "Fattura d'acquisto interna"
+
+msgid "Invalid 3D Model"
+msgstr "Modello 3D non valido"
+
+msgid "Invalid Account Currency"
+msgstr "Valuta del conto non valida"
+
+msgid "Invalid Accounts"
+msgstr "Conti non validi"
+
+msgid "Invalid BOM"
+msgstr "Distinta base non valida"
+
+msgid "Invalid Cashier"
+msgstr "Cassiere non valido"
+
+msgid "Invalid Clearance Date"
+msgstr "Data di liquidazione non valida"
+
+msgid "Invalid Company"
+msgstr "Azienda non valida"
+
+msgid "Invalid Design File"
+msgstr "File del disegno non valido"
+
+msgid "Invalid Item Code"
+msgstr "Codice articolo non valido"
+
+msgid "Invalid Item Code or Item Group"
+msgstr "Codice articolo o gruppo articoli non valido"
+
+msgid "Invalid Item Selection"
+msgstr "Selezione dell'articolo non valida"
+
+msgid "Invalid Parent Node"
+msgstr "Nodo padre non valido"
+
+msgid "Invalid Parent Task"
+msgstr "Attività padre non valida"
+
+msgid "Invalid Party"
+msgstr "Controparte non valida"
+
+msgid "Invalid Party Type"
+msgstr "Tipo di controparte non valido"
+
+msgid "Invalid Posting Date and Time"
+msgstr "Data e ora di registrazione non valide"
+
+msgid "Invalid Project"
+msgstr "Progetto non valido"
+
+msgid "Invalid Supplier Group"
+msgstr "Gruppo fornitori non valido"
+
+msgid "Invalid Tax Row"
+msgstr "Riga di imposta non valida"
+
+msgid "Invalid Terms and Conditions query order"
+msgstr "Ordine di interrogazione dei termini e condizioni non valido"
+
+msgid "Invalid Transaction Type"
+msgstr "Tipo di operazione non valido"
+
+msgid "Invalid UOM"
+msgstr "Unità di misura non valida"
+
+msgid "Invalid Voucher"
+msgstr "Documento non valido"
+
+msgid ""
+"Invalid color: '{0}'. Use a hex code such as #1F2937 or a color name such as"
+" red."
+msgstr ""
+"Colore non valido: '{0}'. Usa un codice esadecimale come #1F2937 o un nome "
+"di colore come red."
+
+msgid "Invalid company address filter"
+msgstr "Filtro dell'indirizzo aziendale non valido"
+
+msgid "Invalid currency: {0}"
+msgstr "Valuta non valida: {0}"
+
+msgid "Invalid parameter. 'schedules' should be a list"
+msgstr "Parametro non valido. 'schedules' deve essere un elenco"
+
+msgid "Invalid sort order"
+msgstr "Ordinamento non valido"
+
+msgid "Invalid transaction date"
+msgstr "Data dell'operazione non valida"
+
+msgid "Invalid video URL"
+msgstr "URL del video non valido"
+
+msgid "Invalid warehouse filter"
+msgstr "Filtro del magazzino non valido"
+
+msgid ""
+"Inventory Dimension {0} cannot be deleted as stock transactions exist "
+"against it"
+msgstr ""
+"La dimensione di magazzino {0} non può essere eliminata perché esistono "
+"movimenti di magazzino su di essa"
+
+msgid "Invoice rows were cleared because the party or payment type changed"
+msgstr ""
+"Le righe delle fatture sono state svuotate perché la controparte o il tipo "
+"di pagamento è cambiato"
+
+msgid "Invoiced Amount (Excl. Tax)"
+msgstr "Importo fatturato (IVA esclusa)"
+
+msgid "Invoiced and paid each month"
+msgstr "Fatturato e pagato ogni mese"
+
+msgid ""
+"Invoices {0} of this POS session are not in this POS Closing Entry. Create "
+"the POS Closing Entry again to include them."
+msgstr ""
+"Le fatture {0} di questa sessione di cassa non sono in questa chiusura di "
+"cassa. Crea di nuovo la chiusura di cassa per includerle."
+
+msgid "Invoices · {0}"
+msgstr "Fatture · {0}"
+
+#. Label of the is_expandable (Check) field in DocType 'BOM Creator Item'
+msgid "Is Assembly"
+msgstr "È un gruppo di montaggio"
+
+#. Label of the is_rate_of_depreciation_entered (Check) field in DocType
+#. 'Asset
+#. Fin
+msgid "Is Rate of Depreciation Entered"
+msgstr "Aliquota di ammortamento inserita"
+
+msgid "Issued {0}"
+msgstr "Emesso {0}"
+
+msgid ""
+"It contains {0}, which cannot be used. Use only letters, numbers, spaces and"
+" {1}."
+msgstr ""
+"Contiene {0}, che non può essere usato. Usa solo lettere, numeri, spazi e "
+"{1}."
+
+msgid ""
+"It has more than one running number ({0}), but only the first one is used. "
+"Keep only one."
+msgstr ""
+"Ha più di un numero progressivo ({0}), ma viene usato solo il primo. Tienine"
+" uno solo."
+
+msgid "It has no stock transactions by then."
+msgstr "A quella data non ha movimenti di magazzino."
+
+msgid "It is blended with the {0} already in stock."
+msgstr "Viene mescolato con il {0} già a magazzino."
+
+msgid "It is kept as a new lot."
+msgstr "Viene mantenuto come nuovo lotto."
+
+msgid ""
+"It left {0} of value behind, because it went out at a different value than "
+"it came in at."
+msgstr ""
+"Ha lasciato {0} di valore, perché è uscito a un valore diverso da quello a "
+"cui era entrato."
+
+msgid "It went out at {0}."
+msgstr "È uscito a {0}."
+
+#. Label of the item_group (Link) field in DocType 'BOM Creator'
+msgid "Item Group for New Items"
+msgstr "Gruppo articoli per i nuovi articoli"
+
+msgid "Item Price cannot be created for the template item {0}"
+msgstr "Non è possibile creare un prezzo articolo per l'articolo modello {0}"
+
+msgid ""
+"Item Search Index needs SQLite {0} or later. This server has SQLite {1}."
+msgstr ""
+"L'indice di ricerca articoli richiede SQLite {0} o successivo. Questo server"
+" ha SQLite {1}."
+
+#. Name of a Dashboard Chart
+msgid "Item Shortage Summary"
+msgstr "Riepilogo carenze articoli"
+
+msgid ""
+"Item Standard Cost {0} was created by Stock Reconciliation {1}. Cancel the "
+"Stock Reconciliation instead."
+msgstr ""
+"Il costo standard dell'articolo {0} è stato creato dalla riconciliazione di "
+"magazzino {1}. Annulla invece la riconciliazione di magazzino."
+
+msgid "Item Tax Row {0}: Account {1} is a group account"
+msgstr "Riga imposta articolo {0}: il conto {1} è un conto di gruppo"
+
+msgid "Item Tax Template {0} does not belong to Company {1}"
+msgstr "Il modello di imposta articolo {0} non appartiene all'azienda {1}"
+
+msgid "Item Tax Template {0} is disabled"
+msgstr "Il modello di imposta articolo {0} è disattivato"
+
+#. Description of the 'Item Group for New Items' (Link) field in DocType 'BOM
+#. Creat
+msgid "Item group of the items created from design parts."
+msgstr "Gruppo articoli degli articoli creati dalle parti del disegno."
+
+msgid "Item image updated"
+msgstr "Immagine dell'articolo aggiornata"
+
+msgid "Item row {0} does not belong to {1} {2}."
+msgstr "La riga articolo {0} non appartiene a {1} {2}."
+
+msgid ""
+"Item {0} has negative stock in {1}. Bring the stock to zero or above before "
+"setting a new Standard Valuation Rate."
+msgstr ""
+"L'articolo {0} ha giacenza negativa in {1}. Porta la giacenza a zero o più "
+"prima di impostare un nuovo tasso di valorizzazione standard."
+
+msgid "Item {0} in Warehouse {1} cannot be adjusted on {2}: {3}"
+msgstr ""
+"L'articolo {0} nel magazzino {1} non può essere rettificato il {2}: {3}"
+
+msgid ""
+"Item {0} in Warehouse {1} was adjusted by {2} on {3}, so no stock "
+"transaction dated before it can be posted or cancelled. Post it on or after "
+"that date, or cancel the Adjustment Entry first."
+msgstr ""
+"L'articolo {0} nel magazzino {1} è stato rettificato di {2} il {3}, quindi "
+"nessun movimento di magazzino con data precedente può essere registrato o "
+"annullato. Registralo da quella data in poi, o annulla prima la "
+"registrazione di rettifica."
+
+msgid ""
+"Item {0} is already a component of active Product Bundle {1}; nested bundles"
+" are not supported."
+msgstr ""
+"L'articolo {0} è già componente del kit prodotto attivo {1}; i kit annidati "
+"non sono supportati."
+
+msgid ""
+"Item {0} is closed. Reopen the row before updating its delivered quantity."
+msgstr ""
+"L'articolo {0} è chiuso. Riapri la riga prima di aggiornare la quantità "
+"consegnata."
+
+msgid "Item {0} is missing from this disassembly. Get the items again."
+msgstr ""
+"L'articolo {0} manca in questo smontaggio. Recupera di nuovo gli articoli."
+
+msgid "Item {0} is not a batch or serial no item"
+msgstr "L'articolo {0} non è un articolo gestito a lotti o numeri di serie"
+
+msgid "Item {0} is not a row of {1} {2}."
+msgstr "L'articolo {0} non è una riga di {1} {2}."
+
+msgid "Item {0} is not a stock item."
+msgstr "L'articolo {0} non è un articolo di magazzino."
+
+msgid ""
+"Item {0} is not part of the BOM {1} and cannot be added to this disassembly."
+msgstr ""
+"L'articolo {0} non fa parte della distinta base {1} e non può essere "
+"aggiunto a questo smontaggio."
+
+msgid "Item {0} must be a stock Item"
+msgstr "L'articolo {0} deve essere un articolo di magazzino"
+
+msgid ""
+"Item {0} quantity ({1} in stock UOM) does not match the BOM quantity {2}."
+msgstr ""
+"La quantità dell'articolo {0} ({1} nell'unità di magazzino) non corrisponde "
+"alla quantità della distinta base {2}."
+
+msgid ""
+"Item {0}: cannot return {1} to the store, {2} {3} has only {4} of it left "
+"unconsumed."
+msgstr ""
+"Articolo {0}: impossibile restituire {1} al magazzino, {2} {3} ne ha ancora "
+"solo {4} non consumata."
+
+#. Name of a Dashboard Chart
+msgid "Item-wise Annual Sales"
+msgstr "Vendite annuali per articolo"
+
+msgid "Items bought most often from this supplier are listed first."
+msgstr ""
+"Gli articoli acquistati più spesso da questo fornitore sono elencati per "
+"primi."
+
+msgid ""
+"Items of this Stock Entry come from Job Card {0}. Use Record Output on the "
+"Job Card instead of Get Items."
+msgstr ""
+"Gli articoli di questo movimento di magazzino provengono dalla scheda lavoro"
+" {0}. Usa 'Registra output' sulla scheda lavoro invece di 'Recupera "
+"articoli'."
+
+#. Description of a DocType
+msgid "Items received from a subcontractor."
+msgstr "Articoli ricevuti da un terzista."
+
+#. Description of a DocType
+msgid "Items received from a supplier."
+msgstr "Articoli ricevuti da un fornitore."
+
+#. Description of a DocType
+msgid "Items shipped to a customer."
+msgstr "Articoli spediti a un cliente."
+
+msgid "Items this customer orders most often are listed first."
+msgstr ""
+"Gli articoli che questo cliente ordina più spesso sono elencati per primi."
+
+#. Message shown when a Dashboard Chart has no data
+msgid "Items you're about to run short of."
+msgstr "Articoli che stanno per esaurirsi."
+
+msgid "Items {0} are not Customer Provided Items"
+msgstr "Gli articoli {0} non sono articoli forniti dal cliente"
+
+msgid "Its batches share one value per unit."
+msgstr "I suoi lotti condividono un unico valore per unità."
+
+msgid "Its difference on {0} is not before the adjustment date."
+msgstr "La sua differenza al {0} non è precedente alla data della rettifica."
+
+#. Description of the 'Balance Item' (Check) field in DocType 'BOM Creator
+#. Material
+msgid "Its quantity tops the batch up to the weight the formula needs."
+msgstr ""
+"La sua quantità completa il lotto fino al peso richiesto dalla formula."
+
+msgid "Its stock qty and value are already right on this date."
+msgstr ""
+"La sua quantità e il suo valore di magazzino sono già corretti a questa "
+"data."
+
+msgid "Its stock should be negative on this date, which cannot be counted in."
+msgstr ""
+"La sua giacenza dovrebbe essere negativa a questa data, ma non può essere "
+"conteggiata."
+
+msgid "Job Card Required"
+msgstr "Scheda lavoro richiesta"
+
+msgid ""
+"Job Card {0} has more components returned than transferred. Cancel its "
+"return entries first."
+msgstr ""
+"La scheda lavoro {0} ha più componenti restituiti che trasferiti. Annulla "
+"prima le sue registrazioni di reso."
+
+msgid ""
+"Job Card {0} has no completed quantity yet. Click Start Job when the work "
+"begins, then click Complete Job and enter the quantity made. After that you "
+"can submit it."
+msgstr ""
+"La scheda lavoro {0} non ha ancora quantità completata. Clicca su Avvia "
+"lavoro quando il lavoro inizia, poi su Completa lavoro e inserisci la "
+"quantità prodotta. Dopo potrai confermarla."
+
+msgid "Job Card {0} is already paused."
+msgstr "La scheda lavoro {0} è già in pausa."
+
+msgid "Job Card {0} is already started for {1}."
+msgstr "La scheda lavoro {0} è già avviata per {1}."
+
+msgid "Job Card {0} is not an open operation of this Work Order"
+msgstr ""
+"La scheda lavoro {0} non è un'operazione aperta di questo ordine di lavoro"
+
+msgid "Job Card {0} is not for workstation {1}"
+msgstr "La scheda lavoro {0} non è per la postazione di lavoro {1}"
+
+msgid "Job Card {0} is not open"
+msgstr "La scheda lavoro {0} non è aperta"
+
+msgid "Job Card {0} is not paused."
+msgstr "La scheda lavoro {0} non è in pausa."
+
+msgid "Job Card {0} is paused. Resume it instead."
+msgstr "La scheda lavoro {0} è in pausa. Riprendila invece."
+
+msgid ""
+"Job Card {0} still has a running time log. Set its To Time, then resume."
+msgstr ""
+"La scheda lavoro {0} ha ancora un registro di tempo in corso. Imposta il suo"
+" 'Fino a' e poi riprendi."
+
+msgid ""
+"Job Card {0}: Completed Qty and Process Loss of operation {1} add up to {2},"
+" but the previous operation {3} completed only {4}. Reduce {5} to {6}."
+msgstr ""
+"Scheda lavoro {0}: la quantità completata e lo scarto di processo "
+"dell'operazione {1} sommano a {2}, ma l'operazione precedente {3} ha "
+"completato solo {4}. Riduci {5} a {6}."
+
+msgid "Job Not Done Yet"
+msgstr "Lavoro non ancora fatto"
+
+msgid "Journal"
+msgstr "Registro"
+
+msgid "Journal Entries are already created for Supplier {0}"
+msgstr "Le scritture contabili sono già state create per il fornitore {0}"
+
+msgid "Keeps its own value per unit"
+msgstr "Mantiene il proprio valore per unità"
+
+msgid "Kept as Advance"
+msgstr "Mantenuto come anticipo"
+
+msgid "Labour"
+msgstr "Manodopera"
+
+#. Description of the 'Batch Capacity' (Float) field in DocType 'Workstation'
+msgid ""
+"Largest batch the machine holds, in the weight unit of the finished good it "
+"makes."
+msgstr ""
+"Il lotto più grande che la macchina contiene, nell'unità di peso del "
+"prodotto finito che produce."
+
+msgid "Last Ordered"
+msgstr "Ultimo ordinato"
+
+#. Label of the is_final_finished_good (Check) field in DocType 'BOM
+#. Operation'
+msgid "Last Step"
+msgstr "Ultima fase"
+
+#. Label of the last_youtube_update (Datetime) field in DocType 'Video
+#. Settings'
+msgid "Last YouTube Update"
+msgstr "Ultimo aggiornamento YouTube"
+
+msgid "Last in, first out. The newest lot is used first."
+msgstr ""
+"Ultimo entrato, primo uscito (LIFO). Si usa prima il lotto più recente."
+
+msgid "Last {0} Amount"
+msgstr "Importo dell'ultimo {0}"
+
+msgid "Last {0} Date"
+msgstr "Data dell'ultimo {0}"
+
+msgid "Late"
+msgstr "In ritardo"
+
+msgid "Latitude must be between -90 and 90"
+msgstr "La latitudine deve essere compresa tra -90 e 90"
+
+msgid "Lead {0} is added more than once"
+msgstr "Il contatto potenziale {0} è stato aggiunto più di una volta"
+
+msgid "Lead {0} is already converted to Customer {1}"
+msgstr "Il contatto potenziale {0} è già stato convertito nel cliente {1}"
+
+msgid "Lead {0} is already in Prospect {1}"
+msgstr "Il contatto potenziale {0} è già nel prospect {1}"
+
+msgid "Lead {0} is already in another Prospect"
+msgstr "Il contatto potenziale {0} è già in un altro prospect"
+
+msgid "Lead {0} is disabled. Enable it to create a new {1}."
+msgstr ""
+"Il contatto potenziale {0} è disattivato. Attivalo per creare un nuovo {1}."
+
+msgid "Leave both dates empty to include all open invoices."
+msgstr "Lascia entrambe le date vuote per includere tutte le fatture aperte."
+
+msgid "Ledger entries"
+msgstr "Registrazioni contabili"
+
+msgid "Ledger expense this fiscal year; timesheets don't post here"
+msgstr ""
+"Spesa a libro mastro di questo esercizio; i fogli ore non registrano qui"
+
+msgid ""
+"Ledger expense this fiscal year; timesheets don't post here · Budget share "
+"counts the budget's whole period"
+msgstr ""
+"Spesa a libro mastro di questo esercizio; i fogli ore non registrano qui · "
+"La quota di budget conta l'intero periodo del budget"
+
+msgid "Ledger income this fiscal year; mostly sales invoices"
+msgstr ""
+"Ricavi a libro mastro di questo esercizio; soprattutto fatture di vendita"
+
+msgid "Left in the line"
+msgstr "Rimasto in linea"
+
+msgid "Levels"
+msgstr "Livelli"
+
+msgid "Likely to go over"
+msgstr "Probabile superamento"
+
+msgid "Load Overview"
+msgstr "Panoramica del carico"
+
+msgid "Loading 3D model..."
+msgstr "Caricamento del modello 3D..."
+
+#. Name of a Dashboard Chart
+msgid "Location-wise Asset Value"
+msgstr "Valore dei cespiti per ubicazione"
+
+msgid "Log time"
+msgstr "Registra tempo"
+
+msgid "Longitude must be between -180 and 180"
+msgstr "La longitudine deve essere compresa tra -180 e 180"
+
+msgid "Loose Ends"
+msgstr "Questioni in sospeso"
+
+#. Label of the lost_on (Date) field in DocType 'Opportunity'
+msgid "Lost On"
+msgstr "Perso il"
+
+msgid "Lost in this operation"
+msgstr "Perso in questa operazione"
+
+msgid "Lot {0}"
+msgstr "Lotto {0}"
+
+msgid "Lots after"
+msgstr "Lotti dopo"
+
+msgid "Lots before"
+msgstr "Lotti prima"
+
+msgid "Loyalty Points ({0}): {1}"
+msgstr "Punti fedeltà ({0}): {1}"
+
+msgid ""
+"Loyalty Points can be redeemed in a Payment Request only for Shopping Cart "
+"orders"
+msgstr ""
+"I punti fedeltà possono essere riscattati in una richiesta di pagamento solo"
+" per gli ordini del carrello"
+
+msgid "Loyalty Points to redeem must be greater than 0."
+msgstr "I punti fedeltà da riscattare devono essere maggiori di 0."
+
+#. Label of the machine_model (Select) field in DocType 'Workstation Type'
+msgid "Machine Model"
+msgstr "Modello della macchina"
+
+msgid "Machine Preview"
+msgstr "Anteprima della macchina"
+
+msgid "Made"
+msgstr "Prodotto"
+
+#. Label of the is_made_from_valuation_comparison (Check) field in DocType
+#. 'Stock R
+msgid "Made from Stock Valuation Comparison"
+msgstr "Creato dal confronto della valorizzazione di magazzino"
+
+msgid "Made {0} {1} {2}"
+msgstr "Prodotto {0} {1} {2}"
+
+#. Name of a UOM Category
+msgid "Magnetic Induction"
+msgstr "Induzione magnetica"
+
+msgid "Maintenance Manager {0} must be a member of the team."
+msgstr "Il responsabile della manutenzione {0} deve essere membro del team."
+
+msgid "Make Adjustment Entry"
+msgstr "Crea registrazione di rettifica"
+
+msgid "Make at least one {0}"
+msgstr "Crea almeno un {0}"
+
+msgid "Makes"
+msgstr "Produce"
+
+msgid "Makes {0} {1} for each batch"
+msgstr "Produce {0} {1} per ogni lotto"
+
+msgid "Manufacture · {0}"
+msgstr "Produzione · {0}"
+
+msgid ""
+"Manufactured Qty ({0}) cannot be less than the Disassembled Qty ({1}) of "
+"Work Order {2}. Cancel the disassembly first."
+msgstr ""
+"La quantità prodotta ({0}) non può essere inferiore alla quantità smontata "
+"({1}) dell'ordine di lavoro {2}. Annulla prima lo smontaggio."
+
+#. Option for the 'Complete Work Order Based On' (Select) field in DocType
+#. 'Manufac
+msgid "Manufactured Qty + Process Loss Qty"
+msgstr "Quantità prodotta + quantità di scarto di processo"
+
+msgid "Map Items"
+msgstr "Associa articoli"
+
+msgid "Map an item to these parts: {0}"
+msgstr "Associa un articolo a queste parti: {0}"
+
+msgid "Map the finished good to an item."
+msgstr "Associa il prodotto finito a un articolo."
+
+#. Name of a UOM Category
+msgid "Mass"
+msgstr "Massa"
+
+msgid "Matched On"
+msgstr "Abbinato il"
+
+#. Description of a DocType
+msgid "Matches payments to invoices in the background."
+msgstr "Abbina i pagamenti alle fatture in background."
+
+msgid "Matching parts to items..."
+msgstr "Abbinamento delle parti agli articoli in corso..."
+
+#. Name of a Dashboard Chart
+msgid "Material Request Analysis"
+msgstr "Analisi delle richieste di materiale"
+
+msgid "Material Request {0} is stopped"
+msgstr "La richiesta di materiale {0} è sospesa"
+
+msgid "Material Transfer · {0}"
+msgstr "Trasferimento materiale · {0}"
+
+msgid "Material request"
+msgstr "Richiesta di materiale"
+
+msgid "Materials row #{0}"
+msgstr "Riga materiali #{0}"
+
+#. Description of the 'Merge similar Account Heads' (Check) field in DocType
+#. 'Accou
+msgid ""
+"Merge rows with the same account head in the ledger for Journal Entries and "
+"Payment Entries only."
+msgstr ""
+"Unisci le righe con lo stesso conto nel libro mastro solo per scritture "
+"contabili e registrazioni di pagamento."
+
+msgid ""
+"Merging is only possible if following properties are same in both records. "
+"Is Group, Root Type, Company, Account Currency and, for ledger accounts, "
+"Account Type"
+msgstr ""
+"L'unione è possibile solo se le seguenti proprietà sono uguali in entrambi i"
+" record: è un gruppo, tipo radice, azienda, valuta del conto e, per i conti "
+"di libro mastro, tipo di conto"
+
+msgid "Message (if any)"
+msgstr "Messaggio (se presente)"
+
+msgid ""
+"Method '{0}' must be registered in the {1} hook, whitelisted and permit GET "
+"requests."
+msgstr ""
+"Il metodo '{0}' deve essere registrato nell'hook {1}, autorizzato "
+"(whitelist) e permettere richieste GET."
+
+msgid "Method {0} is not registered in the {1} hook"
+msgstr "Il metodo {0} non è registrato nell'hook {1}"
+
+#. Option for the 'Machine Model' (Select) field in DocType 'Workstation Type'
+msgid "Mill"
+msgstr "Mulino"
+
+msgid "Missing Account Types"
+msgstr "Tipi di conto mancanti"
+
+msgid "Missing Design Name"
+msgstr "Nome del disegno mancante"
