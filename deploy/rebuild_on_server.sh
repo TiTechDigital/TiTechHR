@@ -23,9 +23,11 @@ echo "== 2/6 Backup =="
 /opt/titechhr/backup.sh
 
 echo "== 3/6 Build =="
-git -C /opt/titechhr-src/TiTechHR pull -q; git -C /opt/titechhr-src/ERPTiTech pull -q
-HR_SHA="$(git -C /opt/titechhr-src/TiTechHR rev-parse HEAD)"; ERP_SHA="$(git -C /opt/titechhr-src/ERPTiTech rev-parse HEAD)"
-jq --arg e "$ERP_BRANCH" --arg h "$HR_BRANCH" '.[0].branch = $e | .[1].branch = $h' /opt/titechhr-src/TiTechHR/deploy/apps.json > /tmp/apps.json
+# the checkouts may be detached or on another branch: always compare with the remote branch that gets built
+git -C /opt/titechhr-src/TiTechHR fetch -q origin "$HR_BRANCH"; git -C /opt/titechhr-src/ERPTiTech fetch -q origin "$ERP_BRANCH"
+HR_SHA="$(git -C /opt/titechhr-src/TiTechHR rev-parse "origin/$HR_BRANCH")"; ERP_SHA="$(git -C /opt/titechhr-src/ERPTiTech rev-parse "origin/$ERP_BRANCH")"
+git -C /opt/titechhr-src/TiTechHR show "origin/$HR_BRANCH:deploy/apps.json" > /tmp/apps.src.json
+jq --arg e "$ERP_BRANCH" --arg h "$HR_BRANCH" '.[0].branch = $e | .[1].branch = $h' /tmp/apps.src.json > /tmp/apps.json
 docker buildx build --load \
   --build-arg FRAPPE_BRANCH=develop --build-arg PYTHON_VERSION=3.14 --build-arg NODE_VERSION=24 \
   --build-arg CACHE_BUST="${ERP_SHA}${HR_SHA}" --secret id=apps_json,src=/tmp/apps.json \
