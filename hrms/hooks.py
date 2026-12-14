@@ -105,6 +105,7 @@ jinja = {
 after_install = "hrms.install.after_install"
 after_migrate = [
 	"hrms.setup.update_select_perm_after_install",
+	"hrms.api.directory.ensure_role",
 	"hrms.utils.language.enable_languages",
 ]
 
