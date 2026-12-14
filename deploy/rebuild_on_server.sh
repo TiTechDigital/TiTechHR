@@ -41,6 +41,8 @@ sleep 15
 
 echo "== 5/6 Migrate =="
 $COMPOSE exec -T backend bench --site "$SITE" migrate || { rollback; exit 1; }
+# Italian and Albanian UI strings are compiled from .po to .mo (not done by migrate)
+for L in it sq; do $COMPOSE exec -T backend bench compile-po-to-mo --app hrms --locale "$L" >/dev/null || true; done
 $COMPOSE exec -T backend bench --site "$SITE" clear-cache >/dev/null
 
 echo "== 6/6 Health check =="

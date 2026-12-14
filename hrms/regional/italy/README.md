@@ -28,3 +28,23 @@ il consulente del lavoro li produce a partire dai cedolini.
 `test_engine.py` verifica il motore (funzioni pure). Comando: copiare `engine.py` e `test_engine.py` in una
 cartella vuota e lanciare `pytest`. La busta paga completa è stata provata su un sito di prova con tre
 dipendenti e dodici mesi: il totale IRPEF trattenuto coincide con l'imposta annua effettiva.
+
+## Piano e limiti
+Il documento **TiTech HR License** controlla il piano: *Free* (fino a 5 dipendenti attivi, limite modificabile) oppure
+*Paid* (nessun limite, si fattura per dipendente attivo). Al raggiungimento del limite il programma blocca l'inserimento
+di un nuovo dipendente attivo con un messaggio che rimanda a TiTech Digital. Il server di TiTech Digital è impostato su *Paid*.
+
+## Lingue
+Le stringhe del modulo paghe Italia (parametri, campi, riepilogo) sono tradotte in italiano (`locale/it.po`) e in albanese
+(`locale/sq.po`, **da far rivedere a un madrelingua**). Il resto dell'interfaccia HRMS è in inglese: la traduzione italiana
+completa dell'app non è stata fatta. Dopo il deploy si compilano con `bench compile-po-to-mo --app hrms --locale it` (e `sq`);
+gli script `deploy/deploy.sh` e `deploy/rebuild_on_server.sh` lo fanno da soli.
+
+## Ferie, permessi e festività
+Alla creazione di un'azienda italiana si caricano i tipi di assenza (Ferie, Permessi ROL, Malattia, congedi, Legge 104,
+permesso non retribuito) e le festività nazionali 2026–2028 (liste "Festività Italia"). Giorni e ore annui dipendono dal CCNL:
+si assegnano con una Leave Policy o per dipendente. Il patrono locale non è incluso.
+
+## Stampe e riepilogo
+Formato di stampa **Cedolino Italia** (HTML/PDF) sulla busta paga e report **Italy Payroll Summary** (esportabile in CSV/Excel)
+con lordo, INPS, imponibile, IRPEF, bonus cuneo, addizionali, netto e costi a carico azienda per il consulente.

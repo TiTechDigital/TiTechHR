@@ -27,6 +27,8 @@ if ! $COMPOSE exec -T backend bench --site "$SITE" migrate; then
   echo "MIGRATE FAILED. Reverting code to $PREV_TAG. The database is NOT auto-restored: restore the S3 backup if data looks wrong (see RUNBOOK.md)."
   sed -i "s/^CUSTOM_TAG=.*/CUSTOM_TAG=$PREV_TAG/" .env; $COMPOSE up -d; exit 1
 fi
+# Italian and Albanian UI strings are compiled from .po to .mo (not done by migrate)
+for L in it sq; do $COMPOSE exec -T backend bench compile-po-to-mo --app hrms --locale "$L" >/dev/null || true; done
 
 echo "== 4. Health check =="
 for i in $(seq 1 20); do
