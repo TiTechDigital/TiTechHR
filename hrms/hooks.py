@@ -102,7 +102,13 @@ jinja = {
 
 # before_install = "hrms.install.before_install"
 after_install = "hrms.install.after_install"
-after_migrate = "hrms.setup.update_select_perm_after_install"
+after_migrate = [
+	"hrms.setup.update_select_perm_after_install",
+	"hrms.utils.language.enable_languages",
+]
+
+# English by default; Italian or Albanian from the browser language when the user has not chosen one
+before_request = ["hrms.utils.language.set_language_from_browser"]
 
 setup_wizard_requires = "assets/hrms/js/setup_wizard.js"
 setup_wizard_stages = "hrms.setup_wizard.get_setup_stages"
