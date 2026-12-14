@@ -27,6 +27,7 @@
   "det_base",
   "det_extra",
   "det_bonus_amount",
+  "detr_cb9",
   "det_bonus_from",
   "det_bonus_to",
   "cuneo_section",
@@ -59,47 +60,47 @@
   {
    "fieldname": "tax_year",
    "fieldtype": "Int",
-   "label": "Anno di riferimento",
+   "label": "Reference year",
    "default": "2026",
    "reqd": 1
   },
   {
    "fieldname": "verified_by",
    "fieldtype": "Data",
-   "label": "Parametri verificati da (consulente del lavoro)"
+   "label": "Parameters verified by (payroll consultant)"
   },
   {
    "fieldname": "verified_on",
    "fieldtype": "Date",
-   "label": "Data della verifica"
+   "label": "Verification date"
   },
   {
    "fieldname": "warning_html",
    "fieldtype": "HTML",
-   "label": "Avviso",
-   "options": "<div class='alert alert-warning'><b>Prima dell'uso reale:</b> questi parametri sono impostati sui valori 2026 noti al momento dello sviluppo, ma <b>vanno verificati e firmati dal consulente del lavoro</b> prima di emettere buste paga vere. TiTech HR calcola un cedolino di lavoro: non sostituisce LUL, UniEmens, F24 e CU.</div>"
+   "label": "Warning",
+   "options": "<div class='alert alert-warning'><b>Before real use / Prima dell'uso reale:</b> the defaults are the 2026 values known at development time and <b>must be checked and signed off by the payroll consultant</b>. I valori preimpostati sono quelli 2026 noti allo sviluppo e <b>vanno verificati e firmati dal consulente del lavoro</b>. TiTech HR computes a working payslip: it does not replace LUL, UniEmens, F24 and CU.</div>"
   },
   {
    "fieldname": "irpef_section",
    "fieldtype": "Section Break",
-   "label": "IRPEF (scaglioni annui)"
+   "label": "IRPEF (annual brackets)"
   },
   {
    "fieldname": "irpef_limit_1",
    "fieldtype": "Currency",
-   "label": "Fine 1° scaglione (€)",
+   "label": "End of 1st bracket (€)",
    "default": "28000"
   },
   {
    "fieldname": "irpef_rate_1",
    "fieldtype": "Float",
-   "label": "Aliquota 1° scaglione (%)",
+   "label": "Rate of 1st bracket (%)",
    "default": "23"
   },
   {
    "fieldname": "irpef_limit_2",
    "fieldtype": "Currency",
-   "label": "Fine 2° scaglione (€)",
+   "label": "End of 2nd bracket (€)",
    "default": "50000"
   },
   {
@@ -109,36 +110,36 @@
   {
    "fieldname": "irpef_rate_2",
    "fieldtype": "Float",
-   "label": "Aliquota 2° scaglione (%)",
+   "label": "Rate of 2nd bracket (%)",
    "default": "33"
   },
   {
    "fieldname": "irpef_rate_3",
    "fieldtype": "Float",
-   "label": "Aliquota 3° scaglione (%)",
+   "label": "Rate of 3rd bracket (%)",
    "default": "43"
   },
   {
    "fieldname": "detr_section",
    "fieldtype": "Section Break",
-   "label": "Detrazione per lavoro dipendente (art. 13 TUIR)"
+   "label": "Employee tax credit (art. 13 TUIR)"
   },
   {
    "fieldname": "det_limit_1",
    "fieldtype": "Currency",
-   "label": "Soglia 1 (€)",
+   "label": "Threshold 1 (€)",
    "default": "15000"
   },
   {
    "fieldname": "det_limit_2",
    "fieldtype": "Currency",
-   "label": "Soglia 2 (€)",
+   "label": "Threshold 2 (€)",
    "default": "28000"
   },
   {
    "fieldname": "det_limit_3",
    "fieldtype": "Currency",
-   "label": "Soglia 3 (€)",
+   "label": "Threshold 3 (€)",
    "default": "50000"
   },
   {
@@ -148,19 +149,19 @@
   {
    "fieldname": "det_max",
    "fieldtype": "Currency",
-   "label": "Detrazione fino alla soglia 1 (€)",
+   "label": "Credit up to threshold 1 (€)",
    "default": "1955"
   },
   {
    "fieldname": "det_min",
    "fieldtype": "Currency",
-   "label": "Minimo (€)",
+   "label": "Minimum credit (€)",
    "default": "690"
   },
   {
    "fieldname": "det_min_tempo_det",
    "fieldtype": "Currency",
-   "label": "Minimo tempo determinato (€)",
+   "label": "Minimum credit, fixed-term (€)",
    "default": "1380"
   },
   {
@@ -170,55 +171,59 @@
   {
    "fieldname": "det_base",
    "fieldtype": "Currency",
-   "label": "Base fascia 2 e 3 (€)",
+   "label": "Base of brackets 2 and 3 (€)",
    "default": "1910"
   },
   {
    "fieldname": "det_extra",
    "fieldtype": "Currency",
-   "label": "Maggiorazione fascia 2 (€) — DA VERIFICARE",
+   "label": "Bracket 2 supplement (€) - TO BE VERIFIED",
    "default": "45",
-   "description": "Le fonti consultate non concordano su questa cifra (45 rende la curva continua; alcune fonti riportano 1.190). Farla confermare dal consulente prima dell'uso."
+   "description": "Sources disagree on this figure (45 makes the curve continuous; some sources report 1,190). Have the consultant confirm before use."
   },
   {
    "fieldname": "det_bonus_amount",
    "fieldtype": "Currency",
-   "label": "Maggiorazione per redditi medi (€)",
+   "label": "Supplement for middle incomes (€)",
    "default": "65"
+  },
+  {
+   "fieldname": "detr_cb9",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "det_bonus_from",
    "fieldtype": "Currency",
-   "label": "Maggiorazione: da reddito (€)",
+   "label": "Supplement: from income (€)",
    "default": "25000"
   },
   {
    "fieldname": "det_bonus_to",
    "fieldtype": "Currency",
-   "label": "Maggiorazione: fino a reddito (€)",
+   "label": "Supplement: up to income (€)",
    "default": "35000"
   },
   {
    "fieldname": "cuneo_section",
    "fieldtype": "Section Break",
-   "label": "Taglio del cuneo fiscale"
+   "label": "Tax wedge reduction"
   },
   {
    "fieldname": "cuneo_bonus_limit_1",
    "fieldtype": "Currency",
-   "label": "Bonus: limite 1 (€)",
+   "label": "Bonus: limit 1 (€)",
    "default": "8500"
   },
   {
    "fieldname": "cuneo_bonus_rate_1",
    "fieldtype": "Float",
-   "label": "Bonus: % 1",
+   "label": "Bonus: rate 1 (%)",
    "default": "7.1"
   },
   {
    "fieldname": "cuneo_bonus_limit_2",
    "fieldtype": "Currency",
-   "label": "Bonus: limite 2 (€)",
+   "label": "Bonus: limit 2 (€)",
    "default": "15000"
   },
   {
@@ -228,19 +233,19 @@
   {
    "fieldname": "cuneo_bonus_rate_2",
    "fieldtype": "Float",
-   "label": "Bonus: % 2",
+   "label": "Bonus: rate 2 (%)",
    "default": "5.3"
   },
   {
    "fieldname": "cuneo_bonus_limit_3",
    "fieldtype": "Currency",
-   "label": "Bonus: limite 3 (€)",
+   "label": "Bonus: limit 3 (€)",
    "default": "20000"
   },
   {
    "fieldname": "cuneo_bonus_rate_3",
    "fieldtype": "Float",
-   "label": "Bonus: % 3",
+   "label": "Bonus: rate 3 (%)",
    "default": "4.8"
   },
   {
@@ -250,19 +255,19 @@
   {
    "fieldname": "cuneo_detr_from",
    "fieldtype": "Currency",
-   "label": "Ulteriore detrazione: da reddito (€)",
+   "label": "Extra credit: from income (€)",
    "default": "20000"
   },
   {
    "fieldname": "cuneo_detr_full_to",
    "fieldtype": "Currency",
-   "label": "Ulteriore detrazione: piena fino a (€)",
+   "label": "Extra credit: full up to (€)",
    "default": "32000"
   },
   {
    "fieldname": "cuneo_detr_to",
    "fieldtype": "Currency",
-   "label": "Ulteriore detrazione: si azzera a (€)",
+   "label": "Extra credit: zero from (€)",
    "default": "40000"
   },
   {
@@ -272,30 +277,30 @@
   {
    "fieldname": "cuneo_detr_amount",
    "fieldtype": "Currency",
-   "label": "Ulteriore detrazione: importo (€)",
+   "label": "Extra credit: amount (€)",
    "default": "1000"
   },
   {
    "fieldname": "contr_section",
    "fieldtype": "Section Break",
-   "label": "Contributi"
+   "label": "Contributions"
   },
   {
    "fieldname": "inps_employee_rate",
    "fieldtype": "Float",
-   "label": "INPS a carico lavoratore (%)",
+   "label": "INPS, employee share (%)",
    "default": "9.19"
   },
   {
    "fieldname": "inps_employee_extra",
    "fieldtype": "Float",
-   "label": "INPS lavoratore aggiuntivo (%)",
+   "label": "INPS, additional employee share (%)",
    "default": "0"
   },
   {
    "fieldname": "inps_employer_rate",
    "fieldtype": "Float",
-   "label": "INPS a carico azienda, IVS (%)",
+   "label": "INPS, employer share, IVS (%)",
    "default": "23.81"
   },
   {
@@ -305,42 +310,42 @@
   {
    "fieldname": "employer_other_rate",
    "fieldtype": "Float",
-   "label": "Altri contributi azienda (%): CUAF, NASpI, malattia… dipendono da settore e CCNL",
+   "label": "Other employer contributions (%): depend on sector and collective agreement",
    "default": "0"
   },
   {
    "fieldname": "inail_rate",
    "fieldtype": "Float",
-   "label": "INAIL (%): dipende dalla voce di tariffa",
+   "label": "INAIL (%): depends on the tariff item",
    "default": "0"
   },
   {
    "fieldname": "inps_ceiling",
    "fieldtype": "Currency",
-   "label": "Massimale contributivo annuo (€)",
+   "label": "Annual contribution ceiling (€)",
    "default": "122295"
   },
   {
    "fieldname": "tfr_section",
    "fieldtype": "Section Break",
-   "label": "TFR"
+   "label": "Severance pay (TFR)"
   },
   {
    "fieldname": "tfr_divisor",
    "fieldtype": "Float",
-   "label": "Divisore TFR",
+   "label": "TFR divisor",
    "default": "13.5"
   },
   {
    "fieldname": "tfr_fund_contribution",
    "fieldtype": "Float",
-   "label": "Contributo fondo garanzia (%)",
+   "label": "Guarantee fund contribution (%)",
    "default": "0.5"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-14 10:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Italy Payroll Settings",

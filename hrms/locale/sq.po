@@ -1,0 +1,309 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TiTech HR\n"
+"Report-Msgid-Bugs-To: info@titechdigital.it\n"
+"Language-Team: Albanian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sq\n"
+
+#: hrms/regional/italy
+msgid "IRPEF (annual brackets)"
+msgstr "IRPEF (shkallët vjetore)"
+
+#: hrms/regional/italy
+msgid "End of 1st bracket (€)"
+msgstr "Fundi i shkallës 1 (€)"
+
+#: hrms/regional/italy
+msgid "Rate of 1st bracket (%)"
+msgstr "Norma e shkallës 1 (%)"
+
+#: hrms/regional/italy
+msgid "End of 2nd bracket (€)"
+msgstr "Fundi i shkallës 2 (€)"
+
+#: hrms/regional/italy
+msgid "Rate of 2nd bracket (%)"
+msgstr "Norma e shkallës 2 (%)"
+
+#: hrms/regional/italy
+msgid "Rate of 3rd bracket (%)"
+msgstr "Norma e shkallës 3 (%)"
+
+#: hrms/regional/italy
+msgid "Employee tax credit (art. 13 TUIR)"
+msgstr "Zbritja për punonjës (neni 13 TUIR)"
+
+#: hrms/regional/italy
+msgid "Threshold 1 (€)"
+msgstr "Pragu 1 (€)"
+
+#: hrms/regional/italy
+msgid "Threshold 2 (€)"
+msgstr "Pragu 2 (€)"
+
+#: hrms/regional/italy
+msgid "Threshold 3 (€)"
+msgstr "Pragu 3 (€)"
+
+#: hrms/regional/italy
+msgid "Credit up to threshold 1 (€)"
+msgstr "Zbritja deri te pragu 1 (€)"
+
+#: hrms/regional/italy
+msgid "Minimum credit (€)"
+msgstr "Zbritja minimale (€)"
+
+#: hrms/regional/italy
+msgid "Minimum credit, fixed-term (€)"
+msgstr "Minimale, afat të caktuar (€)"
+
+#: hrms/regional/italy
+msgid "Base of brackets 2 and 3 (€)"
+msgstr "Baza e shkallëve 2 dhe 3 (€)"
+
+#: hrms/regional/italy
+msgid "Bracket 2 supplement (€) - TO BE VERIFIED"
+msgstr "Shtesa e shkallës 2 (€) - PËR T'U VERIFIKUAR"
+
+#: hrms/regional/italy
+msgid "Supplement for middle incomes (€)"
+msgstr "Shtesë për të ardhura të mesme (€)"
+
+#: hrms/regional/italy
+msgid "Supplement: from income (€)"
+msgstr "Shtesa: nga e ardhura (€)"
+
+#: hrms/regional/italy
+msgid "Supplement: up to income (€)"
+msgstr "Shtesa: deri te e ardhura (€)"
+
+#: hrms/regional/italy
+msgid "Tax wedge reduction"
+msgstr "Ulja e pykës fiskale"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 1 (€)"
+msgstr "Bonusi: kufiri 1 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 1 (%)"
+msgstr "Bonusi: % 1"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 2 (€)"
+msgstr "Bonusi: kufiri 2 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 2 (%)"
+msgstr "Bonusi: % 2"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 3 (€)"
+msgstr "Bonusi: kufiri 3 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 3 (%)"
+msgstr "Bonusi: % 3"
+
+#: hrms/regional/italy
+msgid "Extra credit: from income (€)"
+msgstr "Zbritje shtesë: nga e ardhura (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: full up to (€)"
+msgstr "Zbritje shtesë: e plotë deri në (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: zero from (€)"
+msgstr "Zbritje shtesë: zero nga (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: amount (€)"
+msgstr "Zbritje shtesë: shuma (€)"
+
+#: hrms/regional/italy
+msgid "Contributions"
+msgstr "Kontributet"
+
+#: hrms/regional/italy
+msgid "INPS, employee share (%)"
+msgstr "INPS, pjesa e punonjësit (%)"
+
+#: hrms/regional/italy
+msgid "INPS, additional employee share (%)"
+msgstr "INPS, shtesë e punonjësit (%)"
+
+#: hrms/regional/italy
+msgid "INPS, employer share, IVS (%)"
+msgstr "INPS, pjesa e punëdhënësit, IVS (%)"
+
+#: hrms/regional/italy
+msgid "Other employer contributions (%): depend on sector and collective agreement"
+msgstr "Kontribute të tjera të punëdhënësit (%): varen nga sektori dhe kontrata kolektive"
+
+#: hrms/regional/italy
+msgid "INAIL (%): depends on the tariff item"
+msgstr "INAIL (%): varet nga zëri i tarifës"
+
+#: hrms/regional/italy
+msgid "Annual contribution ceiling (€)"
+msgstr "Kufiri vjetor i kontributeve (€)"
+
+#: hrms/regional/italy
+msgid "Severance pay (TFR)"
+msgstr "TFR (shpërblimi i largimit)"
+
+#: hrms/regional/italy
+msgid "TFR divisor"
+msgstr "Pjesëtuesi i TFR"
+
+#: hrms/regional/italy
+msgid "Guarantee fund contribution (%)"
+msgstr "Kontributi i fondit të garancisë (%)"
+
+#: hrms/regional/italy
+msgid "Reference year"
+msgstr "Viti i referencës"
+
+#: hrms/regional/italy
+msgid "Parameters verified by (payroll consultant)"
+msgstr "Parametrat e verifikuar nga (konsulenti i punës)"
+
+#: hrms/regional/italy
+msgid "Verification date"
+msgstr "Data e verifikimit"
+
+#: hrms/regional/italy
+msgid "Sources disagree on this figure (45 makes the curve continuous; some sources report 1,190). Have the consultant confirm before use."
+msgstr "Burimet nuk përputhen për këtë shifër (45 e bën kurbën të vazhdueshme; disa raportojnë 1.190). Konfirmojeni me konsulentin para përdorimit."
+
+#: hrms/regional/italy
+msgid "Italy Payroll Settings"
+msgstr "Parametrat e pagave Itali"
+
+#: hrms/regional/italy
+msgid "Italy payroll"
+msgstr "Pagat Itali"
+
+#: hrms/regional/italy
+msgid "Tax code (codice fiscale)"
+msgstr "Kodi fiskal (codice fiscale)"
+
+#: hrms/regional/italy
+msgid "Salaries per year"
+msgstr "Paga në vit"
+
+#: hrms/regional/italy
+msgid "Fixed-term contract"
+msgstr "Kontratë me afat të caktuar"
+
+#: hrms/regional/italy
+msgid "Regional + municipal surcharge (%)"
+msgstr "Shtesa rajonale + komunale (%)"
+
+#: hrms/regional/italy
+msgid "Sum of the two rates of the region and municipality of residence"
+msgstr "Shuma e dy normave të rajonit dhe komunës së banimit"
+
+#: hrms/regional/italy
+msgid "Other annual tax credits (€)"
+msgstr "Zbritje të tjera vjetore (€)"
+
+#: hrms/regional/italy
+msgid "Family dependants and other credits declared by the employee"
+msgstr "Të mbajtur në ngarkim dhe zbritje të tjera të deklaruara nga punonjësi"
+
+#: hrms/regional/italy
+msgid "Monthly taxable income"
+msgstr "Të ardhura të tatueshme të muajit"
+
+#: hrms/regional/italy
+msgid "Income tax (IRPEF) withheld"
+msgstr "IRPEF e mbajtur"
+
+#: hrms/regional/italy
+msgid "Days of the period"
+msgstr "Ditët e periudhës"
+
+#: hrms/regional/italy
+msgid "Annual surcharges (balance)"
+msgstr "Shtesat e vitit (bilanci)"
+
+#: hrms/regional/italy
+msgid "TiTech HR License"
+msgstr "Licenca TiTech HR"
+
+#: hrms/regional/italy
+msgid "Plan"
+msgstr "Plani"
+
+#: hrms/regional/italy
+msgid "Free employee limit"
+msgstr "Kufiri i punonjësve falas"
+
+#: hrms/regional/italy
+msgid "Licensed since"
+msgstr "Licenca aktive nga"
+
+#: hrms/regional/italy
+msgid "Notes"
+msgstr "Shënime"
+
+#: hrms/regional/italy
+msgid "The Free plan allows up to {0} active employees. To add more, contact TiTech Digital to move to the Paid plan."
+msgstr "Plani Falas lejon deri në {0} punonjës aktivë. Për të shtuar më shumë, kontaktoni TiTech Digital për të kaluar te plani me pagesë."
+
+#: hrms/regional/italy
+msgid "Italy Payroll Summary"
+msgstr "Përmbledhje e pagave Itali"
+
+#: hrms/regional/italy
+msgid "Employee Name"
+msgstr "Emri i punonjësit"
+
+#: hrms/regional/italy
+msgid "Period"
+msgstr "Periudha"
+
+#: hrms/regional/italy
+msgid "Gross pay"
+msgstr "Bruto"
+
+#: hrms/regional/italy
+msgid "INPS employee"
+msgstr "INPS punonjësi"
+
+#: hrms/regional/italy
+msgid "Taxable income"
+msgstr "Të ardhura të tatueshme"
+
+#: hrms/regional/italy
+msgid "Tax-wedge bonus"
+msgstr "Bonusi i pykës fiskale"
+
+#: hrms/regional/italy
+msgid "Surcharges"
+msgstr "Shtesat"
+
+#: hrms/regional/italy
+msgid "Net pay"
+msgstr "Neto"
+
+#: hrms/regional/italy
+msgid "INPS employer"
+msgstr "INPS punëdhënësi"
+
+#: hrms/regional/italy
+msgid "Other employer contributions"
+msgstr "Kontribute të tjera të punëdhënësit"
+
+#: hrms/regional/italy
+msgid "TFR accrual"
+msgstr "Provigjioni TFR"
+
+#: hrms/regional/italy
+msgid "Total employer cost"
+msgstr "Kosto totale e punëdhënësit"

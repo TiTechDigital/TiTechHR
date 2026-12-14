@@ -11997,3 +11997,303 @@ msgstr ""
 msgid "{} {} open for this position."
 msgstr ""
 
+# --- TiTech HR: paghe Italia
+#: hrms/regional/italy
+msgid "IRPEF (annual brackets)"
+msgstr "IRPEF (scaglioni annui)"
+
+#: hrms/regional/italy
+msgid "End of 1st bracket (€)"
+msgstr "Fine 1° scaglione (€)"
+
+#: hrms/regional/italy
+msgid "Rate of 1st bracket (%)"
+msgstr "Aliquota 1° scaglione (%)"
+
+#: hrms/regional/italy
+msgid "End of 2nd bracket (€)"
+msgstr "Fine 2° scaglione (€)"
+
+#: hrms/regional/italy
+msgid "Rate of 2nd bracket (%)"
+msgstr "Aliquota 2° scaglione (%)"
+
+#: hrms/regional/italy
+msgid "Rate of 3rd bracket (%)"
+msgstr "Aliquota 3° scaglione (%)"
+
+#: hrms/regional/italy
+msgid "Employee tax credit (art. 13 TUIR)"
+msgstr "Detrazione per lavoro dipendente (art. 13 TUIR)"
+
+#: hrms/regional/italy
+msgid "Threshold 1 (€)"
+msgstr "Soglia 1 (€)"
+
+#: hrms/regional/italy
+msgid "Threshold 2 (€)"
+msgstr "Soglia 2 (€)"
+
+#: hrms/regional/italy
+msgid "Threshold 3 (€)"
+msgstr "Soglia 3 (€)"
+
+#: hrms/regional/italy
+msgid "Credit up to threshold 1 (€)"
+msgstr "Detrazione fino alla soglia 1 (€)"
+
+#: hrms/regional/italy
+msgid "Minimum credit (€)"
+msgstr "Minimo (€)"
+
+#: hrms/regional/italy
+msgid "Minimum credit, fixed-term (€)"
+msgstr "Minimo tempo determinato (€)"
+
+#: hrms/regional/italy
+msgid "Base of brackets 2 and 3 (€)"
+msgstr "Base fascia 2 e 3 (€)"
+
+#: hrms/regional/italy
+msgid "Bracket 2 supplement (€) - TO BE VERIFIED"
+msgstr "Maggiorazione fascia 2 (€) - DA VERIFICARE"
+
+#: hrms/regional/italy
+msgid "Supplement for middle incomes (€)"
+msgstr "Maggiorazione per redditi medi (€)"
+
+#: hrms/regional/italy
+msgid "Supplement: from income (€)"
+msgstr "Maggiorazione: da reddito (€)"
+
+#: hrms/regional/italy
+msgid "Supplement: up to income (€)"
+msgstr "Maggiorazione: fino a reddito (€)"
+
+#: hrms/regional/italy
+msgid "Tax wedge reduction"
+msgstr "Taglio del cuneo fiscale"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 1 (€)"
+msgstr "Bonus: limite 1 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 1 (%)"
+msgstr "Bonus: % 1"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 2 (€)"
+msgstr "Bonus: limite 2 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 2 (%)"
+msgstr "Bonus: % 2"
+
+#: hrms/regional/italy
+msgid "Bonus: limit 3 (€)"
+msgstr "Bonus: limite 3 (€)"
+
+#: hrms/regional/italy
+msgid "Bonus: rate 3 (%)"
+msgstr "Bonus: % 3"
+
+#: hrms/regional/italy
+msgid "Extra credit: from income (€)"
+msgstr "Ulteriore detrazione: da reddito (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: full up to (€)"
+msgstr "Ulteriore detrazione: piena fino a (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: zero from (€)"
+msgstr "Ulteriore detrazione: si azzera a (€)"
+
+#: hrms/regional/italy
+msgid "Extra credit: amount (€)"
+msgstr "Ulteriore detrazione: importo (€)"
+
+#: hrms/regional/italy
+msgid "Contributions"
+msgstr "Contributi"
+
+#: hrms/regional/italy
+msgid "INPS, employee share (%)"
+msgstr "INPS a carico lavoratore (%)"
+
+#: hrms/regional/italy
+msgid "INPS, additional employee share (%)"
+msgstr "INPS lavoratore aggiuntivo (%)"
+
+#: hrms/regional/italy
+msgid "INPS, employer share, IVS (%)"
+msgstr "INPS a carico azienda, IVS (%)"
+
+#: hrms/regional/italy
+msgid "Other employer contributions (%): depend on sector and collective agreement"
+msgstr "Altri contributi azienda (%): dipendono da settore e CCNL"
+
+#: hrms/regional/italy
+msgid "INAIL (%): depends on the tariff item"
+msgstr "INAIL (%): dipende dalla voce di tariffa"
+
+#: hrms/regional/italy
+msgid "Annual contribution ceiling (€)"
+msgstr "Massimale contributivo annuo (€)"
+
+#: hrms/regional/italy
+msgid "Severance pay (TFR)"
+msgstr "TFR"
+
+#: hrms/regional/italy
+msgid "TFR divisor"
+msgstr "Divisore TFR"
+
+#: hrms/regional/italy
+msgid "Guarantee fund contribution (%)"
+msgstr "Contributo fondo garanzia (%)"
+
+#: hrms/regional/italy
+msgid "Reference year"
+msgstr "Anno di riferimento"
+
+#: hrms/regional/italy
+msgid "Parameters verified by (payroll consultant)"
+msgstr "Parametri verificati da (consulente del lavoro)"
+
+#: hrms/regional/italy
+msgid "Verification date"
+msgstr "Data della verifica"
+
+#: hrms/regional/italy
+msgid "Sources disagree on this figure (45 makes the curve continuous; some sources report 1,190). Have the consultant confirm before use."
+msgstr "Le fonti consultate non concordano su questa cifra (45 rende la curva continua; alcune riportano 1.190). Farla confermare dal consulente prima dell'uso."
+
+#: hrms/regional/italy
+msgid "Italy Payroll Settings"
+msgstr "Parametri paghe Italia"
+
+#: hrms/regional/italy
+msgid "Italy payroll"
+msgstr "Paghe Italia"
+
+#: hrms/regional/italy
+msgid "Tax code (codice fiscale)"
+msgstr "Codice fiscale"
+
+#: hrms/regional/italy
+msgid "Salaries per year"
+msgstr "Mensilità annue"
+
+#: hrms/regional/italy
+msgid "Fixed-term contract"
+msgstr "Contratto a tempo determinato"
+
+#: hrms/regional/italy
+msgid "Regional + municipal surcharge (%)"
+msgstr "Addizionali regionale + comunale (%)"
+
+#: hrms/regional/italy
+msgid "Sum of the two rates of the region and municipality of residence"
+msgstr "Somma delle due aliquote del comune e della regione di residenza"
+
+#: hrms/regional/italy
+msgid "Other annual tax credits (€)"
+msgstr "Altre detrazioni annue (€)"
+
+#: hrms/regional/italy
+msgid "Family dependants and other credits declared by the employee"
+msgstr "Familiari a carico e altre detrazioni comunicate dal lavoratore"
+
+#: hrms/regional/italy
+msgid "Monthly taxable income"
+msgstr "Imponibile fiscale del mese"
+
+#: hrms/regional/italy
+msgid "Income tax (IRPEF) withheld"
+msgstr "IRPEF trattenuta"
+
+#: hrms/regional/italy
+msgid "Days of the period"
+msgstr "Giorni del periodo"
+
+#: hrms/regional/italy
+msgid "Annual surcharges (balance)"
+msgstr "Addizionali dell'anno (saldo)"
+
+#: hrms/regional/italy
+msgid "TiTech HR License"
+msgstr "Licenza TiTech HR"
+
+#: hrms/regional/italy
+msgid "Plan"
+msgstr "Piano"
+
+#: hrms/regional/italy
+msgid "Free employee limit"
+msgstr "Limite dipendenti gratuiti"
+
+#: hrms/regional/italy
+msgid "Licensed since"
+msgstr "Licenza attiva dal"
+
+#: hrms/regional/italy
+msgid "Notes"
+msgstr "Note"
+
+#: hrms/regional/italy
+msgid "The Free plan allows up to {0} active employees. To add more, contact TiTech Digital to move to the Paid plan."
+msgstr "Il piano Gratuito consente fino a {0} dipendenti attivi. Per aggiungerne altri contatta TiTech Digital per passare al piano a pagamento."
+
+#: hrms/regional/italy
+msgid "Italy Payroll Summary"
+msgstr "Riepilogo paghe Italia"
+
+#: hrms/regional/italy
+msgid "Employee Name"
+msgstr "Nome dipendente"
+
+#: hrms/regional/italy
+msgid "Period"
+msgstr "Periodo"
+
+#: hrms/regional/italy
+msgid "Gross pay"
+msgstr "Lordo"
+
+#: hrms/regional/italy
+msgid "INPS employee"
+msgstr "INPS lavoratore"
+
+#: hrms/regional/italy
+msgid "Taxable income"
+msgstr "Imponibile fiscale"
+
+#: hrms/regional/italy
+msgid "Tax-wedge bonus"
+msgstr "Bonus cuneo fiscale"
+
+#: hrms/regional/italy
+msgid "Surcharges"
+msgstr "Addizionali"
+
+#: hrms/regional/italy
+msgid "Net pay"
+msgstr "Netto"
+
+#: hrms/regional/italy
+msgid "INPS employer"
+msgstr "INPS azienda"
+
+#: hrms/regional/italy
+msgid "Other employer contributions"
+msgstr "Altri contributi azienda"
+
+#: hrms/regional/italy
+msgid "TFR accrual"
+msgstr "Accantonamento TFR"
+
+#: hrms/regional/italy
+msgid "Total employer cost"
+msgstr "Costo totale azienda"

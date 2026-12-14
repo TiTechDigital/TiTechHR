@@ -24,6 +24,9 @@ COMPONENTS = [
 def setup():
 	make_custom_fields()
 	make_components()
+	make_leave_types()
+	make_holiday_lists()
+	make_print_format()
 	frappe.get_single("Italy Payroll Settings").save(ignore_permissions=True)
 
 
@@ -38,20 +41,20 @@ def make_custom_fields(update=True):
 def get_custom_fields():
 	return {
 		"Employee": [
-			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Paghe Italia", "insert_after": "bank_ac_no", "collapsible": 1},
-			{"fieldname": "it_codice_fiscale", "fieldtype": "Data", "label": "Codice fiscale", "insert_after": "it_section"},
-			{"fieldname": "it_mensilita", "fieldtype": "Select", "label": "Mensilità annue", "options": "12\n13\n14", "default": "13", "insert_after": "it_codice_fiscale"},
-			{"fieldname": "it_tempo_determinato", "fieldtype": "Check", "label": "Contratto a tempo determinato", "insert_after": "it_mensilita"},
+			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Italy payroll", "insert_after": "bank_ac_no", "collapsible": 1},
+			{"fieldname": "it_codice_fiscale", "fieldtype": "Data", "label": "Tax code (codice fiscale)", "insert_after": "it_section"},
+			{"fieldname": "it_mensilita", "fieldtype": "Select", "label": "Salaries per year", "options": "12\n13\n14", "default": "13", "insert_after": "it_codice_fiscale"},
+			{"fieldname": "it_tempo_determinato", "fieldtype": "Check", "label": "Fixed-term contract", "insert_after": "it_mensilita"},
 			{"fieldname": "it_cb", "fieldtype": "Column Break", "insert_after": "it_tempo_determinato"},
-			{"fieldname": "it_addizionali_pct", "fieldtype": "Float", "label": "Addizionali regionale + comunale (%)", "insert_after": "it_cb", "description": "Somma delle due aliquote del comune e della regione di residenza"},
-			{"fieldname": "it_altre_detrazioni", "fieldtype": "Currency", "label": "Altre detrazioni annue (€)", "insert_after": "it_addizionali_pct", "description": "Familiari a carico e altre detrazioni comunicate dal lavoratore"},
+			{"fieldname": "it_addizionali_pct", "fieldtype": "Float", "label": "Regional + municipal surcharge (%)", "insert_after": "it_cb", "description": "Sum of the two rates of the region and municipality of residence"},
+			{"fieldname": "it_altre_detrazioni", "fieldtype": "Currency", "label": "Other annual tax credits (€)", "insert_after": "it_addizionali_pct", "description": "Family dependants and other credits declared by the employee"},
 		],
 		"Salary Slip": [
-			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Paghe Italia", "insert_after": "net_pay", "collapsible": 1},
-			{"fieldname": "it_imponibile_fiscale", "fieldtype": "Currency", "label": "Imponibile fiscale del mese", "read_only": 1, "no_copy": 1, "insert_after": "it_section"},
-			{"fieldname": "it_irpef_trattenuta", "fieldtype": "Currency", "label": "IRPEF trattenuta", "read_only": 1, "no_copy": 1, "insert_after": "it_imponibile_fiscale"},
-			{"fieldname": "it_giorni", "fieldtype": "Float", "label": "Giorni del periodo", "read_only": 1, "no_copy": 1, "insert_after": "it_irpef_trattenuta"},
-			{"fieldname": "it_addizionali_anno", "fieldtype": "Currency", "label": "Addizionali dell'anno (saldo)", "read_only": 1, "no_copy": 1, "insert_after": "it_giorni"},
+			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Italy payroll", "insert_after": "net_pay", "collapsible": 1},
+			{"fieldname": "it_imponibile_fiscale", "fieldtype": "Currency", "label": "Monthly taxable income", "read_only": 1, "no_copy": 1, "insert_after": "it_section"},
+			{"fieldname": "it_irpef_trattenuta", "fieldtype": "Currency", "label": "Income tax (IRPEF) withheld", "read_only": 1, "no_copy": 1, "insert_after": "it_imponibile_fiscale"},
+			{"fieldname": "it_giorni", "fieldtype": "Float", "label": "Days of the period", "read_only": 1, "no_copy": 1, "insert_after": "it_irpef_trattenuta"},
+			{"fieldname": "it_addizionali_anno", "fieldtype": "Currency", "label": "Annual surcharges (balance)", "read_only": 1, "no_copy": 1, "insert_after": "it_giorni"},
 		],
 	}
 
@@ -71,3 +74,155 @@ def make_components():
 			}
 		)
 		doc.insert(ignore_permissions=True, ignore_mandatory=True, ignore_if_duplicate=True)
+
+
+# ---- ferie, permessi e festività -------------------------------------------------------------
+
+# Le quantità annue dipendono dal CCNL e dal contratto individuale: qui si creano solo i tipi,
+# l'assegnazione dei giorni/ore si fa con una Leave Policy o con le assegnazioni per dipendente.
+LEAVE_TYPES = [
+	{"leave_type_name": "Ferie", "include_holiday": 0},
+	{"leave_type_name": "Permessi ROL", "include_holiday": 0},
+	{"leave_type_name": "Malattia", "include_holiday": 0},
+	{"leave_type_name": "Congedo di maternità", "include_holiday": 0},
+	{"leave_type_name": "Congedo di paternità", "include_holiday": 0},
+	{"leave_type_name": "Permesso Legge 104", "include_holiday": 0},
+	{"leave_type_name": "Permesso non retribuito", "include_holiday": 0, "is_lwp": 1},
+]
+
+
+def make_leave_types():
+	for d in LEAVE_TYPES:
+		if frappe.db.exists("Leave Type", d["leave_type_name"]):
+			continue
+		frappe.get_doc({"doctype": "Leave Type", **d}).insert(ignore_permissions=True, ignore_mandatory=True)
+
+
+def easter(year: int):
+	"""Data della Pasqua (algoritmo di Gauss/Meeus per il calendario gregoriano)."""
+	import datetime
+
+	a, b, c = year % 19, year // 100, year % 100
+	d, e = b // 4, b % 4
+	f = (b + 8) // 25
+	g = (b - f + 1) // 3
+	h = (19 * a + b - d - g + 15) % 30
+	i, k = c // 4, c % 4
+	l = (32 + 2 * e + 2 * i - h - k) % 7
+	m = (a + 11 * h + 22 * l) // 451
+	month = (h + l - 7 * m + 114) // 31
+	day = ((h + l - 7 * m + 114) % 31) + 1
+	return datetime.date(year, month, day)
+
+
+def italian_holidays(year: int):
+	import datetime
+
+	pasquetta = easter(year) + datetime.timedelta(days=1)
+	return [
+		(datetime.date(year, 1, 1), "Capodanno"),
+		(datetime.date(year, 1, 6), "Epifania"),
+		(pasquetta, "Lunedì dell'Angelo (Pasquetta)"),
+		(datetime.date(year, 4, 25), "Festa della Liberazione"),
+		(datetime.date(year, 5, 1), "Festa del Lavoro"),
+		(datetime.date(year, 6, 2), "Festa della Repubblica"),
+		(datetime.date(year, 8, 15), "Assunzione (Ferragosto)"),
+		(datetime.date(year, 11, 1), "Ognissanti"),
+		(datetime.date(year, 12, 8), "Immacolata Concezione"),
+		(datetime.date(year, 12, 25), "Natale"),
+		(datetime.date(year, 12, 26), "Santo Stefano"),
+	]
+
+
+def make_holiday_lists(years=(2026, 2027, 2028)):
+	"""Festività nazionali. Il patrono locale non è incluso: si aggiunge per sede."""
+	for y in years:
+		name = f"Festività Italia {y}"
+		if frappe.db.exists("Holiday List", name):
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Holiday List",
+				"holiday_list_name": name,
+				"from_date": f"{y}-01-01",
+				"to_date": f"{y}-12-31",
+				"weekly_off": "Sunday",
+				"holidays": [{"holiday_date": d, "description": desc} for d, desc in italian_holidays(y)],
+			}
+		)
+		doc.get_weekly_off_dates()
+		doc.insert(ignore_permissions=True)
+
+
+# ---- cedolino ---------------------------------------------------------------------------------
+
+CEDOLINO_HTML = """
+<style>
+.cd{font-family:Helvetica,Arial,sans-serif;font-size:11.5px;color:#1a1a1a}
+.cd h2{margin:0;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.cd table{width:100%;border-collapse:collapse}
+.cd th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#666;text-align:left;border-bottom:1.5px solid #1a1a1a;padding:5px 4px}
+.cd td{padding:5px 4px;border-bottom:1px solid #e5e5e5}
+.cd .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd .tot td{font-weight:bold;border-top:1.5px solid #1a1a1a}
+.cd .net td{font-size:15px;font-weight:bold;border-top:2px solid #1a1a1a;border-bottom:none;padding-top:9px}
+.cd .meta td{border:none;padding:2px 4px}
+.cd .k{color:#666}
+.cd .note{margin-top:14px;font-size:10px;color:#666}
+</style>
+{%- macro m(v) -%}{{ frappe.utils.fmt_money(v or 0, currency=doc.currency) }}{%- endmacro -%}
+{%- set emp = frappe.get_doc("Employee", doc.employee) -%}
+<div class="cd">
+<h2>Cedolino paga</h2>
+<div class="k">{{ doc.company }} &middot; periodo {{ frappe.format(doc.start_date, {"fieldtype": "Date"}) }} - {{ frappe.format(doc.end_date, {"fieldtype": "Date"}) }} &middot; n. {{ doc.name }}</div>
+<table class="meta" style="margin:12px 0">
+<tr><td class="k">Dipendente</td><td><b>{{ doc.employee_name }}</b></td><td class="k">Codice fiscale</td><td>{{ emp.get("it_codice_fiscale") or "-" }}</td></tr>
+<tr><td class="k">Matricola</td><td>{{ doc.employee }}</td><td class="k">Mansione</td><td>{{ doc.designation or "-" }}</td></tr>
+<tr><td class="k">Data di assunzione</td><td>{{ frappe.format(emp.date_of_joining, {"fieldtype": "Date"}) if emp.date_of_joining else "-" }}</td><td class="k">Mensilit&agrave; annue</td><td>{{ emp.get("it_mensilita") or "-" }}</td></tr>
+</table>
+<table>
+<thead><tr><th>Competenze</th><th class="r">Importo</th></tr></thead>
+<tbody>{% for r in doc.earnings %}<tr><td>{{ r.salary_component }}</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}
+<tr class="tot"><td>Totale competenze</td><td class="r">{{ m(doc.gross_pay) }}</td></tr></tbody>
+</table>
+<table style="margin-top:12px">
+<thead><tr><th>Trattenute</th><th class="r">Importo</th></tr></thead>
+<tbody>{% for r in doc.deductions %}<tr><td>{{ r.salary_component }}</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}
+<tr class="tot"><td>Totale trattenute</td><td class="r">{{ m(doc.total_deduction) }}</td></tr></tbody>
+</table>
+<table style="margin-top:12px"><tbody><tr class="net"><td>NETTO A PAGARE</td><td class="r">{{ m(doc.net_pay) }}</td></tr></tbody></table>
+<table style="margin-top:14px">
+<thead><tr><th>Dati fiscali e previdenziali</th><th class="r"></th></tr></thead>
+<tbody>
+<tr><td>Imponibile fiscale del mese</td><td class="r">{{ m(doc.get("it_imponibile_fiscale")) }}</td></tr>
+<tr><td>IRPEF trattenuta nel mese</td><td class="r">{{ m(doc.get("it_irpef_trattenuta")) }}</td></tr>
+{% for r in doc.employer_contributions %}<tr><td>{{ r.salary_component }} (a carico azienda)</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}
+</tbody></table>
+<div class="note">Documento di lavoro generato da TiTech HR. Il Libro Unico del Lavoro, il flusso UniEmens, l'F24 e la Certificazione Unica sono predisposti dal consulente del lavoro.</div>
+</div>
+"""
+
+
+def make_print_format():
+	name = "Cedolino Italia"
+	if frappe.db.exists("Print Format", name):
+		doc = frappe.get_doc("Print Format", name)
+		doc.html = CEDOLINO_HTML
+		doc.save(ignore_permissions=True)
+		return
+	frappe.get_doc(
+		{
+			"doctype": "Print Format",
+			"name": name,
+			"doc_type": "Salary Slip",
+			"module": "Payroll",
+			"standard": "No",
+			"custom_format": 1,
+			"print_format_type": "Jinja",
+			"html": CEDOLINO_HTML,
+			"margin_top": 12,
+			"margin_bottom": 12,
+			"margin_left": 14,
+			"margin_right": 14,
+		}
+	).insert(ignore_permissions=True)

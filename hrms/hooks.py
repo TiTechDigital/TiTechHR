@@ -229,7 +229,10 @@ doc_events = {
 	"Loan": {"validate": "hrms.hr.utils.validate_loan_repay_from_salary"},
 	"Employee": {
 		"before_validate": "hrms.overrides.employee_master.set_onboarding_user",
-		"validate": "hrms.overrides.employee_master.validate_onboarding_allows_creation",
+		"validate": [
+			"hrms.overrides.employee_master.validate_onboarding_allows_creation",
+			"hrms.hr.doctype.titech_hr_license.titech_hr_license.check_employee_limit",
+		],
 		"on_update": [
 			"hrms.overrides.employee_master.link_onboarding",
 			"hrms.overrides.employee_master.update_approver_role",
