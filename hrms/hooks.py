@@ -14,7 +14,8 @@ add_to_apps_screen = [
 		"name": "hrms",
 		"logo": "/assets/hrms/images/titech-hr-logo.svg",
 		"title": "TiTech HR",
-		"route": app_home,
+		# Opens on its own address (the cloud has one name per product).
+		"route": "https://cloudhr.titechdigital.it" + app_home,
 		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
 		"sequence_id": 2,
