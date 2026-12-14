@@ -327,6 +327,10 @@ before_tests = "hrms.tests.test_utils.before_tests"
 get_matching_queries = "hrms.hr.utils.get_matching_queries"
 
 regional_overrides = {
+	"Italy": {
+		"hrms.payroll.doctype.salary_slip.salary_slip.apply_regional_deductions": "hrms.regional.italy.slip.apply_regional_deductions",
+		"hrms.payroll.doctype.salary_slip.salary_slip.apply_regional_employer_contributions": "hrms.regional.italy.slip.apply_regional_employer_contributions",
+	},
 	"India": {
 		"hrms.hr.utils.calculate_annual_eligible_hra_exemption": "hrms.regional.india.utils.calculate_annual_eligible_hra_exemption",
 		"hrms.hr.utils.calculate_hra_exemption_for_period": "hrms.regional.india.utils.calculate_hra_exemption_for_period",

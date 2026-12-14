@@ -1,0 +1,365 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tax_year",
+  "verified_by",
+  "verified_on",
+  "warning_html",
+  "irpef_section",
+  "irpef_limit_1",
+  "irpef_rate_1",
+  "irpef_limit_2",
+  "irpef_cb3",
+  "irpef_rate_2",
+  "irpef_rate_3",
+  "detr_section",
+  "det_limit_1",
+  "det_limit_2",
+  "det_limit_3",
+  "detr_cb3",
+  "det_max",
+  "det_min",
+  "det_min_tempo_det",
+  "detr_cb6",
+  "det_base",
+  "det_extra",
+  "det_bonus_amount",
+  "det_bonus_from",
+  "det_bonus_to",
+  "cuneo_section",
+  "cuneo_bonus_limit_1",
+  "cuneo_bonus_rate_1",
+  "cuneo_bonus_limit_2",
+  "cuneo_cb3",
+  "cuneo_bonus_rate_2",
+  "cuneo_bonus_limit_3",
+  "cuneo_bonus_rate_3",
+  "cuneo_cb6",
+  "cuneo_detr_from",
+  "cuneo_detr_full_to",
+  "cuneo_detr_to",
+  "cuneo_cb9",
+  "cuneo_detr_amount",
+  "contr_section",
+  "inps_employee_rate",
+  "inps_employee_extra",
+  "inps_employer_rate",
+  "contr_cb3",
+  "employer_other_rate",
+  "inail_rate",
+  "inps_ceiling",
+  "tfr_section",
+  "tfr_divisor",
+  "tfr_fund_contribution"
+ ],
+ "fields": [
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "label": "Anno di riferimento",
+   "default": "2026",
+   "reqd": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Data",
+   "label": "Parametri verificati da (consulente del lavoro)"
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Date",
+   "label": "Data della verifica"
+  },
+  {
+   "fieldname": "warning_html",
+   "fieldtype": "HTML",
+   "label": "Avviso",
+   "options": "<div class='alert alert-warning'><b>Prima dell'uso reale:</b> questi parametri sono impostati sui valori 2026 noti al momento dello sviluppo, ma <b>vanno verificati e firmati dal consulente del lavoro</b> prima di emettere buste paga vere. TiTech HR calcola un cedolino di lavoro: non sostituisce LUL, UniEmens, F24 e CU.</div>"
+  },
+  {
+   "fieldname": "irpef_section",
+   "fieldtype": "Section Break",
+   "label": "IRPEF (scaglioni annui)"
+  },
+  {
+   "fieldname": "irpef_limit_1",
+   "fieldtype": "Currency",
+   "label": "Fine 1° scaglione (€)",
+   "default": "28000"
+  },
+  {
+   "fieldname": "irpef_rate_1",
+   "fieldtype": "Float",
+   "label": "Aliquota 1° scaglione (%)",
+   "default": "23"
+  },
+  {
+   "fieldname": "irpef_limit_2",
+   "fieldtype": "Currency",
+   "label": "Fine 2° scaglione (€)",
+   "default": "50000"
+  },
+  {
+   "fieldname": "irpef_cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "irpef_rate_2",
+   "fieldtype": "Float",
+   "label": "Aliquota 2° scaglione (%)",
+   "default": "33"
+  },
+  {
+   "fieldname": "irpef_rate_3",
+   "fieldtype": "Float",
+   "label": "Aliquota 3° scaglione (%)",
+   "default": "43"
+  },
+  {
+   "fieldname": "detr_section",
+   "fieldtype": "Section Break",
+   "label": "Detrazione per lavoro dipendente (art. 13 TUIR)"
+  },
+  {
+   "fieldname": "det_limit_1",
+   "fieldtype": "Currency",
+   "label": "Soglia 1 (€)",
+   "default": "15000"
+  },
+  {
+   "fieldname": "det_limit_2",
+   "fieldtype": "Currency",
+   "label": "Soglia 2 (€)",
+   "default": "28000"
+  },
+  {
+   "fieldname": "det_limit_3",
+   "fieldtype": "Currency",
+   "label": "Soglia 3 (€)",
+   "default": "50000"
+  },
+  {
+   "fieldname": "detr_cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "det_max",
+   "fieldtype": "Currency",
+   "label": "Detrazione fino alla soglia 1 (€)",
+   "default": "1955"
+  },
+  {
+   "fieldname": "det_min",
+   "fieldtype": "Currency",
+   "label": "Minimo (€)",
+   "default": "690"
+  },
+  {
+   "fieldname": "det_min_tempo_det",
+   "fieldtype": "Currency",
+   "label": "Minimo tempo determinato (€)",
+   "default": "1380"
+  },
+  {
+   "fieldname": "detr_cb6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "det_base",
+   "fieldtype": "Currency",
+   "label": "Base fascia 2 e 3 (€)",
+   "default": "1910"
+  },
+  {
+   "fieldname": "det_extra",
+   "fieldtype": "Currency",
+   "label": "Maggiorazione fascia 2 (€) — DA VERIFICARE",
+   "default": "45",
+   "description": "Le fonti consultate non concordano su questa cifra (45 rende la curva continua; alcune fonti riportano 1.190). Farla confermare dal consulente prima dell'uso."
+  },
+  {
+   "fieldname": "det_bonus_amount",
+   "fieldtype": "Currency",
+   "label": "Maggiorazione per redditi medi (€)",
+   "default": "65"
+  },
+  {
+   "fieldname": "det_bonus_from",
+   "fieldtype": "Currency",
+   "label": "Maggiorazione: da reddito (€)",
+   "default": "25000"
+  },
+  {
+   "fieldname": "det_bonus_to",
+   "fieldtype": "Currency",
+   "label": "Maggiorazione: fino a reddito (€)",
+   "default": "35000"
+  },
+  {
+   "fieldname": "cuneo_section",
+   "fieldtype": "Section Break",
+   "label": "Taglio del cuneo fiscale"
+  },
+  {
+   "fieldname": "cuneo_bonus_limit_1",
+   "fieldtype": "Currency",
+   "label": "Bonus: limite 1 (€)",
+   "default": "8500"
+  },
+  {
+   "fieldname": "cuneo_bonus_rate_1",
+   "fieldtype": "Float",
+   "label": "Bonus: % 1",
+   "default": "7.1"
+  },
+  {
+   "fieldname": "cuneo_bonus_limit_2",
+   "fieldtype": "Currency",
+   "label": "Bonus: limite 2 (€)",
+   "default": "15000"
+  },
+  {
+   "fieldname": "cuneo_cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cuneo_bonus_rate_2",
+   "fieldtype": "Float",
+   "label": "Bonus: % 2",
+   "default": "5.3"
+  },
+  {
+   "fieldname": "cuneo_bonus_limit_3",
+   "fieldtype": "Currency",
+   "label": "Bonus: limite 3 (€)",
+   "default": "20000"
+  },
+  {
+   "fieldname": "cuneo_bonus_rate_3",
+   "fieldtype": "Float",
+   "label": "Bonus: % 3",
+   "default": "4.8"
+  },
+  {
+   "fieldname": "cuneo_cb6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cuneo_detr_from",
+   "fieldtype": "Currency",
+   "label": "Ulteriore detrazione: da reddito (€)",
+   "default": "20000"
+  },
+  {
+   "fieldname": "cuneo_detr_full_to",
+   "fieldtype": "Currency",
+   "label": "Ulteriore detrazione: piena fino a (€)",
+   "default": "32000"
+  },
+  {
+   "fieldname": "cuneo_detr_to",
+   "fieldtype": "Currency",
+   "label": "Ulteriore detrazione: si azzera a (€)",
+   "default": "40000"
+  },
+  {
+   "fieldname": "cuneo_cb9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cuneo_detr_amount",
+   "fieldtype": "Currency",
+   "label": "Ulteriore detrazione: importo (€)",
+   "default": "1000"
+  },
+  {
+   "fieldname": "contr_section",
+   "fieldtype": "Section Break",
+   "label": "Contributi"
+  },
+  {
+   "fieldname": "inps_employee_rate",
+   "fieldtype": "Float",
+   "label": "INPS a carico lavoratore (%)",
+   "default": "9.19"
+  },
+  {
+   "fieldname": "inps_employee_extra",
+   "fieldtype": "Float",
+   "label": "INPS lavoratore aggiuntivo (%)",
+   "default": "0"
+  },
+  {
+   "fieldname": "inps_employer_rate",
+   "fieldtype": "Float",
+   "label": "INPS a carico azienda, IVS (%)",
+   "default": "23.81"
+  },
+  {
+   "fieldname": "contr_cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employer_other_rate",
+   "fieldtype": "Float",
+   "label": "Altri contributi azienda (%): CUAF, NASpI, malattia… dipendono da settore e CCNL",
+   "default": "0"
+  },
+  {
+   "fieldname": "inail_rate",
+   "fieldtype": "Float",
+   "label": "INAIL (%): dipende dalla voce di tariffa",
+   "default": "0"
+  },
+  {
+   "fieldname": "inps_ceiling",
+   "fieldtype": "Currency",
+   "label": "Massimale contributivo annuo (€)",
+   "default": "122295"
+  },
+  {
+   "fieldname": "tfr_section",
+   "fieldtype": "Section Break",
+   "label": "TFR"
+  },
+  {
+   "fieldname": "tfr_divisor",
+   "fieldtype": "Float",
+   "label": "Divisore TFR",
+   "default": "13.5"
+  },
+  {
+   "fieldname": "tfr_fund_contribution",
+   "fieldtype": "Float",
+   "label": "Contributo fondo garanzia (%)",
+   "default": "0.5"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Italy Payroll Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
