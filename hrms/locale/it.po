@@ -30838,7 +30838,7 @@ msgid "Knowledge bases"
 msgstr "Basi di conoscenza"
 
 #. Description of the 'Knowledge Bases' (Table MultiSelect) field in DocType
-#. 'Flow 
+#. 'Flow
 msgid ""
 "Knowledge bases this agent can search. Anyone who can use the agent can read"
 " them, whatever their own access."
@@ -31054,7 +31054,7 @@ msgstr ""
 "nuove proprietà nello script del componente."
 
 #. Option for the 'Paper Size' (Select) field in DocType 'Print Format'
-#. Option for 
+#. Option for
 msgid "Legal"
 msgstr "Note legali"
 
@@ -31102,7 +31102,7 @@ msgid "Letterhead with custom CSS"
 msgstr "Carta intestata con CSS personalizzato"
 
 #. Label of the link_display_mode (Select) field in DocType 'DocType'
-#. Label of the 
+#. Label of the
 msgid "Link Display Mode"
 msgstr "Modalità di visualizzazione del collegamento"
 
@@ -31633,7 +31633,7 @@ msgid "Mixed"
 msgstr "Misto"
 
 #. Label of the mobile_no (Data) field in DocType 'Contact'
-#. Label of the mobile_no 
+#. Label of the mobile_no
 msgid "Mobile No"
 msgstr "Cellulare"
 
@@ -31941,3 +31941,4554 @@ msgstr "Nessun modello email trovato"
 
 msgid "No Grove Key"
 msgstr "Nessuna chiave Grove"
+
+msgid "No HTML content yet."
+msgstr "Ancora nessun contenuto HTML."
+
+msgid "No Kanban Board specified."
+msgstr "Nessuna bacheca Kanban specificata."
+
+msgid "No Knowledge Base"
+msgstr "Nessuna base di conoscenza"
+
+msgid "No New Notifications"
+msgstr "Nessuna nuova notifica"
+
+msgid "No Print Formats found"
+msgstr "Nessun formato di stampa trovato"
+
+msgid "No Role Profiles include this role."
+msgstr "Nessun profilo ruolo include questo ruolo."
+
+msgid "No Workflow applies to this document"
+msgstr "Nessun workflow si applica a questo documento"
+
+msgid "No Workflows found"
+msgstr "Nessun workflow trovato"
+
+msgid "No access"
+msgstr "Nessun accesso"
+
+msgid "No actions available"
+msgstr "Nessuna azione disponibile"
+
+msgid "No active user found with email address {0}"
+msgstr "Nessun utente attivo trovato con l'indirizzo email {0}"
+
+msgid "No addresses added yet"
+msgstr "Ancora nessun indirizzo aggiunto"
+
+msgid "No agents found"
+msgstr "Nessun agente trovato"
+
+msgid "No attachments"
+msgstr "Nessun allegato"
+
+msgid "No available parents"
+msgstr "Nessun padre disponibile"
+
+msgid "No background tasks"
+msgstr "Nessuna attività in background"
+
+msgid "No barcode value — set one in the panel"
+msgstr "Nessun valore del codice a barre — impostane uno nel pannello"
+
+msgid "No cards to group."
+msgstr "Nessuna scheda da raggruppare."
+
+msgid "No charts or cards yet"
+msgstr "Ancora nessun grafico o scheda"
+
+msgid "No chats match"
+msgstr "Nessuna chat corrispondente"
+
+msgid "No chats yet"
+msgstr "Ancora nessuna chat"
+
+msgid "No chats yet — start one."
+msgstr "Ancora nessuna chat — avviane una."
+
+msgid "No columns configured"
+msgstr "Nessuna colonna configurata"
+
+msgid "No components match \"{0}\""
+msgstr "Nessun componente corrisponde a \"{0}\""
+
+msgid "No contact details"
+msgstr "Nessun dettaglio di contatto"
+
+msgid "No content fields configured."
+msgstr "Nessun campo del contenuto configurato."
+
+msgid "No dashboard named {0}"
+msgstr "Nessun cruscotto chiamato {0}"
+
+msgid "No data"
+msgstr "Nessun dato"
+
+msgid "No data to save. Change at least one field before saving."
+msgstr "Nessun dato da salvare. Modifica almeno un campo prima di salvare."
+
+msgid "No data to save. Change at least one field first."
+msgstr "Nessun dato da salvare. Modifica prima almeno un campo."
+
+msgid "No data yet"
+msgstr "Ancora nessun dato"
+
+msgid "No definition"
+msgstr "Nessuna definizione"
+
+msgid "No delay"
+msgstr "Nessun ritardo"
+
+msgid "No document available to preview"
+msgstr "Nessun documento disponibile per l'anteprima"
+
+msgid "No document to preview"
+msgstr "Nessun documento di cui vedere l'anteprima"
+
+msgid "No documents added."
+msgstr "Nessun documento aggiunto."
+
+msgid "No documents found."
+msgstr "Nessun documento trovato."
+
+msgid "No editable fields available for bulk edit."
+msgstr "Nessun campo modificabile disponibile per la modifica multipla."
+
+msgid "No editable memory {0} — check the id in <memory>."
+msgstr "Nessuna memoria modificabile {0} — controlla l'id in <memory>."
+
+msgid ""
+"No email account associated with the User. Please add an account under User "
+"> Settings > User Emails."
+msgstr ""
+"Nessun account email associato all'utente. Aggiungi un account in Utente > "
+"Impostazioni > Email dell'utente."
+
+msgid "No email accounts yet"
+msgstr "Ancora nessun account email"
+
+msgid "No extended thinking"
+msgstr "Nessun ragionamento esteso"
+
+msgid "No failed log entries"
+msgstr "Nessuna voce di registro fallita"
+
+msgid "No fields are available from {0}."
+msgstr "Nessun campo disponibile da {0}."
+
+msgid "No fields match"
+msgstr "Nessun campo corrisponde"
+
+msgid "No fields yet. Set a Document Type and click Sync Fields."
+msgstr ""
+"Ancora nessun campo. Imposta un tipo di documento e clicca Sincronizza "
+"campi."
+
+msgid "No file content received"
+msgstr "Nessun contenuto del file ricevuto"
+
+msgid "No file open"
+msgstr "Nessun file aperto"
+
+msgid "No files are waiting for review."
+msgstr "Nessun file in attesa di revisione."
+
+msgid "No files here"
+msgstr "Nessun file qui"
+
+msgid "No filters applied"
+msgstr "Nessun filtro applicato"
+
+msgid "No folder dialog on this host — use /cwd <path> instead."
+msgstr ""
+"Nessuna finestra di cartelle su questo host — usa invece /cwd <percorso>."
+
+msgid "No global skills yet."
+msgstr "Ancora nessuna skill globale."
+
+msgid "No image — set one in the panel"
+msgstr "Nessuna immagine — impostane una nel pannello"
+
+msgid "No issues to fix"
+msgstr "Nessun problema da correggere"
+
+msgid "No letter head"
+msgstr "Nessuna carta intestata"
+
+msgid "No limit"
+msgstr "Nessun limite"
+
+msgid "No linked field set"
+msgstr "Nessun campo collegato impostato"
+
+msgid "No matches"
+msgstr "Nessuna corrispondenza"
+
+msgid "No matching agents"
+msgstr "Nessun agente corrispondente"
+
+msgid "No matching chats"
+msgstr "Nessuna chat corrispondente"
+
+msgid "No matching commands"
+msgstr "Nessun comando corrispondente"
+
+msgid "No matching field"
+msgstr "Nessun campo corrispondente"
+
+msgid "No matching files"
+msgstr "Nessun file corrispondente"
+
+msgid "No matching levels"
+msgstr "Nessun livello corrispondente"
+
+msgid "No matching models"
+msgstr "Nessun modello corrispondente"
+
+msgid "No matching presets"
+msgstr "Nessuna preimpostazione corrispondente"
+
+msgid "No matching records"
+msgstr "Nessun record corrispondente"
+
+msgid "No matching records."
+msgstr "Nessun record corrispondente."
+
+msgid "No matching skills"
+msgstr "Nessuna skill corrispondente"
+
+msgid "No messages yet."
+msgstr "Ancora nessun messaggio."
+
+msgid "No models available"
+msgstr "Nessun modello disponibile"
+
+msgid "No models yet"
+msgstr "Ancora nessun modello"
+
+msgid "No models yet."
+msgstr "Ancora nessun modello."
+
+msgid "No module"
+msgstr "Nessun modulo"
+
+msgid "No naming series defined"
+msgstr "Nessuna serie di numerazione definita"
+
+msgid "No notifications configured"
+msgstr "Nessuna notifica configurata"
+
+msgid "No notifications to show"
+msgstr "Nessuna notifica da mostrare"
+
+#. Label of the no_of_rows (Int) field in DocType 'Auto Email Report'
+msgid "No of Rows"
+msgstr "N. di righe"
+
+msgid "No options"
+msgstr "Nessuna opzione"
+
+msgid "No other document types."
+msgstr "Nessun altro tipo di documento."
+
+msgid "No other models from {0}"
+msgstr "Nessun altro modello di {0}"
+
+msgid "No pages found."
+msgstr "Nessuna pagina trovata."
+
+msgid "No permission to delete {0} {1}."
+msgstr "Nessun permesso per eliminare {0} {1}."
+
+msgid "No permission to email {0} {1}"
+msgstr "Nessun permesso per inviare email di {0} {1}"
+
+msgid "No permission to read Communication {0}"
+msgstr "Nessun permesso per leggere la comunicazione {0}"
+
+msgid "No permission to read file {0}"
+msgstr "Nessun permesso per leggere il file {0}"
+
+msgid "No permission to read {0} {1}"
+msgstr "Nessun permesso per leggere {0} {1}"
+
+msgid "No permission to update {0} {1}."
+msgstr "Nessun permesso per aggiornare {0} {1}."
+
+msgid "No pinned document types."
+msgstr "Nessun tipo di documento fissato."
+
+msgid "No preview data for this row"
+msgstr "Nessun dato di anteprima per questa riga"
+
+msgid "No printable fields"
+msgstr "Nessun campo stampabile"
+
+msgid "No private workspaces yet"
+msgstr "Ancora nessun workspace privato"
+
+msgid "No providers found"
+msgstr "Nessun fornitore trovato"
+
+msgid "No providers yet"
+msgstr "Ancora nessun fornitore"
+
+msgid "No read notifications"
+msgstr "Nessuna notifica letta"
+
+msgid "No readable text found in this file."
+msgstr "Nessun testo leggibile trovato in questo file."
+
+msgid "No readable text found in {0}."
+msgstr "Nessun testo leggibile trovato in {0}."
+
+msgid "No reading vs zero"
+msgstr "Nessuna lettura rispetto a zero"
+
+msgid "No recipients to notify"
+msgstr "Nessun destinatario da avvisare"
+
+msgid "No records"
+msgstr "Nessun record"
+
+msgid "No records found."
+msgstr "Nessun record trovato."
+
+msgid "No records to preview yet"
+msgstr "Ancora nessun record di cui vedere l'anteprima"
+
+msgid "No related settings"
+msgstr "Nessuna impostazione correlata"
+
+msgid "No reports found."
+msgstr "Nessun report trovato."
+
+msgid "No result"
+msgstr "Nessun risultato"
+
+msgid "No results"
+msgstr "Nessun risultato"
+
+msgid "No results for {0}"
+msgstr "Nessun risultato per {0}"
+
+msgid "No results for {0} within the current filters"
+msgstr "Nessun risultato per {0} con i filtri attuali"
+
+msgid "No results found"
+msgstr "Nessun risultato trovato"
+
+msgid "No roles have access yet."
+msgstr "Ancora nessun ruolo ha accesso."
+
+msgid "No row and column layout was saved, so rows were grouped by position."
+msgstr ""
+"Non è stato salvato un layout di righe e colonne, quindi le righe sono state"
+" raggruppate per posizione."
+
+msgid "No row in this table has the ID \"{0}\"."
+msgstr "Nessuna riga di questa tabella ha l'ID \"{0}\"."
+
+msgid "No rows were imported"
+msgstr "Nessuna riga è stata importata"
+
+msgid "No rules found."
+msgstr "Nessuna regola trovata."
+
+msgid "No saved layouts yet"
+msgstr "Ancora nessun layout salvato"
+
+msgid "No saved templates. Try saving the current form as a template."
+msgstr ""
+"Nessun modello salvato. Prova a salvare il modulo corrente come modello."
+
+msgid "No search row (short lists)"
+msgstr "Nessuna riga di ricerca (elenchi brevi)"
+
+msgid "No sections yet"
+msgstr "Ancora nessuna sezione"
+
+msgid "No session defaults configured."
+msgstr "Nessun valore predefinito di sessione configurato."
+
+msgid "No settings from other areas are linked to {0}."
+msgstr "Nessuna impostazione di altre aree è collegata a {0}."
+
+msgid "No skill named {0}. Available: {1}"
+msgstr "Nessuna skill chiamata {0}. Disponibili: {1}"
+
+msgid "No skills"
+msgstr "Nessuna skill"
+
+msgid "No skills in {0} yet."
+msgstr "Ancora nessuna skill in {0}."
+
+msgid "No source table selected"
+msgstr "Nessuna tabella di origine selezionata"
+
+msgid "No successful log entries"
+msgstr "Nessuna voce di registro riuscita"
+
+msgid "No such report"
+msgstr "Nessun report di questo tipo"
+
+msgid "No templates"
+msgstr "Nessun modello"
+
+msgid "No uncommitted changes"
+msgstr "Nessuna modifica non confermata"
+
+msgid "No user has the email {0}"
+msgstr "Nessun utente ha l'email {0}"
+
+msgid "No user permissions yet."
+msgstr "Ancora nessun permesso utente."
+
+msgid "No users have this role."
+msgstr "Nessun utente ha questo ruolo."
+
+msgid "No valid tree nodes found in the import file."
+msgstr "Nessun nodo dell'albero valido trovato nel file di importazione."
+
+msgid "No value"
+msgstr "Nessun valore"
+
+msgid "No value to encode"
+msgstr "Nessun valore da codificare"
+
+msgid "No warnings or mapping issues were found. You can continue to import."
+msgstr ""
+"Non sono stati trovati avvisi o problemi di associazione. Puoi continuare "
+"con l'importazione."
+
+msgid "No workspaces found."
+msgstr "Nessun workspace trovato."
+
+msgid "No workspaces in this module."
+msgstr "Nessun workspace in questo modulo."
+
+msgid "No {0} created"
+msgstr "Nessun {0} creato"
+
+msgid "No {0} records yet"
+msgstr "Ancora nessun record {0}"
+
+msgid "No {0} yet."
+msgstr "Ancora nessun {0}."
+
+#. Label of the no_of_rows (Data) field in DocType 'Data Import Value Mapping'
+msgid "No. of Rows"
+msgstr "N. di righe"
+
+msgid ""
+"None of the columns in your file match {0}. Check that it is the right file;"
+" if it is, map its columns to {0} fields in the next step."
+msgstr ""
+"Nessuna delle colonne del tuo file corrisponde a {0}. Controlla che sia il "
+"file giusto; se lo è, associa le sue colonne ai campi di {0} nel passaggio "
+"successivo."
+
+msgid "Noop Source"
+msgstr "Fonte vuota"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Not Editable"
+msgstr "Non modificabile"
+
+msgid "Not Enabled"
+msgstr "Non attivato"
+
+msgid "Not Used"
+msgstr "Non usato"
+
+msgid "Not a Print Designer Format"
+msgstr "Non è un formato Print Designer"
+
+msgid "Not a Text File"
+msgstr "Non è un file di testo"
+
+msgid "Not a field in {0}. Unselect to remove it."
+msgstr "Non è un campo di {0}. Deseleziona per rimuoverlo."
+
+msgid "Not a git repository"
+msgstr "Non è un repository git"
+
+msgid "Not a user or an email address: {0}"
+msgstr "Non è un utente né un indirizzo email: {0}"
+
+msgid "Not auto-approved: {0}"
+msgstr "Non approvato automaticamente: {0}"
+
+msgid "Not configured"
+msgstr "Non configurato"
+
+msgid "Not connected"
+msgstr "Non collegato"
+
+msgid "Not dismissible (only its action closes it)"
+msgstr "Non chiudibile (solo la sua azione lo chiude)"
+
+msgid "Not every skill is shown: this folder has too many entries."
+msgstr "Non ogni skill è mostrata: questa cartella ha troppe voci."
+
+msgid "Not found: {0}"
+msgstr "Non trovato: {0}"
+
+msgid "Not imported:"
+msgstr "Non importato:"
+
+msgid "Not in any app"
+msgstr "In nessuna app"
+
+msgid "Not made in the Print Format Editor"
+msgstr "Non creato nell'editor dei formati di stampa"
+
+msgid "Not needed for local servers such as Ollama."
+msgstr "Non necessario per i server locali come Ollama."
+
+msgid "Not on This Dock"
+msgstr "Non in questo dock"
+
+msgid "Not permitted to create {0}"
+msgstr "Non è consentito creare {0}"
+
+msgid "Not permitted to use this file."
+msgstr "Non è consentito usare questo file."
+
+msgid "Not set"
+msgstr "Non impostato"
+
+msgid "Not something filters can express. Edit it below."
+msgstr "Non qualcosa che i filtri possono esprimere. Modificalo qui sotto."
+
+msgid "Not your workspace"
+msgstr "Non è il tuo workspace"
+
+msgid "Nothing has been added yet."
+msgstr "Non è stato ancora aggiunto nulla."
+
+msgid "Nothing here yet"
+msgstr "Ancora niente qui"
+
+msgid "Nothing left to navigate to"
+msgstr "Non resta nulla verso cui navigare"
+
+msgid "Nothing matches {0}"
+msgstr "Niente corrisponde a {0}"
+
+msgid "Nothing recent yet"
+msgstr "Ancora niente di recente"
+
+msgid "Nothing selected"
+msgstr "Niente selezionato"
+
+msgid "Nothing sent yet."
+msgstr "Ancora niente inviato."
+
+msgid "Nothing to Import"
+msgstr "Niente da importare"
+
+msgid "Nothing to Resume"
+msgstr "Niente da riprendere"
+
+msgid "Nothing to migrate"
+msgstr "Niente da migrare"
+
+msgid "Nothing to paste"
+msgstr "Niente da incollare"
+
+#. Name of a DocType
+#. Label of the notification_type (Link) field in DocType 'Notifi
+msgid "Notification Type"
+msgstr "Tipo di notifica"
+
+#. Name of a DocType
+msgid "Notification Type Preference"
+msgstr "Preferenza del tipo di notifica"
+
+#. Label of the notification_webhook_url (Link) field in DocType
+#. 'Notification'
+#. Nam
+msgid "Notification Webhook URL"
+msgstr "URL del webhook di notifica"
+
+msgid "Notification Webhook URL (Discord)"
+msgstr "URL del webhook di notifica (Discord)"
+
+msgid "Notification Webhook URL is required for the Webhook channel"
+msgstr "L'URL del webhook di notifica è obbligatorio per il canale Webhook"
+
+msgid "Notification categories"
+msgstr "Categorie di notifica"
+
+#. Name of a Dashboard Chart
+#. Label of a chart in the System Workspace
+msgid "Notifications By Type"
+msgstr "Notifiche per tipo"
+
+msgid "Notifications are turned off for you"
+msgstr "Le notifiche sono disattivate per te"
+
+msgid "Notifications you have read collect here."
+msgstr "Le notifiche che hai letto si raccolgono qui."
+
+msgid "Notified {0}"
+msgstr "Notificato {0}"
+
+#. Option for the 'Service' (Select) field in DocType 'Notification Webhook
+#. URL'
+msgid "Ntfy"
+msgstr "Ntfy"
+
+#. Description of the 'Run After' (Datetime) field in DocType 'Automation
+#. Trigger Q
+msgid "Null = run as soon as possible. Used by waits and date/cron triggers."
+msgstr ""
+"Null = esegui il prima possibile. Usato da attese e trigger di data/cron."
+
+#. Description of the 'Max Retries' (Int) field in DocType 'Webhook'
+msgid "Number of retry attempts for failed requests. Set to 0 for no retries."
+msgstr ""
+"Numero di tentativi per le richieste fallite. Imposta 0 per nessun nuovo "
+"tentativo."
+
+msgid "Numbered list"
+msgstr "Elenco numerato"
+
+#. Option for the 'Method' (Select) field in DocType 'Recorder'
+msgid "OPTIONS"
+msgstr "OPTIONS"
+
+#. Option for the 'Variable Type' (Select) field in DocType 'Studio Page
+#. Variable'
+msgid "Object"
+msgstr "Oggetto"
+
+msgid "Occurrences (last 30 days)"
+msgstr "Occorrenze (ultimi 30 giorni)"
+
+#. Option for the 'Social Login Provider' (Select) field in DocType 'Social
+#. Login K
+msgid "Office 365"
+msgstr "Office 365"
+
+#. Label of the offset_x (Int) field in DocType 'Form Tour Step'
+msgid "Offset X"
+msgstr "Scostamento X"
+
+#. Label of the offset_y (Int) field in DocType 'Form Tour Step'
+msgid "Offset Y"
+msgstr "Scostamento Y"
+
+msgid "Ollama isn't answering on this server any more."
+msgstr "Ollama non risponde più su questo server."
+
+msgid "Ollama, LM Studio, or any OpenAI-compatible URL"
+msgstr "Ollama, LM Studio o qualsiasi URL compatibile con OpenAI"
+
+#. Label of the on_complete (Data) field in DocType 'Flow Run'
+msgid "On Complete"
+msgstr "Al completamento"
+
+#. Label of the on_error (Code) field in DocType 'Studio Page Resource'
+msgid "On Error"
+msgstr "In caso di errore"
+
+#. Label of the on_failure_callback (Data) field in DocType 'Background Task'
+msgid "On Failure Callback"
+msgstr "Callback in caso di fallimento"
+
+#. Label of the on_success (Code) field in DocType 'Studio Page Resource'
+msgid "On Success"
+msgstr "In caso di successo"
+
+#. Label of the on_success_callback (Data) field in DocType 'Background Task'
+msgid "On Success Callback"
+msgstr "Callback in caso di successo"
+
+#. Description of a DocType
+msgid ""
+"One entry on the dock. `link_type` says what kind of thing it opens, and "
+"each kind answers the two questions a click asks -- which page comes up and "
+"which shell comes up beside it -- in its own way. A `Sidebar` row *is* the "
+"shell: it selects that sidebar and opens its landing route. A `Workspace` "
+"row opens a page and derives its shell from the module that owns it. A `URL`"
+" row leaves the desk and has no shell at all. Every row also carries its own"
+" `icon` and `title`, so the rail reads the way its author wrote it -- blank "
+"at an upper layer means inherit. What a row points at *is* its identity, and"
+" none of it is stored: re-labelling cannot detach a row from itself, and re-"
+"pointing is not an edit but a different row. The same rows at all three "
+"layers -- the app's own dock, the site's arrangement and one person's -- "
+"told apart by the parent `Dock`, never by the row."
+msgstr ""
+"Una voce sul dock. `link_type` indica che tipo di cosa apre, e ogni tipo "
+"risponde in modo proprio alle due domande che un clic pone -- quale pagina "
+"compare e quale guscio compare accanto. Una riga `Sidebar` *è* il guscio: "
+"seleziona quella barra laterale e apre il suo percorso di destinazione. Una "
+"riga `Workspace` apre una pagina e ne ricava il guscio dal modulo che la "
+"possiede. Una riga `URL` esce dalla scrivania e non ha alcun guscio. Ogni "
+"riga porta anche il proprio `icon` e `title`, così la barra si legge come "
+"l'ha scritta il suo autore -- vuoto a un livello superiore significa "
+"eredita. Ciò a cui una riga punta *è* la sua identità, e nulla di ciò è "
+"memorizzato: cambiare etichetta non può staccare una riga da se stessa, e "
+"cambiare destinazione non è una modifica ma una riga diversa. Le stesse "
+"righe ai tre livelli -- il dock dell'app, la disposizione del sito e quella "
+"di una persona -- distinte dal `Dock` padre, mai dalla riga. "
+
+msgid "One filter"
+msgstr "Un filtro"
+
+#. Description of a DocType
+msgid ""
+"One layer of one app's dock. Three of them share this table, told apart by "
+"`app`, `user` and `standard`: the app's own dock, which an app ships as an "
+"exported document and a developer authors; the site's arrangement of it, "
+"curated by a Workspace Manager and applying to everyone; and one person's "
+"own, applied last and winning. A dock belongs to an app, so arranging "
+"ERPNext's rail does not touch frappe's -- and a layer is addressed by app "
+"plus user rather than by user alone. Same shape at all three, because the "
+"rows are identical and the parent is what says whose they are; see `Custom "
+"Sidebar`, which layers a sidebar the same way in a table of its own."
+msgstr ""
+"Un livello del dock di un'app. Tre livelli condividono questa tabella, "
+"distinti da `app`, `user` e `standard`: il dock dell'app stessa, che un'app "
+"distribuisce come documento esportato e uno sviluppatore scrive; la "
+"disposizione del sito, curata da un gestore dei workspace e valida per "
+"tutti; e quella di una singola persona, applicata per ultima e vincente. Un "
+"dock appartiene a un'app, quindi disporre la barra di ERPNext non tocca "
+"quella di frappe -- e un livello è indirizzato da app più utente anziché dal"
+" solo utente. Stessa forma ai tre livelli, perché le righe sono identiche e "
+"il padre dice di chi sono; vedi `Custom Sidebar`, che stratifica una barra "
+"laterale allo stesso modo in una tabella propria. "
+
+msgid "One line on what this covers and when to use it."
+msgstr "Una riga su cosa copre e quando usarla."
+
+msgid "One line: extra values show as +N"
+msgstr "Una riga: i valori in più compaiono come +N"
+
+#. Description of the 'Sidebar Items' (Table) field in DocType 'Custom
+#. Sidebar'
+msgid ""
+"One ordered list holding both references to base items (`added` unset -- "
+"non-empty fields override, empty fields mean no opinion) and items this "
+"layer added (`added` set -- full items, rendered as they stand). Row order "
+"is the arrangement; base items not named here keep their base order and "
+"follow the ones that are, which is how a newly installed app's items still "
+"reach someone who has already reordered."
+msgstr ""
+"Un elenco ordinato che contiene sia riferimenti a voci di base (`added` non "
+"impostato -- i campi non vuoti sostituiscono, i campi vuoti non esprimono "
+"preferenze) sia voci aggiunte da questo livello (`added` impostato -- voci "
+"complete, mostrate così come sono). L'ordine delle righe è la disposizione; "
+"le voci di base non nominate qui mantengono il loro ordine di base e seguono"
+" quelle che lo sono, ed è così che le voci di un'app installata di recente "
+"raggiungono comunque chi ha già riordinato. "
+
+msgid "One per line (or comma separated). Each id needs a prefix, e.g. {0}."
+msgstr ""
+"Una per riga (o separate da virgola). Ogni id richiede un prefisso, ad es. "
+"{0}."
+
+msgid "One short fact."
+msgstr "Un fatto breve."
+
+#. Description of the 'Content' (Small Text) field in DocType 'Flow Agent
+#. Memory'
+msgid "One short, self-contained fact."
+msgstr "Un fatto breve e autonomo."
+
+msgid "One {0} record"
+msgstr "Un record {0}"
+
+msgid "Only Administrator can change this, in developer mode"
+msgstr "Solo l'Amministratore può cambiarlo, in modalità sviluppatore"
+
+msgid ""
+"Only CSS properties go here. Put rules with selectors in Print Settings, "
+"under Custom CSS."
+msgstr ""
+"Qui vanno solo proprietà CSS. Metti le regole con selettori nelle "
+"impostazioni di stampa, sotto CSS personalizzato."
+
+msgid "Only CSV and Excel formats are supported for export"
+msgstr "Per l'esportazione sono supportati solo i formati CSV ed Excel"
+
+msgid "Only a Page item has a route inside it. {0} links a {1}."
+msgstr ""
+"Solo una voce Pagina ha un percorso al suo interno. {0} collega un {1}."
+
+msgid "Only a System Manager can write a script step"
+msgstr "Solo un gestore di sistema può scrivere un passaggio script"
+
+msgid "Only a new Kanban Board can be made standard"
+msgstr "Solo una nuova bacheca Kanban può essere resa standard"
+
+msgid "Only a new list layout can be made standard"
+msgstr "Solo un nuovo layout di elenco può essere reso standard"
+
+msgid "Only an app can create a system-generated {0}."
+msgstr "Solo un'app può creare un {0} generato dal sistema."
+
+msgid "Only an {0} Server Script can be run from a flow"
+msgstr "Solo un Server Script di tipo {0} può essere eseguito da un flusso"
+
+#. Description of the 'Trust Email Without Verified Claim' (Check) field in
+#. DocType
+msgid ""
+"Only enable this if you trust this provider's user accounts to be legitimate"
+" even when it omits the <code>email_verified</code> claim entirely (e.g. a "
+"self-hosted identity provider where email verification isn't enforced). This"
+" does not override a provider that explicitly sends <code>email_verified: "
+"false</code> — that login is always rejected."
+msgstr ""
+"Attiva solo se ti fidi che gli account utente di questo fornitore siano "
+"legittimi anche quando omette del tutto la dichiarazione "
+"<code>email_verified</code> (ad es. un provider di identità ospitato in "
+"proprio in cui la verifica email non è imposta). Questo non annulla un "
+"fornitore che invia esplicitamente <code>email_verified: false</code> — "
+"quell'accesso viene sempre rifiutato."
+
+msgid "Only failed or exhausted requests can be retried"
+msgstr "Si possono riprovare solo le richieste fallite o esaurite"
+
+msgid "Only files up to {0} MB are supported for preview."
+msgstr "Per l'anteprima sono supportati solo file fino a {0} MB."
+
+msgid "Only for a proxy or a self-hosted server."
+msgstr "Solo per un proxy o un server in hosting proprio."
+
+msgid "Only if Creator"
+msgstr "Solo se creatore"
+
+#. Description of the 'Key' (Data) field in DocType 'Sidebar Item'
+msgid ""
+"Only meaningful on a `Custom Sidebar` row referring to a base item that has "
+"no link -- a Section Break or a spacer -- which is the one kind of row with "
+"nothing else to name it by. A base row stores none: an unlinked one is "
+"identified by a hash of its type and label, and a linked one by its own link"
+" columns, which is what lets a rename repair the base row and the "
+"customization naming it together."
+msgstr ""
+"Ha senso solo su una riga `Custom Sidebar` che fa riferimento a una voce di "
+"base senza link -- un'interruzione di sezione o un distanziatore -- che è "
+"l'unico tipo di riga che non ha altro con cui essere nominato. Una riga di "
+"base non ne memorizza: una senza link è identificata da un hash del suo tipo"
+" ed etichetta, e una con link dalle proprie colonne di link, ed è questo che"
+" permette a una ridenominazione di riparare insieme la riga di base e la "
+"personalizzazione che la nomina. "
+
+#. Description of the 'Customization' (Section Break) field in DocType
+#. 'Sidebar
+#. Ite
+msgid ""
+"Only meaningful on a `Custom Sidebar`, where a row is either a reference to "
+"a base item or an item the site or the user added."
+msgstr ""
+"Ha senso solo su una `Custom Sidebar`, dove una riga è o un riferimento a "
+"una voce di base o una voce aggiunta dal sito o dall'utente."
+
+msgid ""
+"Only members of this site's Frappe Cloud team can connect a mailbox. Log in "
+"to Frappe Cloud in this browser, then try again."
+msgstr ""
+"Solo i membri del team Frappe Cloud di questo sito possono collegare una "
+"casella di posta. Accedi a Frappe Cloud in questo browser, poi riprova."
+
+msgid "Only own"
+msgstr "Solo i propri"
+
+msgid "Only pending invitations can be resent"
+msgstr "Si possono reinviare solo gli inviti in sospeso"
+
+msgid "Only people you add"
+msgstr "Solo le persone che aggiungi"
+
+msgid "Only run when"
+msgstr "Esegui solo quando"
+
+msgid ""
+"Only run when this is true, for example doc.status == \"Open\". A multi-line"
+" condition must set result to True or False."
+msgstr ""
+"Esegui solo quando è vero, ad esempio doc.status == \"Open\". Una condizione"
+" su più righe deve impostare result a True o False."
+
+#. Description of the 'Apply User Permissions' (Check) field in DocType 'Web
+#. Form F
+msgid "Only show and accept records allowed by the user's User Permissions."
+msgstr ""
+"Mostra e accetta solo i record consentiti dai permessi utente dell'utente."
+
+msgid "Only standard (app-shipped) workspaces can be customized."
+msgstr ""
+"Solo i workspace standard (forniti dall'app) possono essere personalizzati."
+
+msgid "Only the owner can convert a private template to public"
+msgstr "Solo il proprietario può convertire un modello privato in pubblico"
+
+msgid "Only the owner of this chat can send messages."
+msgstr "Solo il proprietario di questa chat può inviare messaggi."
+
+msgid "Only to you"
+msgstr "Solo a te"
+
+#. Description of the 'Allowed Roles' (Table) field in DocType 'SMS Settings'
+msgid ""
+"Only users with one of these roles can send SMS. Leave empty to allow only "
+"System Manager."
+msgstr ""
+"Solo gli utenti con uno di questi ruoli possono inviare SMS. Lascia vuoto "
+"per consentirlo solo al gestore di sistema."
+
+msgid "Only when overflow"
+msgstr "Solo in caso di overflow"
+
+msgid "Only {0} can send messages in this chat."
+msgstr "Solo {0} può inviare messaggi in questa chat."
+
+msgid "Opacity"
+msgstr "Opacità"
+
+msgid "Open API controls in the Admin console"
+msgstr "Apri i controlli API nella console di amministrazione"
+
+msgid "Open Global Search"
+msgstr "Apri la ricerca globale"
+
+msgid "Open Gmail settings"
+msgstr "Apri le impostazioni di Gmail"
+
+msgid "Open Google Admin console"
+msgstr "Apri la console di amministrazione di Google"
+
+msgid "Open Link ({0})"
+msgstr "Apri link ({0})"
+
+msgid "Open Role Permissions Manager"
+msgstr "Apri la gestione dei permessi dei ruoli"
+
+msgid "Open Source applications for the web."
+msgstr "Applicazioni open source per il web."
+
+msgid "Open Transaction"
+msgstr "Operazione aperta"
+
+msgid "Open Yandex Mail settings"
+msgstr "Apri le impostazioni di Yandex Mail"
+
+msgid ""
+"Open a linked document in a side panel instead of navigating away from the "
+"report. Not available on mobile."
+msgstr ""
+"Apri un documento collegato in un pannello laterale invece di allontanarti "
+"dal report. Non disponibile su mobile."
+
+msgid "Open file"
+msgstr "Apri file"
+
+msgid "Open file in new tab"
+msgstr "Apri il file in una nuova scheda"
+
+msgid "Open in Desk"
+msgstr "Apri nella scrivania"
+
+msgid "Open in full page"
+msgstr "Apri a pagina intera"
+
+msgid "Open inspector"
+msgstr "Apri l'ispettore"
+
+#. Description of the 'Split view in reports' (Check) field in DocType 'User'
+msgid ""
+"Open linked documents in a side panel instead of navigating away from the "
+"report."
+msgstr ""
+"Apri i documenti collegati in un pannello laterale invece di allontanarti "
+"dal report."
+
+msgid "Open panel"
+msgstr "Apri il pannello"
+
+msgid "Open template"
+msgstr "Apri il modello"
+
+msgid "Open the Desk"
+msgstr "Apri la scrivania"
+
+msgid "Open the app dock"
+msgstr "Apri il dock delle app"
+
+msgid "Open the sign-in page"
+msgstr "Apri la pagina di accesso"
+
+#. Description of the 'Use Kanban v2 (New Experience)' (Check) field in
+#. DocType
+#. 'Ka
+msgid ""
+"Open this board in the new Kanban experience. When off, the classic Kanban "
+"is used. Same List / Kanban route either way."
+msgstr ""
+"Apri questa bacheca nella nuova esperienza Kanban. Se disattivato, si usa il"
+" Kanban classico. Stesso percorso Elenco / Kanban in entrambi i casi."
+
+msgid "Open {0} (Security > API controls > Manage Third-Party App Access)"
+msgstr ""
+"Apri {0} (Sicurezza > Controlli API > Gestisci accesso di app di terze "
+"parti)"
+
+msgid "Open {0} Workspace"
+msgstr "Apri il workspace {0}"
+
+msgid "OpenAI-compatible endpoint"
+msgstr "Endpoint compatibile con OpenAI"
+
+#. Option for the 'Directory Server' (Select) field in DocType 'LDAP Settings'
+msgid "OpenLDAP"
+msgstr "OpenLDAP"
+
+msgid ""
+"OpenRouter API key is not configured. Please set it in Studio Settings."
+msgstr ""
+"La chiave API di OpenRouter non è configurata. Impostala nelle impostazioni "
+"di Studio."
+
+msgid "Opening balances"
+msgstr "Saldi iniziali"
+
+msgid "Opening settings..."
+msgstr "Apertura delle impostazioni..."
+
+#. Description of the 'Shared Page' (Check) field in DocType 'Page'
+msgid ""
+"Opens in whichever sidebar is on screen instead of switching to its "
+"module's. For pages that act on a document from anywhere, such as Print."
+msgstr ""
+"Si apre in qualunque barra laterale sia a schermo invece di passare a quella"
+" del suo modulo. Per le pagine che agiscono su un documento da ovunque, come"
+" Stampa."
+
+msgid "Opens the setup form with this address filled in."
+msgstr "Apre il modulo di configurazione con questo indirizzo già compilato."
+
+msgid "Opens {0}: {1}"
+msgstr "Apre {0}: {1}"
+
+msgid "Optimizing file..."
+msgstr "Ottimizzazione del file..."
+
+msgid "Optional"
+msgstr "Facoltativo"
+
+#. Description of the 'Filters' (JSON) field in DocType 'Flow Knowledge
+#. Source'
+msgid ""
+"Optional JSON filters selecting which documents to index, e.g. "
+"<code>{\"status\": \"Resolved\"}</code>"
+msgstr ""
+"Filtri JSON facoltativi che selezionano quali documenti indicizzare, ad es. "
+"<code>{\"status\": \"Resolved\"}</code>"
+
+#. Description of the 'Condition' (Code) field in DocType 'Flow Trigger'
+msgid ""
+"Optional Python expression; the trigger fires only if it is truthy, e.g. "
+"<code>doc.status == \"Open\"</code>. Only <code>doc</code> (its fields), "
+"<code>utils</code> and <code>len</code> are in scope."
+msgstr ""
+"Espressione Python facoltativa; il trigger scatta solo se è vera, ad es. "
+"<code>doc.status == \"Open\"</code>. Sono disponibili solo <code>doc</code> "
+"(i suoi campi), <code>utils</code> e <code>len</code>."
+
+#. Description of the 'Output Alias' (Data) field in DocType 'Automation
+#. Action'
+msgid "Optional alias for the destination reference returned by this action."
+msgstr ""
+"Alias facoltativo per il riferimento di destinazione restituito da questa "
+"azione."
+
+msgid "Optional heading"
+msgstr "Intestazione facoltativa"
+
+#. Description of the 'Summary (human-facing)' (Small Text) field in DocType
+#. 'Flow
+msgid "Optional plain-English summary for human reviewers."
+msgstr "Riepilogo facoltativo in linguaggio semplice per i revisori."
+
+#. Description of the 'Related Record Condition' (JSON) field in DocType
+#. 'Automatio
+msgid "Optional. Checked against a related record."
+msgstr "Facoltativo. Controllato rispetto a un record correlato."
+
+#. Description of the 'Advanced Expression using Python' (Code) field in
+#. DocType 'A
+msgid ""
+"Optional. For logic the match fields cannot express, such as OR groups. The "
+"document is available as <code>doc</code>; the match fields and this "
+"expression must all be true."
+msgstr ""
+"Facoltativo. Per una logica che i campi di corrispondenza non possono "
+"esprimere, come i gruppi OR. Il documento è disponibile come "
+"<code>doc</code>; i campi di corrispondenza e questa espressione devono "
+"essere tutti veri."
+
+#. Description of the 'Base URL' (Data) field in DocType 'Flow Provider'
+msgid ""
+"Optional. Override the provider's default endpoint, e.g. a proxy or self-"
+"hosted gateway."
+msgstr ""
+"Facoltativo. Sostituisce l'endpoint predefinito del fornitore, ad es. un "
+"proxy o un gateway in hosting proprio."
+
+#. Description of the 'Step Condition' (Code) field in DocType 'Automation
+#. Action'
+msgid "Optional. The step runs only if this expression is true."
+msgstr ""
+"Facoltativo. Il passaggio viene eseguito solo se questa espressione è vera."
+
+#. Description of the 'Icon' (Icon) field in DocType 'Kanban Board Field'
+msgid ""
+"Optional. When set, the card shows this icon and the label on hover; when "
+"empty, the label is shown directly."
+msgstr ""
+"Facoltativo. Se impostato, la scheda mostra questa icona e l'etichetta al "
+"passaggio del mouse; se vuoto, l'etichetta è mostrata direttamente."
+
+msgid ""
+"Optionally, set the number of digits in the series using dot (.) followed by"
+" hashes (#). For example, '.####' means that the series will have four "
+"digits. Default is five digits."
+msgstr ""
+"Facoltativamente, imposta il numero di cifre della serie usando un punto (.)"
+" seguito da cancelletti (#). Ad esempio '.####' significa che la serie avrà "
+"quattro cifre. Il valore predefinito è cinque cifre."
+
+msgid "Options required for Vue Component field {0}"
+msgstr "Opzioni richieste per il campo componente Vue {0}"
+
+msgid "Or copy and paste:"
+msgstr "Oppure copia e incolla:"
+
+msgid "Or skip rows instead"
+msgstr "Oppure salta le righe"
+
+msgid "Order by"
+msgstr "Ordina per"
+
+#. Description of the 'Input' (Long Text) field in DocType 'Flow Run'
+msgid "Original user input that started the run."
+msgstr "Input originale dell'utente che ha avviato l'esecuzione."
+
+msgid "Outgoing port"
+msgstr "Porta in uscita"
+
+msgid "Outgoing server (SMTP)"
+msgstr "Server in uscita (SMTP)"
+
+#. Option for the 'Service' (Select) field in DocType 'Email Account'
+msgid "Outlook.com"
+msgstr "Outlook.com"
+
+#. Label of the output_alias (Data) field in DocType 'Automation Action'
+msgid "Output Alias"
+msgstr "Alias di output"
+
+msgid "Overflow (hover +4 to see everyone)"
+msgstr "Overflow (passa il mouse su +4 per vedere tutti)"
+
+#. Label of the override_sequence (Check) field in DocType 'Custom Workspace'
+msgid "Override Sidebar Position"
+msgstr "Sostituisci la posizione della barra laterale"
+
+#. Description of the 'Model' (Link) field in DocType 'Flow Session'
+msgid ""
+"Override the agent's default model for this conversation. Empty falls back "
+"to the agent's model."
+msgstr ""
+"Sostituisce il modello predefinito dell'agente per questa conversazione. "
+"Vuoto usa il modello dell'agente."
+
+#. Description of the 'Visibility' (Select) field in DocType 'Custom
+#. Workspace'
+msgid ""
+"Override whether the standard workspace is shown. \"Inherit\" keeps the app-"
+"shipped value."
+msgstr ""
+"Sostituisce la visualizzazione del workspace standard. \"Eredita\" mantiene "
+"il valore fornito dall'app."
+
+#. Description of the 'Label' (Data) field in DocType 'Custom Sidebar'
+msgid "Overrides the dock label for this module."
+msgstr "Sostituisce l'etichetta del dock per questo modulo."
+
+#. Description of the 'Standard' (Check) field in DocType 'Sidebar'
+msgid ""
+"Owned by an app: exported to its module's folder -- or to the app's own "
+"folder when it has no module -- and re-imported by migrate. Set via the Mark"
+" as Standard action, not by hand -- a standard sidebar with no exported file"
+" is an orphan and gets deleted on the next migrate. Everything else belongs "
+"to this site, however it got here."
+msgstr ""
+"Di proprietà di un'app: esportato nella cartella del suo modulo -- o nella "
+"cartella dell'app stessa quando non ha modulo -- e reimportato dalla "
+"migrazione. Si imposta con l'azione Segna come standard, non a mano -- una "
+"barra laterale standard senza file esportato è orfana e viene eliminata alla"
+" migrazione successiva. Tutto il resto appartiene a questo sito, comunque "
+"sia arrivato qui."
+
+#. Description of the 'Standard' (Check) field in DocType 'Dock'
+msgid ""
+"Owned by the app: exported to `<app>/dock/<app>/<app>.json` and re-imported "
+"by migrate. This is the app layer, and the layer the other two are laid "
+"over. Ordinarily set via the Export to App action rather than by hand, which"
+" is why it is writable only in developer mode -- a standard dock with no "
+"exported file is an orphan and gets deleted on the next migrate."
+msgstr ""
+"Di proprietà dell'app: esportato in `<app>/dock/<app>/<app>.json` e "
+"reimportato dalla migrazione. È il livello dell'app, e il livello su cui si "
+"sovrappongono gli altri due. Normalmente si imposta con l'azione Esporta "
+"nell'app anziché a mano, ed è per questo che è scrivibile solo in modalità "
+"sviluppatore -- un dock standard senza file esportato è orfano e viene "
+"eliminato alla migrazione successiva."
+
+msgid "Owner (you)"
+msgstr "Proprietario (tu)"
+
+#. Option for the 'Method' (Select) field in DocType 'Recorder'
+msgid "PATCH"
+msgstr "PATCH"
+
+msgid "PDF Generator set to Chromium: {0}"
+msgstr "Generatore PDF impostato su Chromium: {0}"
+
+#. Label of the pdf_standard (Select) field in DocType 'Print Format'
+msgid "PDF Standard"
+msgstr "Standard PDF"
+
+msgid "PDF is password protected and cannot be read."
+msgstr "Il PDF è protetto da password e non può essere letto."
+
+msgid "PDF standard"
+msgstr "Standard PDF"
+
+#. Option for the 'PDF Standard' (Select) field in DocType 'Print Format'
+msgid "PDF/A-2b"
+msgstr "PDF/A-2b"
+
+#. Option for the 'PDF Standard' (Select) field in DocType 'Print Format'
+msgid "PDF/A-3b"
+msgstr "PDF/A-3b"
+
+msgid "PDFs and images only."
+msgstr "Solo PDF e immagini."
+
+#. Label of the pid (Data) field in DocType 'RQ Worker'
+msgid "PID"
+msgstr "PID"
+
+#. Option for the 'Method' (Select) field in DocType 'Recorder'
+#. Option for the 'Req
+msgid "PUT"
+msgstr "PUT"
+
+msgid "Package contains disallowed path entry"
+msgstr "Il pacchetto contiene una voce di percorso non consentita"
+
+msgid "Padding"
+msgstr "Spaziatura interna"
+
+#. Label of the section_break_4 (Section Break) field in DocType 'Web Form'
+msgid "Page Display"
+msgstr "Visualizzazione della pagina"
+
+#. Label of the script (Code) field in DocType 'Studio Page'
+msgid "Page Script"
+msgstr "Script della pagina"
+
+msgid "Page Title cannot be empty or contain slashes."
+msgstr "Il titolo della pagina non può essere vuoto né contenere barre."
+
+msgid "Page break must follow a section"
+msgstr "L'interruzione di pagina deve seguire una sezione"
+
+msgid "Page changed"
+msgstr "Pagina modificata"
+
+msgid "Page size: {0}"
+msgstr "Formato pagina: {0}"
+
+msgid "Page titles \"{0}\" and \"{1}\" both become \"{2}\". Rename one of the pages."
+msgstr ""
+"I titoli di pagina \"{0}\" e \"{1}\" diventano entrambi \"{2}\". Rinomina "
+"una delle pagine."
+
+msgid "Page {0}"
+msgstr "Pagina {0}"
+
+msgid "Pages this role can access."
+msgstr "Pagine a cui questo ruolo può accedere."
+
+#. Label of the paper_height (Float) field in DocType 'Print Format'
+msgid "Paper Height (in mm)"
+msgstr "Altezza della carta (in mm)"
+
+#. Label of the paper_size (Select) field in DocType 'Print Format'
+msgid "Paper Size"
+msgstr "Formato carta"
+
+#. Label of the paper_width (Float) field in DocType 'Print Format'
+msgid "Paper Width (in mm)"
+msgstr "Larghezza della carta (in mm)"
+
+msgid "Paper size"
+msgstr "Formato carta"
+
+msgid "Paragraph"
+msgstr "Paragrafo"
+
+#. Label of the params (JSON) field in DocType 'Automation Action'
+msgid "Parameters"
+msgstr "Parametri"
+
+#. Label of the tab_break_form (Tab Break) field in DocType 'DocType Layout'
+msgid "Parent Layout"
+msgstr "Layout padre"
+
+#. Label of the parent_step (Int) field in DocType 'Automation Action'
+msgid "Parent Step"
+msgstr "Passaggio padre"
+
+#. Label of the branch (Select) field in DocType 'Automation Action'
+msgid "Parent Step Branch"
+msgstr "Ramo del passaggio padre"
+
+msgid "Parent {0} not found in file"
+msgstr "Padre {0} non trovato nel file"
+
+#. Label of the map_partial (JSON) field in DocType 'MapReduce Task'
+msgid "Partial result from map"
+msgstr "Risultato parziale dalla mappa"
+
+#. Option for the 'Status' (Select) field in DocType 'Automation Run'
+msgid "Partially Failed"
+msgstr "Fallito in parte"
+
+msgid "Pass a print format, or use frappe.get_print() for the default print."
+msgstr ""
+"Passa un formato di stampa, oppure usa frappe.get_print() per la stampa "
+"predefinita."
+
+msgid "Pass a whitelisted API's path from find_apis."
+msgstr "Passa il percorso di un'API autorizzata da find_apis."
+
+msgid "Pass either an existing {0} name or a {1} to import into."
+msgstr "Passa il nome di un {0} esistente oppure un {1} in cui importare."
+
+msgid "Password changed"
+msgstr "Password cambiata"
+
+msgid "Paste the key"
+msgstr "Incolla la chiave"
+
+msgid "Paste the key first."
+msgstr "Incolla prima la chiave."
+
+msgid "Paste your API key"
+msgstr "Incolla la tua chiave API"
+
+msgid "Paste your key"
+msgstr "Incolla la tua chiave"
+
+#. Label of the patch (Int) field in DocType 'Package Release'
+#. Label of the patch (
+msgid "Patch"
+msgstr "Patch"
+
+#. Description of the 'Route' (Data) field in DocType 'Sidebar Item'
+msgid ""
+"Path inside the page, e.g. \"payroll\" opens /desk/<page>/payroll. No "
+"leading slash, query or fragment."
+msgstr ""
+"Percorso all'interno della pagina, ad es. \"payroll\" apre "
+"/desk/<page>/payroll. Senza barra iniziale, query o frammento."
+
+msgid "Path must be active or all."
+msgstr "Il percorso deve essere active o all."
+
+#. Description of the 'Template File' (Data) field in DocType 'Print Format
+#. Field T
+msgid ""
+"Path to the template file inside the app, e.g. "
+"templates/print_formats/my_template.html"
+msgstr ""
+"Percorso del file modello all'interno dell'app, ad es. "
+"templates/print_formats/my_template.html"
+
+#. Description of the 'Requires Confirmation' (Check) field in DocType 'Flow
+#. Tool'
+msgid ""
+"Pause the run and ask the user to approve each call before this tool "
+"executes."
+msgstr ""
+"Metti in pausa l'esecuzione e chiedi all'utente di approvare ogni chiamata "
+"prima che questo strumento venga eseguito."
+
+#. Option for the 'Status' (Select) field in DocType 'MapReduce Task'
+#. Option for th
+msgid "Paused"
+msgstr "In pausa"
+
+msgid "Paused runs must have at least one pending question."
+msgstr "Le esecuzioni in pausa devono avere almeno una domanda in sospeso."
+
+#. Description of the 'Event Payload' (JSON) field in DocType 'Automation
+#. Trigger Q
+msgid "Payload for custom emit() events."
+msgstr "Payload per eventi emit() personalizzati."
+
+msgid "Peek with snap points (drag the handle between half and full)"
+msgstr ""
+"Anteprima con punti di aggancio (trascina la maniglia tra metà e piena)"
+
+msgid "Pending Questions"
+msgstr "Domande in sospeso"
+
+#. Description of the 'Tree Parent Overrides' (Code) field in DocType 'Data
+#. Import'
+msgid ""
+"Per-row parent / is_group overrides for tree DocType imports, keyed by sheet"
+" row number. Applied at import time."
+msgstr ""
+"Sostituzioni di padre / is_group per riga per le importazioni di tipi di "
+"documento ad albero, con chiave il numero di riga del foglio. Applicate al "
+"momento dell'importazione."
+
+msgid "Permission added."
+msgstr "Permesso aggiunto."
+
+msgid "Permission removed."
+msgstr "Permesso rimosso."
+
+msgid "Permission row not found after add. Please refresh."
+msgstr "Riga del permesso non trovata dopo l'aggiunta. Aggiorna."
+
+msgid "Permission row not found after conversion. Please refresh."
+msgstr "Riga del permesso non trovata dopo la conversione. Aggiorna."
+
+msgid "Permission updated."
+msgstr "Permesso aggiornato."
+
+msgid "Permissions for this document have been customized."
+msgstr "I permessi di questo documento sono stati personalizzati."
+
+msgid "Permissions reset"
+msgstr "Permessi reimpostati"
+
+msgid "Personal Data Deletion Failed"
+msgstr "Eliminazione dei dati personali fallita"
+
+msgid "Personal Gmail connects with an app password"
+msgstr "Gmail personale si collega con una password per app"
+
+msgid "Personal Info"
+msgstr "Informazioni personali"
+
+#. Label of the personal_trigger (Check) field in DocType 'Flow Session'
+msgid "Personal Trigger"
+msgstr "Trigger personale"
+
+msgid "Phone Required"
+msgstr "Telefono richiesto"
+
+msgid "Pick a Server Script or write one here, not both"
+msgstr "Scegli un Server Script o scrivine uno qui, non entrambi"
+
+msgid "Pick a Server Script, or write one here"
+msgstr "Scegli un Server Script, o scrivine uno qui"
+
+msgid "Pick a color"
+msgstr "Scegli un colore"
+
+msgid "Pick a model"
+msgstr "Scegli un modello"
+
+msgid "Pick a module"
+msgstr "Scegli un modulo"
+
+msgid "Pick a record in the toolbar above to preview it."
+msgstr ""
+"Scegli un record nella barra degli strumenti sopra per vederne l'anteprima."
+
+msgid "Pick a source table"
+msgstr "Scegli una tabella di origine"
+
+msgid "Pick a {0}"
+msgstr "Scegli un {0}"
+
+msgid "Pick a {0} model"
+msgstr "Scegli un modello {0}"
+
+msgid "Pick a {0} to preview..."
+msgstr "Scegli un {0} di cui vedere l'anteprima..."
+
+msgid "Pick another title"
+msgstr "Scegli un altro titolo"
+
+msgid "Pick answers"
+msgstr "Scegli le risposte"
+
+msgid "Pick columns"
+msgstr "Scegli le colonne"
+
+msgid ""
+"Pick one of the provider's models, or type any other id. Without a provider,"
+" add its prefix: anthropic/claude-sonnet-4-6."
+msgstr ""
+"Scegli uno dei modelli del fornitore, oppure digita un altro id. Senza "
+"fornitore, aggiungi il suo prefisso: anthropic/claude-sonnet-4-6."
+
+msgid "Pick one, then add the models chats can use."
+msgstr "Sceglierne uno, poi aggiungi i modelli che le chat possono usare."
+
+msgid "Pick the model chats start with."
+msgstr "Scegli il modello con cui iniziano le chat."
+
+msgid "Picked {0}"
+msgstr "Scelto {0}"
+
+msgid "Picker (the current choice is checked; a tap applies and closes)"
+msgstr ""
+"Selettore (la scelta attuale è spuntata; un tocco la applica e chiude)"
+
+msgid "Pin"
+msgstr "Fissa"
+
+#. Option for the 'Dock' (Select) field in DocType 'User'
+msgid "Pinned"
+msgstr "Fissato"
+
+#. Description of the 'Dock' (Select) field in DocType 'User'
+msgid "Pinned sits beside the sidebar. Floating slides in from the left edge."
+msgstr ""
+"Fissato sta accanto alla barra laterale. Flottante scorre dal bordo "
+"sinistro."
+
+msgid "Placement"
+msgstr "Posizionamento"
+
+msgid "Placement and empty state"
+msgstr "Posizionamento e stato vuoto"
+
+msgid "Plain"
+msgstr "Semplice"
+
+msgid "Plain text (strings render as text, never HTML)"
+msgstr ""
+"Testo semplice (le stringhe vengono mostrate come testo, mai come HTML)"
+
+msgid "Plain text form"
+msgstr "Modulo di testo semplice"
+
+msgid "Play video"
+msgstr "Riproduci video"
+
+msgid "Please add at least one naming series."
+msgstr "Aggiungi almeno una serie di numerazione."
+
+msgid ""
+"Please allow Frappe to access Gmail for our team (one-time, about 2 "
+"minutes):"
+msgstr ""
+"Consenti a Frappe di accedere a Gmail per il nostro team (una tantum, circa "
+"2 minuti):"
+
+msgid "Please attach an import file or provide a Google Sheets URL."
+msgstr "Allega un file di importazione o fornisci un URL di Fogli Google."
+
+msgid "Please check your email."
+msgstr "Controlla la tua email."
+
+msgid "Please enter a template name"
+msgstr "Inserisci un nome per il modello"
+
+msgid "Please enter a valid URL"
+msgstr "Inserisci un URL valido"
+
+msgid "Please enter a valid email."
+msgstr "Inserisci un'email valida."
+
+msgid "Please enter your company name."
+msgstr "Inserisci il nome della tua azienda."
+
+msgid "Please enter your email, we'll send you password reset link"
+msgstr ""
+"Inserisci la tua email, ti invieremo il link per reimpostare la password"
+
+msgid "Please enter your phone number."
+msgstr "Inserisci il tuo numero di telefono."
+
+msgid "Please fill in {0}"
+msgstr "Compila {0}"
+
+msgid "Please fill the following mandatory fields before saving:"
+msgstr "Compila i seguenti campi obbligatori prima di salvare:"
+
+msgid "Please select Document Type and Import Type."
+msgstr "Seleziona il tipo di documento e il tipo di importazione."
+
+msgid "Please select Document Type first."
+msgstr "Seleziona prima il tipo di documento."
+
+msgid "Please select a transaction."
+msgstr "Seleziona un'operazione."
+
+msgid "Please set API URL for Data Source {0}"
+msgstr "Imposta l'URL API per la fonte dati {0}"
+
+msgid "Please set Document Type for Data Source {0}"
+msgstr "Imposta il tipo di documento per la fonte dati {0}"
+
+msgid "Please set at least one filter: User or DocType"
+msgstr "Imposta almeno un filtro: utente o tipo di documento"
+
+msgid "Please set fields to fetch for Data Source {0}"
+msgstr "Imposta i campi da recuperare per la fonte dati {0}"
+
+msgid "Please set filters to fetch the Data Source {0}"
+msgstr "Imposta i filtri per recuperare la fonte dati {0}"
+
+msgid "Please set the document name to fetch the Data Source {0}"
+msgstr "Imposta il nome del documento per recuperare la fonte dati {0}"
+
+msgid "Please upgrade for uninterrupted services. {0} to get started."
+msgstr ""
+"Passa a un piano superiore per servizi senza interruzioni. {0} per iniziare."
+
+msgid ""
+"Please {0}, click on the three dots (⋯) and select Manage to configure it."
+msgstr ""
+"{0}, clicca sui tre puntini (⋯) e seleziona Gestisci per configurarlo."
+
+#. Option for the 'PDF Generator' (Select) field in DocType 'Print Format'
+#. Option f
+msgid "PlutoPrint"
+msgstr "PlutoPrint"
+
+msgid "PlutoPrint (light)"
+msgstr "PlutoPrint (leggero)"
+
+#. Description of the 'PDF Generator' (Select) field in DocType 'Print
+#. Settings'
+msgid ""
+"PlutoPrint is light and fast. Formats that use JavaScript or CSS grid print "
+"with chrome."
+msgstr ""
+"PlutoPrint è leggero e veloce. I formati che usano JavaScript o la griglia "
+"CSS vengono stampati con chrome."
+
+msgid "PlutoPrint is not installed on this server"
+msgstr "PlutoPrint non è installato su questo server"
+
+msgid "PlutoPrint renderer unavailable"
+msgstr "Motore di rendering PlutoPrint non disponibile"
+
+msgid "Point this UI at a running Flow daemon."
+msgstr "Collega questa interfaccia a un demone Flow in esecuzione."
+
+#. Option for the 'SocketIO Transport Mode' (Select) field in DocType 'System
+#. Healt
+msgid "Polling"
+msgstr "Polling"
+
+msgid "Poor"
+msgstr "Scarso"
+
+#. Description of the 'Chunk Index' (Int) field in DocType 'Flow Knowledge
+#. Chunk'
+msgid "Position of this chunk within its source, starting at 0."
+msgstr "Posizione di questo blocco nella sua fonte, a partire da 0."
+
+msgid "Pre-filled with all document fields. Customize from there."
+msgstr "Precompilato con tutti i campi del documento. Personalizza da lì."
+
+msgid "Prefix and suffix (rich content per option)"
+msgstr "Prefisso e suffisso (contenuto ricco per opzione)"
+
+msgid "Prefix, suffix and icon-only crumbs"
+msgstr "Prefisso, suffisso e briciole con sola icona"
+
+msgid "Preparing PDF..."
+msgstr "Preparazione del PDF..."
+
+msgid "Preparing import..."
+msgstr "Preparazione dell'importazione..."
+
+msgid "Preparing {0}"
+msgstr "Preparazione di {0}"
+
+msgid "Preset deleted"
+msgstr "Preimpostazione eliminata"
+
+msgid "Preset saved"
+msgstr "Preimpostazione salvata"
+
+#. Label of the preview_fields (Table) field in DocType 'Kanban Board'
+msgid "Preview Fields"
+msgstr "Campi di anteprima"
+
+msgid "Preview not available for this file type."
+msgstr "Anteprima non disponibile per questo tipo di file."
+
+msgid "Preview: {0}"
+msgstr "Anteprima: {0}"
+
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+msgid "Previous step"
+msgstr "Passaggio precedente"
+
+msgid "Print Designer"
+msgstr "Print Designer"
+
+msgid "Print Designer can't render this format."
+msgstr "Print Designer non riesce a visualizzare questo formato."
+
+#. Label of the print_format_builder (Check) field in DocType 'Print Format'
+msgid "Print Format Builder (Classic)"
+msgstr "Costruttore di formati di stampa (classico)"
+
+#. Label of the print_format_builder_beta (Check) field in DocType 'Print
+#. Format'
+#. L
+msgid "Print Format Editor"
+msgstr "Editor dei formati di stampa"
+
+#. Name of a DocType
+msgid "Print Format Snippet"
+msgstr "Snippet del formato di stampa"
+
+msgid "Print Format {0} does not belong to report {1}"
+msgstr "Il formato di stampa {0} non appartiene al report {1}"
+
+msgid "Print Format {0} has no HTML body"
+msgstr "Il formato di stampa {0} non ha un corpo HTML"
+
+msgid "Print Format {0} is not a Jinja format"
+msgstr "Il formato di stampa {0} non è un formato Jinja"
+
+msgid "Print Format {0} not available; using default"
+msgstr "Formato di stampa {0} non disponibile; uso quello predefinito"
+
+msgid "Print Formats"
+msgstr "Formati di stampa"
+
+msgid "Print Settings updated"
+msgstr "Impostazioni di stampa aggiornate"
+
+msgid "Print format"
+msgstr "Formato di stampa"
+
+msgid "Print if empty"
+msgstr "Stampa se vuoto"
+
+msgid "Print report"
+msgstr "Stampa il report"
+
+#. Label of the print_generated_pdf (Check) field in DocType 'Print Settings'
+msgid "Print the PDF"
+msgstr "Stampa il PDF"
+
+msgid "Process"
+msgstr "Elabora"
+
+msgid "Product engineer. Writes the release notes nobody reads."
+msgstr "Ingegnere di prodotto. Scrive le note di rilascio che nessuno legge."
+
+#. Label of a Sidebar Item
+msgid "Profiles"
+msgstr "Profili"
+
+msgid "Progress summary"
+msgstr "Riepilogo dell'avanzamento"
+
+msgid "Project · {0}"
+msgstr "Progetto · {0}"
+
+msgid "Promise that fails"
+msgstr "Promessa che fallisce"
+
+msgid "Promise that succeeds"
+msgstr "Promessa che riesce"
+
+#. Label of the section_break_prompt (Section Break) field in DocType 'Flow
+#. Trigger
+msgid "Prompt"
+msgstr "Prompt"
+
+#. Label of the prompt_template (Code) field in DocType 'Flow Trigger'
+msgid "Prompt Template"
+msgstr "Modello di prompt"
+
+msgid "Prompt template"
+msgstr "Modello di prompt"
+
+#. Label of a Sidebar Item
+#. Name of a DocType
+msgid "Property Setter"
+msgstr "Impostatore di proprietà"
+
+msgid "Protected"
+msgstr "Protetto"
+
+#. Description of the 'Allowed Doctypes for Guest Uploads' (Small Text) field
+#. in Do
+msgid ""
+"Provide a list of allowed Doctypes for file uploads. Each line should "
+"contain one allowed Doctype. If unset, uploads to all doctypes are allowed. "
+"Example: <br>User<br>Item<br>Quotation"
+msgstr ""
+"Fornisci un elenco di tipi di documento consentiti per il caricamento di "
+"file. Ogni riga deve contenere un tipo di documento consentito. Se non "
+"impostato, i caricamenti sono consentiti per tutti i tipi di documento. "
+"Esempio: <br>User<br>Item<br>Quotation"
+
+msgid "Providers"
+msgstr "Fornitori"
+
+msgid "Providers and their models."
+msgstr "Fornitori e i loro modelli."
+
+msgid "Public File Not Allowed"
+msgstr "File pubblico non consentito"
+
+#. Label of the published_by (Link) field in DocType 'Print Format'
+msgid "Published By"
+msgstr "Pubblicato da"
+
+msgid "Published version"
+msgstr "Versione pubblicata"
+
+msgid "Pull emails"
+msgstr "Scarica le email"
+
+msgid "Pull incoming email from this mailbox."
+msgstr "Scarica la posta in arrivo da questa casella."
+
+msgid ""
+"Put <b>{0}</b> back to the sidebar its app ships? This removes the site's "
+"arrangement and every person's own, so nobody keeps a customization of this "
+"module."
+msgstr ""
+"Rimettere <b>{0}</b> alla barra laterale fornita dalla sua app? Questo "
+"rimuove la disposizione del sito e quella di ogni persona, quindi nessuno "
+"mantiene una personalizzazione di questo modulo."
+
+msgid ""
+"Put this sidebar back to the site's arrangement? Everything you have "
+"arranged here is dropped."
+msgstr ""
+"Rimettere questa barra laterale alla disposizione del sito? Tutto ciò che "
+"hai disposto qui viene scartato."
+
+msgid ""
+"Put this sidebar back to what the apps ship? Everything the site has "
+"arranged here is dropped, for everyone."
+msgstr ""
+"Rimettere questa barra laterale a ciò che forniscono le app? Tutto ciò che "
+"il sito ha disposto qui viene scartato, per tutti."
+
+msgid "Puts everyone back on the app's dock."
+msgstr "Rimette tutti sul dock dell'app."
+
+#. Option for the 'Type' (Select) field in DocType 'System Console'
+#. Option for the
+msgid "Python"
+msgstr "Python"
+
+#. Description of the 'Code' (Code) field in DocType 'Flow Tool'
+msgid ""
+"Python source. Must define a top-level <code>main</code> function. Executed "
+"in a server-script sandbox. Requires server scripts to be enabled in the "
+"bench configuration."
+msgstr ""
+"Sorgente Python. Deve definire una funzione <code>main</code> di primo "
+"livello. Eseguito in una sandbox di server script. Richiede che gli script "
+"server siano attivati nella configurazione del bench."
+
+msgid "Python, evaluated against doc, target and context."
+msgstr "Python, valutato rispetto a doc, target e context."
+
+msgid "Python, with the logic in a main() function."
+msgstr "Python, con la logica in una funzione main()."
+
+msgid "QR code to scan with your authenticator app"
+msgstr "Codice QR da scansionare con la tua app di autenticazione"
+
+msgid "Quarterly Sales Commission Report"
+msgstr "Report provvigioni di vendita trimestrali"
+
+#. Label of the queries (Int) field in DocType 'Recorder Event'
+msgid "Queries"
+msgstr "Interrogazioni"
+
+#. Label of the query (Data) field in DocType 'Recorder Query'
+#. Label of the query (
+msgid "Query"
+msgstr "Interrogazione"
+
+#. Label of the section_break_6 (Section Break) field in DocType 'Report'
+msgid "Query / Script"
+msgstr "Interrogazione / Script"
+
+#. Label of the questions (JSON) field in DocType 'Flow Run'
+msgid "Questions"
+msgstr "Domande"
+
+#. Description of the 'Questions' (JSON) field in DocType 'Flow Run'
+msgid ""
+"Questions waiting on a user answer. Present only when status is Paused."
+msgstr ""
+"Domande in attesa della risposta di un utente. Presente solo quando lo stato"
+" è In pausa."
+
+#. Label of the queue_retention_days (Int) field in DocType 'Automation
+#. Settings'
+msgid "Queue Retention Days"
+msgstr "Giorni di conservazione della coda"
+
+msgid "Queued Error Logs flushed"
+msgstr "Errori in coda svuotati"
+
+msgid "Queueing Failed"
+msgstr "Messa in coda fallita"
+
+msgid "Quick List"
+msgstr "Elenco rapido"
+
+msgid "Quick entry form (close button, full height, sticky Save)"
+msgstr ""
+"Modulo di inserimento rapido (pulsante di chiusura, altezza intera, Salva "
+"fisso)"
+
+msgid "Quick reasoning"
+msgstr "Ragionamento rapido"
+
+msgid "RO"
+msgstr "RO"
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+msgid "RQ Worker"
+msgstr "Worker RQ"
+
+msgid "Radius"
+msgstr "Raggio"
+
+msgid "Ran code"
+msgstr "Ha eseguito codice"
+
+msgid "Ran commands"
+msgstr "Ha eseguito comandi"
+
+msgid "Ran document actions"
+msgstr "Ha eseguito azioni sui documenti"
+
+msgid "Ran reports"
+msgstr "Ha eseguito report"
+
+msgid "Ran script"
+msgstr "Ha eseguito uno script"
+
+msgid "Ran sub-agents"
+msgstr "Ha eseguito sotto-agenti"
+
+msgid "Rate Limit Required"
+msgstr "Limite di frequenza richiesto"
+
+#. Label of the rate_limiting_section (Section Break) field in DocType 'Server
+#. Scri
+msgid "Rate Limiting"
+msgstr "Limitazione della frequenza"
+
+msgid "Rating must be Up, Down, or None."
+msgstr "La valutazione deve essere Su, Giù o Nessuna."
+
+#. Option for the 'Service' (Select) field in DocType 'Notification Webhook
+#. URL'
+msgid "Raven"
+msgstr "Raven"
+
+msgid ""
+"Raw HTML can be used only with Email Templates having 'Use HTML' checked. "
+"Proceeding with plain text email."
+msgstr ""
+"L'HTML grezzo può essere usato solo con modelli email con 'Usa HTML' attivo."
+" Si procede con un'email in testo semplice."
+
+msgid "Raw HTML or Jinja template"
+msgstr "HTML grezzo o modello Jinja"
+
+msgid "Raw Typst markup"
+msgstr "Markup Typst grezzo"
+
+#. Description of the 'Revalidate on Run' (Check) field in DocType 'Automation
+#. Flow
+msgid "Re-check filters and condition in the worker before executing."
+msgstr "Ricontrolla filtri e condizione nel worker prima di eseguire."
+
+msgid "Re-import server extensions"
+msgstr "Reimporta le estensioni del server"
+
+msgid "Re-ingestion started"
+msgstr "Reimportazione avviata"
+
+msgid "Re:"
+msgstr "R:"
+
+msgid "Re: {0}"
+msgstr "R: {0}"
+
+msgid "Read APIs"
+msgstr "Leggi API"
+
+msgid "Read DocType meta"
+msgstr "Leggi i metadati del tipo di documento"
+
+msgid "Read environment variables as {0} in their Server Script"
+msgstr "Leggi le variabili d'ambiente come {0} nel loro Server Script"
+
+msgid "Read files"
+msgstr "Leggi file"
+
+msgid "Read pages"
+msgstr "Leggi pagine"
+
+msgid "Read records"
+msgstr "Leggi record"
+
+msgid "Read the screen"
+msgstr "Leggi lo schermo"
+
+msgid "Reading DocType meta"
+msgstr "Lettura dei metadati del tipo di documento"
+
+msgid "Reading Google Sheet"
+msgstr "Lettura del foglio Google"
+
+msgid "Reading an API"
+msgstr "Lettura di un'API"
+
+msgid "Reading file"
+msgstr "Lettura del file"
+
+msgid "Reading page"
+msgstr "Lettura della pagina"
+
+msgid "Reading passwords is not allowed"
+msgstr "La lettura delle password non è consentita"
+
+msgid "Reading records"
+msgstr "Lettura dei record"
+
+msgid "Reading screen"
+msgstr "Lettura dello schermo"
+
+msgid "Reading {0}"
+msgstr "Lettura di {0}"
+
+#. Label of the readme (Markdown Editor) field in DocType 'Package'
+msgid "Readme"
+msgstr "Leggimi"
+
+msgid "Ready to use"
+msgstr "Pronto all'uso"
+
+msgid "Rebuild started"
+msgstr "Ricostruzione avviata"
+
+#. Option for the 'Paper Size' (Select) field in DocType 'Print Format'
+msgid "Receipt 58 mm"
+msgstr "Scontrino 58 mm"
+
+#. Option for the 'Paper Size' (Select) field in DocType 'Print Format'
+msgid "Receipt 80 mm"
+msgstr "Scontrino 80 mm"
+
+msgid "Receive a copy of every email you send in your inbox."
+msgstr "Ricevi nella tua posta in arrivo una copia di ogni email che invii."
+
+#. Description of the 'Email me for these notification types' (Table
+#. MultiSelect) f
+msgid ""
+"Receive an email for notifications of these types. Remove a type to stop its"
+" emails (in-app notifications are unaffected)."
+msgstr ""
+"Ricevi un'email per le notifiche di questi tipi. Rimuovi un tipo per "
+"interrompere le sue email (le notifiche nell'app non cambiano)."
+
+msgid "Receive email"
+msgstr "Ricevi email"
+
+msgid "Recent"
+msgstr "Recenti"
+
+msgid "Recent activity"
+msgstr "Attività recente"
+
+msgid "Recent chats"
+msgstr "Chat recenti"
+
+#. Label of the recipient_section (Section Break) field in DocType
+#. 'Notification Lo
+msgid "Recipient & Status"
+msgstr "Destinatario e stato"
+
+msgid "Reconcile started"
+msgstr "Riconciliazione avviata"
+
+msgid "Reconnect"
+msgstr "Ricollega"
+
+msgid "Reconnect it in Desk."
+msgstr "Ricollegalo nella scrivania."
+
+msgid "Reconnected {0}"
+msgstr "Ricollegato {0}"
+
+msgid "Record"
+msgstr "Record"
+
+msgid "Record alias could not be resolved"
+msgstr "Impossibile risolvere l'alias del record"
+
+msgid "Records you add will appear here."
+msgstr "I record che aggiungi compariranno qui."
+
+#. Label of the depth (Int) field in DocType 'Automation Run'
+#. Label of the depth (I
+msgid "Recursion Depth"
+msgstr "Profondità di ricorsione"
+
+#. Label of the reduce (Data) field in DocType 'MapReduce Job'
+msgid "Reduce Function"
+msgstr "Funzione Reduce"
+
+#. Label of the reference_docname (Dynamic Link) field in DocType 'Event'
+msgid "Reference Doc"
+msgstr "Documento di riferimento"
+
+msgid "Reference can only be made to MapReduce Job"
+msgstr "Il riferimento può essere fatto solo a un job MapReduce"
+
+#. Label of the references (Table) field in DocType 'Web Form Request'
+msgid "References"
+msgstr "Riferimenti"
+
+msgid "Refresh models"
+msgstr "Aggiorna i modelli"
+
+msgid "Refresh providers"
+msgstr "Aggiorna i fornitori"
+
+msgid "Refresh to see changes"
+msgstr "Aggiorna per vedere le modifiche"
+
+msgid "Reject to connect your own provider instead."
+msgstr "Rifiuta per collegare invece il tuo fornitore."
+
+msgid "Rejected malformed encoded address header with synthesized '@': {0}"
+msgstr ""
+"Intestazione di indirizzo codificata malformata rifiutata con '@' "
+"sintetizzato: {0}"
+
+#. Label of the related_condition (JSON) field in DocType 'Automation Action'
+msgid "Related Record Condition"
+msgstr "Condizione del record correlato"
+
+msgid "Related Reports"
+msgstr "Report correlati"
+
+msgid "Related record condition must be a JSON object"
+msgstr "La condizione del record correlato deve essere un oggetto JSON"
+
+msgid "Related record condition needs a relationship"
+msgstr "La condizione del record correlato richiede una relazione"
+
+msgid "Related record does not exist: {0} {1}"
+msgstr "Il record correlato non esiste: {0} {1}"
+
+msgid "Relationship provider returned an invalid record reference"
+msgstr ""
+"Il fornitore di relazioni ha restituito un riferimento di record non valido"
+
+msgid "Relationship source DocType does not match"
+msgstr "Il tipo di documento di origine della relazione non corrisponde"
+
+msgid "Relationship target DocType is not allowed"
+msgstr "Il tipo di documento di destinazione della relazione non è consentito"
+
+msgid "Relationship {0} cannot be used as a single record alias"
+msgstr "La relazione {0} non può essere usata come alias di un singolo record"
+
+msgid "Relationship {0} did not resolve to one record"
+msgstr "La relazione {0} non ha risolto un solo record"
+
+msgid "Relationship {0} returns multiple records"
+msgstr "La relazione {0} restituisce più record"
+
+#. Label of the relationships (JSON) field in DocType 'Automation Flow'
+msgid "Relationships"
+msgstr "Relazioni"
+
+#. Label of the relationships (JSON) field in DocType 'Automation Run'
+msgid "Relationships Snapshot"
+msgstr "Istantanea delle relazioni"
+
+msgid "Relationships must be a JSON list"
+msgstr "Le relazioni devono essere un elenco JSON"
+
+msgid "Relevant excerpts from the attached files:"
+msgstr "Estratti rilevanti dai file allegati:"
+
+#. Label of the reliability_section (Section Break) field in DocType
+#. 'Automation Se
+msgid "Reliability"
+msgstr "Affidabilità"
+
+msgid "Reload Tree"
+msgstr "Ricarica l'albero"
+
+msgid "Reload extensions"
+msgstr "Ricarica le estensioni"
+
+msgid "Remote file exceeds the size limit."
+msgstr "Il file remoto supera il limite di dimensione."
+
+msgid "Remove Default"
+msgstr "Rimuovi predefinito"
+
+msgid "Remove Permission"
+msgstr "Rimuovi permesso"
+
+msgid "Remove Roles"
+msgstr "Rimuovi ruoli"
+
+msgid "Remove attachment"
+msgstr "Rimuovi allegato"
+
+msgid "Remove branch steps?"
+msgstr "Rimuovere i passaggi del ramo?"
+
+msgid "Remove filter"
+msgstr "Rimuovi filtro"
+
+msgid "Remove formatting"
+msgstr "Rimuovi formattazione"
+
+msgid "Remove from queue"
+msgstr "Rimuovi dalla coda"
+
+msgid "Remove from {0} Users"
+msgstr "Rimuovi da {0} utenti"
+
+msgid "Remove page"
+msgstr "Rimuovi pagina"
+
+msgid "Remove quote"
+msgstr "Rimuovi citazione"
+
+msgid "Remove reference"
+msgstr "Rimuovi riferimento"
+
+msgid "Remove selected"
+msgstr "Rimuovi selezionati"
+
+msgid "Remove step"
+msgstr "Rimuovi passaggio"
+
+msgid "Remove the Auto Repeat link from this document?"
+msgstr ""
+"Rimuovere il collegamento alla ripetizione automatica da questo documento?"
+
+msgid "Remove this file from review?"
+msgstr "Rimuovere questo file dalla revisione?"
+
+msgid "Remove this role's access to {0}?"
+msgstr "Rimuovere l'accesso di questo ruolo a {0}?"
+
+msgid "Remove this role's permission on {0}?"
+msgstr "Rimuovere il permesso di questo ruolo su {0}?"
+
+msgid "Remove trigger"
+msgstr "Rimuovi trigger"
+
+msgid "Remove {0}"
+msgstr "Rimuovi {0}"
+
+msgid "Remove {0} from this role?"
+msgstr "Rimuovere {0} da questo ruolo?"
+
+msgid "Remove {0}'s access"
+msgstr "Rimuovi l'accesso di {0}"
+
+#. Label of the removed_roles (Table) field in DocType 'Custom Workspace'
+msgid "Removed Roles"
+msgstr "Ruoli rimossi"
+
+msgid "Removed from agent memory."
+msgstr "Rimosso dalla memoria dell'agente."
+
+msgid "Removed from global search"
+msgstr "Rimosso dalla ricerca globale"
+
+msgid "Removes site and personal changes."
+msgstr "Rimuove le modifiche del sito e quelle personali."
+
+msgid "Rename chat"
+msgstr "Rinomina chat"
+
+msgid "Rename workspace"
+msgstr "Rinomina workspace"
+
+msgid "Renamed"
+msgstr "Rinominato"
+
+msgid "Renaming"
+msgstr "Rinomina in corso"
+
+#. Description of the 'Allow Guest Access' (Check) field in DocType 'Studio
+#. Page'
+msgid ""
+"Render this page for logged-out visitors. Its layout and script become "
+"publicly readable; data it fetches depends on the data source permissions"
+msgstr ""
+"Mostra questa pagina ai visitatori non autenticati. Il suo layout e il suo "
+"script diventano pubblicamente leggibili; i dati che recupera dipendono dai "
+"permessi della fonte dati"
+
+msgid "Replace file"
+msgstr "Sostituisci file"
+
+msgid ""
+"Replace template <strong>{0}</strong> with the current form values? This "
+"cannot be undone."
+msgstr ""
+"Sostituire il modello <strong>{0}</strong> con i valori attuali del modulo? "
+"Questa azione non può essere annullata."
+
+msgid "Replace the default prompt"
+msgstr "Sostituisci il prompt predefinito"
+
+msgid "Replace with current form values"
+msgstr "Sostituisci con i valori attuali del modulo"
+
+msgid ""
+"Replace your current draft with {0}? Nothing prints differently until you "
+"Save & Apply."
+msgstr ""
+"Sostituire la tua bozza attuale con {0}? Nulla viene stampato in modo "
+"diverso finché non fai Salva e applica."
+
+msgid "Replaces prompt"
+msgstr "Sostituisce il prompt"
+
+msgid "Replies to this email do not reach {0}. To reply, open the document."
+msgstr ""
+"Le risposte a questa email non raggiungono {0}. Per rispondere, apri il "
+"documento."
+
+msgid "Reply in short sentences. Prefer Python over shell scripts."
+msgstr "Rispondi con frasi brevi. Preferisci Python agli script di shell."
+
+#. Label of a Sidebar Item
+#. Label of a Link in the Build Workspace
+#. Label of the repo
+msgid "Report"
+msgstr "Report"
+
+msgid "Report Name is required to create a dashboard chart"
+msgstr "Il nome del report è obbligatorio per creare un grafico del cruscotto"
+
+#. Label of the report_settings_section (Section Break) field in DocType
+#. 'User'
+msgid "Report Settings"
+msgstr "Impostazioni dei report"
+
+msgid "Report generation failed"
+msgstr "Generazione del report fallita"
+
+msgid "Report generation failed {0}"
+msgstr "Generazione del report fallita {0}"
+
+msgid "Report {0} failed to generate."
+msgstr "Impossibile generare il report {0}."
+
+msgid "Report {0} is ready."
+msgstr "Il report {0} è pronto."
+
+msgid "Report:"
+msgstr "Report:"
+
+msgid "Reporting & Sharing"
+msgstr "Report e condivisione"
+
+msgid "Reports this role can access."
+msgstr "Report a cui questo ruolo può accedere."
+
+msgid "Req"
+msgstr "Rich."
+
+msgid "Request a call"
+msgstr "Richiedi una chiamata"
+
+msgid "Request failed"
+msgstr "Richiesta fallita"
+
+msgid "Request read receipts for outgoing emails"
+msgstr "Richiedi la conferma di lettura per le email in uscita"
+
+msgid "Request via Web Form"
+msgstr "Richiesta tramite modulo web"
+
+msgid "Requests to internal network addresses are not permitted"
+msgstr "Le richieste a indirizzi di rete interni non sono consentite"
+
+#. Label of the reqd (Check) field in DocType 'DocType Layout Field'
+#. Label of the r
+msgid "Required"
+msgstr "Obbligatorio"
+
+#. Label of the requires_confirmation (Check) field in DocType 'Flow Tool'
+msgid "Requires Confirmation"
+msgstr "Richiede conferma"
+
+msgid "Requires confirmation"
+msgstr "Richiede conferma"
+
+msgid "Resend"
+msgstr "Reinvia"
+
+msgid "Reserved Function Name"
+msgstr "Nome di funzione riservato"
+
+msgid ""
+"Reset <b>{0}</b> to the standard, app-shipped version? This removes all site"
+" customizations."
+msgstr ""
+"Reimpostare <b>{0}</b> alla versione standard fornita dall'app? Questo "
+"rimuove tutte le personalizzazioni del sito."
+
+msgid "Reset all"
+msgstr "Reimposta tutto"
+
+msgid "Reset for everyone"
+msgstr "Reimposta per tutti"
+
+msgid "Reset link emailed"
+msgstr "Link di reimpostazione inviato per email"
+
+msgid "Reset node"
+msgstr "Reimposta nodo"
+
+msgid "Reset password"
+msgstr "Reimposta password"
+
+msgid "Reset to Standard"
+msgstr "Reimposta allo standard"
+
+msgid ""
+"Reset {0} permissions to their default? This removes all customizations."
+msgstr ""
+"Reimpostare i permessi di {0} ai valori predefiniti? Questo rimuove tutte le"
+" personalizzazioni."
+
+msgid "Resizing preview..."
+msgstr "Ridimensionamento dell'anteprima..."
+
+#. Label of the resource_type (Select) field in DocType 'Studio Page Resource'
+msgid "Resource Type"
+msgstr "Tipo di risorsa"
+
+#. Label of the resources (Table) field in DocType 'Studio Page'
+msgid "Resources"
+msgstr "Risorse"
+
+#. Label of the section_break_5 (Section Break) field in DocType 'Web Form'
+msgid "Respondent Permissions"
+msgstr "Permessi di chi risponde"
+
+msgid "Restore this version"
+msgstr "Ripristina questa versione"
+
+msgid "Restore this version as your draft"
+msgstr "Ripristina questa versione come tua bozza"
+
+msgid "Restoring…"
+msgstr "Ripristino…"
+
+#. Description of the 'Tenant ID' (Data) field in DocType 'Social Login Key'
+msgid ""
+"Restrict Office 365 sign-in to this Entra tenant ID. Required unless \"Trust"
+" Any Tenant\" is checked."
+msgstr ""
+"Limita l'accesso con Office 365 a questo ID tenant Entra. Richiesto a meno "
+"che \"Fidati di qualsiasi tenant\" sia attivo."
+
+msgid "Restrict specific users to specific {0} records."
+msgstr "Limita utenti specifici a record {0} specifici."
+
+#. Description of the 'conditions' (Table) field in DocType 'Workflow'
+msgid ""
+"Restrict this workflow to documents matching all of these conditions. Leave "
+"empty to apply it to every document of this type."
+msgstr ""
+"Limita questo workflow ai documenti che corrispondono a tutte queste "
+"condizioni. Lascia vuoto per applicarlo a ogni documento di questo tipo."
+
+#. Description of the 'Reduce Function' (Data) field in DocType 'MapReduce
+#. Job'
+msgid "Result from Map function will be passed to this function"
+msgstr "Il risultato della funzione Map verrà passato a questa funzione"
+
+#. Label of the results__errors_section (Section Break) field in DocType
+#. 'Backgroun
+msgid "Results"
+msgstr "Risultati"
+
+msgid "Results are Grouped by {0}"
+msgstr "I risultati sono raggruppati per {0}"
+
+#. Label of the resume_from_idx (Int) field in DocType 'Automation Trigger
+#. Queue'
+msgid "Resume From Step"
+msgstr "Riprendi dal passaggio"
+
+#. Label of the resume_queue (Link) field in DocType 'Automation Event
+#. Subscription
+msgid "Resume Queue"
+msgstr "Riprendi la coda"
+
+#. Label of the resume_run (Data) field in DocType 'Automation Trigger Queue'
+msgid "Resume Run"
+msgstr "Riprendi l'esecuzione"
+
+msgid "Resync"
+msgstr "Risincronizza"
+
+msgid "Resync started"
+msgstr "Risincronizzazione avviata"
+
+#. Label of the retention_section (Section Break) field in DocType 'Automation
+#. Sett
+msgid "Retention"
+msgstr "Conservazione"
+
+#. Option for the 'Mode' (Select) field in DocType 'Flow Session Attachment'
+msgid "Retrieval"
+msgstr "Recupero"
+
+msgid "Retry Task"
+msgstr "Riprova l'attività"
+
+msgid "Retry is not allowed for this task"
+msgstr "Il nuovo tentativo non è consentito per questa attività"
+
+msgid "Retry queued. Reload to see the result."
+msgstr "Nuovo tentativo in coda. Ricarica per vedere il risultato."
+
+msgid "Retry {0}"
+msgstr "Riprova {0}"
+
+msgid "Retrying"
+msgstr "Nuovo tentativo in corso"
+
+msgid "Reusable instructions the agent can load."
+msgstr "Istruzioni riutilizzabili che l'agente può caricare."
+
+msgid "Reuse email templates when emailing {0}."
+msgstr "Riusa i modelli email quando invii email per {0}."
+
+#. Label of the revalidate_on_run (Check) field in DocType 'Automation Flow'
+msgid "Revalidate on Run"
+msgstr "Rivalida all'esecuzione"
+
+msgid "Review pending imports"
+msgstr "Rivedi le importazioni in sospeso"
+
+msgid "Revisiting a finished flow (factual completion)"
+msgstr "Ritorno a un flusso concluso (completamento effettivo)"
+
+msgid "Rewind"
+msgstr "Riavvolgi"
+
+msgid "Rewind target must be a whole number."
+msgstr "La destinazione del riavvolgimento deve essere un numero intero."
+
+msgid "Rewind to this message"
+msgstr "Riavvolgi a questo messaggio"
+
+msgid "Rewind to this message?"
+msgstr "Riavvolgere a questo messaggio?"
+
+#. Option for the 'Content Type' (Select) field in DocType 'Web Page'
+msgid "Rich Text"
+msgstr "Testo formattato"
+
+msgid "Rich rows: avatar, description, badge, disabled"
+msgstr "Righe ricche: avatar, descrizione, badge, disattivato"
+
+msgid "Right-click here"
+msgstr "Clicca con il tasto destro qui"
+
+msgid "Right-click this task card"
+msgstr "Clicca con il tasto destro su questa scheda attività"
+
+#. Option for the 'Service' (Select) field in DocType 'Notification Webhook
+#. URL'
+msgid "Rocket.Chat"
+msgstr "Rocket.Chat"
+
+msgid "Role Managed by Role Profile"
+msgstr "Ruolo gestito dal profilo ruolo"
+
+msgid "Role Profiles that include this role."
+msgstr "Profili ruolo che includono questo ruolo."
+
+msgid "Role assignment for {0} users has been queued in the background."
+msgstr ""
+"L'assegnazione del ruolo a {0} utenti è stata messa in coda in background."
+
+msgid "Role removal for {0} users has been queued in the background."
+msgstr ""
+"La rimozione del ruolo a {0} utenti è stata messa in coda in background."
+
+#. Description of the 'Added Roles' (Table) field in DocType 'Custom
+#. Workspace'
+msgid "Roles granted access on top of the app-shipped roles."
+msgstr ""
+"Ruoli a cui è concesso l'accesso in aggiunta ai ruoli forniti dalle app."
+
+msgid "Roles must be a list of string identifiers."
+msgstr "I ruoli devono essere un elenco di identificativi stringa."
+
+msgid "Roles successfully added to {0} users."
+msgstr "Ruoli aggiunti con successo a {0} utenti."
+
+msgid "Roles successfully removed from {0} users."
+msgstr "Ruoli rimossi con successo da {0} utenti."
+
+msgid "Root records can't be deleted"
+msgstr "I record radice non possono essere eliminati"
+
+msgid "Root records can't be renamed"
+msgstr "I record radice non possono essere rinominati"
+
+#. Option for the 'Rule' (Select) field in DocType 'Assignment Rule'
+msgid "Round Robin"
+msgstr "A rotazione"
+
+msgid "Route Not Allowed"
+msgstr "Percorso non consentito"
+
+#. Label of the route_signature (Small Text) field in DocType 'List Filter'
+msgid "Route Signature"
+msgstr "Firma del percorso"
+
+msgid "Route {0} is already used by: {1}"
+msgstr "Il percorso {0} è già usato da: {1}"
+
+msgid "Row #{0}: Filter type {1} needs {2} to be enabled"
+msgstr "Riga #{0}: il tipo di filtro {1} richiede che {2} sia attivo"
+
+msgid "Row #{0}: Key {1} is a reserved name"
+msgstr "Riga #{0}: la chiave {1} è un nome riservato"
+
+msgid "Row #{0}: Key {1} is already set"
+msgstr "Riga #{0}: la chiave {1} è già impostata"
+
+msgid ""
+"Row #{0}: Key {1} must start with a letter and contain only letters, digits "
+"and underscores"
+msgstr ""
+"Riga #{0}: la chiave {1} deve iniziare con una lettera e contenere solo "
+"lettere, cifre e trattini bassi"
+
+msgid "Row #{0}: Link filter {1} needs a DocType in Options"
+msgstr ""
+"Riga #{0}: il filtro di collegamento {1} richiede un tipo di documento nelle"
+" opzioni"
+
+msgid "Row #{0}: Wildcard Filter does not work for filter type {1}"
+msgstr ""
+"Riga #{0}: il filtro con carattere jolly non funziona per il tipo di filtro "
+"{1}"
+
+msgid ""
+"Row #{0}: a dock entry opens a Sidebar, a Workspace or a web address, not a "
+"{1}."
+msgstr ""
+"Riga #{0}: una voce del dock apre una barra laterale, un workspace o un "
+"indirizzo web, non un {1}."
+
+msgid "Row #{0}: an entry on this dock needs an icon and a title of its own."
+msgstr ""
+"Riga #{0}: una voce di questo dock richiede un'icona e un titolo propri."
+
+msgid "Row #{0}: {1} is required"
+msgstr "Riga #{0}: {1} è obbligatorio"
+
+msgid "Row Actions"
+msgstr "Azioni della riga"
+
+#. Label of the row_data (Code) field in DocType 'Data Import Skipped Row'
+msgid "Row Data"
+msgstr "Dati della riga"
+
+#. Label of the row_numbers (Code) field in DocType 'Data Import Value
+#. Mapping'
+msgid "Row Numbers"
+msgstr "Numeri di riga"
+
+msgid "Row errors"
+msgstr "Errori di riga"
+
+msgid "Row validation failed"
+msgstr "Convalida della riga fallita"
+
+msgid "Row {0} failed"
+msgstr "Riga {0} fallita"
+
+msgid "Row {0}: Branch is only meaningful inside an If step"
+msgstr "Riga {0}: il ramo ha senso solo dentro un passaggio Se"
+
+msgid "Row {0}: Parent Step must be an earlier row"
+msgstr "Riga {0}: il passaggio padre deve essere una riga precedente"
+
+msgid "Row {0}: Parent Step {1} is not an If step"
+msgstr "Riga {0}: il passaggio padre {1} non è un passaggio Se"
+
+msgid "Row {0}: Step Key must be unique"
+msgstr "Riga {0}: la chiave del passaggio deve essere univoca"
+
+msgid "Row {0}: Wait unit must be one of {1}"
+msgstr "Riga {0}: l'unità di attesa deve essere una tra {1}"
+
+msgid "Row {0}: an If step needs a Step Condition"
+msgstr "Riga {0}: un passaggio Se richiede una condizione del passaggio"
+
+msgid "Row {0}: choose the If or Else branch"
+msgstr "Riga {0}: scegli il ramo Se o Altrimenti"
+
+msgid "Row {0}: duplicate output alias {1}"
+msgstr "Riga {0}: alias di output duplicato {1}"
+
+msgid "Row {0}: unknown target alias {1}"
+msgstr "Riga {0}: alias di destinazione sconosciuto {1}"
+
+msgid "Row {0}: unsupported Step Type {1}"
+msgstr "Riga {0}: tipo di passaggio non supportato {1}"
+
+msgid "Rows"
+msgstr "Righe"
+
+#. Description of the 'Commit Every' (Int) field in DocType 'Automation
+#. Settings'
+msgid "Rows a drain runs between commits."
+msgstr "Righe che uno svuotamento esegue tra una conferma e l'altra."
+
+msgid "Rows checked"
+msgstr "Righe controllate"
+
+msgid "Rows skipped"
+msgstr "Righe saltate"
+
+msgid "Rules for configuring series"
+msgstr "Regole per configurare le serie"
+
+#. Label of the run (Link) field in DocType 'Automation Event Subscription'
+#. Label o
+msgid "Run"
+msgstr "Esegui"
+
+msgid "Run \"{0}\" on {1}"
+msgstr "Esegui \"{0}\" su {1}"
+
+msgid "Run '{0}' on {1} {2}: {3}"
+msgstr "Esegui '{0}' su {1} {2}: {3}"
+
+#. Label of the run_after (Datetime) field in DocType 'Automation Trigger
+#. Queue'
+msgid "Run After"
+msgstr "Esegui dopo"
+
+#. Label of the run_as (Select) field in DocType 'Automation Flow'
+#. Label of the use
+msgid "Run As"
+msgstr "Esegui come"
+
+msgid "Run As must be an enabled user."
+msgstr "'Esegui come' deve essere un utente attivo."
+
+msgid "Run Not Finished"
+msgstr "Esecuzione non terminata"
+
+msgid "Run Python code"
+msgstr "Esegui codice Python"
+
+#. Label of the run_state (JSON) field in DocType 'Automation Run'
+msgid "Run State"
+msgstr "Stato di esecuzione"
+
+msgid "Run against"
+msgstr "Esegui su"
+
+msgid "Run an agent when a document changes or on a schedule."
+msgstr ""
+"Esegui un agente quando un documento cambia o in base a una pianificazione."
+
+msgid "Run as"
+msgstr "Esegui come"
+
+#. Description of the 'Run in Background' (Check) field in DocType 'Flow Tool'
+msgid ""
+"Run each call in a background job, so a slow tool doesn't hold a web worker."
+msgstr ""
+"Esegui ogni chiamata in un job in background, così uno strumento lento non "
+"occupa un worker web."
+
+msgid "Run failed"
+msgstr "Esecuzione fallita"
+
+#. Label of the background (Check) field in DocType 'Flow Tool'
+msgid "Run in Background"
+msgstr "Esegui in background"
+
+msgid "Run in background"
+msgstr "Esegui in background"
+
+msgid "Run is required."
+msgstr "L'esecuzione è obbligatoria."
+
+msgid "Run it in a background job, for slow tools."
+msgstr "Eseguilo in un job in background, per gli strumenti lenti."
+
+#. Description of the 'Run As' (Link) field in DocType 'Flow Trigger'
+msgid ""
+"Run the agent as this user, so its tools act with a defined, least-privilege"
+" permission scope. Defaults to the trigger's owner when empty; only System "
+"Managers can pick another user. Prefer a purpose-scoped service user over a "
+"full administrator."
+msgstr ""
+"Esegui l'agente come questo utente, in modo che i suoi strumenti agiscano "
+"con un ambito di permessi definito e minimo. Se vuoto, usa il proprietario "
+"del trigger; solo i gestori di sistema possono scegliere un altro utente. "
+"Preferisci un utente di servizio con uno scopo preciso a un amministratore "
+"completo."
+
+msgid "Run this command?"
+msgstr "Eseguire questo comando?"
+
+#. Option for the 'Status' (Select) field in DocType 'Automation Run'
+#. Option for th
+msgid "Running"
+msgstr "In esecuzione"
+
+msgid "Running code"
+msgstr "Esecuzione del codice"
+
+msgid "Running command"
+msgstr "Esecuzione del comando"
+
+msgid "Running document actions"
+msgstr "Esecuzione delle azioni sui documenti"
+
+msgid "Running report"
+msgstr "Esecuzione del report"
+
+msgid "Running tasks requeued for processing"
+msgstr "Attività in esecuzione rimesse in coda per l'elaborazione"
+
+msgid "Running {0}"
+msgstr "Esecuzione di {0}"
+
+msgid "Running…"
+msgstr "Esecuzione…"
+
+#. Group in Flow Session's connections
+msgid "Runs"
+msgstr "Esecuzioni"
+
+msgid "Runs everything without asking."
+msgstr "Esegue tutto senza chiedere."
+
+msgid "S3 Blob Migration Failed"
+msgstr "Migrazione dei blob S3 fallita"
+
+msgid ""
+"S3 blob migration failed. Check the storage log and rerun the migration."
+msgstr ""
+"La migrazione dei blob S3 è fallita. Controlla il registro "
+"dell'archiviazione e riesegui la migrazione."
+
+msgid "SBOM generation failed"
+msgstr "Generazione dell'SBOM fallita"
+
+msgid ""
+"SBOM generation is already in progress. You will get a notification when it "
+"is ready."
+msgstr ""
+"La generazione dell'SBOM è già in corso. Riceverai una notifica quando sarà "
+"pronto."
+
+msgid "SBOM generation started. You will get a notification when it is ready."
+msgstr ""
+"Generazione dell'SBOM avviata. Riceverai una notifica quando sarà pronto."
+
+msgid "SBOM is ready"
+msgstr "L'SBOM è pronto"
+
+#. Option for the 'Type' (Select) field in DocType 'Communication'
+#. Option for the '
+msgid "SMS"
+msgstr "SMS"
+
+msgid "SMS could not be sent to {0}"
+msgstr "Impossibile inviare l'SMS a {0}"
+
+msgid "SMS gateway request failed"
+msgstr "Richiesta al gateway SMS fallita"
+
+msgid ""
+"SMTP AUTH is turned off for this mailbox. Ask your Microsoft 365 admin to "
+"turn on Authenticated SMTP for it."
+msgstr ""
+"SMTP AUTH è disattivato per questa casella. Chiedi al tuo amministratore "
+"Microsoft 365 di attivare l'SMTP autenticato."
+
+msgid "SMTP is turned off for this mailbox. Ask your admin to turn it on."
+msgstr ""
+"SMTP è disattivato per questa casella. Chiedi al tuo amministratore di "
+"attivarlo."
+
+#. Option for the 'Type' (Select) field in DocType 'System Console'
+msgid "SQL"
+msgstr "SQL"
+
+#. Label of the sql_explain_html (HTML) field in DocType 'Recorder Query'
+msgid "SQL Explain"
+msgstr "Spiegazione SQL"
+
+#. Label of the svg (Code) field in DocType 'Custom Icon'
+msgid "SVG"
+msgstr "SVG"
+
+#. Option for the 'Social Login Provider' (Select) field in DocType 'Social
+#. Login K
+msgid "Salesforce"
+msgstr "Salesforce"
+
+msgid "Same as what prints"
+msgstr "Uguale a ciò che viene stampato"
+
+msgid "Same id updates in place"
+msgstr "Lo stesso id aggiorna sul posto"
+
+msgid "Save & Apply"
+msgstr "Salva e applica"
+
+msgid "Save & Apply Print Format"
+msgstr "Salva e applica il formato di stampa"
+
+msgid "Save (⌘S)"
+msgstr "Salva (⌘S)"
+
+msgid "Save API key"
+msgstr "Salva la chiave API"
+
+msgid "Save Field as Snippet"
+msgstr "Salva il campo come snippet"
+
+msgid "Save Filters"
+msgstr "Salva i filtri"
+
+msgid "Save Layout"
+msgstr "Salva il layout"
+
+msgid "Save Section as Snippet"
+msgstr "Salva la sezione come snippet"
+
+msgid "Save a named version"
+msgstr "Salva una versione con nome"
+
+msgid "Save as Template"
+msgstr "Salva come modello"
+
+msgid "Save as snippet"
+msgstr "Salva come snippet"
+
+msgid "Save changes"
+msgstr "Salva le modifiche"
+
+msgid "Save failed"
+msgstr "Salvataggio fallito"
+
+msgid "Save first"
+msgstr "Salva prima"
+
+msgid "Save the Letter Head to preview your changes."
+msgstr "Salva la carta intestata per vedere l'anteprima delle modifiche."
+
+msgid "Save the document before attaching its PDF."
+msgstr "Salva il documento prima di allegare il suo PDF."
+
+msgid "Save the document before testing the connection."
+msgstr "Salva il documento prima di provare la connessione."
+
+msgid "Save the document before unlinking its Auto Repeat."
+msgstr "Salva il documento prima di scollegare la sua ripetizione automatica."
+
+msgid "Save the document to attach files."
+msgstr "Salva il documento per allegare file."
+
+msgid "Save the flow before testing it."
+msgstr "Salva il flusso prima di provarlo."
+
+msgid "Save the role first to view this information."
+msgstr "Salva prima il ruolo per vedere queste informazioni."
+
+msgid "Save version"
+msgstr "Salva versione"
+
+msgid "Save your changes before importing."
+msgstr "Salva le modifiche prima di importare."
+
+msgid "Save your changes?"
+msgstr "Salvare le modifiche?"
+
+#. Description of the 'Agent' (Link) field in DocType 'Flow Session'
+msgid "Saved Flow Agent driving this conversation."
+msgstr "Agente Flow salvato che guida questa conversazione."
+
+msgid "Saved Reports"
+msgstr "Report salvati"
+
+msgid "Saved Snippets"
+msgstr "Snippet salvati"
+
+msgid "Saved a password"
+msgstr "Password salvata"
+
+msgid "Saved as {0}"
+msgstr "Salvato come {0}"
+
+msgid "Saved memory"
+msgstr "Memoria salvata"
+
+msgid "Saved setups for new chats. Pick the one to use."
+msgstr "Configurazioni salvate per le nuove chat. Scegli quella da usare."
+
+msgid ""
+"Saved straight into the field. The assistant and this chat never see it."
+msgstr ""
+"Salvata direttamente nel campo. L'assistente e questa chat non la vedono "
+"mai."
+
+msgid "Saved to agent memory for everyone."
+msgstr "Salvato nella memoria dell'agente per tutti."
+
+msgid "Saved to your memory: the assistant uses it in your chats."
+msgstr "Salvato nella tua memoria: l'assistente la usa nelle tue chat."
+
+msgid "Saved versions"
+msgstr "Versioni salvate"
+
+msgid "Saving a password"
+msgstr "Salvataggio della password"
+
+msgid "Saving memory"
+msgstr "Salvataggio della memoria"
+
+msgid "Saving your language and region"
+msgstr "Salvataggio di lingua e area geografica"
+
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+msgid "Schedule Send"
+msgstr "Programma l'invio"
+
+msgid "Schedule email"
+msgstr "Programma email"
+
+#. Label of a number card in the System Workspace
+msgid "Scheduled Jobs"
+msgstr "Attività pianificate"
+
+msgid "Scheduled for {0}"
+msgstr "Programmato per {0}"
+
+msgid "Scheduled trigger requires a Cron Expression"
+msgstr "Il trigger pianificato richiede un'espressione cron"
+
+#. Label of the scheduler_section (Section Break) field in DocType 'System
+#. Health R
+msgid "Scheduler"
+msgstr "Pianificatore"
+
+#. Label of the report_script (Code) field in DocType 'Report'
+#. Label of the script
+msgid "Script"
+msgstr "Script"
+
+msgid "Script not saved"
+msgstr "Script non salvato"
+
+msgid "Script tools must not specify an Import Path."
+msgstr ""
+"Gli strumenti Script non devono specificare un percorso di importazione."
+
+msgid "Scroll to bottom"
+msgstr "Scorri in fondo"
+
+msgid "Search 143 items..."
+msgstr "Cerca tra 143 elementi..."
+
+msgid "Search 412 accounts..."
+msgstr "Cerca tra 412 conti..."
+
+#. Label of the search_api_key (Password) field in DocType 'Flow Settings'
+msgid "Search API Key"
+msgstr "Chiave API di ricerca"
+
+msgid "Search API key"
+msgstr "Chiave API di ricerca"
+
+#. Label of the search_provider (Select) field in DocType 'Flow Settings'
+msgid "Search Provider"
+msgstr "Fornitore di ricerca"
+
+#. Label of the search_type (Select) field in DocType 'Flow Knowledge
+#. Settings'
+msgid "Search Type"
+msgstr "Tipo di ricerca"
+
+msgid "Search agents…"
+msgstr "Cerca agenti…"
+
+msgid "Search by label or field name"
+msgstr "Cerca per etichetta o nome del campo"
+
+msgid "Search chats"
+msgstr "Cerca chat"
+
+msgid "Search chats…"
+msgstr "Cerca chat…"
+
+msgid "Search customers..."
+msgstr "Cerca clienti..."
+
+msgid "Search email domains"
+msgstr "Cerca domini email"
+
+msgid "Search fields updated."
+msgstr "Campi di ricerca aggiornati."
+
+msgid "Search files"
+msgstr "Cerca file"
+
+msgid "Search is turned off for you"
+msgstr "La ricerca è disattivata per te"
+
+msgid "Search models…"
+msgstr "Cerca modelli…"
+
+msgid "Search or type a model id"
+msgstr "Cerca o digita un id modello"
+
+msgid "Search presets…"
+msgstr "Cerca preimpostazioni…"
+
+msgid "Search skills…"
+msgstr "Cerca skill…"
+
+msgid "Search users"
+msgstr "Cerca utenti"
+
+msgid "Search users..."
+msgstr "Cerca utenti..."
+
+msgid "Search {0}..."
+msgstr "Cerca {0}..."
+
+msgid "Searchable multi-select (search in the header, a count in the footer)"
+msgstr ""
+"Selezione multipla con ricerca (ricerca nell'intestazione, conteggio nel piè"
+" di pagina)"
+
+msgid "Searched attachments"
+msgstr "Ha cercato negli allegati"
+
+msgid "Searched code"
+msgstr "Ha cercato nel codice"
+
+msgid "Searched knowledge"
+msgstr "Ha cercato nella conoscenza"
+
+msgid "Searched the docs"
+msgstr "Ha cercato nella documentazione"
+
+msgid "Searched the web"
+msgstr "Ha cercato sul web"
+
+msgid "Searching attachments"
+msgstr "Ricerca negli allegati"
+
+msgid "Searching code"
+msgstr "Ricerca nel codice"
+
+msgid "Searching knowledge"
+msgstr "Ricerca nella conoscenza"
+
+msgid "Searching the docs"
+msgstr "Ricerca nella documentazione"
+
+msgid "Searching the web"
+msgstr "Ricerca sul web"
+
+msgid "Searching…"
+msgstr "Ricerca…"
+
+msgid "Secondary"
+msgstr "Secondario"
+
+#. Description of the 'Drain Seconds' (Float) field in DocType 'Automation
+#. Settings
+msgid ""
+"Seconds a drain may keep claiming batches. 0 derives it from the queue's own"
+" timeout."
+msgstr ""
+"Secondi in cui uno svuotamento può continuare a prendere in carico gruppi. 0"
+" lo ricava dal timeout della coda stessa."
+
+msgid "Section saved as snippet"
+msgstr "Sezione salvata come snippet"
+
+msgid "Sections hold the columns and fields of your document."
+msgstr "Le sezioni contengono le colonne e i campi del tuo documento."
+
+#. Label of the securitytxt_section (Section Break) field in DocType 'Security
+#. Sett
+msgid "Security.txt"
+msgstr "Security.txt"
+
+msgid "See warning icons on nodes below or check the Warnings section."
+msgstr "Vedi le icone di avviso sui nodi sotto o controlla la sezione Avvisi."
+
+#. Label of the select_options (Small Text) field in DocType 'Data Import
+#. Value
+#. Map
+msgid "Select Options"
+msgstr "Seleziona opzioni"
+
+msgid ""
+"Select Trusted and click Continue, then click Finish on the review screen"
+msgstr ""
+"Seleziona Attendibile e clicca Continua, poi clicca Fine nella schermata di "
+"revisione"
+
+msgid ""
+"Select Trusted and click Continue, then click Finish on the review screen."
+msgstr ""
+"Seleziona Attendibile e clicca Continua, poi clicca Fine nella schermata di "
+"revisione."
+
+msgid "Select a Document Type to add field rules."
+msgstr "Seleziona un tipo di documento per aggiungere regole sui campi."
+
+msgid "Select a Document Type to upload a file or Google Sheet."
+msgstr ""
+"Seleziona un tipo di documento per caricare un file o un foglio Google."
+
+msgid "Select a changed file to review its diff"
+msgstr "Seleziona un file modificato per rivedere le differenze"
+
+msgid "Select a field"
+msgstr "Seleziona un campo"
+
+msgid "Select a file to preview it"
+msgstr "Seleziona un file per vederne l'anteprima"
+
+msgid "Select a file to view or edit it"
+msgstr "Seleziona un file per vederlo o modificarlo"
+
+msgid "Select a link field"
+msgstr "Seleziona un campo collegamento"
+
+msgid "Select a record"
+msgstr "Seleziona un record"
+
+msgid "Select account"
+msgstr "Seleziona conto"
+
+msgid "Select at least one field"
+msgstr "Seleziona almeno un campo"
+
+msgid "Select attachments"
+msgstr "Seleziona allegati"
+
+msgid "Select company"
+msgstr "Seleziona azienda"
+
+msgid "Select customer"
+msgstr "Seleziona cliente"
+
+msgid "Select date format"
+msgstr "Seleziona il formato della data"
+
+msgid "Select date range"
+msgstr "Seleziona intervallo di date"
+
+msgid "Select field"
+msgstr "Seleziona campo"
+
+msgid "Select field whose options become the board columns."
+msgstr "Seleziona il campo le cui opzioni diventano le colonne della bacheca."
+
+msgid "Select format"
+msgstr "Seleziona formato"
+
+msgid "Select item"
+msgstr "Seleziona articolo"
+
+#. Description of the 'Field' (Autocomplete) field in DocType 'Kanban Board
+#. Group F
+msgid ""
+"Select or Link field of the board's reference doctype to group cards by "
+"(swimlanes)."
+msgstr ""
+"Campo di selezione o collegamento del tipo di documento di riferimento della"
+" bacheca per raggruppare le schede (corsie)."
+
+msgid "Select period"
+msgstr "Seleziona periodo"
+
+msgid "Select priority"
+msgstr "Seleziona priorità"
+
+msgid "Select records to update roles"
+msgstr "Seleziona i record per cui aggiornare i ruoli"
+
+msgid "Select roles"
+msgstr "Seleziona i ruoli"
+
+msgid "Select status"
+msgstr "Seleziona lo stato"
+
+msgid "Select table…"
+msgstr "Seleziona la tabella…"
+
+msgid "Select time"
+msgstr "Seleziona l'ora"
+
+msgid "Select user"
+msgstr "Seleziona l'utente"
+
+msgid "Select users"
+msgstr "Seleziona gli utenti"
+
+msgid "Selected"
+msgstr "Selezionato"
+
+msgid "Selected Letter Head '{0}' is invalid for '{1}' Report."
+msgstr ""
+"La carta intestata selezionata '{0}' non è valida per il report '{1}'."
+
+#. Label of the selected_model (Data) field in DocType 'Studio AI Session'
+msgid "Selected Model"
+msgstr "Modello selezionato"
+
+msgid "Selected row, descriptions and links"
+msgstr "Riga selezionata, descrizioni e link"
+
+msgid "Selection"
+msgstr "Selezione"
+
+msgid "Select…"
+msgstr "Seleziona…"
+
+msgid "Send Link"
+msgstr "Invia link"
+
+msgid "Send Test Message"
+msgstr "Invia messaggio di prova"
+
+msgid "Send automatic notifications for events on any {0}."
+msgstr "Invia notifiche automatiche per gli eventi su qualsiasi {0}."
+
+msgid "Send email"
+msgstr "Invia email"
+
+msgid "Send it now"
+msgstr "Invialo ora"
+
+msgid "Send me a copy of outgoing emails"
+msgstr "Inviami una copia delle email in uscita"
+
+msgid "Send notifications for email threads"
+msgstr "Invia notifiche per i thread email"
+
+msgid "Send outgoing email through this mailbox."
+msgstr "Invia la posta in uscita tramite questa casella."
+
+#. Description of the 'Raw Printing' (Check) field in DocType 'Print Format'
+msgid "Send raw ESC/POS commands to a label or thermal printer."
+msgstr "Invia comandi ESC/POS grezzi a una stampante di etichette o termica."
+
+msgid "Send read receipt"
+msgstr "Invia conferma di lettura"
+
+#. Description of the 'Email Template' (Link) field in DocType 'Notification'
+msgid ""
+"Send this notification's content from an Email Template instead of "
+"Subject/Message."
+msgstr ""
+"Invia il contenuto di questa notifica da un modello email invece che da "
+"Oggetto/Messaggio."
+
+#. Option for the 'Service' (Select) field in DocType 'Email Account'
+msgid "Sendgrid"
+msgstr "Sendgrid"
+
+#. Label of the seq (Int) field in DocType 'Flow Session Message'
+msgid "Seq"
+msgstr "Seq"
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Series added"
+msgstr "Serie aggiunta"
+
+msgid "Series already exists"
+msgstr "La serie esiste già"
+
+msgid "Series dot + clickable"
+msgstr "Punto della serie + cliccabile"
+
+msgid "Series removed"
+msgstr "Serie rimossa"
+
+msgid "Series updated"
+msgstr "Serie aggiornata"
+
+#. Option for the 'Type' (Select) field in DocType 'Flow Tool'
+msgid "Server"
+msgstr "Server"
+
+#. Label of the server_name (Data) field in DocType 'System Settings'
+msgid "Server Name"
+msgstr "Nome del server"
+
+#. Name of a DocType
+msgid "Server Script Variable"
+msgstr "Variabile dello script server"
+
+msgid "Server Scripts Disabled"
+msgstr "Script server disattivati"
+
+msgid "Server Scripts are disabled on this bench, so code cannot run here."
+msgstr ""
+"Gli script server sono disattivati su questo bench, quindi il codice non può"
+" essere eseguito qui."
+
+msgid ""
+"Server Scripts are disabled, so this tool won't run until they are enabled."
+msgstr ""
+"Gli script server sono disattivati, quindi questo strumento non verrà "
+"eseguito finché non vengono attivati."
+
+msgid "Server Scripts are disabled. Enable them from the bench configuration."
+msgstr ""
+"Gli script server sono disattivati. Attivali dalla configurazione del bench."
+
+msgid "Server Tool"
+msgstr "Strumento server"
+
+msgid "Server URL"
+msgstr "URL del server"
+
+msgid "Server is busy. Please try again in a few seconds."
+msgstr "Il server è occupato. Riprova tra qualche secondo."
+
+msgid "Server scripts are off on this bench, so these can't run: {0}."
+msgstr ""
+"Gli script server sono disattivati su questo bench, quindi questi non "
+"possono essere eseguiti: {0}."
+
+msgid "Server scripts are off on this bench, so this tool can't run."
+msgstr ""
+"Gli script server sono disattivati su questo bench, quindi questo strumento "
+"non può essere eseguito."
+
+msgid ""
+"Server tools come from the flow server's extensions; add an extension "
+"instead."
+msgstr ""
+"Gli strumenti server provengono dalle estensioni del server flow; aggiungi "
+"invece un'estensione."
+
+msgid "Server tools have no code here; the flow server provides them."
+msgstr ""
+"Gli strumenti server non hanno codice qui; li fornisce il server flow."
+
+#. Label of the session (Link) field in DocType 'Flow Run'
+#. Label of the session (Li
+msgid "Session"
+msgstr "Sessione"
+
+msgid "Session is required."
+msgstr "La sessione è obbligatoria."
+
+msgid "Session or agent is required."
+msgstr "La sessione o l'agente sono obbligatori."
+
+msgid "Set Print Defaults"
+msgstr "Imposta i valori di stampa predefiniti"
+
+msgid "Set access to Trusted"
+msgstr "Imposta l'accesso su Attendibile"
+
+msgid ""
+"Set an embedding model in Flow Knowledge Settings before adding knowledge "
+"bases or sources."
+msgstr ""
+"Imposta un modello di embedding nelle impostazioni conoscenza di Flow prima "
+"di aggiungere basi di conoscenza o fonti."
+
+msgid "Set an embedding model in Flow Knowledge Settings first."
+msgstr ""
+"Imposta prima un modello di embedding nelle impostazioni conoscenza di Flow."
+
+msgid "Set as Default Format"
+msgstr "Imposta come formato predefinito"
+
+msgid "Set as Primary"
+msgstr "Imposta come principale"
+
+msgid "Set at least one field"
+msgstr "Imposta almeno un campo"
+
+msgid ""
+"Set default values for the current session. Values set here will be "
+"autofilled in forms and reports."
+msgstr ""
+"Imposta i valori predefiniti per la sessione corrente. I valori impostati "
+"qui verranno compilati automaticamente in moduli e report."
+
+#. Description of the 'Is Standard' (Check) field in DocType 'DocType Layout'
+msgid "Set for layouts shipped with apps or fixtures"
+msgstr "Impostato per i layout distribuiti con le app o con i fixture"
+
+msgid ""
+"Set more fields at once as JSON. These are applied together with the Field "
+"and Value above, in the same save."
+msgstr ""
+"Imposta più campi alla volta come JSON. Vengono applicati insieme al campo e"
+" al valore sopra, nello stesso salvataggio."
+
+msgid "Set the filters and generate a new one."
+msgstr "Imposta i filtri e generane uno nuovo."
+
+msgid "Set the reasoning effort"
+msgstr "Imposta lo sforzo di ragionamento"
+
+#. Description of the 'Layout Order' (Int) field in DocType 'List Filter'
+msgid "Set this to decide which position a layout appears in the dropdown"
+msgstr ""
+"Impostalo per decidere in quale posizione compare un layout nel menu a "
+"tendina"
+
+msgid "Set up manually"
+msgstr "Configura manualmente"
+
+#. Description of the 'Is App Disabled' (Check) field in DocType 'Custom
+#. DocPerm'
+#. D
+msgid "Set while owner app is disabled."
+msgstr "Impostato mentre l'app proprietaria è disattivata."
+
+msgid "Set your first password from a signed-in browser."
+msgstr ""
+"Imposta la tua prima password da un browser in cui hai già effettuato "
+"l'accesso."
+
+msgid "Set {0}"
+msgstr "Imposta {0}"
+
+msgid "Set {0} in {1} to finish this step."
+msgstr "Imposta {0} in {1} per completare questo passaggio."
+
+msgid "Set {0} to search"
+msgstr "Imposta {0} per cercare"
+
+msgid "Set {0}…"
+msgstr "Imposta {0}…"
+
+#. Label of the setting_field (Autocomplete) field in DocType 'DocType
+#. Settings
+#. Map
+msgid "Setting Field"
+msgstr "Campo dell'impostazione"
+
+msgid "Setting things up"
+msgstr "Configurazione in corso"
+
+msgid "Setting up your apps"
+msgstr "Configurazione delle tue app"
+
+msgid "Settings - {0}"
+msgstr "Impostazioni - {0}"
+
+#. Label of the settings_doctype (Link) field in DocType 'DocType Settings Map
+#. Item
+msgid "Settings DocType"
+msgstr "Tipo di documento delle impostazioni"
+
+#. Description of a DocType
+msgid ""
+"Settings from Single doctypes applied to a doctype, with one standard and "
+"one custom record shown in DocType Settings → General."
+msgstr ""
+"Impostazioni di tipi di documento singoli applicate a un tipo di documento, "
+"con un record standard e uno personalizzato mostrati in Impostazioni del "
+"tipo di documento → Generale."
+
+msgid "Settings from across the system that apply to {0}."
+msgstr "Impostazioni di tutto il sistema che si applicano a {0}."
+
+msgid "Setup a multi-step workflow for {0}."
+msgstr "Configura un workflow in più passaggi per {0}."
+
+msgid "Setup is already in progress. Please try again in a moment."
+msgstr "La configurazione è già in corso. Riprova tra un attimo."
+
+msgid "Shapes"
+msgstr "Forme"
+
+msgid "Share chat"
+msgstr "Condividi la chat"
+
+msgid "Share usage data to help us improve"
+msgstr "Condividi i dati di utilizzo per aiutarci a migliorare"
+
+#. Label of the shared_page (Check) field in DocType 'Page'
+msgid "Shared Page"
+msgstr "Pagina condivisa"
+
+msgid "Shared with everyone"
+msgstr "Condiviso con tutti"
+
+msgid "Sharing \"{0}\""
+msgstr "Condivisione di \"{0}\""
+
+msgid "Ship as files in an app, tracked in git."
+msgstr "Distribuisci come file in un'app, tracciati in git."
+
+#. Description of the 'Standard' (Select) field in DocType 'Print Format'
+msgid ""
+"Ship as files in an app, tracked in git. Developer mode only; duplicate to "
+"edit."
+msgstr ""
+"Distribuisci come file in un'app, tracciati in git. Solo in modalità "
+"sviluppatore; duplica per modificare."
+
+#. Description of the 'System Generated' (Check) field in DocType 'Flow
+#. Trigger'
+msgid "Shipped by an app: the Desk can switch it on or off, nothing else."
+msgstr ""
+"Fornito da un'app: la scrivania può solo attivarlo o disattivarlo, "
+"nient'altro."
+
+#. Description of the 'Title' (Data) field in DocType 'Flow Session'
+msgid ""
+"Short label for this conversation. The flow server titles it from the first "
+"message if left blank."
+msgstr ""
+"Etichetta breve per questa conversazione. Il server flow le dà un titolo dal"
+" primo messaggio se lasciata vuota."
+
+msgid "Shortcut"
+msgstr "Scorciatoia"
+
+#. Label of the show_assigned_to (Check) field in DocType 'Kanban Board'
+msgid "Show Assigned To"
+msgstr "Mostra assegnato a"
+
+#. Label of the show_label_colon (Check) field in DocType 'Print Format'
+msgid "Show Colon After Field Labels"
+msgstr "Mostra i due punti dopo le etichette dei campi"
+
+#. Label of the show_image_in_link (Check) field in DocType 'DocType'
+#. Label of the 
+msgid "Show Image in Link Fields"
+msgstr "Mostra l'immagine nei campi collegamento"
+
+#. Label of the show_my_space (Check) field in DocType 'User'
+msgid "Show My Space"
+msgstr "Mostra il mio spazio"
+
+#. Label of the show_progress_bar (Check) field in DocType 'Background Task'
+msgid "Show Progress Bar"
+msgstr "Mostra la barra di avanzamento"
+
+msgid "Show Similar Errors"
+msgstr "Mostra errori simili"
+
+#. Label of the show_tags_on_card (Check) field in DocType 'Kanban Board'
+msgid "Show Tags on Cards"
+msgstr "Mostra i tag sulle schede"
+
+#. Description of the 'Show Colon After Field Labels' (Check) field in DocType
+#. 'Pri
+msgid ""
+"Show a colon after field labels (e.g. \"Name:\"), matching the older print "
+"style."
+msgstr ""
+"Mostra i due punti dopo le etichette dei campi (ad es. \"Nome:\"), come nel "
+"vecchio stile di stampa."
+
+msgid ""
+"Show a summary dashboard with charts and statistics, where available, at the"
+" top of forms."
+msgstr ""
+"Mostra in alto nei moduli un cruscotto riepilogativo con grafici e "
+"statistiche, dove disponibile."
+
+msgid "Show all (including disabled)"
+msgstr "Mostra tutto (inclusi i disattivati)"
+
+msgid "Show all filters"
+msgstr "Mostra tutti i filtri"
+
+#. Description of the 'Allow Read On All Link Options' (Check) field in
+#. DocType
+#. 'We
+msgid "Show all records, not only the ones the user created."
+msgstr "Mostra tutti i record, non solo quelli creati dall'utente."
+
+msgid "Show all {0} files"
+msgstr "Mostra tutti i {0} file"
+
+msgid "Show code"
+msgstr "Mostra codice"
+
+msgid "Show column when"
+msgstr "Mostra la colonna quando"
+
+msgid "Show custom icon"
+msgstr "Mostra icona personalizzata"
+
+msgid "Show desktop and in-app notifications for activity on your account."
+msgstr ""
+"Mostra notifiche del desktop e nell'app per l'attività sul tuo account."
+
+msgid "Show details"
+msgstr "Mostra dettagli"
+
+#. Description of the 'Show Tags on Cards' (Check) field in DocType 'Kanban
+#. Board'
+msgid ""
+"Show document tags on cards (left of footer date), using the standard "
+"colored tag style."
+msgstr ""
+"Mostra i tag del documento sulle schede (a sinistra della data nel piè di "
+"pagina), con lo stile standard dei tag colorati."
+
+msgid "Show each step separately"
+msgstr "Mostra ogni passaggio separatamente"
+
+msgid "Show files"
+msgstr "Mostra i file"
+
+msgid "Show keyboard shortcuts"
+msgstr "Mostra le scorciatoie da tastiera"
+
+msgid "Show less"
+msgstr "Mostra meno"
+
+msgid "Show message"
+msgstr "Mostra messaggio"
+
+msgid "Show message with link"
+msgstr "Mostra messaggio con link"
+
+msgid "Show more"
+msgstr "Mostra altro"
+
+msgid ""
+"Show navigation buttons to view the previous and next record in the form "
+"toolbar."
+msgstr ""
+"Mostra i pulsanti di navigazione per vedere il record precedente e "
+"successivo nella barra degli strumenti del modulo."
+
+msgid "Show on"
+msgstr "Mostra su"
+
+#. Label of the show_on_desktop (Check) field in DocType 'Studio App'
+msgid "Show on Desktop"
+msgstr "Mostra sul desktop"
+
+msgid "Show progress"
+msgstr "Mostra l'avanzamento"
+
+#. Description of the 'List Settings' (Section Break) field in DocType 'Web
+#. Form'
+msgid "Show respondents a list of their responses."
+msgstr "Mostra a chi risponde un elenco delle sue risposte."
+
+msgid "Show row when"
+msgstr "Mostra la riga quando"
+
+#. Description of the 'Show Image in Link Fields' (Check) field in DocType
+#. 'DocType
+msgid "Show the Image Field as an avatar in Link field dropdowns."
+msgstr ""
+"Mostra il campo immagine come avatar nei menu a tendina dei campi "
+"collegamento."
+
+msgid "Show the activity timeline with comments, emails, and version history."
+msgstr ""
+"Mostra la cronologia delle attività con commenti, email e cronologia delle "
+"versioni."
+
+#. Description of the 'Show Assigned To' (Check) field in DocType 'Kanban
+#. Board'
+msgid ""
+"Show the assignee stack and Assign control on cards and in the hover "
+"preview."
+msgstr ""
+"Mostra gli assegnatari e il controllo Assegna sulle schede e nell'anteprima "
+"al passaggio del mouse."
+
+#. Description of the 'Show on Desktop' (Check) field in DocType 'Studio App'
+msgid "Show this app on the desktop and in the app switcher"
+msgstr "Mostra questa app sul desktop e nel selettore di app"
+
+msgid "Show title"
+msgstr "Mostra il titolo"
+
+msgid "Show toast"
+msgstr "Mostra notifica a comparsa"
+
+msgid "Show totals"
+msgstr "Mostra i totali"
+
+msgid "Show unsafe HTML"
+msgstr "Mostra HTML non sicuro"
+
+msgid "Show what your admin needs"
+msgstr "Mostra cosa serve al tuo amministratore"
+
+msgid "Show with Undo"
+msgstr "Mostra con Annulla"
+
+msgid "Show with description"
+msgstr "Mostra con descrizione"
+
+msgid "Show {0} more"
+msgstr "Mostra altri {0}"
+
+msgid "Show {0} more ({1} remaining)"
+msgstr "Mostra altri {0} ({1} rimanenti)"
+
+msgid "Showing all {0} rows"
+msgstr "Mostrate tutte le {0} righe"
+
+msgid "Showing first {0} rows of {1}"
+msgstr "Mostrate le prime {0} righe su {1}"
+
+msgid "Showing {0}"
+msgstr "Mostrati {0}"
+
+msgid "Showing {0} of {1}"
+msgstr "Mostrati {0} su {1}"
+
+msgid "Showing {0} of {1} columns."
+msgstr "Mostrate {0} colonne su {1}."
+
+msgid "Showing {0} of {1} rows and {2} of {3} columns."
+msgstr "Mostrate {0} righe su {1} e {2} colonne su {3}."
+
+msgid "Showing {0} of {1} rows."
+msgstr "Mostrate {0} righe su {1}."
+
+#. Description of the 'Label' (Data) field in DocType 'Kanban Board Field'
+msgid ""
+"Shown as the field label, or as the icon tooltip when an icon is set. Auto-"
+"filled from the field; edit to override."
+msgstr ""
+"Mostrato come etichetta del campo, o come suggerimento dell'icona quando è "
+"impostata un'icona. Compilato automaticamente dal campo; modifica per "
+"sostituirlo."
+
+#. Description of the 'Label' (Data) field in DocType 'Kanban Board Group
+#. Field'
+msgid ""
+"Shown as the group option's name. Auto-filled from the field; edit to "
+"override."
+msgstr ""
+"Mostrato come nome dell'opzione del gruppo. Compilato automaticamente dal "
+"campo; modifica per sostituirlo."
+
+#. Description of the 'Favicon' (Attach Image) field in DocType 'Studio App'
+msgid ""
+"Shown in the browser tab and as the app's icon on the desktop. Use a square "
+"PNG or SVG"
+msgstr ""
+"Mostrato nella scheda del browser e come icona dell'app sul desktop. Usa un "
+"PNG o SVG quadrato"
+
+msgid "Shown only when: {0}"
+msgstr "Mostrato solo quando: {0}"
+
+#. Description of the 'Description (LLM-facing)' (Long Text) field in DocType
+#. 'Flow
+msgid ""
+"Shown to the LLM. Should state what the tool does and how to interpret the "
+"return value."
+msgstr ""
+"Mostrato all'LLM. Dovrebbe dire cosa fa lo strumento e come interpretare il "
+"valore restituito."
+
+#. Description of the 'Description' (Small Text) field in DocType 'Flow Skill'
+msgid ""
+"Shown to the agent in its skill index: what this skill covers and when to "
+"load it. Keep it to one line."
+msgstr ""
+"Mostrato all'agente nel suo indice delle skill: cosa copre questa skill e "
+"quando caricarla. Mantienilo a una riga."
+
+#. Description of the 'Description' (Small Text) field in DocType 'Flow
+#. Knowledge B
+msgid ""
+"Shown to the agent: what this knowledge base contains and when to search it."
+" Helps the agent decide whether to use it."
+msgstr ""
+"Mostrato all'agente: cosa contiene questa base di conoscenza e quando "
+"cercarvi. Aiuta l'agente a decidere se usarla."
+
+#. Description of the 'Login required' (Check) field in DocType 'Web Form'
+msgid "Shows respondent permissions and list settings."
+msgstr "Mostra i permessi di chi risponde e le impostazioni dell'elenco."
+
+#. Name of a DocType
+msgid "Sidebar Item"
+msgstr "Voce della barra laterale"
+
+msgid "Sidebar Menu"
+msgstr "Menu della barra laterale"
+
+msgid "Sidebar Moved"
+msgstr "Barra laterale spostata"
+
+#. Label of the sequence_id (Float) field in DocType 'Custom Workspace'
+msgid "Sidebar Position"
+msgstr "Posizione della barra laterale"
+
+#. Description of a DocType
+msgid ""
+"Sidebar intent for a module, at either of the two layers a site has. `user` "
+"is what tells them apart: blank is the site layer, curated by a Workspace "
+"Manager and applying to everyone; a user's name is that person's own "
+"arrangement, which is applied on top and wins. The `Custom *` prefix "
+"elsewhere in this repo means site-owned override of app-shipped content, and"
+" this doctype knowingly overloads it: with the layers structurally identical"
+" there is nothing to gain from a second doctype, and `user` makes the layer "
+"unambiguous at a glance. Do not \"fix\" this by splitting it."
+msgstr ""
+"Intento della barra laterale per un modulo, a uno dei due livelli che un "
+"sito ha. `user` è ciò che li distingue: vuoto è il livello del sito, curato "
+"da un gestore dei workspace e valido per tutti; il nome di un utente è la "
+"disposizione di quella persona, applicata sopra e vincente. Il prefisso "
+"`Custom *` altrove in questo repository indica una sostituzione di proprietà"
+" del sito di un contenuto fornito dall'app, e questo tipo di documento lo "
+"sovraccarica consapevolmente: con i livelli strutturalmente identici non c'è"
+" nulla da guadagnare da un secondo tipo di documento, e `user` rende il "
+"livello inequivocabile a colpo d'occhio. Non \"correggerlo\" dividendolo."
+
+msgid "Sidebar is no longer shipped with {0}"
+msgstr "La barra laterale non è più distribuita con {0}"
+
+msgid "Sidebar reset for everyone"
+msgstr "Barra laterale reimpostata per tutti"
+
+msgid "Sidebar reset to the site's"
+msgstr "Barra laterale reimpostata su quella del sito"
+
+msgid "Sidebar saved to its app"
+msgstr "Barra laterale salvata nella sua app"
+
+msgid "Sidebar updated"
+msgstr "Barra laterale aggiornata"
+
+msgid "Sidebar updated for everyone"
+msgstr "Barra laterale aggiornata per tutti"
+
+msgid "Sides"
+msgstr "Lati"
+
+msgid "Sign In"
+msgstr "Accedi"
+
+msgid "Sign Up"
+msgstr "Registrati"
+
+msgid "Sign in"
+msgstr "Accedi"
+
+msgid "Sign in again to keep email flowing."
+msgstr "Accedi di nuovo per far continuare a scorrere la posta."
+
+msgid "Sign in as a Google Workspace admin."
+msgstr "Accedi come amministratore di Google Workspace."
+
+msgid "Sign in to this site:"
+msgstr "Accedi a questo sito:"
+
+msgid "Sign-in took too long. Please try again."
+msgstr "L'accesso ha richiesto troppo tempo. Riprova."
+
+msgid "Sign-in was cancelled."
+msgstr "L'accesso è stato annullato."
+
+msgid "Signed in as"
+msgstr "Accesso effettuato come"
+
+msgid ""
+"Signups were enabled by an old default setting, so anyone could create an "
+"account on this site. To allow signups again, clear Disable signups in "
+"Website Settings."
+msgstr ""
+"Le registrazioni erano state attivate da un'impostazione predefinita "
+"precedente, quindi chiunque poteva creare un account su questo sito. Per "
+"consentire di nuovo le registrazioni, togli la spunta a Disattiva le "
+"registrazioni nelle impostazioni del sito web."
+
+msgid "Single DocTypes cannot be renamed"
+msgstr "I tipi di documento singoli non possono essere rinominati"
+
+#. Label of the site_print_defaults (Check) field in DocType 'Report'
+msgid "Site Print Defaults"
+msgstr "Valori di stampa predefiniti del sito"
+
+#. Description of the 'File Size' (Int) field in DocType 'Flow Session
+#. Attachment'
+msgid "Size in bytes."
+msgstr "Dimensione in byte."
+
+msgid "Sizes"
+msgstr "Dimensioni"
+
+msgid "Sizes, with icons (sm is the default)"
+msgstr "Dimensioni, con icone (sm è il valore predefinito)"
+
+msgid "Skill Unavailable"
+msgstr "Skill non disponibile"
+
+msgid "Skill deleted"
+msgstr "Skill eliminata"
+
+msgid "Skill management is turned off by this daemon's policy."
+msgstr "La gestione delle skill è disattivata dalla policy di questo demone."
+
+msgid "Skill saved"
+msgstr "Skill salvata"
+
+msgid "Skill {0} has no file {1}."
+msgstr "La skill {0} non ha il file {1}."
+
+msgid "Skill {0} has no files."
+msgstr "La skill {0} non ha file."
+
+msgid "Skills are not configured for this agent."
+msgstr "Le skill non sono configurate per questo agente."
+
+msgid "Skills folder {0} has more than {1} entries."
+msgstr "La cartella delle skill {0} ha più di {1} voci."
+
+msgid "Skip Invalid and Continue"
+msgstr "Salta quelli non validi e continua"
+
+msgid "Skip Row"
+msgstr "Salta riga"
+
+msgid ""
+"Skip every row that has one of these values. Skipped rows are not imported."
+msgstr ""
+"Salta ogni riga che ha uno di questi valori. Le righe saltate non vengono "
+"importate."
+
+msgid "Skip row {0}"
+msgstr "Salta la riga {0}"
+
+#. Label of the skipped_rows_section (Section Break) field in DocType 'Data
+#. Import'
+msgid "Skipped Rows"
+msgstr "Righe saltate"
+
+msgid "Skipped row {0}"
+msgstr "Riga {0} saltata"
+
+#. Label of the skype (Data) field in DocType 'Contact Us Settings'
+msgid "Skype"
+msgstr "Skype"
+
+#. Option for the 'Service' (Select) field in DocType 'Notification Webhook
+#. URL'
+msgid "Slack"
+msgstr "Slack"
+
+msgid "Slide {0}"
+msgstr "Diapositiva {0}"
+
+msgid "Slow"
+msgstr "Lento"
+
+#. Description of the 'Paper Height (in mm)' (Float) field in DocType 'Print
+#. Format
+msgid ""
+"Small sizes such as labels also need small page margins, for example @page {"
+" margin: 2mm; } in Custom CSS."
+msgstr ""
+"Le dimensioni piccole come le etichette richiedono anche piccoli margini di "
+"pagina, ad esempio @page { margin: 2mm; } nel CSS personalizzato."
+
+#. Description of the 'Output' (JSON) field in DocType 'Automation Run Step'
+msgid "Small structured result returned by the action."
+msgstr "Piccolo risultato strutturato restituito dall'azione."
+
+#. Description of the 'Function Name' (Data) field in DocType 'Flow Tool'
+msgid "Snake-cased name the LLM sees. Used as the unique identifier."
+msgstr "Nome in snake_case che l'LLM vede. Usato come identificativo univoco."
+
+#. Label of the snapshot_section (Section Break) field in DocType 'Automation
+#. Run'
+msgid "Snapshot"
+msgstr "Istantanea"
+
+#. Label of the snapshot_report (Check) field in DocType 'Report'
+msgid "Snapshot Report"
+msgstr "Report istantanea"
+
+#. Label of the snapshot_reports_section (Section Break) field in DocType
+#. 'System S
+msgid "Snapshot Reports"
+msgstr "Report istantanea"
+
+#. Label of the snippet_type (Select) field in DocType 'Print Format Snippet'
+msgid "Snippet Type"
+msgstr "Tipo di snippet"
+
+msgid "Snippet name"
+msgstr "Nome dello snippet"
+
+msgid "Some cards were saved in another column"
+msgstr "Alcune schede sono state salvate in un'altra colonna"
+
+msgid ""
+"Some columns have invalid values. Map them to valid values below, or skip "
+"the rows that have them. Affected columns: {0}."
+msgstr ""
+"Alcune colonne hanno valori non validi. Associali a valori validi qui sotto,"
+" oppure salta le righe che li contengono. Colonne interessate: {0}."
+
+msgid "Some formats were not converted"
+msgstr "Alcuni formati non sono stati convertiti"
+
+msgid "Some settings tabs may not load. Please refresh the page."
+msgstr ""
+"Alcune schede delle impostazioni potrebbero non caricarsi. Aggiorna la "
+"pagina."
+
+msgid "Something went wrong. Contact your System Manager."
+msgstr "Qualcosa è andato storto. Contatta il tuo amministratore di sistema."
+
+msgid "Sort"
+msgstr "Ordina"
+
+msgid "Sort by"
+msgstr "Ordina per"
+
+#. Label of the source_file (Attach) field in DocType 'Attachment Queue'
+msgid "Source File"
+msgstr "File di origine"
+
+msgid "Source Processing"
+msgstr "Elaborazione della fonte"
+
+#. Label of the source_run (Link) field in DocType 'Flow Agent Memory'
+msgid "Source Run"
+msgstr "Esecuzione della fonte"
+
+msgid "Source type"
+msgstr "Tipo di fonte"
+
+msgid "Sources"
+msgstr "Fonti"
+
+msgid "Sources Processing"
+msgstr "Elaborazione delle fonti"
+
+msgid "Sources agents can search."
+msgstr "Fonti in cui gli agenti possono cercare."
+
+msgid "Space Between"
+msgstr "Spazio tra"
+
+msgid "Space Evenly"
+msgstr "Spazio uniforme"
+
+msgid "Spacing"
+msgstr "Spaziatura"
+
+#. Option for the 'Service' (Select) field in DocType 'Email Account'
+msgid "SparkPost"
+msgstr "SparkPost"
+
+msgid "Split across pages"
+msgstr "Dividi tra le pagine"
+
+msgid "Split view"
+msgstr "Vista divisa"
+
+#. Label of the report_split_view (Check) field in DocType 'User'
+msgid "Split view in reports"
+msgstr "Vista divisa nei report"
+
+msgid "Square"
+msgstr "Quadrato"
+
+msgid "Sr. No"
+msgstr "N."
+
+#. Label of the stack_html (HTML) field in DocType 'Recorder Query'
+msgid "Stack Trace"
+msgstr "Stack trace"
+
+#. Label of the stage (Data) field in DocType 'Background Task'
+msgid "Stage"
+msgstr "Fase"
+
+#. Label of the stale_running_minutes (Int) field in DocType 'Automation
+#. Settings'
+msgid "Stale Running Minutes"
+msgstr "Minuti di esecuzione obsoleta"
+
+#. Description of the 'Cron Expression' (Data) field in DocType 'Flow Trigger'
+msgid "Standard 5-field cron, e.g. '0 9 * * 5' for every Friday 09:00."
+msgstr ""
+"Cron standard a 5 campi, ad es. '0 9 * * 5' per ogni venerdì alle 09:00."
+
+#. Description of the 'Cron Expression' (Data) field in DocType 'Automation
+#. Flow'
+msgid "Standard 5-field cron, for example <code>0 9 * * 1</code>."
+msgstr "Cron standard a 5 campi, ad esempio <code>0 9 * * 1</code>."
+
+msgid "Standard DocType Layouts can only be modified in developer mode."
+msgstr ""
+"I layout standard dei tipi di documento possono essere modificati solo in "
+"modalità sviluppatore."
+
+msgid "Standard DocType Settings Map can only be changed in Developer Mode."
+msgstr ""
+"La mappa delle impostazioni standard dei tipi di documento può essere "
+"modificata solo in modalità sviluppatore."
+
+msgid "Standard Kanban Boards can only be changed in developer mode"
+msgstr ""
+"Le bacheche Kanban standard possono essere modificate solo in modalità "
+"sviluppatore"
+
+msgid "Standard Kanban Boards can only be deleted in developer mode"
+msgstr ""
+"Le bacheche Kanban standard possono essere eliminate solo in modalità "
+"sviluppatore"
+
+msgid "Standard Report"
+msgstr "Report standard"
+
+msgid "Standard apps can only be edited in developer mode."
+msgstr ""
+"Le app standard possono essere modificate solo in modalità sviluppatore."
+
+msgid "Standard is used when no default is set"
+msgstr "Si usa lo standard quando non è impostato un predefinito"
+
+msgid "Standard list layout {0} already exists with a similar name"
+msgstr "Esiste già un layout di elenco standard {0} con un nome simile"
+
+msgid "Standard list layouts can only be changed in developer mode"
+msgstr ""
+"I layout di elenco standard possono essere modificati solo in modalità "
+"sviluppatore"
+
+msgid "Standard list layouts can only be deleted in developer mode"
+msgstr ""
+"I layout di elenco standard possono essere eliminati solo in modalità "
+"sviluppatore"
+
+#. Description of the 'Is Standard' (Check) field in DocType 'DocType Settings
+#. Map'
+msgid ""
+"Standard maps are shipped with an app and can only be changed in Developer "
+"Mode. Leave unchecked for user-created (custom) maps."
+msgstr ""
+"Le mappe standard sono distribuite con un'app e possono essere modificate "
+"solo in modalità sviluppatore. Lascia senza spunta per le mappe create "
+"dall'utente (personalizzate)."
+
+msgid "Standard preset"
+msgstr "Preimpostazione standard"
+
+msgid "Standard reports can only be created in developer mode."
+msgstr ""
+"I report standard possono essere creati solo in modalità sviluppatore."
+
+msgid "Standard users can't be invited"
+msgstr "Gli utenti standard non possono essere invitati"
+
+msgid ""
+"Standard workspaces can't be edited directly. Your changes are saved as a "
+"customization."
+msgstr ""
+"I workspace standard non possono essere modificati direttamente. Le tue "
+"modifiche vengono salvate come personalizzazione."
+
+msgid "Standard workspaces cannot be deleted. Reset to standard instead."
+msgstr ""
+"I workspace standard non possono essere eliminati. Reimposta invece allo "
+"standard."
+
+msgid "Start Closed"
+msgstr "Inizia chiuso"
+
+msgid "Start a chat in a folder to see its skills."
+msgstr "Avvia una chat in una cartella per vedere le sue skill."
+
+msgid "Start a fresh conversation"
+msgstr "Inizia una nuova conversazione"
+
+msgid "Start blank"
+msgstr "Inizia vuoto"
+
+msgid "Start from default"
+msgstr "Parti dal predefinito"
+
+msgid "Start test run"
+msgstr "Avvia l'esecuzione di prova"
+
+msgid "Start the import before opening the Import step."
+msgstr "Avvia l'importazione prima di aprire il passaggio Importa."
+
+msgid "Start with"
+msgstr "Inizia con"
+
+msgid "Start with # to search by tag"
+msgstr "Inizia con # per cercare per tag"
+
+#. Option for the 'SSL/TLS Mode' (Select) field in DocType 'LDAP Settings'
+msgid "StartTLS"
+msgstr "StartTLS"
+
+msgid "Started by"
+msgstr "Avviato da"
+
+#. Description of the 'Personal Trigger' (Check) field in DocType 'Flow
+#. Session'
+msgid ""
+"Started by a Flow User's own trigger, so System Managers do not see it."
+msgstr ""
+"Avviato dal trigger di un utente Flow, quindi i gestori di sistema non lo "
+"vedono."
+
+msgid "Started on"
+msgstr "Avviato il"
+
+msgid "Starting from the default layout instead."
+msgstr "Si parte invece dal layout predefinito."
+
+msgid "Starting import..."
+msgstr "Avvio dell'importazione..."
+
+msgid "Starting…"
+msgstr "Avvio…"
+
+msgid "Static value"
+msgstr "Valore statico"
+
+#. Label of the status_and_progress_section (Section Break) field in DocType
+#. 'Backg
+msgid "Status and Progress"
+msgstr "Stato e avanzamento"
+
+msgid "Stay"
+msgstr "Resta"
+
+msgid "Steer"
+msgstr "Guida"
+
+#. Label of the step_condition (Code) field in DocType 'Automation Action'
+msgid "Step Condition"
+msgstr "Condizione del passaggio"
+
+#. Label of the step_key (Data) field in DocType 'Automation Action'
+#. Label of the s
+msgid "Step Key"
+msgstr "Chiave del passaggio"
+
+#. Label of the step_output_limit (Int) field in DocType 'Automation Settings'
+msgid "Step Output Limit"
+msgstr "Limite di output del passaggio"
+
+#. Label of the step_type (Data) field in DocType 'Automation Action'
+msgid "Step Type"
+msgstr "Tipo di passaggio"
+
+msgid "Step condition did not match"
+msgstr "La condizione del passaggio non corrispondeva"
+
+msgid "Step name"
+msgstr "Nome del passaggio"
+
+#. Description of the 'Run State' (JSON) field in DocType 'Automation Run'
+msgid ""
+"Step outputs, record aliases and branch choices a resumed run picks up."
+msgstr ""
+"Output dei passaggi, alias dei record e scelte dei rami che un'esecuzione "
+"ripresa riprende."
+
+msgid "Step {0} is not an If step"
+msgstr "Il passaggio {0} non è un passaggio Se"
+
+msgid "Step {0} of {1}"
+msgstr "Passaggio {0} di {1}"
+
+msgid "Steps copied"
+msgstr "Passaggi copiati"
+
+msgid "Steps inside one sheet (push shows Back; Escape goes back first)"
+msgstr ""
+"Passaggi dentro un unico foglio (push mostra Indietro; Esc torna prima "
+"indietro)"
+
+msgid "Still used: {0}"
+msgstr "Ancora in uso: {0}"
+
+#. Description of the 'Disable Automations' (Check) field in DocType
+#. 'Automation Se
+msgid ""
+"Stop dispatching automations site-wide. Queued rows are left untouched."
+msgstr ""
+"Smetti di inviare le automazioni a tutto il sito. Le righe in coda restano "
+"invariate."
+
+#. Label of the stop_on_error (Check) field in DocType 'Automation Flow'
+msgid "Stop on Error"
+msgstr "Fermati in caso di errore"
+
+msgid ""
+"Stop shipping this sidebar with {0}? Its document and its exported file are "
+"both removed, and the module goes back to the sidebar generated from its "
+"contents."
+msgstr ""
+"Smettere di distribuire questa barra laterale con {0}? Il suo documento e il"
+" suo file esportato vengono entrambi rimossi, e il modulo torna alla barra "
+"laterale generata dal suo contenuto."
+
+msgid ""
+"Stop shipping {0} with its app? Its exported file and this document are "
+"removed, and {1} goes back to the sidebar computed from its contents."
+msgstr ""
+"Smettere di distribuire {0} con la sua app? Il suo file esportato e questo "
+"documento vengono rimossi, e {1} torna alla barra laterale calcolata dal suo"
+" contenuto."
+
+msgid "Stopped — model hit its length limit"
+msgstr "Interrotto — il modello ha raggiunto il limite di lunghezza"
+
+msgid "Stopped — token budget reached"
+msgstr "Interrotto — budget di token raggiunto"
+
+msgid "Stopped — turn limit reached"
+msgstr "Interrotto — limite di turni raggiunto"
+
+msgid "Strength:"
+msgstr "Robustezza:"
+
+msgid "Strikethrough"
+msgstr "Barrato"
+
+#. Option for the 'Variable Type' (Select) field in DocType 'Studio Page
+#. Variable'
+msgid "String"
+msgstr "Stringa"
+
+msgid "Striped"
+msgstr "A righe alternate"
+
+#. Title of a Sidebar
+msgid "Studio"
+msgstr "Studio"
+
+#. Name of a DocType
+msgid "Studio AI Message"
+msgstr "Messaggio IA di Studio"
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+msgid "Studio AI Session"
+msgstr "Sessione IA di Studio"
+
+#. Name of a DocType
+#. Label of the studio_app (Link) field in DocType 'Studio App Fi
+msgid "Studio App"
+msgstr "App Studio"
+
+#. Name of a DocType
+msgid "Studio App File"
+msgstr "File dell'app Studio"
+
+msgid "Studio App {0} is not exported to {1}."
+msgstr "L'app Studio {0} non è esportata in {1}."
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+msgid "Studio Component"
+msgstr "Componente Studio"
+
+#. Name of a DocType
+msgid "Studio Component Input"
+msgstr "Input del componente Studio"
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+msgid "Studio Page"
+msgstr "Pagina Studio"
+
+#. Name of a DocType
+msgid "Studio Page Resource"
+msgstr "Risorsa della pagina Studio"
+
+#. Name of a DocType
+msgid "Studio Page Variable"
+msgstr "Variabile della pagina Studio"
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+msgid "Studio Settings"
+msgstr "Impostazioni di Studio"
