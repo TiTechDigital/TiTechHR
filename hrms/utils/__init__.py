@@ -64,5 +64,16 @@ def get_employee_email(employee_id: str) -> str | None:
 	)
 
 
+def only_hr_in_apps_screen(bootinfo):
+	"""cloudhr shows only TiTech HR. The app menu with the other tiles lives on cloud.titechdigital.it.
+
+	Active only when the site has `titech_hr_only` in site_config, so other installs are unchanged."""
+	if not frappe.conf.get("titech_hr_only"):
+		return
+	app_data = bootinfo.get("app_data")
+	if app_data:
+		app_data[:] = [a for a in app_data if a.get("app_name") == "hrms"]
+
+
 def extend_bootinfo(bootinfo):
 	bootinfo.hr_only_setup = bool(frappe.conf.sk_hrms)
