@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "description": "Tells TiTechERP right away when an employee is added, changed or removed here, so that the ERP copy of the employee list (name, role, department) stays up to date. Only a signal is sent: no employee data leaves this site in it.",
+ "field_order": ["enabled", "erp_url", "api_key", "api_secret", "status_section", "last_notified", "last_result"],
+ "fields": [
+  {"fieldname": "enabled", "fieldtype": "Check", "label": "Enabled", "default": "0"},
+  {"fieldname": "erp_url", "fieldtype": "Data", "label": "TiTechERP Address", "default": "https://clouderp.titechdigital.it", "description": "For example https://clouderp.titechdigital.it"},
+  {"fieldname": "api_key", "fieldtype": "Data", "label": "API Key"},
+  {"fieldname": "api_secret", "fieldtype": "Password", "label": "API Secret"},
+  {"fieldname": "status_section", "fieldtype": "Section Break", "label": "Last Signal"},
+  {"fieldname": "last_notified", "fieldtype": "Datetime", "label": "Last Signal At", "read_only": 1, "no_copy": 1},
+  {"fieldname": "last_result", "fieldtype": "Small Text", "label": "Result", "read_only": 1, "no_copy": 1}
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "ERP Directory Link",
+ "owner": "Administrator",
+ "permissions": [
+  {"read": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": []
+}
