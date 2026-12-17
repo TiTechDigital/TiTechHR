@@ -41,3 +41,11 @@ Nome e firma scritta del consulente vanno aggiunti appena disponibili.
   `after_migrate` li crea da solo. La prova su dati reali (calcolo senza scrivere) lo aveva scoperto.
 - Impostazioni attive: quota INPS aggiuntiva (56.224 €, 1 %), trattamento integrativo (margine 75 €), detrazioni per familiari. Acconto comunale: spento.
 - Prova di calcolo sul sito: RAL 14.000 € → trattamento integrativo 100 €/mese; RAL 22.000 € → 0; RAL 60.000 € → nessun bonus.
+
+## Prova da dipendente su dati reali (17 dicembre 2026)
+Utente demo con accesso temporaneo: 33 prove, tutte riuscite tranne una accettata (l'azienda è leggibile dai dipendenti per progetto di ERPNext: nome, partita IVA
+e nome del conto predefinito, nessun IBAN). Trovati e corretti due difetti:
+1. L'azienda non aveva le festività assegnate: senza, nessuno poteva chiedere ferie. Create le assegnazioni 2026-2028; ora le crea il setup Italia.
+2. `get_employee_email` restituiva lo user id (un codice) invece dell'email: la richiesta di ferie non si salvava. Ora traduce l'utente nel suo indirizzo.
+Prova di scrittura: ferie (propria creata, a nome altrui negata, oltre il saldo e sovrapposte rifiutate, auto-approvazione ignorata), timbrature entrata/uscita, richiesta di regolarizzazione.
+Dopo la prova tutti i dati di prova sono stati cancellati e i conteggi sono tornati identici.

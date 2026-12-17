@@ -31,6 +31,7 @@ def setup():
 	make_components()
 	make_leave_types()
 	make_holiday_lists()
+	assign_holiday_lists()
 	make_print_format()
 	frappe.get_single("Italy Payroll Settings").save(ignore_permissions=True)
 
@@ -41,6 +42,7 @@ def after_migrate():
 		# i campi nuovi non nascono da soli sui siti già installati: si creano (o aggiornano) a ogni migrazione
 		make_custom_fields(update=True)
 		make_components()
+		assign_holiday_lists()
 
 
 def uninstall():
@@ -234,6 +236,26 @@ CEDOLINO_HTML = """
 <div class="note">Documento di lavoro generato da TiTech HR. Il Libro Unico del Lavoro, il flusso UniEmens, l'F24 e la Certificazione Unica sono predisposti dal consulente del lavoro.</div>
 </div>
 """
+
+
+def assign_holiday_lists(company: str | None = None):
+	"""Assegna all'azienda le liste "Festività Italia 2026-2028". Senza assegnazione nessun dipendente può chiedere ferie
+	("No Holiday List was found for Employee..."). Non duplica quelle già presenti."""
+	if not frappe.db.exists("DocType", "Holiday List Assignment"):
+		return
+	companies = [company] if company else frappe.get_all("Company", filters={"country": "Italy"}, pluck="name")
+	submittable = frappe.get_meta("Holiday List Assignment").is_submittable
+	for comp in companies:
+		for year in (2026, 2027, 2028):
+			name = f"Festività Italia {year}"
+			if not frappe.db.exists("Holiday List", name):
+				continue
+			if frappe.db.exists("Holiday List Assignment", {"applicable_for": "Company", "assigned_to": comp, "holiday_list": name, "docstatus": ["<", 2]}):
+				continue
+			doc = frappe.get_doc({"doctype": "Holiday List Assignment", "applicable_for": "Company", "assigned_to": comp, "holiday_list": name, "from_date": f"{year}-01-01"})
+			doc.insert(ignore_permissions=True)
+			if submittable:
+				doc.submit()
 
 
 def make_print_format():

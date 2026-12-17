@@ -49,11 +49,32 @@ def generate_date_range(start_date: str, end_date: str, reverse: bool = False) -
 
 
 def get_employee_email(employee_id: str) -> str | None:
+	"""Indirizzo email del dipendente: preferito, poi quello dell'utente, poi aziendale e personale.
+
+	Su alcuni siti i nomi utente sono codici casuali e non indirizzi: `user_id` allora non è una email e
+	va tradotto con l'email dell'utente, altrimenti la richiesta di ferie (e altri documenti) non si salva.
+	"""
 	employee_emails = frappe.db.get_value(
 		"Employee",
 		employee_id,
 		["prefered_email", "user_id", "company_email", "personal_email"],
 		as_dict=True,
+	)
+	if not employee_emails:
+		return None
+
+	def valid(value):
+		return value if value and "@" in value else None
+
+	user_email = None
+	if employee_emails.user_id:
+		user_email = valid(employee_emails.user_id) or valid(frappe.db.get_value("User", employee_emails.user_id, "email"))
+
+	return (
+		valid(employee_emails.prefered_email)
+		or user_email
+		or valid(employee_emails.company_email)
+		or valid(employee_emails.personal_email)
 	)
 
 	return (
