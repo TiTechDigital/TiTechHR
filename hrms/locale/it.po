@@ -40956,3 +40956,47 @@ msgstr "Trattieni l'acconto di addizionale comunale (da marzo a novembre)"
 #: hrms/regional/italy
 msgid "Advance (% of last year's municipal surcharge)"
 msgstr "Acconto (% dell'addizionale comunale dell'anno scorso)"
+
+#: hrms/regional/italy
+msgid "Margin on the employee tax credit (€)"
+msgstr "Margine sulla detrazione per lavoro dipendente (€)"
+
+#: hrms/regional/italy
+msgid "Up to the first income limit the benefit requires gross tax above the employee credit minus this amount (l. 207/2024 art. 1 c. 3)."
+msgstr "Fino al primo limite di reddito il beneficio richiede un'imposta lorda superiore alla detrazione per lavoro dipendente meno questo importo (l. 207/2024 art. 1 c. 3)."
+
+#: hrms/regional/italy
+msgid "Dependent children aged 21 to 29 (or 30 and over with disability)"
+msgstr "Figli a carico da 21 a 29 anni (o dai 30 con disabilità)"
+
+#: hrms/regional/italy
+msgid "All dependent children (any age)"
+msgstr "Tutti i figli a carico (di qualsiasi età)"
+
+#: hrms/regional/italy
+msgid "Only for the income threshold of the credit: it rises by 15,000 € for every child after the first."
+msgstr "Serve solo per la soglia di reddito della detrazione: sale di 15.000 € per ogni figlio dopo il primo."
+
+#: hrms/regional/italy
+msgid "Share of the children credit (%)"
+msgstr "Quota della detrazione per i figli (%)"
+
+#: hrms/regional/italy
+msgid "50 by law between the parents; 100 by agreement or if the other parent has no right."
+msgstr "50 per legge tra i genitori; 100 per accordo o se l'altro genitore non ha diritto."
+
+#: hrms/regional/italy
+msgid "Share of the other dependants credit (%)"
+msgstr "Quota della detrazione per altri familiari (%)"
+
+#: hrms/regional/italy
+msgid "The 750 € is split among those who have the right."
+msgstr "I 750 € si ripartiscono tra gli aventi diritto."
+
+#: hrms/regional/italy
+msgid "Municipal surcharge, last year (%)"
+msgstr "Addizionale comunale, anno scorso (%)"
+
+#: hrms/regional/italy
+msgid "Rate of the previous year: the advance is computed with it."
+msgstr "Aliquota dell'anno precedente: l'acconto si calcola con questa."

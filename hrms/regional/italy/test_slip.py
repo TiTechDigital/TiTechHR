@@ -53,7 +53,7 @@ SETTINGS_VALUES = dict(
 	cuneo_bonus_limit_3=20000, cuneo_bonus_rate_3=4.8, cuneo_detr_from=20000, cuneo_detr_full_to=32000, cuneo_detr_to=40000, cuneo_detr_amount=1000,
 	inps_employee_rate=9.19, inps_employee_extra=0, inps_employer_rate=23.81, employer_other_rate=0, inail_rate=0, inps_ceiling=122295,
 	tfr_divisor=13.5, tfr_fund_contribution=0.5, inps_extra_threshold=56224, inps_extra_rate=1,
-	ti_enabled=0, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000, fam_enabled=0, acconto_comunale_enabled=0, acconto_comunale_pct=30,
+	ti_enabled=0, ti_margin=75, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000, fam_enabled=0, acconto_comunale_enabled=0, acconto_comunale_pct=30,
 )
 FIELDS = [(k, "Check" if k.endswith("_enabled") else "Float") for k in SETTINGS_VALUES]
 

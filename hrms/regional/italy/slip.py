@@ -194,6 +194,7 @@ def calcola(slip) -> dict:
 		addizionali_pct=flt(emp.get("it_addizionali_pct")),
 		addizionale_reg_pct=flt(emp.get("it_addizionale_regionale_pct")),
 		addizionale_com_pct=flt(emp.get("it_addizionale_comunale_pct")),
+		addizionale_com_pct_prec=flt(emp.get("it_addizionale_comunale_pct_prec")),
 		addizionali_saldo_precedente=_addizionali_saldo_precedente(slip),
 		imponibile_anno_precedente=_imponibile_anno_precedente(slip),
 		mese=end.month,
@@ -204,6 +205,9 @@ def calcola(slip) -> dict:
 			"coniuge": bool(emp.get("it_coniuge_a_carico")),
 			"figli_21": cint(emp.get("it_figli_21_a_carico")),
 			"altri": cint(emp.get("it_altri_familiari_a_carico")),
+			"figli_totali": cint(emp.get("it_figli_totali_a_carico")),
+			"quota_figli": flt(emp.get("it_quota_figli_pct")) if emp.get("it_quota_figli_pct") not in (None, "") else 50.0,
+			"quota_altri": flt(emp.get("it_quota_altri_pct")) if emp.get("it_quota_altri_pct") not in (None, "") else 100.0,
 		},
 	)
 	calc.update({"c13": round(c13, 2), "c14": round(c14, 2), "conguaglio": conguaglio, "giorni": _period_days(slip)})

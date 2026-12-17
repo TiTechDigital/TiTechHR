@@ -99,7 +99,7 @@ def test_addizionali_rate():
 
 # ---- novità: quota INPS aggiuntiva, familiari, trattamento integrativo, acconto comunale, esenti -------------
 
-P_NEW = dict(P, inps_extra_threshold=56224, inps_extra_rate=1, ti_enabled=1, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000,
+P_NEW = dict(P, inps_extra_threshold=56224, inps_extra_rate=1, ti_enabled=1, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000, ti_margin=75,
 	fam_enabled=1, acconto_comunale_enabled=1, acconto_comunale_pct=30)
 
 
@@ -160,7 +160,14 @@ def test_detrazioni_familiari():
 	near(e.detrazioni_familiari(34900, P_NEW, coniuge=True), 720)  # fascia 34.700-35.000: +30
 	near(e.detrazioni_familiari(60000, P_NEW, coniuge=True), 345)
 	near(e.detrazioni_familiari(90000, P_NEW, coniuge=True), 0)
-	near(e.detrazioni_familiari(30000, P_NEW, figli_21=2), 2 * 950 * 65000 / 95000)
+	# figli: la soglia di 95.000 € sale di 15.000 € per ogni figlio dopo il primo (nel numeratore e nel denominatore)
+	near(e.detrazioni_familiari(30000, P_NEW, figli_21=1), 950 * 65000 / 95000)
+	near(e.detrazioni_familiari(30000, P_NEW, figli_21=2), 2 * 950 * (110000 - 30000) / 110000)
+	# figli totali (anche sotto i 21 anni) contano per la soglia
+	near(e.detrazioni_familiari(30000, P_NEW, figli_21=1, figli_totali=3), 950 * (125000 - 30000) / 125000)
+	# quota spettante al genitore: 50 % di legge
+	near(e.detrazioni_familiari(30000, P_NEW, figli_21=1, quota_figli=50), 950 * 65000 / 95000 / 2)
+	near(e.detrazioni_familiari(40000, P_NEW, altri=2, quota_altri=50), 750 * 40000 / 80000)
 	near(e.detrazioni_familiari(40000, P_NEW, altri=1), 750 * 40000 / 80000)
 	# spente: nessuna detrazione
 	assert e.detrazioni_familiari(20000, dict(P_NEW, fam_enabled=0), coniuge=True, figli_21=2, altri=1) == 0
@@ -234,3 +241,31 @@ def test_extra_variabile_tassato_a_aliquota_marginale_e_senza_annualizzare():
 	con = e.calcola_mese(P_NEW, lordo=2300, extra_lordo=300, giorni=365 / 12)
 	delta = con["irpef"] - ord_only["irpef"]
 	near(delta, 300 * (1 - 0.0919) * e.aliquota_marginale(con["reddito_annualizzato"], P_NEW), 0.05)
+
+
+def test_trattamento_integrativo_margine_di_75_euro():
+	# imposta lorda poco sopra la detrazione meno 75 €: con il margine spetta, senza no (l. 207/2024 art. 1 c. 3)
+	R = 8200  # imposta lorda 1.886 €; detrazione 1.955 €; 1.955 − 75 = 1.880
+	lorda, det = e.irpef_lorda(R, P_NEW), e.detrazione_lavoro_dipendente(R, P_NEW)
+	assert lorda < det
+	assert e.trattamento_integrativo_annuo(R, lorda, det, 0, P_NEW, margine=75) == 1200
+	assert e.trattamento_integrativo_annuo(R, lorda, det, 0, P_NEW, margine=0) == 0
+	# nel calcolo mensile il margine è rapportato ai giorni
+	rows, tot = anno(P_NEW, 8200 / 0.9081)  # imponibile annuo circa 8.200 €
+	assert tot["trattamento_integrativo"] > 1000
+
+
+def test_trattamento_integrativo_non_usa_la_detrazione_cuneo():
+	# 22.000 € di imponibile: l'ulteriore detrazione del cuneo (1.000 €) non entra nel confronto con l'imposta lorda
+	R = 22000
+	det13 = e.detrazione_lavoro_dipendente(R, P_NEW)
+	atteso = e.trattamento_integrativo_annuo(R, e.irpef_lorda(R, P_NEW), det13, 0, P_NEW, margine=75)
+	near(e._ti(R, 365, P_NEW, False, 0.0, None), atteso)
+
+
+def test_acconto_comunale_usa_l_aliquota_dell_anno_precedente():
+	kw = dict(addizionale_reg_pct=1.73, addizionale_com_pct=0.8, imponibile_anno_precedente=20000)
+	rows, _ = anno(P_NEW, 22000, addizionale_com_pct_prec=0.5, **kw)
+	near(rows[3]["acconto_comunale"], 0.30 * 20000 * 0.005 / 9, 0.011)
+	rows2, _ = anno(P_NEW, 22000, **kw)  # senza aliquota precedente: usa quella dell'anno
+	near(rows2[3]["acconto_comunale"], 0.30 * 20000 * 0.008 / 9, 0.011)

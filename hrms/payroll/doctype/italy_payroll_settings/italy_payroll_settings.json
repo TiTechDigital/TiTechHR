@@ -60,6 +60,7 @@
   "ti_section",
   "ti_enabled",
   "ti_amount",
+  "ti_margin",
   "ti_limit_1",
   "ti_limit_2",
   "fam_section",
@@ -359,7 +360,7 @@
    "fieldtype": "Currency",
    "label": "INPS additional contribution: threshold of the first pensionable band (€)",
    "default": "56224",
-   "description": "Annual amount. 2026 value to be confirmed by the payroll consultant."
+   "description": "Annual amount: 56,224 € in 2026 (INPS news of February 2026)."
   },
   {
    "fieldname": "inps_extra_rate",
@@ -376,8 +377,8 @@
    "fieldname": "ti_enabled",
    "fieldtype": "Check",
    "label": "Apply the integrative treatment",
-   "default": "0",
-   "description": "OFF until the payroll consultant confirms the rules for 2026 (eligibility depends on the amount of tax and credits)."
+   "default": "1",
+   "description": "Rules: d.l. 3/2020 art. 1, l. 207/2024 art. 1 c. 3, circular AdE 4/E 2025. Check the 2026 conditions with the payroll consultant before switching on."
   },
   {
    "fieldname": "ti_amount",
@@ -406,8 +407,8 @@
    "fieldname": "fam_enabled",
    "fieldtype": "Check",
    "label": "Calculate tax credits for dependants",
-   "default": "0",
-   "description": "OFF until the payroll consultant confirms the formulas. Uses the fields of the Employee (spouse, children aged 21 or more, other dependants). The \"Other annual tax credits\" amount on the Employee keeps working."
+   "default": "1",
+   "description": "Formulas of art. 12 TUIR (official text) with the age limits of l. 207/2024. Uses the fields of the Employee. Check with the payroll consultant before switching on."
   },
   {
    "fieldname": "acc_section",
@@ -419,13 +420,20 @@
    "fieldtype": "Check",
    "label": "Withhold the municipal surcharge advance (March to November)",
    "default": "0",
-   "description": "OFF until confirmed. Needs the separate regional and municipal rates on the Employee. The advance is a percentage of last year's taxable income times the municipal rate."
+   "description": "Advance = 30% of the municipal surcharge, computed with last year's municipal rate on last year's taxable income, withheld in 9 instalments from March. Needs the separate rates on the Employee."
   },
   {
    "fieldname": "acconto_comunale_pct",
    "fieldtype": "Float",
    "label": "Advance (% of last year's municipal surcharge)",
    "default": "30"
+  },
+  {
+   "fieldname": "ti_margin",
+   "fieldtype": "Currency",
+   "label": "Margin on the employee tax credit (€)",
+   "default": "75",
+   "description": "Up to the first income limit the benefit requires gross tax above the employee credit minus this amount (l. 207/2024 art. 1 c. 3)."
   }
  ],
  "issingle": 1,

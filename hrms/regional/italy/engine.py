@@ -106,14 +106,19 @@ def quota_inps_aggiuntiva(p: dict, ytd_lordo: float, ytd_giorni: float, lordo: f
 	return max(0.0, dovuto(ytd_lordo + lordo, ytd_giorni + giorni) - dovuto(ytd_lordo, ytd_giorni))
 
 
-def detrazioni_familiari(R: float, p: dict, coniuge: bool = False, figli_21: int = 0, altri: int = 0) -> float:
+def detrazioni_familiari(R: float, p: dict, coniuge: bool = False, figli_21: int = 0, altri: int = 0,
+		figli_totali: int = 0, quota_figli: float = 100.0, quota_altri: float = 100.0) -> float:
 	"""Detrazioni per familiari a carico (art. 12 TUIR), importo annuo. Spente se `fam_enabled` è 0.
 
-	Coniuge: 800 − 110 × R/15.000 fino a 15.000 €; 690 € fino a 40.000 € (con le maggiorazioni
-	nelle fasce 29.000–35.200 €); 690 × (80.000 − R)/40.000 fino a 80.000 €.
-	Figli di 21 anni o più: 950 × (95.000 − R)/95.000 per figlio. Altri familiari: 750 × (80.000 − R)/80.000.
-	I figli sotto i 21 anni sono coperti dall'assegno unico e non danno detrazione.
-	DA CONFERMARE dal consulente del lavoro (per questo l'interruttore è spento di serie).
+	Coniuge (lett. a, b): 800 − 110 × R/15.000 fino a 15.000 €; 690 € fino a 40.000 €; 690 × (80.000 − R)/40.000 fino a
+	80.000 €; più 10/20/30/20/10 € nelle fasce 29.000–35.200 €.
+	Figli (lett. c): 950 € per ciascun figlio di 21 anni o più (meno di 30, o 30 e oltre con disabilità: l. 207/2024,
+	circ. AdE 4/E 2025) × (S − R)/S, con S = 95.000 € + 15.000 € per ogni figlio dopo il primo (S aumenta "per tutti",
+	nel numeratore e nel denominatore). `figli_totali` è il numero di tutti i figli a carico (anche sotto i 21 anni, che non
+	danno detrazione ma contano per la soglia). `quota_figli` è la quota spettante a questo genitore (50 % di legge, 100 %
+	per accordo o se l'altro genitore non ha diritto).
+	Altri familiari (lett. d): 750 € × (80.000 − R)/80.000, da ripartire tra gli aventi diritto (`quota_altri`).
+	NON gestiti: maggiorazioni per figli con disabilità, sotto i 3 anni, oltre tre figli, comma 1-bis.
 	"""
 	if not _f(p, "fam_enabled") or R <= 0:
 		return 0.0
@@ -128,25 +133,29 @@ def detrazioni_familiari(R: float, p: dict, coniuge: bool = False, figli_21: int
 					d += extra
 		elif R <= 80000:
 			d += 690 * (80000 - R) / 40000
-	if figli_21 > 0 and R < 95000:
-		d += figli_21 * 950 * (95000 - R) / 95000
+	if figli_21 > 0:
+		n = max(int(figli_totali or 0), int(figli_21))
+		soglia = 95000 + 15000 * (n - 1)
+		if R < soglia:
+			d += figli_21 * 950 * (soglia - R) / soglia * quota_figli / 100
 	if altri > 0 and R < 80000:
-		d += altri * 750 * (80000 - R) / 80000
+		d += altri * 750 * (80000 - R) / 80000 * quota_altri / 100
 	return max(0.0, d)
 
 
-def trattamento_integrativo_annuo(R: float, imposta_lorda: float, detrazione_lavoro: float, altre_detrazioni: float, p: dict) -> float:
+def trattamento_integrativo_annuo(R: float, imposta_lorda: float, detrazione_lavoro: float, altre_detrazioni: float, p: dict, margine: float = 0.0) -> float:
 	"""Trattamento integrativo (ex bonus Renzi / D.L. 3/2020), importo annuo. Spento se `ti_enabled` è 0.
 
-	Fino a 15.000 €: spetta (1.200 €) se l'imposta lorda supera la detrazione per lavoro dipendente.
-	Da 15.000 a 28.000 €: spetta se le detrazioni (lavoro dipendente e altre) superano l'imposta lorda,
-	per la differenza e al massimo 1.200 €. DA CONFERMARE dal consulente del lavoro.
+	Fino a 15.000 €: spetta (1.200 €) se l'imposta lorda supera la detrazione per lavoro dipendente (art. 13 c. 1)
+	diminuita di `margine` (75 €, rapportati al periodo: l. 207/2024 art. 1 c. 3, circ. AdE 4/E 2025).
+	Da 15.000 a 28.000 €: spetta se la somma delle detrazioni (art. 12, art. 13 c. 1 e le altre detrazioni indicate dal
+	d.l. 3/2020 art. 1 c. 1) supera l'imposta lorda, per la differenza e al massimo 1.200 €.
 	"""
 	if not _f(p, "ti_enabled") or R <= 0:
 		return 0.0
 	importo, l1, l2 = _f(p, "ti_amount"), _f(p, "ti_limit_1"), _f(p, "ti_limit_2")
 	if R <= l1:
-		return importo if imposta_lorda > detrazione_lavoro else 0.0
+		return importo if imposta_lorda > detrazione_lavoro - margine else 0.0
 	if R <= l2:
 		diff = (detrazione_lavoro + altre_detrazioni) - imposta_lorda
 		return min(importo, diff) if diff > 0 else 0.0
@@ -182,13 +191,17 @@ def imposta_mensile_annualizzata(imponibile: float, giorni: float, p: dict, temp
 
 
 def _ti(R, giorni, p, tempo_determinato, altre_detrazioni, famiglia):
-	"""Trattamento integrativo riproporzionato ai giorni (importo del periodo)."""
+	"""Trattamento integrativo riproporzionato ai giorni (importo del periodo).
+
+	Per il confronto con l'imposta lorda si usa la sola detrazione per lavoro dipendente (art. 13 c. 1), come nel testo di legge:
+	l'ulteriore detrazione del taglio del cuneo non è nell'elenco.
+	"""
 	if not _f(p, "ti_enabled") or R <= 0:
 		return 0.0
 	g = min(giorni, 365)
-	detr_lav = (detrazione_lavoro_dipendente(R, p, tempo_determinato) + ulteriore_detrazione_cuneo(R, p)) * g / 365
+	detr_lav = detrazione_lavoro_dipendente(R, p, tempo_determinato) * g / 365
 	altre = _altre(R, p, altre_detrazioni, famiglia) * g / 365
-	annuo = trattamento_integrativo_annuo(R, irpef_lorda(R, p) * g / 365, detr_lav, altre, p)
+	annuo = trattamento_integrativo_annuo(R, irpef_lorda(R, p) * g / 365, detr_lav, altre, p, margine=_f(p, "ti_margin") * g / 365)
 	return annuo * g / 365 if g < 365 else annuo
 
 
@@ -211,6 +224,7 @@ def calcola_mese(
 	ytd_acconto: float = 0.0,
 	addizionale_reg_pct: float = 0.0,
 	addizionale_com_pct: float = 0.0,
+	addizionale_com_pct_prec: float = 0.0,
 	imponibile_anno_precedente: float = 0.0,
 	famiglia: dict | None = None,
 	esente: float = 0.0,
@@ -223,6 +237,7 @@ def calcola_mese(
 	ytd_*: totali dei cedolini già emessi nello stesso anno (lordo, imponibile, IRPEF, giorni,
 	trattamento integrativo, acconto di addizionale comunale).
 	conguaglio: True nell'ultimo cedolino dell'anno o alla cessazione.
+	addizionale_com_pct_prec: aliquota comunale dell'anno precedente, che serve per l'acconto (se 0 si usa quella dell'anno).
 	addizionale_reg_pct / addizionale_com_pct: aliquote separate (se non indicate vale `addizionali_pct`,
 	somma delle due, e non si calcola l'acconto comunale).
 	famiglia: {"coniuge": bool, "figli_21": int, "altri": int} per le detrazioni per familiari.
@@ -273,7 +288,7 @@ def calcola_mese(
 		rata_addizionali = addizionali_saldo_precedente / 11
 	acconto = 0.0
 	if separate and _f(p, "acconto_comunale_enabled") and addizionale_com_pct and imponibile_anno_precedente > 0 and 3 <= mese <= 11:
-		acconto = _f(p, "acconto_comunale_pct") / 100 * imponibile_anno_precedente * addizionale_com_pct / 100 / 9
+		acconto = _f(p, "acconto_comunale_pct") / 100 * imponibile_anno_precedente * (addizionale_com_pct_prec or addizionale_com_pct) / 100 / 9
 	addizionali_anno = 0.0
 	if conguaglio:
 		addizionali_anno = max(0.0, R_anno * tot_pct / 100 - (ytd_acconto + acconto))

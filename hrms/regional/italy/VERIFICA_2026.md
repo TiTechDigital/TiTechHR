@@ -25,3 +25,12 @@ Se il consulente ha deciso diversamente su uno di questi punti, aggiornare i par
 ## Registrazione nel sistema
 Il 17 dicembre 2026 sono stati compilati nel sito di HR (Italy Payroll Settings): `verified_by` = "Consulente del lavoro (approvazione comunicata dal titolare, E. Muja)" e `verified_on` = 2026-12-17.
 Nome e firma scritta del consulente vanno aggiunti appena disponibili.
+
+## Riscontro su fonti ufficiali (17 dicembre 2026)
+- **Art. 12 TUIR** (testo dell'Agenzia delle Entrate): coniuge (800 − 110 × R/15.000; 690; 690 × (80.000 − R)/40.000; maggiorazioni 10/20/30/20/10 € tra 29.000 e 35.200 €),
+  figli (950 € × (95.000 − R)/95.000, con 95.000 aumentato "per tutti" di 15.000 € per ogni figlio dopo il primo), altri familiari (750 € × (80.000 − R)/80.000).
+  Il PDF dell'Agenzia è la versione "in vigore dal 1/1/2013": per i figli vale in più il limite di età della circolare 4/E 2025 (da 21 a meno di 30 anni, o oltre con disabilità).
+- **Circolare AdE 4/E del 16 maggio 2025** (legge di bilancio 2025): trattamento integrativo con margine di 75 € e regola della fascia 15.000–28.000 €.
+- **INPS (notizia di febbraio 2026)**: massimale 122.295 € e aliquota aggiuntiva dell'1 % oltre 56.224 € annui (4.685 € mensili).
+- **Finanze / INPS**: acconto di addizionale comunale = 30 % dell'addizionale calcolata con l'aliquota dell'anno precedente sul reddito imponibile dell'anno precedente.
+- **Ancora da confermare con il consulente**: detrazione 15.000–28.000 € (45 € oppure 1.190 €), base del bonus cuneo, schema dell'acconto per i dipendenti.
