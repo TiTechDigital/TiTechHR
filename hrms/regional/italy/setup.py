@@ -18,7 +18,12 @@ COMPONENTS = [
 	("Altri contributi azienda", "ALTRA", "Employer Contribution"),
 	("INAIL", "INAIL", "Employer Contribution"),
 	("TFR (accantonamento)", "TFR", "Employer Contribution"),
+	("Trattamento integrativo", "TINT", "Earning"),
+	("Straordinario", "STRAO", "Earning"),
+	("Trasferta esente", "TRESE", "Earning"),
 ]
+# Componenti che non sono soggetti a INPS e IRPEF (solo nel netto)
+EXEMPT_COMPONENTS = ("Bonus cuneo fiscale (somma esente)", "Trattamento integrativo", "Trasferta esente")
 
 
 def setup():
@@ -28,6 +33,12 @@ def setup():
 	make_holiday_lists()
 	make_print_format()
 	frappe.get_single("Italy Payroll Settings").save(ignore_permissions=True)
+
+
+def after_migrate():
+	"""Dopo ogni aggiornamento: crea i componenti nuovi sui siti che usano già le paghe Italia (non tocca quelli esistenti)."""
+	if frappe.db.exists("DocType", "Italy Payroll Settings") and frappe.db.exists("Salary Component", "Retribuzione base"):
+		make_components()
 
 
 def uninstall():
@@ -48,6 +59,12 @@ def get_custom_fields():
 			{"fieldname": "it_cb", "fieldtype": "Column Break", "insert_after": "it_tempo_determinato"},
 			{"fieldname": "it_addizionali_pct", "fieldtype": "Float", "label": "Regional + municipal surcharge (%)", "insert_after": "it_cb", "description": "Sum of the two rates of the region and municipality of residence"},
 			{"fieldname": "it_altre_detrazioni", "fieldtype": "Currency", "label": "Other annual tax credits (€)", "insert_after": "it_addizionali_pct", "description": "Family dependants and other credits declared by the employee"},
+			{"fieldname": "it_addizionale_regionale_pct", "fieldtype": "Float", "label": "Regional surcharge (%)", "insert_after": "it_altre_detrazioni", "description": "Rate of the region. With the municipal rate it replaces the sum above."},
+			{"fieldname": "it_addizionale_comunale_pct", "fieldtype": "Float", "label": "Municipal surcharge (%)", "insert_after": "it_addizionale_regionale_pct", "description": "Rate of the municipality. Needed for the advance (acconto)."},
+			{"fieldname": "it_fam_cb", "fieldtype": "Column Break", "insert_after": "it_addizionale_comunale_pct"},
+			{"fieldname": "it_coniuge_a_carico", "fieldtype": "Check", "label": "Spouse dependent", "insert_after": "it_fam_cb"},
+			{"fieldname": "it_figli_21_a_carico", "fieldtype": "Int", "label": "Dependent children aged 21 or more", "insert_after": "it_coniuge_a_carico", "description": "Children under 21 are covered by the single allowance (assegno unico)."},
+			{"fieldname": "it_altri_familiari_a_carico", "fieldtype": "Int", "label": "Other dependants", "insert_after": "it_figli_21_a_carico"},
 		],
 		"Salary Slip": [
 			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Italy payroll", "insert_after": "net_pay", "collapsible": 1},
@@ -55,6 +72,16 @@ def get_custom_fields():
 			{"fieldname": "it_irpef_trattenuta", "fieldtype": "Currency", "label": "Income tax (IRPEF) withheld", "read_only": 1, "no_copy": 1, "insert_after": "it_imponibile_fiscale"},
 			{"fieldname": "it_giorni", "fieldtype": "Float", "label": "Days of the period", "read_only": 1, "no_copy": 1, "insert_after": "it_irpef_trattenuta"},
 			{"fieldname": "it_addizionali_anno", "fieldtype": "Currency", "label": "Annual surcharges (balance)", "read_only": 1, "no_copy": 1, "insert_after": "it_giorni"},
+			{"fieldname": "it_lordo", "fieldtype": "Currency", "label": "Gross counted for INPS", "read_only": 1, "no_copy": 1, "insert_after": "it_addizionali_anno"},
+			{"fieldname": "it_trattamento_integrativo", "fieldtype": "Currency", "label": "Integrative treatment", "read_only": 1, "no_copy": 1, "insert_after": "it_lordo"},
+			{"fieldname": "it_acconto_comunale", "fieldtype": "Currency", "label": "Municipal surcharge advance withheld", "read_only": 1, "no_copy": 1, "insert_after": "it_trattamento_integrativo"},
+		],
+		"Company": [
+			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Italy payroll", "insert_after": "default_holiday_list", "collapsible": 1},
+			{"fieldname": "it_ccnl", "fieldtype": "Data", "label": "Collective agreement (CCNL)", "insert_after": "it_section", "description": "Information for the payroll consultant."},
+			{"fieldname": "it_inps_azienda_rate", "fieldtype": "Float", "label": "Employer INPS (%)", "insert_after": "it_ccnl", "description": "Leave empty to use the general rate of the Italy Payroll Settings."},
+			{"fieldname": "it_altri_contributi_rate", "fieldtype": "Float", "label": "Other employer contributions (%)", "insert_after": "it_inps_azienda_rate", "description": "Depends on sector and CCNL. Leave empty to use the general rate."},
+			{"fieldname": "it_inail_rate", "fieldtype": "Float", "label": "INAIL (%)", "insert_after": "it_altri_contributi_rate", "description": "Depends on the tariff item. Leave empty to use the general rate."},
 		],
 	}
 
@@ -70,7 +97,7 @@ def make_components():
 				"salary_component_abbr": abbr,
 				"type": kind,
 				"depends_on_payment_days": 1 if name == "Retribuzione base" else 0,
-				"is_tax_applicable": 1 if kind == "Earning" and "somma esente" not in name else 0,
+				"is_tax_applicable": 1 if kind == "Earning" and name not in EXEMPT_COMPONENTS else 0,
 			}
 		)
 		doc.insert(ignore_permissions=True, ignore_mandatory=True, ignore_if_duplicate=True)

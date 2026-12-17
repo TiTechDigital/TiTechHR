@@ -88,14 +88,86 @@ def percentuale_bonus_cuneo(R: float, p: dict) -> float:
 	return 0.0
 
 
-def imposta_annua_effettiva(R: float, giorni: float, p: dict, tempo_determinato=False, altre_detrazioni=0.0) -> float:
+def quota_inps_aggiuntiva(p: dict, ytd_lordo: float, ytd_giorni: float, lordo: float, giorni: float) -> float:
+	"""Aliquota aggiuntiva INPS a carico del lavoratore sulla parte di retribuzione oltre la
+	"prima fascia di retribuzione pensionabile" (art. 3-ter D.L. 384/1992, L. 438/1992).
+
+	Calcolo cumulato sull'anno: la soglia annua è riproporzionata ai giorni trascorsi, e il cedolino
+	trattiene la differenza rispetto a quanto già dovuto fino al cedolino precedente (il conguaglio di
+	dicembre chiude l'anno con la soglia intera). Soglia e aliquota stanno in Italy Payroll Settings.
+	"""
+	soglia, aliquota = _f(p, "inps_extra_threshold"), _f(p, "inps_extra_rate") / 100
+	if soglia <= 0 or aliquota <= 0 or giorni <= 0:
+		return 0.0
+
+	def dovuto(l, g):
+		return max(0.0, l - soglia * min(g, 365) / 365) * aliquota
+
+	return max(0.0, dovuto(ytd_lordo + lordo, ytd_giorni + giorni) - dovuto(ytd_lordo, ytd_giorni))
+
+
+def detrazioni_familiari(R: float, p: dict, coniuge: bool = False, figli_21: int = 0, altri: int = 0) -> float:
+	"""Detrazioni per familiari a carico (art. 12 TUIR), importo annuo. Spente se `fam_enabled` è 0.
+
+	Coniuge: 800 − 110 × R/15.000 fino a 15.000 €; 690 € fino a 40.000 € (con le maggiorazioni
+	nelle fasce 29.000–35.200 €); 690 × (80.000 − R)/40.000 fino a 80.000 €.
+	Figli di 21 anni o più: 950 × (95.000 − R)/95.000 per figlio. Altri familiari: 750 × (80.000 − R)/80.000.
+	I figli sotto i 21 anni sono coperti dall'assegno unico e non danno detrazione.
+	DA CONFERMARE dal consulente del lavoro (per questo l'interruttore è spento di serie).
+	"""
+	if not _f(p, "fam_enabled") or R <= 0:
+		return 0.0
+	d = 0.0
+	if coniuge:
+		if R <= 15000:
+			d += 800 - 110 * R / 15000
+		elif R <= 40000:
+			d += 690
+			for lo, hi, extra in ((29000, 29200, 10), (29200, 34700, 20), (34700, 35000, 30), (35000, 35100, 20), (35100, 35200, 10)):
+				if lo < R <= hi:
+					d += extra
+		elif R <= 80000:
+			d += 690 * (80000 - R) / 40000
+	if figli_21 > 0 and R < 95000:
+		d += figli_21 * 950 * (95000 - R) / 95000
+	if altri > 0 and R < 80000:
+		d += altri * 750 * (80000 - R) / 80000
+	return max(0.0, d)
+
+
+def trattamento_integrativo_annuo(R: float, imposta_lorda: float, detrazione_lavoro: float, altre_detrazioni: float, p: dict) -> float:
+	"""Trattamento integrativo (ex bonus Renzi / D.L. 3/2020), importo annuo. Spento se `ti_enabled` è 0.
+
+	Fino a 15.000 €: spetta (1.200 €) se l'imposta lorda supera la detrazione per lavoro dipendente.
+	Da 15.000 a 28.000 €: spetta se le detrazioni (lavoro dipendente e altre) superano l'imposta lorda,
+	per la differenza e al massimo 1.200 €. DA CONFERMARE dal consulente del lavoro.
+	"""
+	if not _f(p, "ti_enabled") or R <= 0:
+		return 0.0
+	importo, l1, l2 = _f(p, "ti_amount"), _f(p, "ti_limit_1"), _f(p, "ti_limit_2")
+	if R <= l1:
+		return importo if imposta_lorda > detrazione_lavoro else 0.0
+	if R <= l2:
+		diff = (detrazione_lavoro + altre_detrazioni) - imposta_lorda
+		return min(importo, diff) if diff > 0 else 0.0
+	return 0.0
+
+
+
+def _altre(R, p, altre_detrazioni, famiglia):
+	"""Altre detrazioni annue: importo inserito a mano più quelle calcolate per i familiari a carico."""
+	fam = detrazioni_familiari(R, p, **famiglia) if famiglia else 0.0
+	return altre_detrazioni + fam
+
+
+def imposta_annua_effettiva(R: float, giorni: float, p: dict, tempo_determinato=False, altre_detrazioni=0.0, famiglia=None) -> float:
 	"""Imposta netta su un reddito annuo effettivo R, con detrazioni riproporzionate ai giorni."""
 	detr = detrazione_lavoro_dipendente(R, p, tempo_determinato) + ulteriore_detrazione_cuneo(R, p)
-	detr = detr * min(giorni, 365) / 365 + altre_detrazioni * min(giorni, 365) / 365
+	detr = detr * min(giorni, 365) / 365 + _altre(R, p, altre_detrazioni, famiglia) * min(giorni, 365) / 365
 	return max(0.0, irpef_lorda(R, p) - detr)
 
 
-def imposta_mensile_annualizzata(imponibile: float, giorni: float, p: dict, tempo_determinato=False, altre_detrazioni=0.0):
+def imposta_mensile_annualizzata(imponibile: float, giorni: float, p: dict, tempo_determinato=False, altre_detrazioni=0.0, famiglia=None):
 	"""Ritenuta del mese: imponibile annualizzato, imposta riproporzionata ai giorni.
 
 	Restituisce (imposta_mese, reddito_annualizzato).
@@ -104,9 +176,20 @@ def imposta_mensile_annualizzata(imponibile: float, giorni: float, p: dict, temp
 		return 0.0, 0.0
 	Ra = imponibile * 365 / giorni
 	detr = detrazione_lavoro_dipendente(Ra, p, tempo_determinato) + ulteriore_detrazione_cuneo(Ra, p)
-	detr += altre_detrazioni
+	detr += _altre(Ra, p, altre_detrazioni, famiglia)
 	imposta_annua = max(0.0, irpef_lorda(Ra, p) - detr)
 	return imposta_annua * giorni / 365, Ra
+
+
+def _ti(R, giorni, p, tempo_determinato, altre_detrazioni, famiglia):
+	"""Trattamento integrativo riproporzionato ai giorni (importo del periodo)."""
+	if not _f(p, "ti_enabled") or R <= 0:
+		return 0.0
+	g = min(giorni, 365)
+	detr_lav = (detrazione_lavoro_dipendente(R, p, tempo_determinato) + ulteriore_detrazione_cuneo(R, p)) * g / 365
+	altre = _altre(R, p, altre_detrazioni, famiglia) * g / 365
+	annuo = trattamento_integrativo_annuo(R, irpef_lorda(R, p) * g / 365, detr_lav, altre, p)
+	return annuo * g / 365 if g < 365 else annuo
 
 
 def calcola_mese(
@@ -123,18 +206,32 @@ def calcola_mese(
 	addizionali_pct: float = 0.0,
 	addizionali_saldo_precedente: float = 0.0,
 	mese: int = 1,
+	ytd_lordo: float = 0.0,
+	ytd_ti: float = 0.0,
+	ytd_acconto: float = 0.0,
+	addizionale_reg_pct: float = 0.0,
+	addizionale_com_pct: float = 0.0,
+	imponibile_anno_precedente: float = 0.0,
+	famiglia: dict | None = None,
+	esente: float = 0.0,
 ) -> dict:
 	"""Calcola una busta paga mensile.
 
 	lordo: retribuzione lorda del mese (incluse eventuali mensilità aggiuntive).
-	extra_lordo: parte del lordo che è mensilità aggiuntiva (13ª/14ª), tassata
-	all'aliquota marginale invece di essere annualizzata.
-	ytd_*: totali dei cedolini già emessi nello stesso anno.
+	extra_lordo: parte del lordo che non si annualizza (mensilità aggiuntive 13ª/14ª, straordinari e
+	altre voci variabili): è tassata all'aliquota marginale invece di essere annualizzata.
+	ytd_*: totali dei cedolini già emessi nello stesso anno (lordo, imponibile, IRPEF, giorni,
+	trattamento integrativo, acconto di addizionale comunale).
 	conguaglio: True nell'ultimo cedolino dell'anno o alla cessazione.
+	addizionale_reg_pct / addizionale_com_pct: aliquote separate (se non indicate vale `addizionali_pct`,
+	somma delle due, e non si calcola l'acconto comunale).
+	famiglia: {"coniuge": bool, "figli_21": int, "altri": int} per le detrazioni per familiari.
+	esente: importi esenti pagati nel mese (non entrano in INPS né IRPEF, solo nel netto).
 	"""
 	lordo = max(0.0, lordo)
 	inps_rate = (_f(p, "inps_employee_rate") + _f(p, "inps_employee_extra")) / 100
-	inps_lav = lordo * inps_rate
+	inps_extra = quota_inps_aggiuntiva(p, ytd_lordo, ytd_giorni, lordo, giorni)
+	inps_lav = lordo * inps_rate + inps_extra
 	imponibile = lordo - inps_lav
 	extra_imp = max(0.0, extra_lordo) * (1 - inps_rate)
 	ordinario = imponibile - extra_imp
@@ -144,28 +241,42 @@ def calcola_mese(
 	if ceiling and giorni > 0 and (lordo - extra_lordo) * 365 / giorni > ceiling:
 		warnings.append("Reddito annualizzato oltre il massimale contributivo: verificare con il consulente.")
 
-	imposta_ord, Ra = imposta_mensile_annualizzata(ordinario, giorni, p, tempo_determinato, altre_detrazioni)
+	imposta_ord, Ra = imposta_mensile_annualizzata(ordinario, giorni, p, tempo_determinato, altre_detrazioni, famiglia)
 	imposta_extra = extra_imp * aliquota_marginale(Ra, p) if extra_imp > 0 else 0.0
 
+	R_anno = ytd_imponibile + imponibile
+	g_anno = ytd_giorni + giorni
 	if conguaglio:
-		R_anno = ytd_imponibile + imponibile
-		g_anno = ytd_giorni + giorni
-		imposta_anno = imposta_annua_effettiva(R_anno, g_anno, p, tempo_determinato, altre_detrazioni)
+		imposta_anno = imposta_annua_effettiva(R_anno, g_anno, p, tempo_determinato, altre_detrazioni, famiglia)
 		irpef = imposta_anno - ytd_irpef
 	else:
-		R_anno = ytd_imponibile + imponibile
-		g_anno = ytd_giorni + giorni
 		irpef = imposta_ord + imposta_extra
 
 	bonus_pct = percentuale_bonus_cuneo(Ra, p) if Ra else 0.0
 	bonus = round(bonus_pct * ordinario, 2) if bonus_pct else 0.0
 
-	# addizionali regionale+comunale: saldo dell'anno scorso in 11 rate (gen–nov); il saldo
-	# dell'anno corrente si calcola a dicembre e viene trattenuto l'anno dopo
+	# trattamento integrativo (spento se ti_enabled = 0): mensile sul reddito annualizzato, a dicembre
+	# (o alla cessazione) conguaglio sull'anno effettivo
+	ti = 0.0
+	if _f(p, "ti_enabled"):
+		if conguaglio:
+			ti = _ti(R_anno, g_anno, p, tempo_determinato, altre_detrazioni, famiglia) - ytd_ti
+		else:
+			ti = _ti(Ra, giorni, p, tempo_determinato, altre_detrazioni, famiglia) if Ra else 0.0
+
+	# addizionali: saldo dell'anno scorso in 11 rate (gen-nov); il saldo dell'anno corrente si calcola
+	# a dicembre e viene trattenuto l'anno dopo. Acconto comunale (se attivo): rate di marzo-novembre.
+	separate = bool(addizionale_reg_pct or addizionale_com_pct)
+	tot_pct = (addizionale_reg_pct + addizionale_com_pct) if separate else addizionali_pct
 	rata_addizionali = 0.0
 	if addizionali_saldo_precedente and 1 <= mese <= 11:
 		rata_addizionali = addizionali_saldo_precedente / 11
-	addizionali_anno = R_anno * addizionali_pct / 100 if conguaglio else 0.0
+	acconto = 0.0
+	if separate and _f(p, "acconto_comunale_enabled") and addizionale_com_pct and imponibile_anno_precedente > 0 and 3 <= mese <= 11:
+		acconto = _f(p, "acconto_comunale_pct") / 100 * imponibile_anno_precedente * addizionale_com_pct / 100 / 9
+	addizionali_anno = 0.0
+	if conguaglio:
+		addizionali_anno = max(0.0, R_anno * tot_pct / 100 - (ytd_acconto + acconto))
 
 	tfr = lordo / _f(p, "tfr_divisor", 13.5) * (1 - _f(p, "tfr_fund_contribution") / 100)
 	inps_az = lordo * _f(p, "inps_employer_rate") / 100
@@ -175,12 +286,16 @@ def calcola_mese(
 	return {
 		"lordo": round(lordo, 2),
 		"inps_lavoratore": round(inps_lav, 2),
+		"inps_quota_aggiuntiva": round(inps_extra, 2),
 		"imponibile_fiscale": round(imponibile, 2),
 		"irpef": round(irpef, 2),
 		"bonus_cuneo": round(bonus, 2),
+		"trattamento_integrativo": round(ti, 2),
 		"rata_addizionali": round(rata_addizionali, 2),
+		"acconto_comunale": round(acconto, 2),
 		"addizionali_anno": round(addizionali_anno, 2),
-		"netto": round(lordo - inps_lav - irpef - rata_addizionali + bonus, 2),
+		"esente": round(esente, 2),
+		"netto": round(lordo - inps_lav - irpef - rata_addizionali - acconto + bonus + ti + esente, 2),
 		"tfr": round(tfr, 2),
 		"inps_azienda": round(inps_az, 2),
 		"altri_contributi_azienda": round(altri_az, 2),

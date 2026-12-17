@@ -1,0 +1,124 @@
+"""Prova del collegamento tra busta paga e motore, con un finto Frappe (senza sito):
+pytest hrms/regional/italy/test_slip.py (copiare engine.py, slip.py e questo file in una cartella con una cartella `hrms/regional/italy`)."""
+
+import datetime
+import importlib.util
+import pathlib
+import sys
+import types
+
+HERE = pathlib.Path(__file__).parent
+
+
+class Doc(dict):
+	__getattr__ = dict.get
+
+	def get(self, k, d=None):
+		return dict.get(self, k, d)
+
+
+def load(settings, employee, company_values, history, ):
+	"""Carica slip.py con un finto `frappe`."""
+	fr = types.ModuleType("frappe")
+	fr.get_cached_doc = lambda dt, name=None: (
+		types.SimpleNamespace(meta=types.SimpleNamespace(fields=[types.SimpleNamespace(fieldname=k, fieldtype=t) for k, t in settings["fields"]]), get=lambda k: settings["values"].get(k))
+		if dt == "Italy Payroll Settings" else employee
+	)
+	fr.db = types.SimpleNamespace(
+		sql=lambda q, args=None: [history(q, args)],
+		get_value=lambda dt, name, fields, as_dict=False: company_values,
+	)
+	fu = types.ModuleType("frappe.utils")
+	fu.cint = lambda v: int(v or 0)
+	fu.flt = lambda v, precision=None: round(float(v or 0), precision) if precision is not None else float(v or 0)
+	fu.getdate = lambda v: v if isinstance(v, datetime.date) else datetime.date.fromisoformat(str(v))
+	fu.date_diff = lambda a, b: (fu.getdate(a) - fu.getdate(b)).days
+	fu.get_last_day = lambda d: (d.replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1)
+	fr.utils = fu
+	sys.modules["frappe"], sys.modules["frappe.utils"] = fr, fu
+	pkg = types.ModuleType("hrms"); sub = types.ModuleType("hrms.regional"); it = types.ModuleType("hrms.regional.italy")
+	sys.modules.update({"hrms": pkg, "hrms.regional": sub, "hrms.regional.italy": it})
+	espec = importlib.util.spec_from_file_location("hrms.regional.italy.engine", HERE / "engine.py")
+	eng = importlib.util.module_from_spec(espec); sys.modules["hrms.regional.italy.engine"] = eng; espec.loader.exec_module(eng); it.engine = eng
+	sspec = importlib.util.spec_from_file_location("hrms.regional.italy.slip", HERE / "slip.py")
+	sl = importlib.util.module_from_spec(sspec); sspec.loader.exec_module(sl)
+	return sl
+
+
+SETTINGS_VALUES = dict(
+	irpef_limit_1=28000, irpef_rate_1=23, irpef_limit_2=50000, irpef_rate_2=33, irpef_rate_3=43,
+	det_limit_1=15000, det_limit_2=28000, det_limit_3=50000, det_max=1955, det_min=690, det_min_tempo_det=1380,
+	det_base=1910, det_extra=45, det_bonus_amount=65, det_bonus_from=25000, det_bonus_to=35000,
+	cuneo_bonus_limit_1=8500, cuneo_bonus_rate_1=7.1, cuneo_bonus_limit_2=15000, cuneo_bonus_rate_2=5.3,
+	cuneo_bonus_limit_3=20000, cuneo_bonus_rate_3=4.8, cuneo_detr_from=20000, cuneo_detr_full_to=32000, cuneo_detr_to=40000, cuneo_detr_amount=1000,
+	inps_employee_rate=9.19, inps_employee_extra=0, inps_employer_rate=23.81, employer_other_rate=0, inail_rate=0, inps_ceiling=122295,
+	tfr_divisor=13.5, tfr_fund_contribution=0.5, inps_extra_threshold=56224, inps_extra_rate=1,
+	ti_enabled=0, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000, fam_enabled=0, acconto_comunale_enabled=0, acconto_comunale_pct=30,
+)
+FIELDS = [(k, "Check" if k.endswith("_enabled") else "Float") for k in SETTINGS_VALUES]
+
+
+class Slip(Doc):
+	def get_amount_based_on_payment_days(self, row):
+		return (row.amount, row.amount)
+
+
+def slip(month, rows, relieving=None):
+	start = datetime.date(2026, month, 1)
+	end = (start.replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1)
+	earnings = [Doc(salary_component=c, amount=a, do_not_include_in_total=0) for c, a in rows]
+	return Slip(employee="E1", name="S", start_date=start, end_date=end, joining_date=None, relieving_date=relieving,
+		earnings=earnings, company="Cliente srl")
+
+
+def mk(settings_extra=None, employee_extra=None, company_values=None, history=None):
+	vals = dict(SETTINGS_VALUES, **(settings_extra or {}))
+	emp = Doc(date_of_joining="2020-01-01", it_mensilita="13", **(employee_extra or {}))
+	hist = history or (lambda q, a: (0, 0, 0, 0, 0, 0))
+	return load({"fields": FIELDS, "values": vals}, emp, company_values or {}, hist)
+
+
+def test_parametri_per_cliente_sovrascrivono_quelli_generali():
+	sl = mk(company_values={"it_inail_rate": 0.8, "it_altri_contributi_rate": None, "it_inps_azienda_rate": 24.5})
+	p = sl.params_for_company("Cliente srl")
+	assert p["inail_rate"] == 0.8 and p["inps_employer_rate"] == 24.5
+	assert p["employer_other_rate"] == 0  # campo vuoto: resta quello generale
+
+
+def test_cedolino_mensile_con_straordinario_ed_esente():
+	sl = mk()
+	s = slip(3, [("Retribuzione base", 2000), ("Straordinario", 300), ("Trasferta esente", 100)])
+	c = sl.calcola(s)
+	assert c["lordo"] == 2300  # ordinario + straordinario; l'esente è fuori
+	assert c["esente"] == 100
+	assert c["c13"] == 0
+	base = sl.calcola(slip(3, [("Retribuzione base", 2000)]))
+	assert c["irpef"] > base["irpef"] and c["netto"] > base["netto"]
+
+
+def test_tredicesima_a_dicembre_non_include_straordinario():
+	sl = mk()
+	c = sl.calcola(slip(12, [("Retribuzione base", 2000), ("Straordinario", 300)]))
+	assert abs(c["c13"] - 2000) < 0.01  # 12/12 dell'ordinario, senza i 300 di straordinario
+	assert abs(c["lordo"] - (2000 + 300 + 2000)) < 0.01
+
+
+def test_dati_di_inizio_anno_usati_per_quota_inps_e_conguaglio():
+	# lordo cumulato già alto: a dicembre scatta la quota aggiuntiva INPS
+	hist = lambda q, a: (60000.0, 9000.0, 335.0, 70000.0, 0.0, 0.0) if "it_lordo" in q and "start_date<%s" in q.replace(" ", "") or "it_lordo" in q else (0,)
+	sl = mk(history=hist)
+	c = sl.calcola(slip(12, [("Retribuzione base", 5000)]))
+	assert c["inps_quota_aggiuntiva"] > 0
+	assert c["conguaglio"] is True
+
+
+def test_familiari_e_addizionali_dal_dipendente():
+	sl = mk(
+		settings_extra={"fam_enabled": 1, "acconto_comunale_enabled": 1},
+		employee_extra={"it_coniuge_a_carico": 1, "it_figli_21_a_carico": 1, "it_addizionale_regionale_pct": 1.73, "it_addizionale_comunale_pct": 0.8},
+		history=lambda q, a: (20000.0,) if "it_imponibile_fiscale" in q and "sum(it_giorni)" not in q and "it_lordo" not in q and "it_addizionali_anno" not in q else (0, 0, 0, 0, 0, 0),
+	)
+	c = sl.calcola(slip(4, [("Retribuzione base", 2000)]))
+	assert c["acconto_comunale"] > 0
+	senza = mk(employee_extra={"it_addizionale_regionale_pct": 1.73, "it_addizionale_comunale_pct": 0.8}).calcola(slip(4, [("Retribuzione base", 2000)]))
+	assert c["irpef"] < senza["irpef"]  # detrazioni per familiari

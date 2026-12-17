@@ -47,6 +47,8 @@
   "contr_section",
   "inps_employee_rate",
   "inps_employee_extra",
+  "inps_extra_threshold",
+  "inps_extra_rate",
   "inps_employer_rate",
   "contr_cb3",
   "employer_other_rate",
@@ -54,7 +56,17 @@
   "inps_ceiling",
   "tfr_section",
   "tfr_divisor",
-  "tfr_fund_contribution"
+  "tfr_fund_contribution",
+  "ti_section",
+  "ti_enabled",
+  "ti_amount",
+  "ti_limit_1",
+  "ti_limit_2",
+  "fam_section",
+  "fam_enabled",
+  "acc_section",
+  "acconto_comunale_enabled",
+  "acconto_comunale_pct"
  ],
  "fields": [
   {
@@ -341,11 +353,84 @@
    "fieldtype": "Float",
    "label": "Guarantee fund contribution (%)",
    "default": "0.5"
+  },
+  {
+   "fieldname": "inps_extra_threshold",
+   "fieldtype": "Currency",
+   "label": "INPS additional contribution: threshold of the first pensionable band (€)",
+   "default": "56224",
+   "description": "Annual amount. 2026 value to be confirmed by the payroll consultant."
+  },
+  {
+   "fieldname": "inps_extra_rate",
+   "fieldtype": "Float",
+   "label": "INPS additional contribution on the part above the threshold, employee share (%)",
+   "default": "1"
+  },
+  {
+   "fieldname": "ti_section",
+   "fieldtype": "Section Break",
+   "label": "Integrative treatment (D.L. 3/2020)"
+  },
+  {
+   "fieldname": "ti_enabled",
+   "fieldtype": "Check",
+   "label": "Apply the integrative treatment",
+   "default": "0",
+   "description": "OFF until the payroll consultant confirms the rules for 2026 (eligibility depends on the amount of tax and credits)."
+  },
+  {
+   "fieldname": "ti_amount",
+   "fieldtype": "Currency",
+   "label": "Annual amount (€)",
+   "default": "1200"
+  },
+  {
+   "fieldname": "ti_limit_1",
+   "fieldtype": "Currency",
+   "label": "Income limit 1 (€)",
+   "default": "15000"
+  },
+  {
+   "fieldname": "ti_limit_2",
+   "fieldtype": "Currency",
+   "label": "Income limit 2 (€)",
+   "default": "28000"
+  },
+  {
+   "fieldname": "fam_section",
+   "fieldtype": "Section Break",
+   "label": "Tax credits for dependants (art. 12 TUIR)"
+  },
+  {
+   "fieldname": "fam_enabled",
+   "fieldtype": "Check",
+   "label": "Calculate tax credits for dependants",
+   "default": "0",
+   "description": "OFF until the payroll consultant confirms the formulas. Uses the fields of the Employee (spouse, children aged 21 or more, other dependants). The \"Other annual tax credits\" amount on the Employee keeps working."
+  },
+  {
+   "fieldname": "acc_section",
+   "fieldtype": "Section Break",
+   "label": "Municipal surcharge: advance"
+  },
+  {
+   "fieldname": "acconto_comunale_enabled",
+   "fieldtype": "Check",
+   "label": "Withhold the municipal surcharge advance (March to November)",
+   "default": "0",
+   "description": "OFF until confirmed. Needs the separate regional and municipal rates on the Employee. The advance is a percentage of last year's taxable income times the municipal rate."
+  },
+  {
+   "fieldname": "acconto_comunale_pct",
+   "fieldtype": "Float",
+   "label": "Advance (% of last year's municipal surcharge)",
+   "default": "30"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Italy Payroll Settings",

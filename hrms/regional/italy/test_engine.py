@@ -95,3 +95,142 @@ def test_addizionali_rate():
 	assert e.calcola_mese(P, 2500, 31, addizionali_saldo_precedente=550, mese=12)["rata_addizionali"] == 0
 	dic = e.calcola_mese(P, 2500, 31, ytd_imponibile=25000, addizionali_pct=2.0, conguaglio=True, mese=12)
 	near(dic["addizionali_anno"], (25000 + dic["imponibile_fiscale"]) * 0.02)
+
+
+# ---- novità: quota INPS aggiuntiva, familiari, trattamento integrativo, acconto comunale, esenti -------------
+
+P_NEW = dict(P, inps_extra_threshold=56224, inps_extra_rate=1, ti_enabled=1, ti_amount=1200, ti_limit_1=15000, ti_limit_2=28000,
+	fam_enabled=1, acconto_comunale_enabled=1, acconto_comunale_pct=30)
+
+
+def anno(p, ral, mensilita=13, **kw):
+	"""Simula 12 cedolini (13ª a dicembre) e restituisce le righe e i totali."""
+	g, gd = ral / mensilita, 365 / 12
+	ytd = dict(l=0.0, i=0.0, p=0.0, d=0.0, t=0.0, a=0.0)
+	rows = []
+	for m in range(1, 13):
+		dec = m == 12
+		r = e.calcola_mese(
+			p, lordo=g * (2 if dec and mensilita >= 13 else 1), giorni=gd, extra_lordo=g if dec and mensilita >= 13 else 0.0,
+			ytd_imponibile=ytd["i"], ytd_irpef=ytd["p"], ytd_giorni=ytd["d"], conguaglio=dec, mese=m,
+			ytd_lordo=ytd["l"], ytd_ti=ytd["t"], ytd_acconto=ytd["a"], **kw)
+		ytd["l"] += r["lordo"]; ytd["i"] += r["imponibile_fiscale"]; ytd["p"] += r["irpef"]; ytd["d"] += gd
+		ytd["t"] += r["trattamento_integrativo"]; ytd["a"] += r["acconto_comunale"]
+		rows.append(r)
+	tot = {k: round(sum(r[k] for r in rows), 2) for k in ("lordo", "inps_lavoratore", "inps_quota_aggiuntiva", "imponibile_fiscale", "irpef",
+		"bonus_cuneo", "trattamento_integrativo", "acconto_comunale", "netto")}
+	return rows, tot
+
+
+def test_quota_inps_aggiuntiva_zero_sotto_soglia():
+	assert e.quota_inps_aggiuntiva(P_NEW, 0, 0, 3000, 365 / 12) == 0
+	_, tot = anno(P_NEW, 50000)
+	assert tot["inps_quota_aggiuntiva"] == 0
+
+
+def test_quota_inps_aggiuntiva_totale_annuo():
+	for ral in (60000, 90000):
+		_, tot = anno(P_NEW, ral)
+		attesa = (tot["lordo"] - 56224) * 0.01
+		near(tot["inps_quota_aggiuntiva"], attesa, 0.05)
+	# disattivabile: aliquota 0 → nessuna quota
+	_, tot0 = anno(dict(P_NEW, inps_extra_rate=0), 90000)
+	assert tot0["inps_quota_aggiuntiva"] == 0
+
+
+def test_quota_inps_aggiuntiva_aumenta_inps_e_riduce_imponibile():
+	_, base = anno(dict(P_NEW, inps_extra_rate=0), 90000)
+	_, con = anno(P_NEW, 90000)
+	near(con["inps_lavoratore"] - base["inps_lavoratore"], con["inps_quota_aggiuntiva"], 0.05)
+	near(base["imponibile_fiscale"] - con["imponibile_fiscale"], con["inps_quota_aggiuntiva"], 0.05)
+
+
+def test_irpef_annua_trattenuta_uguale_a_quella_effettiva_con_tutte_le_novita():
+	for ral in (14000, 22000, 38000, 60000, 90000):
+		_, tot = anno(P_NEW, ral, famiglia={"coniuge": True, "figli_21": 1, "altri": 0})
+		fam = lambda R: e.detrazioni_familiari(R, P_NEW, coniuge=True, figli_21=1)
+		attesa = e.imposta_annua_effettiva(tot["imponibile_fiscale"], 365, P_NEW, famiglia={"coniuge": True, "figli_21": 1, "altri": 0})
+		near(tot["irpef"], attesa, 0.05)
+
+
+def test_detrazioni_familiari():
+	near(e.detrazioni_familiari(10000, P_NEW, coniuge=True), 800 - 110 * 10000 / 15000)
+	near(e.detrazioni_familiari(20000, P_NEW, coniuge=True), 690)
+	near(e.detrazioni_familiari(30000, P_NEW, coniuge=True), 710)  # fascia 29.200-34.700: +20
+	near(e.detrazioni_familiari(34900, P_NEW, coniuge=True), 720)  # fascia 34.700-35.000: +30
+	near(e.detrazioni_familiari(60000, P_NEW, coniuge=True), 345)
+	near(e.detrazioni_familiari(90000, P_NEW, coniuge=True), 0)
+	near(e.detrazioni_familiari(30000, P_NEW, figli_21=2), 2 * 950 * 65000 / 95000)
+	near(e.detrazioni_familiari(40000, P_NEW, altri=1), 750 * 40000 / 80000)
+	# spente: nessuna detrazione
+	assert e.detrazioni_familiari(20000, dict(P_NEW, fam_enabled=0), coniuge=True, figli_21=2, altri=1) == 0
+
+
+def test_detrazioni_familiari_riducono_irpef():
+	_, senza = anno(P_NEW, 30000)
+	_, con = anno(P_NEW, 30000, famiglia={"coniuge": True, "figli_21": 0, "altri": 0})
+	assert con["irpef"] < senza["irpef"]
+
+
+def test_trattamento_integrativo():
+	R = 12000
+	lorda = e.irpef_lorda(R, P_NEW)
+	near(e.trattamento_integrativo_annuo(R, lorda, e.detrazione_lavoro_dipendente(R, P_NEW), 0, P_NEW), 1200)
+	# incapiente: l'imposta lorda non supera la detrazione
+	assert e.trattamento_integrativo_annuo(8000, e.irpef_lorda(8000, P_NEW), e.detrazione_lavoro_dipendente(8000, P_NEW), 0, P_NEW) == 0
+	# 15.000-28.000: solo se le altre detrazioni superano l'imposta lorda, per la differenza (max 1.200)
+	R = 20000
+	lorda, det = e.irpef_lorda(R, P_NEW), e.detrazione_lavoro_dipendente(R, P_NEW)
+	assert e.trattamento_integrativo_annuo(R, lorda, det, 0, P_NEW) == 0
+	near(e.trattamento_integrativo_annuo(R, lorda, det, 3000, P_NEW), det + 3000 - lorda)
+	near(e.trattamento_integrativo_annuo(R, lorda, det, 10000, P_NEW), 1200)
+	assert e.trattamento_integrativo_annuo(30000, 1, 1, 99999, P_NEW) == 0
+	# spento
+	assert e.trattamento_integrativo_annuo(12000, 2760, 1955, 0, dict(P_NEW, ti_enabled=0)) == 0
+
+
+def test_trattamento_integrativo_in_busta_e_conguaglio():
+	rows, tot = anno(P_NEW, 12000)
+	near(tot["trattamento_integrativo"], 1200, 0.05)  # a fine anno il totale è l'importo annuo
+	assert rows[0]["trattamento_integrativo"] > 0
+	_, tot_off = anno(dict(P_NEW, ti_enabled=0), 12000)
+	assert tot_off["trattamento_integrativo"] == 0
+	near(tot["netto"] - tot_off["netto"], tot["trattamento_integrativo"], 0.05)
+
+
+def test_acconto_addizionale_comunale():
+	kw = dict(addizionale_reg_pct=1.73, addizionale_com_pct=0.8, imponibile_anno_precedente=20000)
+	rows, tot = anno(P_NEW, 22000, **kw)
+	rata = 0.30 * 20000 * 0.008 / 9
+	assert [r["acconto_comunale"] for r in rows[:2]] == [0, 0]  # gennaio e febbraio: nessun acconto
+	assert all(abs(r["acconto_comunale"] - round(rata, 2)) < 0.011 for r in rows[2:11])  # marzo-novembre
+	assert rows[11]["acconto_comunale"] == 0
+	near(tot["acconto_comunale"], 9 * rata, 0.1)
+	# il saldo da trattenere l'anno dopo = addizionali dell'anno meno l'acconto già trattenuto
+	atteso = tot["imponibile_fiscale"] * (1.73 + 0.8) / 100 - tot["acconto_comunale"]
+	near(rows[11]["addizionali_anno"], atteso, 0.1)
+	# acconto spento: nessuna rata e il saldo è l'intero importo
+	rows0, tot0 = anno(dict(P_NEW, acconto_comunale_enabled=0), 22000, **kw)
+	assert tot0["acconto_comunale"] == 0
+	near(rows0[11]["addizionali_anno"], tot0["imponibile_fiscale"] * 2.53 / 100, 0.1)
+
+
+def test_addizionali_senza_aliquote_separate_come_prima():
+	rows, _ = anno(P_NEW, 22000, addizionali_pct=2.0)
+	assert all(r["acconto_comunale"] == 0 for r in rows)
+	assert rows[11]["addizionali_anno"] > 0
+
+
+def test_importi_esenti_non_cambiano_tasse_e_aumentano_il_netto():
+	a = e.calcola_mese(P_NEW, lordo=2000, giorni=365 / 12)
+	b = e.calcola_mese(P_NEW, lordo=2000, giorni=365 / 12, esente=150)
+	assert a["inps_lavoratore"] == b["inps_lavoratore"] and a["irpef"] == b["irpef"]
+	near(b["netto"] - a["netto"], 150)
+
+
+def test_extra_variabile_tassato_a_aliquota_marginale_e_senza_annualizzare():
+	# 2.000 ordinari + 300 di straordinari (extra): l'imposta del mese è quella dell'ordinario più 300 × aliquota marginale
+	ord_only = e.calcola_mese(P_NEW, lordo=2000, giorni=365 / 12)
+	con = e.calcola_mese(P_NEW, lordo=2300, extra_lordo=300, giorni=365 / 12)
+	delta = con["irpef"] - ord_only["irpef"]
+	near(delta, 300 * (1 - 0.0919) * e.aliquota_marginale(con["reddito_annualizzato"], P_NEW), 0.05)

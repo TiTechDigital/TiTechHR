@@ -40824,3 +40824,135 @@ msgstr "“{0}” verrà rimosso."
 
 msgid "⏎ send · esc cancel"
 msgstr "⏎ invia · esc annulla"
+
+#: hrms/regional/italy
+msgid "Regional surcharge (%)"
+msgstr "Addizionale regionale (%)"
+
+#: hrms/regional/italy
+msgid "Rate of the region. With the municipal rate it replaces the sum above."
+msgstr "Aliquota della regione. Insieme a quella del comune sostituisce la somma indicata sopra."
+
+#: hrms/regional/italy
+msgid "Municipal surcharge (%)"
+msgstr "Addizionale comunale (%)"
+
+#: hrms/regional/italy
+msgid "Rate of the municipality. Needed for the advance (acconto)."
+msgstr "Aliquota del comune. Serve per l'acconto."
+
+#: hrms/regional/italy
+msgid "Spouse dependent"
+msgstr "Coniuge a carico"
+
+#: hrms/regional/italy
+msgid "Dependent children aged 21 or more"
+msgstr "Figli a carico di 21 anni o più"
+
+#: hrms/regional/italy
+msgid "Children under 21 are covered by the single allowance (assegno unico)."
+msgstr "I figli sotto i 21 anni sono coperti dall'assegno unico."
+
+#: hrms/regional/italy
+msgid "Other dependants"
+msgstr "Altri familiari a carico"
+
+#: hrms/regional/italy
+msgid "Gross counted for INPS"
+msgstr "Lordo considerato per l'INPS"
+
+#: hrms/regional/italy
+msgid "Integrative treatment"
+msgstr "Trattamento integrativo"
+
+#: hrms/regional/italy
+msgid "Municipal surcharge advance withheld"
+msgstr "Acconto di addizionale comunale trattenuto"
+
+#: hrms/regional/italy
+msgid "Collective agreement (CCNL)"
+msgstr "Contratto collettivo (CCNL)"
+
+#: hrms/regional/italy
+msgid "Information for the payroll consultant."
+msgstr "Informazione per il consulente del lavoro."
+
+#: hrms/regional/italy
+msgid "Employer INPS (%)"
+msgstr "INPS a carico azienda (%)"
+
+#: hrms/regional/italy
+msgid "Leave empty to use the general rate of the Italy Payroll Settings."
+msgstr "Lasciare vuoto per usare l'aliquota generale delle impostazioni paghe Italia."
+
+#: hrms/regional/italy
+msgid "Other employer contributions (%)"
+msgstr "Altri contributi a carico azienda (%)"
+
+#: hrms/regional/italy
+msgid "Depends on sector and CCNL. Leave empty to use the general rate."
+msgstr "Dipende da settore e CCNL. Lasciare vuoto per usare l'aliquota generale."
+
+#: hrms/regional/italy
+msgid "INAIL (%)"
+msgstr "INAIL (%)"
+
+#: hrms/regional/italy
+msgid "Depends on the tariff item. Leave empty to use the general rate."
+msgstr "Dipende dalla voce di tariffa. Lasciare vuoto per usare l'aliquota generale."
+
+#: hrms/regional/italy
+msgid "INPS additional contribution: threshold of the first pensionable band (€)"
+msgstr "Quota aggiuntiva INPS: soglia della prima fascia pensionabile (€)"
+
+#: hrms/regional/italy
+msgid "Annual amount. 2026 value to be confirmed by the payroll consultant."
+msgstr "Importo annuo. Valore 2026 da confermare dal consulente del lavoro."
+
+#: hrms/regional/italy
+msgid "INPS additional contribution on the part above the threshold, employee share (%)"
+msgstr "Quota aggiuntiva INPS sulla parte oltre la soglia, a carico del lavoratore (%)"
+
+#: hrms/regional/italy
+msgid "Integrative treatment (D.L. 3/2020)"
+msgstr "Trattamento integrativo (D.L. 3/2020)"
+
+#: hrms/regional/italy
+msgid "Apply the integrative treatment"
+msgstr "Applica il trattamento integrativo"
+
+#: hrms/regional/italy
+msgid "OFF until the payroll consultant confirms the rules for 2026 (eligibility depends on the amount of tax and credits)."
+msgstr "SPENTO finché il consulente del lavoro non conferma le regole 2026 (il diritto dipende dall'imposta e dalle detrazioni)."
+
+#: hrms/regional/italy
+msgid "Annual amount (€)"
+msgstr "Importo annuo (€)"
+
+#: hrms/regional/italy
+msgid "Income limit 1 (€)"
+msgstr "Limite di reddito 1 (€)"
+
+#: hrms/regional/italy
+msgid "Income limit 2 (€)"
+msgstr "Limite di reddito 2 (€)"
+
+#: hrms/regional/italy
+msgid "Tax credits for dependants (art. 12 TUIR)"
+msgstr "Detrazioni per familiari a carico (art. 12 TUIR)"
+
+#: hrms/regional/italy
+msgid "Calculate tax credits for dependants"
+msgstr "Calcola le detrazioni per familiari a carico"
+
+#: hrms/regional/italy
+msgid "Municipal surcharge: advance"
+msgstr "Addizionale comunale: acconto"
+
+#: hrms/regional/italy
+msgid "Withhold the municipal surcharge advance (March to November)"
+msgstr "Trattieni l'acconto di addizionale comunale (da marzo a novembre)"
+
+#: hrms/regional/italy
+msgid "Advance (% of last year's municipal surcharge)"
+msgstr "Acconto (% dell'addizionale comunale dell'anno scorso)"
