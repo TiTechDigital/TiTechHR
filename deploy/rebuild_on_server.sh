@@ -49,7 +49,7 @@ $COMPOSE exec -T backend bench --site "$SITE" clear-cache >/dev/null
 
 echo "== 6/6 Health check =="
 for i in $(seq 1 20); do
-  if curl -fsS "https://$SITE/api/method/ping" | grep -q pong; then echo "HEALTHY. Now running titechhr:$TAG (previous image titechhr:$PREV kept for rollback)."; exit 0; fi
+  if curl -fsS "https://$SITE/api/method/ping" | grep -q pong; then echo "HEALTHY. Now running titechhr:$TAG (previous image titechhr:$PREV kept for rollback)."; docker builder prune -f --max-used-space 6gb >/dev/null 2>&1 || true; exit 0; fi
   sleep 6
 done
 echo "Health check failed."; rollback; exit 1
