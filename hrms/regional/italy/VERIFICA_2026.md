@@ -22,5 +22,6 @@ Tutti i parametri preimpostati in `italy_payroll_settings.json` (anno 2026), com
 
 Se il consulente ha deciso diversamente su uno di questi punti, aggiornare i parametri e rifare i quattro cedolini di prova.
 
-## Da fare quando è disponibile l'accesso ad AWS
-Registrare sul sito di HR (Italy Payroll Settings): `verified_by` e `verified_on`.
+## Registrazione nel sistema
+Il 17 dicembre 2026 sono stati compilati nel sito di HR (Italy Payroll Settings): `verified_by` = "Consulente del lavoro (approvazione comunicata dal titolare, E. Muja)" e `verified_on` = 2026-12-17.
+Nome e firma scritta del consulente vanno aggiunti appena disponibili.
