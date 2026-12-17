@@ -24,6 +24,7 @@ def load(settings, employee, company_values, history, ):
 		types.SimpleNamespace(meta=types.SimpleNamespace(fields=[types.SimpleNamespace(fieldname=k, fieldtype=t) for k, t in settings["fields"]]), get=lambda k: settings["values"].get(k))
 		if dt == "Italy Payroll Settings" else employee
 	)
+	fr.get_meta = lambda dt: types.SimpleNamespace(has_field=lambda f: f in company_values or not company_values.get("__senza_campi__"))
 	fr.db = types.SimpleNamespace(
 		sql=lambda q, args=None: [history(q, args)],
 		get_value=lambda dt, name, fields, as_dict=False: company_values,
@@ -83,6 +84,12 @@ def test_parametri_per_cliente_sovrascrivono_quelli_generali():
 	p = sl.params_for_company("Cliente srl")
 	assert p["inail_rate"] == 0.8 and p["inps_employer_rate"] == 24.5
 	assert p["employer_other_rate"] == 0  # campo vuoto: resta quello generale
+
+
+def test_senza_campi_azienda_nel_database_si_usano_i_valori_generali():
+	sl = mk(company_values={"__senza_campi__": True})
+	p = sl.params_for_company("Cliente srl")
+	assert p["inail_rate"] == 0 and p["inps_employer_rate"] == 23.81
 
 
 def test_cedolino_mensile_con_straordinario_ed_esente():

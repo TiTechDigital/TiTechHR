@@ -50,7 +50,10 @@ def params_for_company(company: str | None) -> dict:
 	p = get_params()
 	if not company:
 		return p
-	values = frappe.db.get_value("Company", company, list(COMPANY_OVERRIDES), as_dict=True) or {}
+	# se i campi dell'azienda non esistono ancora nel database (migrazione non fatta), si usano i valori generali
+	meta = frappe.get_meta("Company")
+	fields = [f for f in COMPANY_OVERRIDES if meta.has_field(f)]
+	values = (frappe.db.get_value("Company", company, fields, as_dict=True) or {}) if fields else {}
 	for field, key in COMPANY_OVERRIDES.items():
 		v = values.get(field)
 		if v not in (None, ""):

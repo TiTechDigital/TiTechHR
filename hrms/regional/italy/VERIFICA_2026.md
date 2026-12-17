@@ -34,3 +34,10 @@ Nome e firma scritta del consulente vanno aggiunti appena disponibili.
 - **INPS (notizia di febbraio 2026)**: massimale 122.295 € e aliquota aggiuntiva dell'1 % oltre 56.224 € annui (4.685 € mensili).
 - **Finanze / INPS**: acconto di addizionale comunale = 30 % dell'addizionale calcolata con l'aliquota dell'anno precedente sul reddito imponibile dell'anno precedente.
 - **Ancora da confermare con il consulente**: detrazione 15.000–28.000 € (45 € oppure 1.190 €), base del bonus cuneo, schema dell'acconto per i dipendenti.
+
+## Messa in produzione (17 dicembre 2026)
+- Build `202612171734` in produzione sul server HR; migrazione eseguita; componenti *Straordinario*, *Trasferta esente*, *Trattamento integrativo* creati.
+- La migrazione NON aveva creato i campi personalizzati (Employee, Salary Slip, Company): creati a mano con `make_custom_fields()`. Dal commit successivo
+  `after_migrate` li crea da solo. La prova su dati reali (calcolo senza scrivere) lo aveva scoperto.
+- Impostazioni attive: quota INPS aggiuntiva (56.224 €, 1 %), trattamento integrativo (margine 75 €), detrazioni per familiari. Acconto comunale: spento.
+- Prova di calcolo sul sito: RAL 14.000 € → trattamento integrativo 100 €/mese; RAL 22.000 € → 0; RAL 60.000 € → nessun bonus.

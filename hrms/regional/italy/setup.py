@@ -38,6 +38,8 @@ def setup():
 def after_migrate():
 	"""Dopo ogni aggiornamento: crea i componenti nuovi sui siti che usano già le paghe Italia (non tocca quelli esistenti)."""
 	if frappe.db.exists("DocType", "Italy Payroll Settings") and frappe.db.exists("Salary Component", "Retribuzione base"):
+		# i campi nuovi non nascono da soli sui siti già installati: si creano (o aggiornano) a ogni migrazione
+		make_custom_fields(update=True)
 		make_components()
 
 
