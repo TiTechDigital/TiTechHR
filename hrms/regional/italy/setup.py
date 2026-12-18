@@ -21,6 +21,11 @@ COMPONENTS = [
 	("Trattamento integrativo", "TINT", "Earning"),
 	("Straordinario", "STRAO", "Earning"),
 	("Trasferta esente", "TRESE", "Earning"),
+	("Trasferta (parte imponibile)", "TRIMP", "Earning"),
+	("Indennità INPS/INAIL anticipata", "INDEN", "Earning"),
+	("Integrazione assenze a carico azienda", "INTEG", "Earning"),
+	("Trattenuta assenze (malattia, maternità, infortunio)", "TRATT", "Deduction"),
+	("Recupero bonus e trattamento integrativo", "RECUP", "Deduction"),
 ]
 # Componenti che non sono soggetti a INPS e IRPEF (solo nel netto)
 EXEMPT_COMPONENTS = ("Bonus cuneo fiscale (somma esente)", "Trattamento integrativo", "Trasferta esente")
@@ -83,6 +88,22 @@ def get_custom_fields():
 			{"fieldname": "it_lordo", "fieldtype": "Currency", "label": "Gross counted for INPS", "read_only": 1, "no_copy": 1, "insert_after": "it_addizionali_anno"},
 			{"fieldname": "it_trattamento_integrativo", "fieldtype": "Currency", "label": "Integrative treatment", "read_only": 1, "no_copy": 1, "insert_after": "it_lordo"},
 			{"fieldname": "it_acconto_comunale", "fieldtype": "Currency", "label": "Municipal surcharge advance withheld", "read_only": 1, "no_copy": 1, "insert_after": "it_trattamento_integrativo"},
+			{"fieldname": "it_bonus", "fieldtype": "Currency", "label": "Tax wedge bonus given (signed)", "read_only": 1, "no_copy": 1, "insert_after": "it_acconto_comunale"},
+			{"fieldname": "it_recupero_residuo", "fieldtype": "Currency", "label": "Amount still to be recovered", "read_only": 1, "no_copy": 1, "insert_after": "it_bonus", "description": "Bonus or integrative treatment no longer due: over 60 € it is recovered in 10 instalments."},
+			{"fieldname": "it_recupero_rata", "fieldtype": "Currency", "label": "Recovery instalment", "read_only": 1, "no_copy": 1, "insert_after": "it_recupero_residuo"},
+			{"fieldname": "it_var_section", "fieldtype": "Section Break", "label": "Italy payroll: overtime, business trips, absences", "insert_after": "it_recupero_rata", "collapsible": 1},
+			{"fieldname": "it_ore_straordinario", "fieldtype": "Float", "label": "Overtime hours", "no_copy": 1, "insert_after": "it_var_section", "description": "Paid at the hourly rate × (1 + surcharge). The company needs the CCNL hourly divisor and surcharge."},
+			{"fieldname": "it_trasferta_importo", "fieldtype": "Currency", "label": "Flat-rate business trip allowance paid (€)", "no_copy": 1, "insert_after": "it_ore_straordinario", "description": "Split into tax-free part (up to the daily limit) and taxable part."},
+			{"fieldname": "it_giorni_trasferta_italia", "fieldtype": "Float", "label": "Business trip days in Italy", "no_copy": 1, "insert_after": "it_trasferta_importo"},
+			{"fieldname": "it_giorni_trasferta_estero", "fieldtype": "Float", "label": "Business trip days abroad", "no_copy": 1, "insert_after": "it_giorni_trasferta_italia"},
+			{"fieldname": "it_trasferta_rimborsi", "fieldtype": "Select", "label": "Meals or lodging paid separately", "options": "\nMeals or lodging provided\nMeals and lodging provided", "no_copy": 1, "insert_after": "it_giorni_trasferta_estero", "description": "The tax-free limit drops by one third (one of the two) or two thirds (both)."},
+			{"fieldname": "it_var_cb", "fieldtype": "Column Break", "insert_after": "it_trasferta_rimborsi"},
+			{"fieldname": "it_giorni_malattia", "fieldtype": "Int", "label": "Sick days this month (calendar days)", "no_copy": 1, "insert_after": "it_var_cb"},
+			{"fieldname": "it_giorni_malattia_prec", "fieldtype": "Int", "label": "Sick days already counted in the same illness", "no_copy": 1, "insert_after": "it_giorni_malattia", "description": "Needed for the percentage bands and the 180-day limit."},
+			{"fieldname": "it_giorni_maternita", "fieldtype": "Int", "label": "Maternity days this month", "no_copy": 1, "insert_after": "it_giorni_malattia_prec"},
+			{"fieldname": "it_giorni_maternita_prec", "fieldtype": "Int", "label": "Maternity days already counted", "no_copy": 1, "insert_after": "it_giorni_maternita"},
+			{"fieldname": "it_giorni_infortunio", "fieldtype": "Int", "label": "Injury days this month (counting from the day of the accident)", "no_copy": 1, "insert_after": "it_giorni_maternita_prec"},
+			{"fieldname": "it_giorni_infortunio_prec", "fieldtype": "Int", "label": "Injury days already counted", "no_copy": 1, "insert_after": "it_giorni_infortunio"},
 		],
 		"Company": [
 			{"fieldname": "it_section", "fieldtype": "Section Break", "label": "Italy payroll", "insert_after": "default_holiday_list", "collapsible": 1},
@@ -90,6 +111,8 @@ def get_custom_fields():
 			{"fieldname": "it_inps_azienda_rate", "fieldtype": "Float", "label": "Employer INPS (%)", "insert_after": "it_ccnl", "description": "Leave empty to use the general rate of the Italy Payroll Settings."},
 			{"fieldname": "it_altri_contributi_rate", "fieldtype": "Float", "label": "Other employer contributions (%)", "insert_after": "it_inps_azienda_rate", "description": "Depends on sector and CCNL. Leave empty to use the general rate."},
 			{"fieldname": "it_inail_rate", "fieldtype": "Float", "label": "INAIL (%)", "insert_after": "it_altri_contributi_rate", "description": "Depends on the tariff item. Leave empty to use the general rate."},
+			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_inail_rate", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
+			{"fieldname": "it_magg_straordinario", "fieldtype": "Float", "label": "Overtime surcharge of the CCNL (%)", "insert_after": "it_divisore_orario", "description": "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."},
 		],
 	}
 

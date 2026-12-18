@@ -49,3 +49,24 @@ e nome del conto predefinito, nessun IBAN). Trovati e corretti due difetti:
 2. `get_employee_email` restituiva lo user id (un codice) invece dell'email: la richiesta di ferie non si salvava. Ora traduce l'utente nel suo indirizzo.
 Prova di scrittura: ferie (propria creata, a nome altrui negata, oltre il saldo e sovrapposte rifiutate, auto-approvazione ignorata), timbrature entrata/uscita, richiesta di regolarizzazione.
 Dopo la prova tutti i dati di prova sono stati cancellati e i conteggi sono tornati identici.
+
+## Verifica approfondita su fonti ufficiali (18 dicembre 2026)
+Testo letto: circolare Agenzia delle Entrate **4/E del 16 maggio 2025** (PDF dell'Agenzia).
+1. **Detrazione 15.000–28.000 €: risolto.** La tabella della circolare dà `1.910 + 1.190 × [(28.000 − reddito)/(28.000 − 15.000)]`. Il valore 45 € era sbagliato
+   (fonte secondaria). Impostato 1.190. Effetto: per RAL 22.000 € la detrazione sale di circa 706 € l'anno rispetto al valore precedente.
+2. **Base del bonus: risolto.** La legge (l. 207/2024 art. 1 c. 4) applica la percentuale al "reddito di lavoro dipendente"; per il sostituto è l'imponibile
+   fiscale (al netto dell'INPS del lavoratore). La percentuale si sceglie sul reddito annualizzato. Il bonus spetta se il reddito complessivo non supera 20.000 €;
+   nel conguaglio si verifica e, se non spetta, si recupera (oltre 60 € in 10 rate). Implementato.
+3. **Acconto comunale per i dipendenti:** resta spento. È un'applicazione legittima del sostituto (30 % sull'imponibile dell'anno precedente, aliquota dell'anno
+   precedente), ma richiede i dati dell'anno precedente per ogni dipendente; si accende per cliente quando il consulente conferma di volerlo.
+4. **Recupero rate:** la circolare dice **10 rate** (non 8) oltre 60 €: implementato.
+5. **Trasferte (art. 51 c. 5 TUIR):** 46,48 € Italia, 77,47 € estero; riduzione di un terzo con vitto o alloggio, di due terzi con entrambi (la fonte secondaria
+   riportava 61,65 € per l'estero ridotto: è un refuso, un terzo in meno di 77,47 € è 51,65 €). Importi nei parametri.
+6. **Malattia:** INPS 50 % dal 4° al 20° giorno, 66,66 % dal 21° al 180° (pagine INPS). **Maternità:** 80 % (D.Lgs. 151/2001 art. 22). **Infortunio** (pagina INAIL):
+   60 % fino al 90° giorno, 75 % dal 91°, dal 4° giorno dopo l'infortunio; l'azienda paga il giorno dell'infortunio al 100 % e i 3 successivi al 60 %.
+   Le integrazioni del CCNL non si conoscono: parametri a 0.
+7. **Maggiorazione di 65 € (reddito 25.000–35.000 €):** presente in tutte le fonti secondarie, assente dalla tabella della circolare (che è uno schema): mantenuta.
+   Da confermare dal consulente insieme al resto.
+
+Cosa resta al consulente: nome e firma dell'approvazione, CCNL del cliente (divisore orario, maggiorazione straordinari, integrazioni di malattia/maternità/infortunio),
+settore e voce INAIL, decisione sull'acconto comunale.

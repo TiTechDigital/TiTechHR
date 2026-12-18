@@ -26,10 +26,16 @@ TI = "Trattamento integrativo"
 STRAO = "Straordinario"  # voce variabile: tassata all'aliquota marginale, non entra nella base della 13ª/14ª
 TRASF = "Trasferta esente"  # importo esente da INPS e IRPEF: va solo nel netto
 
-MY_EARNINGS = (C13, C14, BONUS, TI)
+TRIMP = "Trasferta (parte imponibile)"  # eccedenza sul limite esente: variabile, soggetta a INPS e IRPEF
+INDEN = "Indennità INPS/INAIL anticipata"  # malattia, maternità, infortunio: imponibile IRPEF, senza INPS
+INTEG = "Integrazione assenze a carico azienda"  # parte pagata dall'azienda nei giorni di assenza: retribuzione ordinaria
+TRATT = "Trattenuta assenze (malattia, maternità, infortunio)"  # toglie la retribuzione dei giorni di assenza
+RECUP = "Recupero bonus e trattamento integrativo"  # somme non spettanti, in 10 rate se sopra 60 euro
+
+MY_EARNINGS = (C13, C14, BONUS, TI, TRIMP, INDEN, INTEG)
 EXEMPT = (TRASF,)
-VARIABLE = (STRAO,)
-MY_DEDUCTIONS = (INPS, IRPEF, ADD)
+VARIABLE = (STRAO, TRIMP)
+MY_DEDUCTIONS = (INPS, IRPEF, ADD, TRATT, RECUP)
 MY_EMPLOYER = (E_INPS, E_ALTRI, E_INAIL, E_TFR)
 
 
@@ -43,6 +49,8 @@ COMPANY_OVERRIDES = {
 	"it_inps_azienda_rate": "inps_employer_rate",
 	"it_altri_contributi_rate": "employer_other_rate",
 	"it_inail_rate": "inail_rate",
+	"it_divisore_orario": "overtime_divisor",
+	"it_magg_straordinario": "overtime_surcharge_pct",
 }
 
 
@@ -130,16 +138,64 @@ def _ordinary_gross(slip) -> float:
 	return _gross_parts(slip)[0]
 
 
+def _amount(slip, component: str) -> float:
+	return sum(flt(d.amount) for d in slip.get("earnings") if d.salary_component == component)
+
+
+def _prepare_variable_rows(slip, p: dict) -> dict:
+	"""Straordinari, trasferte e assenze indennizzate: crea le righe a partire dai campi del cedolino.
+
+	Restituisce {"trattenuta": importo tolto dalla retribuzione, "avvisi": [...]}. Se un campo è vuoto la riga non c'è;
+	i parametri mancanti non vengono inventati: si lascia un avviso invece di calcolare."""
+	avvisi = []
+	base = _gross_parts(slip)[0]  # solo la retribuzione ricorrente della struttura (le righe nostre sono escluse)
+
+	ore = flt(slip.get("it_ore_straordinario"))
+	if ore > 0:
+		div, magg = flt(p.get("overtime_divisor")), p.get("overtime_surcharge_pct")
+		if div <= 0 or magg in (None, ""):
+			avvisi.append("Straordinario non calcolato: nell'azienda mancano il divisore orario e la maggiorazione del CCNL.")
+		else:
+			_set_row(slip, "earnings", STRAO, engine.straordinario(base, ore, div, flt(magg)))
+
+	importo = flt(slip.get("it_trasferta_importo"))
+	rimborsi = TRASFERTA_RIMBORSI.get(slip.get("it_trasferta_rimborsi") or "", "")
+	esente, imponibile = engine.trasferta(importo, flt(slip.get("it_giorni_trasferta_italia")), flt(slip.get("it_giorni_trasferta_estero")), p, rimborsi)
+	if importo > 0 and not (flt(slip.get("it_giorni_trasferta_italia")) or flt(slip.get("it_giorni_trasferta_estero"))):
+		avvisi.append("Trasferta: indicare i giorni in Italia o all'estero, altrimenti tutto l'importo è imponibile.")
+	if importo > 0:
+		_set_row(slip, "earnings", TRASF, esente)
+	_set_row(slip, "earnings", TRIMP, imponibile)
+
+	div_g = flt(p.get("ass_divisore")) or 30.0
+	paga_g = base / div_g if div_g else 0.0
+	trattenuta = indennita = integrazione = 0.0
+	for tipo, campo in (("malattia", "malattia"), ("maternita", "maternita"), ("infortunio", "infortunio")):
+		g = flt(slip.get("it_giorni_" + campo))
+		if g > 0:
+			r = engine.assenza_indennizzata(tipo, g, flt(slip.get("it_giorni_%s_prec" % campo)), paga_g, p)
+			trattenuta += r["trattenuta"]
+			indennita += r["indennita_ente"]
+			integrazione += r["integrazione_azienda"]
+	_set_row(slip, "earnings", INDEN, indennita)
+	_set_row(slip, "earnings", INTEG, integrazione)
+	return {"trattenuta": round(trattenuta, 2), "avvisi": avvisi}
+
+
+TRASFERTA_RIMBORSI = {"Meals or lodging provided": "vitto_o_alloggio", "Meals and lodging provided": "vitto_e_alloggio"}
+
+
 def _ytd(slip) -> dict:
 	year_start = f"{getdate(slip.start_date).year}-01-01"
 	res = frappe.db.sql(
 		"""select coalesce(sum(it_imponibile_fiscale),0), coalesce(sum(it_irpef_trattenuta),0), coalesce(sum(it_giorni),0),
-		coalesce(sum(it_lordo),0), coalesce(sum(it_trattamento_integrativo),0), coalesce(sum(it_acconto_comunale),0)
+		coalesce(sum(it_lordo),0), coalesce(sum(it_trattamento_integrativo),0), coalesce(sum(it_acconto_comunale),0),
+		coalesce(sum(it_bonus),0)
 		from `tabSalary Slip`
 		where employee=%s and docstatus<2 and name!=%s and start_date>=%s and start_date<%s""",
 		(slip.employee, slip.name or "", year_start, slip.start_date),
 	)[0]
-	return {"imponibile": flt(res[0]), "irpef": flt(res[1]), "giorni": flt(res[2]), "lordo": flt(res[3]), "ti": flt(res[4]), "acconto": flt(res[5])}
+	return {"imponibile": flt(res[0]), "irpef": flt(res[1]), "giorni": flt(res[2]), "lordo": flt(res[3]), "ti": flt(res[4]), "acconto": flt(res[5]), "bonus": flt(res[6])}
 
 
 def _imponibile_anno_precedente(slip) -> float:
@@ -162,14 +218,32 @@ def _addizionali_saldo_precedente(slip) -> float:
 	return flt(val)
 
 
-def calcola(slip) -> dict:
-	p = params_for_company(slip.get("company"))
+def _recupero_precedente(slip) -> tuple[float, float]:
+	"""(residuo, rata) lasciati dall'ultimo cedolino precedente del dipendente (zero se non c'è nulla da recuperare)."""
+	row = frappe.db.sql(
+		"""select it_recupero_residuo, it_recupero_rata from `tabSalary Slip`
+		where employee=%s and docstatus<2 and name!=%s and start_date<%s order by start_date desc limit 1""",
+		(slip.employee, slip.name or "", slip.start_date),
+	)
+	return (flt(row[0][0]), flt(row[0][1])) if row else (0.0, 0.0)
+
+
+def calcola(slip, p: dict | None = None, variabili: dict | None = None) -> dict:
+	p = p or params_for_company(slip.get("company"))
+	variabili = variabili or {"trattenuta": 0.0, "avvisi": []}
 	emp = frappe.get_cached_doc("Employee", slip.employee)
 	mensilita = cint(emp.get("it_mensilita") or 13)
 	joining = getdate(emp.date_of_joining) if emp.date_of_joining else None
 	end = getdate(slip.end_date)
 
 	ordinario, variabile, esente = _gross_parts(slip)
+	variabile += _amount(slip, TRIMP)
+	# retribuzione dei giorni di assenza indennizzata: tolta dalla base di INPS e IRPEF (le somme dell'ente e l'integrazione
+	# aziendale rientrano con le loro righe)
+	trattenuta = min(variabili["trattenuta"], ordinario)
+	integrazione = _amount(slip, INTEG)
+	indennita = _amount(slip, INDEN)
+	ordinario = ordinario - trattenuta + integrazione
 	extra = 0.0
 	c13 = c14 = 0.0
 	if end.month == 12 and mensilita >= 13:
@@ -181,12 +255,17 @@ def calcola(slip) -> dict:
 	relieving = getdate(slip.relieving_date) if slip.relieving_date else None
 	conguaglio = end.month == 12 or bool(relieving and relieving <= end)
 	ytd = _ytd(slip)
+	rec_residuo, rec_rata = _recupero_precedente(slip)
 
 	calc = engine.calcola_mese(
 		p,
 		lordo=ordinario + extra,
 		extra_lordo=extra,
 		esente=esente,
+		indennita=indennita,
+		ytd_bonus=ytd["bonus"],
+		recupero_residuo=rec_residuo,
+		recupero_rata=rec_rata,
 		giorni=_period_days(slip),
 		ytd_imponibile=ytd["imponibile"],
 		ytd_irpef=ytd["irpef"],
@@ -213,7 +292,9 @@ def calcola(slip) -> dict:
 			"quota_altri": flt(emp.get("it_quota_altri_pct")) if emp.get("it_quota_altri_pct") not in (None, "") else 100.0,
 		},
 	)
-	calc.update({"c13": round(c13, 2), "c14": round(c14, 2), "conguaglio": conguaglio, "giorni": _period_days(slip)})
+	calc.update({"c13": round(c13, 2), "c14": round(c14, 2), "conguaglio": conguaglio, "giorni": _period_days(slip),
+		"trattenuta_assenze": round(trattenuta, 2)})
+	calc["warnings"] = list(calc["warnings"]) + list(variabili["avvisi"])
 	return calc
 
 
@@ -221,8 +302,12 @@ def apply_regional_deductions(slip):
 	"""Mensilità aggiuntive, INPS, IRPEF, bonus cuneo e addizionali."""
 	if slip.docstatus == 2:
 		return
-	calc = calcola(slip)
+	p = params_for_company(slip.get("company"))
+	variabili = _prepare_variable_rows(slip, p)
+	calc = calcola(slip, p, variabili)
 	slip._it_calc = calc
+	for w in calc["warnings"]:
+		frappe.msgprint(w, indicator="orange", alert=True)
 
 	_set_row(slip, "earnings", C13, calc["c13"])
 	_set_row(slip, "earnings", C14, calc["c14"])
@@ -235,13 +320,19 @@ def apply_regional_deductions(slip):
 	_set_row(slip, "deductions", INPS, calc["inps_lavoratore"])
 	_set_row(slip, "deductions", IRPEF, calc["irpef"])
 	_set_row(slip, "deductions", ADD, calc["rata_addizionali"] + calc["acconto_comunale"])
+	_set_row(slip, "deductions", TRATT, calc["trattenuta_assenze"])
+	_set_row(slip, "deductions", RECUP, calc["recupero_trattenuta"])
 
 	slip.it_imponibile_fiscale = calc["imponibile_fiscale"]
 	slip.it_irpef_trattenuta = calc["irpef"]
 	slip.it_giorni = calc["giorni"]
 	slip.it_addizionali_anno = calc["addizionali_anno"]
 	slip.it_lordo = calc["lordo"]
-	slip.it_trattamento_integrativo = calc["trattamento_integrativo"]
+	# i totali con segno servono ai conguagli: quello che è stato dato meno quello da recuperare
+	slip.it_trattamento_integrativo = calc["trattamento_integrativo_netto"]
+	slip.it_bonus = calc["bonus_cuneo_netto"]
+	slip.it_recupero_residuo = calc["recupero_residuo"]
+	slip.it_recupero_rata = calc["recupero_rata"]
 	slip.it_acconto_comunale = calc["acconto_comunale"]
 
 

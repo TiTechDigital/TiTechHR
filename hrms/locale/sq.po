@@ -66,8 +66,8 @@ msgid "Base of brackets 2 and 3 (€)"
 msgstr "Baza e shkallëve 2 dhe 3 (€)"
 
 #: hrms/regional/italy
-msgid "Bracket 2 supplement (€) - TO BE VERIFIED"
-msgstr "Shtesa e shkallës 2 (€) - PËR T'U VERIFIKUAR"
+msgid "Bracket 2 supplement (€)"
+msgstr "Shtesa e shkallës 2 (€)"
 
 #: hrms/regional/italy
 msgid "Supplement for middle incomes (€)"
@@ -182,11 +182,11 @@ msgstr "Data e verifikimit"
 
 #: hrms/regional/italy
 msgid ""
-"Sources disagree on this figure (45 makes the curve continuous; some sources"
-" report 1,190). Have the consultant confirm before use."
+"Art. 13 TUIR, c. 1: 1,910 + 1,190 × (28,000 − income) / 13,000 (circ. AdE 4/E "
+"of 16 May 2025, table of the employee credit)."
 msgstr ""
-"Burimet nuk përputhen për këtë shifër (45 e bën kurbën të vazhdueshme; disa "
-"raportojnë 1.190). Konfirmojeni me konsulentin para përdorimit."
+"Neni 13 TUIR, k. 1: 1.910 + 1.190 × (28.000 − të ardhurat) / 13.000 (qarkorja "
+"AdE 4/E e 16 majit 2025, tabela e zbritjes për punonjësit)."
 
 #: hrms/regional/italy
 msgid "Italy Payroll Settings"
@@ -12743,3 +12743,231 @@ msgstr "arsye"
 #: hrms/controllers/employee_reminders.py:265
 msgid "year"
 msgstr "vit"
+
+#: hrms/regional/italy
+msgid "Variable items and absences"
+msgstr "Zëra variabël dhe mungesa"
+
+#: hrms/regional/italy
+msgid "Business trip allowance, Italy: tax-free per day (€)"
+msgstr "Shtesa e udhëtimit në Itali: e përjashtuar nga tatimi në ditë (€)"
+
+#: hrms/regional/italy
+msgid "Art. 51 c. 5 TUIR, flat-rate allowance outside the municipality. Reduced by one third if meals or lodging are provided or reimbursed, by two thirds if both."
+msgstr "Neni 51 k. 5 TUIR, shtesë paushall jashtë komunës. Zvogëlohet me një të tretën nëse ushqimi ose strehimi ofrohen ose rimbursohen, me dy të tretat nëse të dyja."
+
+#: hrms/regional/italy
+msgid "Business trip allowance, abroad: tax-free per day (€)"
+msgstr "Shtesa e udhëtimit jashtë vendit: e përjashtuar nga tatimi në ditë (€)"
+
+#: hrms/regional/italy
+msgid "Divisor for the daily pay of absences (days)"
+msgstr "Pjesëtuesi për pagën ditore të mungesave (ditë)"
+
+#: hrms/regional/italy
+msgid "Daily pay = monthly ordinary pay / this divisor (monthly-paid employees). Check with the consultant for hourly-paid staff."
+msgstr "Paga ditore = paga e zakonshme mujore / ky pjesëtues (të paguarit mujor). Për të paguarit me orë verifikojeni me konsulentin."
+
+#: hrms/regional/italy
+msgid "Sickness (INPS)"
+msgstr "Sëmundja (INPS)"
+
+#: hrms/regional/italy
+msgid "Waiting days not paid by INPS (days)"
+msgstr "Ditët e pritjes që nuk i paguan INPS (ditë)"
+
+#: hrms/regional/italy
+msgid "INPS pays from the 4th day. Contracts may make the employer pay the waiting days (see below)."
+msgstr "INPS paguan nga dita e 4-t. Kontratat mund ta detyrojnë punëdhënësin t'i paguajë ditët e pritjes (shih më poshtë)."
+
+#: hrms/regional/italy
+msgid "INPS allowance, days 4 to 20 (%)"
+msgstr "Dëmshpërblimi INPS, ditët 4 deri në 20 (%)"
+
+#: hrms/regional/italy
+msgid "Percentage of the average daily pay (INPS, employees)."
+msgstr "Përqindja e pagës mesatare ditore (INPS, punonjës)."
+
+#: hrms/regional/italy
+msgid "End of the first band (day of the event)"
+msgstr "Fundi i shkallës së parë (dita e ngjarjes)"
+
+#: hrms/regional/italy
+msgid "INPS allowance, from day 21 (%)"
+msgstr "Dëmshpërblimi INPS, nga dita e 21-të (%)"
+
+#: hrms/regional/italy
+msgid "Maximum days paid by INPS in a year"
+msgstr "Ditët maksimale që paguan INPS në vit"
+
+#: hrms/regional/italy
+msgid "Collective agreement: total pay guaranteed on waiting days (%)"
+msgstr "Kontrata kolektive: paga totale e garantuar në ditët e pritjes (%)"
+
+#: hrms/regional/italy
+msgid "Set the percentage of normal pay the CCNL guarantees; 0 = the employer pays nothing extra. Ask the consultant."
+msgstr "Vendosni përqindjen e pagës normale që garanton kontrata kolektive; 0 = punëdhënësi nuk shton asgjë. Pyesni konsulentin."
+
+#: hrms/regional/italy
+msgid "Collective agreement: total pay guaranteed, first band (%)"
+msgstr "Kontrata kolektive: paga totale e garantuar, shkalla e parë (%)"
+
+#: hrms/regional/italy
+msgid "0 = no integration."
+msgstr "0 = pa shtesë."
+
+#: hrms/regional/italy
+msgid "Collective agreement: total pay guaranteed, second band (%)"
+msgstr "Kontrata kolektive: paga totale e garantuar, shkalla e dytë (%)"
+
+#: hrms/regional/italy
+msgid "Maternity (INPS)"
+msgstr "Lehonia (INPS)"
+
+#: hrms/regional/italy
+msgid "INPS allowance for compulsory maternity leave (%)"
+msgstr "Dëmshpërblimi INPS për lejen e detyrueshme të lehonisë (%)"
+
+#: hrms/regional/italy
+msgid "D.Lgs. 151/2001 art. 22: 80 % of the average daily pay."
+msgstr "D.Lgs. 151/2001 neni 22: 80 % e pagës mesatare ditore."
+
+#: hrms/regional/italy
+msgid "Collective agreement: total pay guaranteed (%)"
+msgstr "Kontrata kolektive: paga totale e garantuar (%)"
+
+#: hrms/regional/italy
+msgid "Injury at work (INAIL)"
+msgstr "Aksidenti në punë (INAIL)"
+
+#: hrms/regional/italy
+msgid "Days paid by the employer after the injury (days, including the day of the accident)"
+msgstr "Ditët që paguan punëdhënësi pas aksidentit (ditë, përfshirë ditën e aksidentit)"
+
+#: hrms/regional/italy
+msgid "The employer pays the day of the accident in full and the next 3 days at the percentage below."
+msgstr "Punëdhënësi paguan plotësisht ditën e aksidentit dhe 3 ditët e tjera me përqindjen e mëposhtme."
+
+#: hrms/regional/italy
+msgid "Employer share on days 2 to 4 (%)"
+msgstr "Pjesa e punëdhënësit në ditët 2 deri në 4 (%)"
+
+#: hrms/regional/italy
+msgid "INAIL allowance up to day 90 (%)"
+msgstr "Dëmshpërblimi INAIL deri në ditën e 90-të (%)"
+
+#: hrms/regional/italy
+msgid "Percentage of the average daily pay, from the 4th day after the accident (INAIL)."
+msgstr "Përqindja e pagës mesatare ditore, nga dita e 4-t pas aksidentit (INAIL)."
+
+#: hrms/regional/italy
+msgid "End of the first INAIL band (day)"
+msgstr "Fundi i shkallës së parë INAIL (dita)"
+
+#: hrms/regional/italy
+msgid "INAIL allowance from day 91 (%)"
+msgstr "Dëmshpërblimi INAIL nga dita e 91-të (%)"
+
+#: hrms/regional/italy
+msgid "Tax wedge bonus given (signed)"
+msgstr "Bonusi i uljes së kuneos i dhënë (me shenjë)"
+
+#: hrms/regional/italy
+msgid "Amount still to be recovered"
+msgstr "Shuma që duhet ende të rikuperohet"
+
+#: hrms/regional/italy
+msgid "Bonus or integrative treatment no longer due: over 60 € it is recovered in 10 instalments."
+msgstr "Bonusi ose trajtimi plotësues nuk i takon më: mbi 60 € rikuperohet në 10 këste."
+
+#: hrms/regional/italy
+msgid "Recovery instalment"
+msgstr "Kësti i rikuperimit"
+
+#: hrms/regional/italy
+msgid "Italy payroll: overtime, business trips, absences"
+msgstr "Paga Itali: orë shtesë, udhëtime pune, mungesa"
+
+#: hrms/regional/italy
+msgid "Overtime hours"
+msgstr "Orë shtesë"
+
+#: hrms/regional/italy
+msgid "Paid at the hourly rate × (1 + surcharge). The company needs the CCNL hourly divisor and surcharge."
+msgstr "Paguhen me pagën orare × (1 + shtesa). Kompania duhet të ketë pjesëtuesin orar dhe shtesën e kontratës kolektive."
+
+#: hrms/regional/italy
+msgid "Flat-rate business trip allowance paid (€)"
+msgstr "Shtesa paushall e udhëtimit e paguar (€)"
+
+#: hrms/regional/italy
+msgid "Split into tax-free part (up to the daily limit) and taxable part."
+msgstr "Ndahet në pjesë të përjashtuar (deri në kufirin ditor) dhe pjesë të tatueshme."
+
+#: hrms/regional/italy
+msgid "Business trip days in Italy"
+msgstr "Ditë udhëtimi pune në Itali"
+
+#: hrms/regional/italy
+msgid "Business trip days abroad"
+msgstr "Ditë udhëtimi pune jashtë vendit"
+
+#: hrms/regional/italy
+msgid "Meals or lodging paid separately"
+msgstr "Ushqimi ose strehimi i paguar veçmas"
+
+#: hrms/regional/italy
+msgid "Meals or lodging provided"
+msgstr "Ushqimi ose strehimi i ofruar"
+
+#: hrms/regional/italy
+msgid "Meals and lodging provided"
+msgstr "Ushqimi dhe strehimi i ofruar"
+
+#: hrms/regional/italy
+msgid "The tax-free limit drops by one third (one of the two) or two thirds (both)."
+msgstr "Kufiri i përjashtuar ulet me një të tretën (njëri) ose me dy të tretat (të dyja)."
+
+#: hrms/regional/italy
+msgid "Sick days this month (calendar days)"
+msgstr "Ditë sëmundjeje këtë muaj (kalendarike)"
+
+#: hrms/regional/italy
+msgid "Sick days already counted in the same illness"
+msgstr "Ditë sëmundjeje të numëruara tashmë në të njëjtën sëmundje"
+
+#: hrms/regional/italy
+msgid "Needed for the percentage bands and the 180-day limit."
+msgstr "Duhen për shkallët e përqindjes dhe kufirin 180 ditë."
+
+#: hrms/regional/italy
+msgid "Maternity days this month"
+msgstr "Ditë lehonie këtë muaj"
+
+#: hrms/regional/italy
+msgid "Maternity days already counted"
+msgstr "Ditë lehonie të numëruara tashmë"
+
+#: hrms/regional/italy
+msgid "Injury days this month (counting from the day of the accident)"
+msgstr "Ditë aksidenti këtë muaj (duke numëruar nga dita e aksidentit)"
+
+#: hrms/regional/italy
+msgid "Injury days already counted"
+msgstr "Ditë aksidenti të numëruara tashmë"
+
+#: hrms/regional/italy
+msgid "Hourly divisor of the CCNL (hours per month)"
+msgstr "Pjesëtuesi orar i kontratës kolektive (orë në muaj)"
+
+#: hrms/regional/italy
+msgid "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."
+msgstr "Paga mujore / ky numër = paga orare. Vjen nga kontrata kolektive: pyesni konsulentin. Duhet për orët shtesë."
+
+#: hrms/regional/italy
+msgid "Overtime surcharge of the CCNL (%)"
+msgstr "Shtesa e orëve shtesë e kontratës kolektive (%)"
+
+#: hrms/regional/italy
+msgid "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."
+msgstr "Shtesa mbi pagën orare për orët shtesë të zakonshme, nga kontrata kolektive."

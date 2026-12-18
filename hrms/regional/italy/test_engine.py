@@ -10,7 +10,7 @@ spec.loader.exec_module(e)
 P = dict(
 	irpef_limit_1=28000, irpef_rate_1=23, irpef_limit_2=50000, irpef_rate_2=33, irpef_rate_3=43,
 	det_limit_1=15000, det_limit_2=28000, det_limit_3=50000, det_max=1955, det_min=690, det_min_tempo_det=1380,
-	det_base=1910, det_extra=45, det_bonus_amount=65, det_bonus_from=25000, det_bonus_to=35000,
+	det_base=1910, det_extra=1190, det_bonus_amount=65, det_bonus_from=25000, det_bonus_to=35000,
 	cuneo_bonus_limit_1=8500, cuneo_bonus_rate_1=7.1, cuneo_bonus_limit_2=15000, cuneo_bonus_rate_2=5.3,
 	cuneo_bonus_limit_3=20000, cuneo_bonus_rate_3=4.8,
 	cuneo_detr_from=20000, cuneo_detr_full_to=32000, cuneo_detr_to=40000, cuneo_detr_amount=1000,
@@ -40,9 +40,12 @@ def test_detrazione_lavoro_dipendente():
 	near(e.detrazione_lavoro_dipendente(60000, P), 0)
 
 
-def test_detrazione_continua_alle_soglie():
-	near(e.detrazione_lavoro_dipendente(15000.01, P), e.detrazione_lavoro_dipendente(15000, P), 0.1)
-	near(e.detrazione_lavoro_dipendente(20000.0, P), 1910 + 45 * 8 / 13)
+def test_detrazione_salto_a_15000_come_da_legge():
+	# art. 13 TUIR: fino a 15.000 € vale 1.955; subito sopra 1.910 + 1.190 x (28.000 - R)/13.000, cioè circa 3.100 (circ. AdE 4/E 2025)
+	near(e.detrazione_lavoro_dipendente(15000.0, P), 1955)
+	near(e.detrazione_lavoro_dipendente(15000.01, P), 3100, 0.1)
+	near(e.detrazione_lavoro_dipendente(28000.0, P), 1910 + 65)
+	near(e.detrazione_lavoro_dipendente(20000.0, P), 1910 + 1190 * 8 / 13)
 
 
 def test_cuneo():
@@ -269,3 +272,133 @@ def test_acconto_comunale_usa_l_aliquota_dell_anno_precedente():
 	near(rows[3]["acconto_comunale"], 0.30 * 20000 * 0.005 / 9, 0.011)
 	rows2, _ = anno(P_NEW, 22000, **kw)  # senza aliquota precedente: usa quella dell'anno
 	near(rows2[3]["acconto_comunale"], 0.30 * 20000 * 0.008 / 9, 0.011)
+
+
+# ---- bonus: base e conguaglio, recupero in rate ----------------------------------------------------
+
+def test_bonus_si_applica_all_imponibile_del_mese():
+	r = e.calcola_mese(P, lordo=1000, giorni=365 / 12, mese=3)
+	pct = e.percentuale_bonus_cuneo(r["reddito_annualizzato"], P)
+	assert pct > 0
+	near(r["bonus_cuneo"], pct * r["imponibile_fiscale"], 0.01)
+
+
+def test_conguaglio_bonus_non_spetta_se_il_reddito_dell_anno_supera_il_limite():
+	# bonus erogato 11 mesi sul reddito basso, poi un compenso grande a dicembre: il bonus dell'anno va recuperato
+	pagato = 11 * 60.0
+	r = e.calcola_mese(P, lordo=9000, giorni=365 / 12, conguaglio=True, mese=12, ytd_imponibile=11 * 1250, ytd_giorni=365 * 11 / 12,
+		ytd_lordo=11 * 1376, ytd_irpef=1000, ytd_bonus=pagato)
+	assert r["bonus_cuneo"] == 0
+	assert r["bonus_cuneo_netto"] == -pagato
+	assert r["recupero_trattenuta"] > 0
+
+
+def test_recupero_sopra_60_euro_in_dieci_rate():
+	r = e.calcola_mese(P, lordo=9000, giorni=365 / 12, conguaglio=True, mese=12, ytd_imponibile=11 * 1250, ytd_giorni=365 * 11 / 12,
+		ytd_lordo=11 * 1376, ytd_irpef=1000, ytd_bonus=660.0)
+	near(r["recupero_trattenuta"], 66.0)
+	near(r["recupero_residuo"], 594.0)
+	near(r["recupero_rata"], 66.0)
+	# il mese dopo si trattiene un'altra rata dal residuo
+	r2 = e.calcola_mese(P, lordo=1500, giorni=365 / 12, mese=1, recupero_residuo=r["recupero_residuo"], recupero_rata=r["recupero_rata"])
+	near(r2["recupero_trattenuta"], 66.0)
+	near(r2["recupero_residuo"], 528.0)
+
+
+def test_recupero_fino_a_60_euro_in_una_volta():
+	r = e.calcola_mese(P, lordo=9000, giorni=365 / 12, conguaglio=True, mese=12, ytd_imponibile=11 * 1250, ytd_giorni=365 * 11 / 12,
+		ytd_lordo=11 * 1376, ytd_irpef=1000, ytd_bonus=40.0)
+	near(r["recupero_trattenuta"], 40.0)
+	assert r["recupero_residuo"] == 0
+
+
+def test_ultima_rata_non_supera_il_residuo():
+	r = e.calcola_mese(P, lordo=1500, giorni=365 / 12, mese=1, recupero_residuo=30.0, recupero_rata=66.0)
+	near(r["recupero_trattenuta"], 30.0)
+	assert r["recupero_residuo"] == 0
+
+
+# ---- straordinari, trasferte, assenze ----------------------------------------------------------------
+
+def test_straordinario_paga_oraria_con_maggiorazione():
+	near(e.straordinario(1730, 10, 173, 25), 1730 / 173 * 10 * 1.25)
+	assert e.straordinario(1730, 10, 0, 25) == 0
+	assert e.straordinario(1730, 0, 173, 25) == 0
+
+
+T = dict(trasf_italia=46.48, trasf_estero=77.47)
+
+
+def test_trasferta_esente_entro_il_limite_giornaliero():
+	assert e.trasferta(200, 4, 0, T) == (185.92, 14.08) or tuple(round(x, 2) for x in e.trasferta(200, 4, 0, T)) == (185.92, 14.08)
+	es, imp = e.trasferta(100, 2, 0, T)
+	near(es, 92.96)
+	near(imp, 7.04)
+	es, imp = e.trasferta(90, 2, 0, T)
+	assert es == 90 and imp == 0
+
+
+def test_trasferta_riduzioni_per_vitto_e_alloggio():
+	near(e.trasferta(500, 1, 0, T, "vitto_o_alloggio")[0], 46.48 * 2 / 3)
+	near(e.trasferta(500, 1, 0, T, "vitto_e_alloggio")[0], 46.48 / 3)
+	near(e.trasferta(500, 0, 1, T)[0], 77.47)
+	near(e.trasferta(500, 1, 1, T)[0], 46.48 + 77.47)
+
+
+M = dict(mal_carenza_giorni=3, mal_pct_1=50, mal_fine_fascia_1=20, mal_pct_2=66.66, mal_max_giorni=180,
+	mat_pct=80, inf_giorni_datore=4, inf_pct_datore=60, inf_pct_1=60, inf_fine_fascia_1=90, inf_pct_2=75)
+
+
+def test_malattia_carenza_e_percentuali_inps():
+	# 5 giorni di malattia con paga giornaliera 100: 3 giorni di carenza senza indennità, poi 2 giorni al 50 %
+	r = e.assenza_indennizzata("malattia", 5, 0, 100, M)
+	near(r["indennita_ente"], 100)
+	near(r["trattenuta"], 500)
+	assert r["integrazione_azienda"] == 0
+
+
+def test_malattia_fascia_alta_dopo_20_giorni_e_limite_180():
+	r = e.assenza_indennizzata("malattia", 5, 18, 100, M)  # giorni 19 e 20 al 50 %, 21-23 al 66,66 %
+	near(r["indennita_ente"], 2 * 50 + 3 * 66.66)
+	r = e.assenza_indennizzata("malattia", 5, 178, 100, M)  # 179 e 180 ancora indennizzati, poi no
+	near(r["indennita_ente"], 2 * 66.66)
+
+
+def test_malattia_integrazione_ccnl_alla_percentuale_garantita():
+	pm = dict(M, mal_integr_carenza_pct=100, mal_integr_pct_1=100, mal_integr_pct_2=100)
+	r = e.assenza_indennizzata("malattia", 5, 0, 100, pm)
+	near(r["indennita_ente"], 100)
+	near(r["integrazione_azienda"], 3 * 100 + 2 * 50)  # carenza interamente a carico, poi la differenza
+	near(r["indennita_ente"] + r["integrazione_azienda"], r["trattenuta"])
+
+
+def test_maternita_80_per_cento():
+	r = e.assenza_indennizzata("maternita", 30, 0, 100, M)
+	near(r["indennita_ente"], 2400)
+	near(r["trattenuta"], 3000)
+	r = e.assenza_indennizzata("maternita", 30, 0, 100, dict(M, mat_integr_pct=100))
+	near(r["indennita_ente"] + r["integrazione_azienda"], 3000)
+
+
+def test_infortunio_primi_giorni_a_carico_azienda_poi_inail():
+	r = e.assenza_indennizzata("infortunio", 6, 0, 100, M)  # giorno 1: 100 %, giorni 2-4: 60 % (azienda), giorni 5-6: 60 % INAIL
+	near(r["integrazione_azienda"], 100 + 3 * 60)
+	near(r["indennita_ente"], 2 * 60)
+	r = e.assenza_indennizzata("infortunio", 3, 89, 100, M)  # giorni 90 (60 %) , 91 e 92 (75 %)
+	near(r["indennita_ente"], 60 + 2 * 75)
+
+
+def test_assenza_tipo_sconosciuto():
+	try:
+		e.assenza_indennizzata("ferie", 1, 0, 100, M)
+	except ValueError:
+		return
+	raise AssertionError("doveva fallire")
+
+
+def test_indennita_imponibile_irpef_senza_inps():
+	senza = e.calcola_mese(P, lordo=1500, giorni=365 / 12, mese=3)
+	con = e.calcola_mese(P, lordo=1500, giorni=365 / 12, mese=3, indennita=300)
+	assert con["inps_lavoratore"] == senza["inps_lavoratore"]
+	assert con["imponibile_fiscale"] == round(senza["imponibile_fiscale"] + 300, 2)
+	assert con["irpef"] > senza["irpef"]

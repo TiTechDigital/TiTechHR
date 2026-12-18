@@ -67,7 +67,30 @@
   "fam_enabled",
   "acc_section",
   "acconto_comunale_enabled",
-  "acconto_comunale_pct"
+  "acconto_comunale_pct",
+  "var_section",
+  "trasf_italia",
+  "trasf_estero",
+  "ass_divisore",
+  "mal_section",
+  "mal_carenza_giorni",
+  "mal_pct_1",
+  "mal_fine_fascia_1",
+  "mal_pct_2",
+  "mal_max_giorni",
+  "mal_integr_carenza_pct",
+  "mal_integr_pct_1",
+  "mal_integr_pct_2",
+  "mat_section",
+  "mat_pct",
+  "mat_integr_pct",
+  "inf_section",
+  "inf_giorni_datore",
+  "inf_pct_datore",
+  "inf_pct_1",
+  "inf_fine_fascia_1",
+  "inf_pct_2",
+  "inf_integr_pct"
  ],
  "fields": [
   {
@@ -190,9 +213,9 @@
   {
    "fieldname": "det_extra",
    "fieldtype": "Currency",
-   "label": "Bracket 2 supplement (€) - TO BE VERIFIED",
-   "default": "45",
-   "description": "Sources disagree on this figure (45 makes the curve continuous; some sources report 1,190). Have the consultant confirm before use."
+   "label": "Bracket 2 supplement (€)",
+   "default": "1190",
+   "description": "Art. 13 TUIR, c. 1: 1,910 + 1,190 × (28,000 − income) / 13,000 (circ. AdE 4/E of 16 May 2025, table of the employee credit)."
   },
   {
    "fieldname": "det_bonus_amount",
@@ -434,6 +457,152 @@
    "label": "Margin on the employee tax credit (€)",
    "default": "75",
    "description": "Up to the first income limit the benefit requires gross tax above the employee credit minus this amount (l. 207/2024 art. 1 c. 3)."
+  },
+  {
+   "fieldname": "var_section",
+   "fieldtype": "Section Break",
+   "label": "Variable items and absences"
+  },
+  {
+   "fieldname": "trasf_italia",
+   "fieldtype": "Currency",
+   "label": "Business trip allowance, Italy: tax-free per day (€)",
+   "default": "46.48",
+   "description": "Art. 51 c. 5 TUIR, flat-rate allowance outside the municipality. Reduced by one third if meals or lodging are provided or reimbursed, by two thirds if both."
+  },
+  {
+   "fieldname": "trasf_estero",
+   "fieldtype": "Currency",
+   "label": "Business trip allowance, abroad: tax-free per day (€)",
+   "default": "77.47"
+  },
+  {
+   "fieldname": "ass_divisore",
+   "fieldtype": "Float",
+   "label": "Divisor for the daily pay of absences (days)",
+   "default": "30",
+   "description": "Daily pay = monthly ordinary pay / this divisor (monthly-paid employees). Check with the consultant for hourly-paid staff."
+  },
+  {
+   "fieldname": "mal_section",
+   "fieldtype": "Section Break",
+   "label": "Sickness (INPS)"
+  },
+  {
+   "fieldname": "mal_carenza_giorni",
+   "fieldtype": "Int",
+   "label": "Waiting days not paid by INPS (days)",
+   "default": "3",
+   "description": "INPS pays from the 4th day. Contracts may make the employer pay the waiting days (see below)."
+  },
+  {
+   "fieldname": "mal_pct_1",
+   "fieldtype": "Float",
+   "label": "INPS allowance, days 4 to 20 (%)",
+   "default": "50",
+   "description": "Percentage of the average daily pay (INPS, employees)."
+  },
+  {
+   "fieldname": "mal_fine_fascia_1",
+   "fieldtype": "Int",
+   "label": "End of the first band (day of the event)",
+   "default": "20"
+  },
+  {
+   "fieldname": "mal_pct_2",
+   "fieldtype": "Float",
+   "label": "INPS allowance, from day 21 (%)",
+   "default": "66.66"
+  },
+  {
+   "fieldname": "mal_max_giorni",
+   "fieldtype": "Int",
+   "label": "Maximum days paid by INPS in a year",
+   "default": "180"
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed on waiting days (%)",
+   "default": "0",
+   "description": "Set the percentage of normal pay the CCNL guarantees; 0 = the employer pays nothing extra. Ask the consultant."
+  },
+  {
+   "fieldname": "mal_integr_pct_1",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed, first band (%)",
+   "default": "0",
+   "description": "0 = no integration."
+  },
+  {
+   "fieldname": "mal_integr_pct_2",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed, second band (%)",
+   "default": "0",
+   "description": "0 = no integration."
+  },
+  {
+   "fieldname": "mat_section",
+   "fieldtype": "Section Break",
+   "label": "Maternity (INPS)"
+  },
+  {
+   "fieldname": "mat_pct",
+   "fieldtype": "Float",
+   "label": "INPS allowance for compulsory maternity leave (%)",
+   "default": "80",
+   "description": "D.Lgs. 151/2001 art. 22: 80 % of the average daily pay."
+  },
+  {
+   "fieldname": "mat_integr_pct",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed (%)",
+   "default": "0",
+   "description": "0 = no integration."
+  },
+  {
+   "fieldname": "inf_section",
+   "fieldtype": "Section Break",
+   "label": "Injury at work (INAIL)"
+  },
+  {
+   "fieldname": "inf_giorni_datore",
+   "fieldtype": "Int",
+   "label": "Days paid by the employer after the injury (days, including the day of the accident)",
+   "default": "4",
+   "description": "The employer pays the day of the accident in full and the next 3 days at the percentage below."
+  },
+  {
+   "fieldname": "inf_pct_datore",
+   "fieldtype": "Float",
+   "label": "Employer share on days 2 to 4 (%)",
+   "default": "60"
+  },
+  {
+   "fieldname": "inf_pct_1",
+   "fieldtype": "Float",
+   "label": "INAIL allowance up to day 90 (%)",
+   "default": "60",
+   "description": "Percentage of the average daily pay, from the 4th day after the accident (INAIL)."
+  },
+  {
+   "fieldname": "inf_fine_fascia_1",
+   "fieldtype": "Int",
+   "label": "End of the first INAIL band (day)",
+   "default": "90"
+  },
+  {
+   "fieldname": "inf_pct_2",
+   "fieldtype": "Float",
+   "label": "INAIL allowance from day 91 (%)",
+   "default": "75"
+  },
+  {
+   "fieldname": "inf_integr_pct",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed (%)",
+   "default": "0",
+   "description": "0 = no integration."
   }
  ],
  "issingle": 1,

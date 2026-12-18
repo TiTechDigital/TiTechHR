@@ -49,7 +49,7 @@ def load(settings, employee, company_values, history, ):
 SETTINGS_VALUES = dict(
 	irpef_limit_1=28000, irpef_rate_1=23, irpef_limit_2=50000, irpef_rate_2=33, irpef_rate_3=43,
 	det_limit_1=15000, det_limit_2=28000, det_limit_3=50000, det_max=1955, det_min=690, det_min_tempo_det=1380,
-	det_base=1910, det_extra=45, det_bonus_amount=65, det_bonus_from=25000, det_bonus_to=35000,
+	det_base=1910, det_extra=1190, det_bonus_amount=65, det_bonus_from=25000, det_bonus_to=35000,
 	cuneo_bonus_limit_1=8500, cuneo_bonus_rate_1=7.1, cuneo_bonus_limit_2=15000, cuneo_bonus_rate_2=5.3,
 	cuneo_bonus_limit_3=20000, cuneo_bonus_rate_3=4.8, cuneo_detr_from=20000, cuneo_detr_full_to=32000, cuneo_detr_to=40000, cuneo_detr_amount=1000,
 	inps_employee_rate=9.19, inps_employee_extra=0, inps_employer_rate=23.81, employer_other_rate=0, inail_rate=0, inps_ceiling=122295,
@@ -63,6 +63,14 @@ class Slip(Doc):
 	def get_amount_based_on_payment_days(self, row):
 		return (row.amount, row.amount)
 
+	def set(self, table, rows):
+		self[table] = rows
+
+	def append(self, table):
+		d = Doc()
+		self.setdefault(table, []).append(d)
+		return d
+
 
 def slip(month, rows, relieving=None):
 	start = datetime.date(2026, month, 1)
@@ -75,8 +83,8 @@ def slip(month, rows, relieving=None):
 def mk(settings_extra=None, employee_extra=None, company_values=None, history=None):
 	vals = dict(SETTINGS_VALUES, **(settings_extra or {}))
 	emp = Doc(date_of_joining="2020-01-01", it_mensilita="13", **(employee_extra or {}))
-	hist = history or (lambda q, a: (0, 0, 0, 0, 0, 0))
-	return load({"fields": FIELDS, "values": vals}, emp, company_values or {}, hist)
+	hist = history or (lambda q, a: (0, 0, 0, 0, 0, 0, 0))
+	return load({"fields": [(k, "Check" if k.endswith("_enabled") else "Float") for k in vals], "values": vals}, emp, company_values or {}, hist)
 
 
 def test_parametri_per_cliente_sovrascrivono_quelli_generali():
@@ -112,7 +120,7 @@ def test_tredicesima_a_dicembre_non_include_straordinario():
 
 def test_dati_di_inizio_anno_usati_per_quota_inps_e_conguaglio():
 	# lordo cumulato già alto: a dicembre scatta la quota aggiuntiva INPS
-	hist = lambda q, a: (60000.0, 9000.0, 335.0, 70000.0, 0.0, 0.0) if "it_lordo" in q and "start_date<%s" in q.replace(" ", "") or "it_lordo" in q else (0,)
+	hist = lambda q, a: (60000.0, 9000.0, 335.0, 70000.0, 0.0, 0.0, 0.0) if "it_lordo" in q and "start_date<%s" in q.replace(" ", "") or "it_lordo" in q else (0, 0)
 	sl = mk(history=hist)
 	c = sl.calcola(slip(12, [("Retribuzione base", 5000)]))
 	assert c["inps_quota_aggiuntiva"] > 0
@@ -123,9 +131,78 @@ def test_familiari_e_addizionali_dal_dipendente():
 	sl = mk(
 		settings_extra={"fam_enabled": 1, "acconto_comunale_enabled": 1},
 		employee_extra={"it_coniuge_a_carico": 1, "it_figli_21_a_carico": 1, "it_addizionale_regionale_pct": 1.73, "it_addizionale_comunale_pct": 0.8},
-		history=lambda q, a: (20000.0,) if "it_imponibile_fiscale" in q and "sum(it_giorni)" not in q and "it_lordo" not in q and "it_addizionali_anno" not in q else (0, 0, 0, 0, 0, 0),
+		history=lambda q, a: (20000.0,) if "it_imponibile_fiscale" in q and "sum(it_giorni)" not in q and "it_lordo" not in q and "it_addizionali_anno" not in q else (0, 0, 0, 0, 0, 0, 0),
 	)
 	c = sl.calcola(slip(4, [("Retribuzione base", 2000)]))
 	assert c["acconto_comunale"] > 0
 	senza = mk(employee_extra={"it_addizionale_regionale_pct": 1.73, "it_addizionale_comunale_pct": 0.8}).calcola(slip(4, [("Retribuzione base", 2000)]))
 	assert c["irpef"] < senza["irpef"]  # detrazioni per familiari
+
+
+# ---- righe variabili: straordinari, trasferte, assenze ------------------------------------------------
+
+def slip_con(sl, month, rows, **campi):
+	s = slip(month, rows)
+	s.update(campi)
+	return s
+
+
+COMPANY_OT = {"it_divisore_orario": 173, "it_magg_straordinario": 25}
+EXTRA = dict(overtime_divisor=0, overtime_surcharge_pct=0, trasf_italia=46.48, trasf_estero=77.47, ass_divisore=30,
+	mal_carenza_giorni=3, mal_pct_1=50, mal_fine_fascia_1=20, mal_pct_2=66.66, mal_max_giorni=180, mal_integr_carenza_pct=0,
+	mal_integr_pct_1=0, mal_integr_pct_2=0, mat_pct=80, mat_integr_pct=0, inf_giorni_datore=4, inf_pct_datore=60, inf_pct_1=60,
+	inf_fine_fascia_1=90, inf_pct_2=75, inf_integr_pct=0)
+
+
+def importi(s, table="earnings"):
+	return {d.salary_component: d.amount for d in s.get(table)}
+
+
+def test_straordinario_calcolato_dalle_ore_se_l_azienda_ha_divisore_e_maggiorazione():
+	sl = mk(settings_extra=EXTRA, company_values=COMPANY_OT)
+	s = slip_con(sl, 3, [("Retribuzione base", 1730)], it_ore_straordinario=10)
+	p = sl.params_for_company("Cliente srl")
+	sl._prepare_variable_rows(s, p)
+	assert abs(importi(s)["Straordinario"] - 1730 / 173 * 10 * 1.25) < 0.01
+
+
+def test_straordinario_non_inventa_divisore_se_manca():
+	sl = mk(settings_extra=EXTRA)
+	s = slip_con(sl, 3, [("Retribuzione base", 1730)], it_ore_straordinario=10)
+	r = sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	assert "Straordinario" not in importi(s)
+	assert r["avvisi"]
+
+
+def test_trasferta_divide_esente_e_imponibile():
+	sl = mk(settings_extra=EXTRA)
+	s = slip_con(sl, 3, [("Retribuzione base", 2000)], it_trasferta_importo=200, it_giorni_trasferta_italia=4)
+	sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	r = importi(s)
+	assert abs(r["Trasferta esente"] - 185.92) < 0.01 and abs(r["Trasferta (parte imponibile)"] - 14.08) < 0.01
+	c = sl.calcola(s, sl.params_for_company("Cliente srl"), {"trattenuta": 0.0, "avvisi": []})
+	assert abs(c["esente"] - 185.92) < 0.01
+	assert abs(c["lordo"] - 2014.08) < 0.01  # l'eccedenza imponibile entra nel lordo, l'esente no
+
+
+def test_malattia_toglie_la_retribuzione_e_aggiunge_l_indennita_senza_inps():
+	sl = mk(settings_extra=EXTRA)
+	p = sl.params_for_company("Cliente srl")
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
+	v = sl._prepare_variable_rows(s, p)
+	assert abs(v["trattenuta"] - 500) < 0.01  # 5 giorni x 3000/30
+	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - 100) < 0.01  # 2 giorni al 50 %: 3 di carenza
+	c = sl.calcola(s, p, v)
+	assert abs(c["lordo"] - 2500) < 0.01
+	assert abs(c["inps_lavoratore"] - 2500 * 0.0919) < 0.02
+	assert c["indennita"] == 100
+
+
+def test_integrazione_aziendale_rientra_nella_retribuzione_ordinaria():
+	sl = mk(settings_extra=dict(EXTRA, mal_integr_carenza_pct=100, mal_integr_pct_1=100))
+	p = sl.params_for_company("Cliente srl")
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
+	v = sl._prepare_variable_rows(s, p)
+	c = sl.calcola(s, p, v)
+	assert abs(importi(s)["Integrazione assenze a carico azienda"] - 400) < 0.01
+	assert abs(c["lordo"] - 2900) < 0.01  # 3000 - 500 + 400

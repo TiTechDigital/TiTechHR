@@ -10,9 +10,14 @@ Metodo (come nei software paghe):
   - ultimo mese dell'anno (o cessazione): conguaglio sull'imponibile annuo effettivo,
     meno le ritenute già operate.
 
-NON gestisce: trattamento integrativo, detrazioni per familiari a carico (si
-inseriscono come importo annuo), acconti di addizionale comunale, massimale
-contributivo, malattia/infortunio/maternità, assegni familiari, CCNL specifici.
+Gestisce anche: trattamento integrativo, detrazioni per familiari, quota INPS aggiuntiva, acconto
+di addizionale comunale (spento di default), bonus con conguaglio annuale e recupero in 10 rate,
+straordinari, trasferte (limiti art. 51 c. 5 TUIR) e assenze indennizzate (malattia, maternità,
+infortunio).
+
+NON gestisce: assegni familiari/ANF, CCNL specifici (livelli, scatti, quattordicesime diverse),
+calcolo automatico della retribuzione media giornaliera INPS (si usa mensile / divisore),
+adempimenti e invii (LUL, UniEmens, F24, CU, 770), pignoramenti e cessioni del quinto.
 """
 
 from __future__ import annotations
@@ -205,6 +210,76 @@ def _ti(R, giorni, p, tempo_determinato, altre_detrazioni, famiglia):
 	return annuo * g / 365 if g < 365 else annuo
 
 
+def straordinario(ordinario_mensile: float, ore: float, divisore: float, maggiorazione_pct: float) -> float:
+	"""Importo del lavoro straordinario: paga oraria (retribuzione ordinaria mensile / divisore orario del CCNL)
+	× ore × (1 + maggiorazione). Divisore e maggiorazione dipendono dal CCNL: se mancano non si calcola nulla."""
+	if ore <= 0 or divisore <= 0 or ordinario_mensile <= 0:
+		return 0.0
+	return ordinario_mensile / divisore * ore * (1 + max(0.0, maggiorazione_pct) / 100)
+
+
+RIDUZIONE_TRASFERTA = {"": 1.0, "nessuno": 1.0, "vitto_o_alloggio": 2 / 3, "vitto_e_alloggio": 1 / 3}
+
+
+def trasferta(importo: float, giorni_italia: float, giorni_estero: float, p: dict, rimborsi: str = "") -> tuple[float, float]:
+	"""Indennità di trasferta forfettaria fuori dal comune (art. 51 c. 5 TUIR): (parte esente, parte imponibile).
+
+	Limite giornaliero: 46,48 € in Italia, 77,47 € all'estero; ridotto di un terzo se vitto o alloggio sono forniti o
+	rimborsati, di due terzi se lo sono entrambi. Gli importi stanno in Italy Payroll Settings."""
+	if importo <= 0:
+		return 0.0, 0.0
+	f = RIDUZIONE_TRASFERTA.get(rimborsi or "", 1.0)
+	limite = (max(0.0, giorni_italia) * _f(p, "trasf_italia") + max(0.0, giorni_estero) * _f(p, "trasf_estero")) * f
+	esente = min(importo, limite)
+	return esente, importo - esente
+
+
+def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_giornaliera: float, p: dict) -> dict:
+	"""Malattia, maternità o infortunio: quanto toglie dalla retribuzione e quanto rimette l'ente (INPS o INAIL) o l'azienda.
+
+	`giorni` sono i giorni di calendario dell'assenza nel mese; `giorni_prec` quelli già trascorsi nello stesso evento (per le
+	fasce di percentuale e il limite). `paga_giornaliera` è la retribuzione del mese divisa per il divisore giornaliero.
+	Restituisce {"trattenuta", "indennita_ente", "integrazione_azienda"}. L'indennità dell'ente è anticipata dall'azienda in
+	busta e conguagliata con i contributi: è imponibile ai fini IRPEF, senza contributi INPS a carico del lavoratore.
+	La percentuale `*_integr_*` è il trattamento complessivo garantito dal CCNL (0 = nessuna integrazione): l'azienda paga la
+	differenza tra quella percentuale e quanto già coperto dall'ente. Per legge, in caso di infortunio, l'azienda paga il giorno
+	dell'infortunio al 100 % e i tre giorni successivi al 60 %."""
+	giorni = max(0.0, giorni)
+	if giorni == 0 or paga_giornaliera <= 0:
+		return {"trattenuta": 0.0, "indennita_ente": 0.0, "integrazione_azienda": 0.0}
+	ente = integr = 0.0
+	for n in range(int(giorni_prec) + 1, int(giorni_prec + giorni) + 1):
+		quota_ente = quota_az = 0.0
+		target = 0.0
+		if tipo == "malattia":
+			carenza = int(_f(p, "mal_carenza_giorni", 3))
+			if n <= carenza:
+				target = _f(p, "mal_integr_carenza_pct")
+			elif n <= int(_f(p, "mal_fine_fascia_1", 20)):
+				quota_ente, target = _f(p, "mal_pct_1") / 100, _f(p, "mal_integr_pct_1")
+			elif n <= int(_f(p, "mal_max_giorni", 180)):
+				quota_ente, target = _f(p, "mal_pct_2") / 100, _f(p, "mal_integr_pct_2")
+		elif tipo == "maternita":
+			quota_ente, target = _f(p, "mat_pct") / 100, _f(p, "mat_integr_pct")
+		elif tipo == "infortunio":
+			if n == 1:
+				quota_az = 1.0
+			elif n <= int(_f(p, "inf_giorni_datore", 4)):
+				quota_az = _f(p, "inf_pct_datore") / 100
+			elif n <= int(_f(p, "inf_fine_fascia_1", 90)):
+				quota_ente = _f(p, "inf_pct_1") / 100
+			else:
+				quota_ente = _f(p, "inf_pct_2") / 100
+			target = _f(p, "inf_integr_pct")
+		else:
+			raise ValueError("tipo di assenza sconosciuto: %s" % tipo)
+		coperto = quota_ente + quota_az
+		ente += quota_ente * paga_giornaliera
+		extra = max(0.0, target / 100 - coperto) if target else 0.0
+		integr += (quota_az + extra) * paga_giornaliera
+	return {"trattenuta": giorni * paga_giornaliera, "indennita_ente": ente, "integrazione_azienda": integr}
+
+
 def calcola_mese(
 	p: dict,
 	lordo: float,
@@ -228,6 +303,10 @@ def calcola_mese(
 	imponibile_anno_precedente: float = 0.0,
 	famiglia: dict | None = None,
 	esente: float = 0.0,
+	indennita: float = 0.0,
+	ytd_bonus: float = 0.0,
+	recupero_residuo: float = 0.0,
+	recupero_rata: float = 0.0,
 ) -> dict:
 	"""Calcola una busta paga mensile.
 
@@ -242,12 +321,20 @@ def calcola_mese(
 	somma delle due, e non si calcola l'acconto comunale).
 	famiglia: {"coniuge": bool, "figli_21": int, "altri": int} per le detrazioni per familiari.
 	esente: importi esenti pagati nel mese (non entrano in INPS né IRPEF, solo nel netto).
+	indennita: indennità INPS/INAIL anticipate dall'azienda (malattia, maternità, infortunio): imponibili IRPEF, senza INPS.
+	ytd_bonus: bonus già erogato (con segno) nei cedolini precedenti dell'anno.
+	recupero_residuo / recupero_rata: somme da recuperare ancora (dal conguaglio precedente) e rata mensile.
+
+	Bonus (l. 207/2024 art. 1 c. 4): la percentuale si sceglie sul reddito annualizzato e si applica al reddito di lavoro
+	dipendente del mese (imponibile fiscale, cioè al netto dell'INPS del lavoratore). Nel conguaglio si verifica sull'anno:
+	se non spetta più (reddito sopra il limite) o spetta di meno, la differenza si recupera. Un recupero sopra 60 € si
+	divide in 10 rate (circ. AdE 4/E 2025).
 	"""
 	lordo = max(0.0, lordo)
 	inps_rate = (_f(p, "inps_employee_rate") + _f(p, "inps_employee_extra")) / 100
 	inps_extra = quota_inps_aggiuntiva(p, ytd_lordo, ytd_giorni, lordo, giorni)
 	inps_lav = lordo * inps_rate + inps_extra
-	imponibile = lordo - inps_lav
+	imponibile = lordo - inps_lav + max(0.0, indennita)
 	extra_imp = max(0.0, extra_lordo) * (1 - inps_rate)
 	ordinario = imponibile - extra_imp
 
@@ -267,8 +354,17 @@ def calcola_mese(
 	else:
 		irpef = imposta_ord + imposta_extra
 
-	bonus_pct = percentuale_bonus_cuneo(Ra, p) if Ra else 0.0
-	bonus = round(bonus_pct * ordinario, 2) if bonus_pct else 0.0
+	limite_bonus = _f(p, "cuneo_bonus_limit_3")
+	if conguaglio:
+		R_teorico = R_anno * 365 / g_anno if g_anno > 0 else 0.0
+		pct_anno = percentuale_bonus_cuneo(R_teorico, p) if R_teorico else 0.0
+		bonus_anno = round(pct_anno * R_anno, 2) if (pct_anno and R_anno <= limite_bonus) else 0.0
+		bonus_diff = round(bonus_anno - ytd_bonus, 2)
+	else:
+		bonus_pct = percentuale_bonus_cuneo(Ra, p) if Ra else 0.0
+		bonus_diff = round(bonus_pct * imponibile, 2) if bonus_pct else 0.0
+	bonus = max(0.0, bonus_diff)
+	recupero_bonus = max(0.0, -bonus_diff)
 
 	# trattamento integrativo (spento se ti_enabled = 0): mensile sul reddito annualizzato, a dicembre
 	# (o alla cessazione) conguaglio sull'anno effettivo
@@ -278,6 +374,21 @@ def calcola_mese(
 			ti = _ti(R_anno, g_anno, p, tempo_determinato, altre_detrazioni, famiglia) - ytd_ti
 		else:
 			ti = _ti(Ra, giorni, p, tempo_determinato, altre_detrazioni, famiglia) if Ra else 0.0
+
+	ti_diff = ti
+	ti = max(0.0, ti_diff)
+	recupero_ti = max(0.0, -ti_diff)
+	# somme da recuperare: sopra 60 € in 10 rate, a partire da questo cedolino
+	recupero_dovuto = round(recupero_bonus + recupero_ti, 2)
+	if recupero_dovuto > 60:
+		rata_nuova = round(recupero_dovuto / 10, 2)
+		recupero_nuovo_residuo = round(recupero_dovuto - rata_nuova, 2)
+	else:
+		rata_nuova, recupero_nuovo_residuo = recupero_dovuto, 0.0
+	rata_vecchia = min(max(0.0, recupero_residuo), max(0.0, recupero_rata) or max(0.0, recupero_residuo))
+	recupero_trattenuta = round(rata_nuova + rata_vecchia, 2)
+	recupero_residuo_finale = round(max(0.0, recupero_residuo) - rata_vecchia + recupero_nuovo_residuo, 2)
+	recupero_rata_finale = rata_nuova if recupero_nuovo_residuo else (max(0.0, recupero_rata) if recupero_residuo_finale else 0.0)
 
 	# addizionali: saldo dell'anno scorso in 11 rate (gen-nov); il saldo dell'anno corrente si calcola
 	# a dicembre e viene trattenuto l'anno dopo. Acconto comunale (se attivo): rate di marzo-novembre.
@@ -310,7 +421,13 @@ def calcola_mese(
 		"acconto_comunale": round(acconto, 2),
 		"addizionali_anno": round(addizionali_anno, 2),
 		"esente": round(esente, 2),
-		"netto": round(lordo - inps_lav - irpef - rata_addizionali - acconto + bonus + ti + esente, 2),
+		"bonus_cuneo_netto": round(bonus_diff, 2),
+		"trattamento_integrativo_netto": round(ti_diff, 2),
+		"recupero_trattenuta": recupero_trattenuta,
+		"recupero_residuo": recupero_residuo_finale,
+		"recupero_rata": recupero_rata_finale,
+		"indennita": round(max(0.0, indennita), 2),
+		"netto": round(lordo - inps_lav - irpef - rata_addizionali - acconto - recupero_trattenuta + bonus + ti + esente + max(0.0, indennita), 2),
 		"tfr": round(tfr, 2),
 		"inps_azienda": round(inps_az, 2),
 		"altri_contributi_azienda": round(altri_az, 2),

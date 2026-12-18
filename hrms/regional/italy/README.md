@@ -15,8 +15,8 @@ Calcolo del **cedolino mensile** per i dipendenti italiani, agganciato alla bust
 ## Parametri
 Tutti i valori (aliquote, scaglioni, soglie) stanno nel documento **Italy Payroll Settings** e si aggiornano ogni anno.
 I valori preimpostati sono quelli 2026 noti allo sviluppo e **devono essere verificati e firmati dal consulente del
-lavoro** prima di emettere cedolini veri: in particolare la maggiorazione della detrazione nella fascia 15.000–28.000 €
-(le fonti consultate non concordano), i contributi a carico azienda (dipendono da settore e CCNL) e l'INAIL.
+lavoro** prima di emettere cedolini veri: in particolare i contributi a carico azienda (dipendono da settore e CCNL), l'INAIL e,
+per le assenze, le percentuali di integrazione del CCNL (0 = nessuna integrazione, non si inventano valori).
 
 ## Novità del 17 dicembre 2026
 Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti ufficiali (vedi `VERIFICA_2026.md`).
@@ -25,7 +25,7 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
 - **Trattamento integrativo** (1.200 €, rapportato ai giorni): **acceso** (`ti_enabled`). Fino a 15.000 € se l'imposta lorda supera la detrazione
   per lavoro dipendente diminuita di 75 €; da 15.000 a 28.000 € per la differenza (max 1.200 €) se la somma delle detrazioni supera l'imposta lorda.
   Fonti: d.l. 3/2020 art. 1, l. 207/2024 art. 1 c. 3, circolare AdE 4/E del 16/05/2025. Se alla fine dell'anno non spetta, si recupera tutto nel
-  conguaglio (la legge consente il recupero in otto rate oltre i 60 €: non implementato).
+  conguaglio. Il recupero oltre 60 € si divide in 10 rate (circolare AdE 4/E 2025).
 - **Detrazioni per familiari** (art. 12 TUIR): **accese** (`fam_enabled`). Coniuge, figli da 21 a meno di 30 anni (o oltre con disabilità), altri familiari.
   Campi sul dipendente, comprese le quote (figli 50 % di legge, altri familiari pro quota). Non gestite: maggiorazioni per figli con disabilità,
   sotto i 3 anni, oltre tre figli, comma 1-bis. L'importo manuale "Altre detrazioni annue" continua a funzionare.
@@ -33,17 +33,35 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
   **spento**: la fonte consultata conferma il meccanismo per le pensioni, non lo schema per i dipendenti. Richiede aliquote regionale e comunale
   separate sul dipendente, più l'aliquota comunale dell'anno precedente.
 - **INAIL, altri contributi e INPS azienda per cliente**: campi sull'*azienda*; se compilati valgono al posto di quelli generali.
-- **Straordinari**: componente *Straordinario* (tassato all'aliquota marginale, fuori dalla base della 13ª/14ª); l'importo si inserisce con un *Additional Salary*.
-- **Trasferte esenti**: componente *Trasferta esente*: solo nel netto, fuori da INPS e IRPEF.
+- **Straordinari**: componente *Straordinario* (tassato all'aliquota marginale, fuori dalla base della 13ª/14ª). Si inseriscono le **ore** sul cedolino
+  (sezione "Italy payroll: overtime…"): importo = retribuzione ordinaria / divisore orario × ore × (1 + maggiorazione). Divisore e maggiorazione del CCNL
+  si scrivono sull'*azienda*; se mancano non si calcola nulla e compare un avviso. Resta possibile inserire l'importo con un *Additional Salary*.
+- **Trasferte**: importo dell'indennità forfettaria, giorni in Italia/estero e eventuali pasti o alloggio pagati a parte sul cedolino: la parte entro il limite
+  (46,48 € in Italia, 77,47 € all'estero, ridotto di un terzo o due terzi: art. 51 c. 5 TUIR) va in *Trasferta esente* (solo netto), l'eccedenza in
+  *Trasferta (parte imponibile)* (INPS e IRPEF).
+
+## Novità del 18 dicembre 2026
+- **Detrazione 15.000–28.000 €**: 1.910 + 1.190 × (28.000 − R)/13.000 (circolare AdE 4/E 2025, tabella). Era 45 € per un errore di fonte secondaria.
+  Il valore salta da 1.955 a ~3.100 € a 15.000 €: è la legge, non un errore di calcolo.
+- **Base del bonus**: reddito di lavoro dipendente del mese, cioè imponibile fiscale (al netto dell'INPS del lavoratore); la percentuale si sceglie
+  sul reddito annualizzato. **Conguaglio annuale** del bonus: se il reddito dell'anno supera 20.000 € o la percentuale cambia, la differenza si
+  recupera; oltre 60 € in 10 rate (campi *Amount still to be recovered* e *Recovery instalment* sul cedolino, componente *Recupero bonus e trattamento
+  integrativo*). Il limite dei 20.000 € è controllato sull'imponibile del lavoro dipendente: non vede gli altri redditi del dipendente.
+- **Malattia, maternità, infortunio** (giorni sul cedolino): toglie la retribuzione dei giorni (*Trattenuta assenze*), aggiunge l'indennità
+  INPS/INAIL anticipata (*Indennità INPS/INAIL anticipata*: imponibile IRPEF, senza INPS) e l'eventuale integrazione dell'azienda (*Integrazione assenze*,
+  retribuzione ordinaria). Percentuali di legge: malattia 50 % dal 4° al 20° giorno e 66,66 % dal 21° al 180° (INPS); maternità 80 % (D.Lgs. 151/2001);
+  infortunio: 100 % il giorno dell'infortunio e 60 % nei 3 giorni dopo a carico dell'azienda, poi INAIL 60 % fino al 90° giorno e 75 % dal 91°.
+  Le integrazioni del CCNL (percentuale complessiva garantita) sono parametri a 0 finché il consulente non li indica. La retribuzione media giornaliera è
+  semplificata (mensile / 30). Il conguaglio con l'INPS (UniEmens) resta al consulente.
 
 ## Cosa NON fa
-Malattia, infortunio e maternità (integrazioni e indennità dipendono dal CCNL: si gestiscono con voci manuali e giorni di assenza non retribuiti),
-calcolo automatico degli straordinari (ore × maggiorazione), limiti di esenzione delle trasferte, CCNL e livelli, massimale contributivo (solo un avviso).
+ANF, CCNL e livelli, retribuzione media giornaliera INPS esatta (si usa mensile / divisore), massimale contributivo (solo un avviso), pignoramenti,
+cessioni del quinto, prestiti e anticipi. I giorni di malattia/maternità/infortunio si inseriscono a mano sul cedolino (non si leggono ancora dalle richieste di assenza).
 L'assegno unico non passa dalla busta paga (lo paga l'INPS alla famiglia). **Non produce** LUL, UniEmens, F24, CU, modello 770:
 sono invii ufficiali che richiedono software certificato; il consulente li produce a partire dai cedolini.
 
 ## Test
-`test_engine.py` verifica il motore (funzioni pure, 24 test, compresa la simulazione di un anno intero). Comando: copiare `engine.py` e
+`test_engine.py` verifica il motore (funzioni pure, 39 test, compresa la simulazione di un anno intero). Comando: copiare `engine.py` e
 `test_engine.py` in una cartella vuota e lanciare `pytest`. `test_slip.py` prova il collegamento con la busta paga usando un finto Frappe
 (copiare `engine.py`, `slip.py` e `test_slip.py` nella stessa cartella). La busta paga completa è stata provata su un sito di prova con tre
 dipendenti e dodici mesi: il totale IRPEF trattenuto coincide con l'imposta annua effettiva.
