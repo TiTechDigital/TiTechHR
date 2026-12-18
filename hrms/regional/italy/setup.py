@@ -57,7 +57,21 @@ def uninstall():
 	delete_custom_fields(get_custom_fields())
 
 
+# campi personalizzati che cambiano tipo tra una versione e l'altra: Frappe non permette di cambiare il tipo di un campo esistente, quindi si cancella
+# il vecchio e si ricrea (solo se il tipo è diverso; i valori già scritti in un campo cambiato di tipo non si conservano)
+FIELD_TYPE_CHANGES = (("Company", "it_ccnl_profilo", "Link"),)
+
+
+def drop_changed_fields():
+	for dt, fieldname, new_type in FIELD_TYPE_CHANGES:
+		row = frappe.db.get_value("Custom Field", {"dt": dt, "fieldname": fieldname}, ["name", "fieldtype"])
+		if row and row[1] != new_type:
+			frappe.delete_doc("Custom Field", row[0], force=True, ignore_permissions=True)
+			frappe.clear_cache(doctype=dt)
+
+
 def make_custom_fields(update=True):
+	drop_changed_fields()
 	create_custom_fields(get_custom_fields(), update=update)
 
 
