@@ -420,3 +420,25 @@ def test_rmgg_esempi_della_circolare_inps_94_2009():
 	near(e.rmgg(1200, 13, True, giorni_feriali_mese=24), 54.17, 0.01)  # operaio: febbraio 2009, 24 giorni feriali
 	near(e.rmgg(1500, 14, False), 58.33, 0.01)  # impiegato: 14 mensilità, divisore 30
 	assert e.giorni_feriali(2009, 2) == 24
+
+
+def test_bonus_esempi_ufficiali_circolare_ade_4e_2025():
+	# Esempio 1: reddito complessivo 6.000, lavoro dipendente dal 1/1 al 3/3 (62 giorni), reddito di lavoro 2.000 -> annuale teorico 11.744,19 -> 5,3 % -> 106
+	near(e.bonus_annuo(2000, 62, 6000, P), 106.0, 0.5)
+	# Esempio 2: due contratti, 92 giorni complessivi, reddito di lavoro 3.000 -> teorico 11.902,17 -> 5,3 % -> 159
+	near(e.bonus_annuo(3000, 92, 6000, P), 159.0, 0.5)
+	# oltre il limite di 20.000 € di reddito complessivo non spetta
+	assert e.bonus_annuo(2000, 62, 21000, P) == 0
+	# la percentuale al 4,8 % vale anche se il reddito annualizzato supera 20.000 € ma il complessivo no (assunto a ottobre)
+	near(e.bonus_annuo(7500, 92, 7500, P), 0.048 * 7500, 0.01)
+	near(e.percentuale_bonus_cuneo(30000, P, senza_tetto=True), 0.048)
+	assert e.percentuale_bonus_cuneo(30000, P) == 0
+
+
+def test_straordinario_a_scaglioni_corrisponde_alla_somma():
+	m = {"feriale": 15, "oltre": 20, "festivo": 30, "notturno": 50}
+	tot = e.straordinario_scaglioni(1680, 168, {"feriale": 5, "oltre": 2, "festivo": 4, "notturno": 1}, m)
+	attesi = 10 * (5 * 1.15 + 2 * 1.20 + 4 * 1.30 + 1 * 1.50)
+	near(tot, attesi)
+	# scaglione senza maggiorazione indicata: non si calcola
+	near(e.straordinario_scaglioni(1680, 168, {"feriale": 5, "festivo": 4}, {"feriale": 15}), 10 * 5 * 1.15)

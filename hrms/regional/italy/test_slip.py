@@ -20,17 +20,24 @@ class Doc(dict):
 		return dict.get(self, k, d)
 
 
+_pspec = importlib.util.spec_from_file_location("ccnl_profiles", pathlib.Path(__file__).with_name("ccnl_profiles.py"))
+_pm = importlib.util.module_from_spec(_pspec)
+_pspec.loader.exec_module(_pm)
+PROFILI = dict(_pm.SEEDS)  # nome profilo -> valori (come i record di Italy CCNL Profile)
+
+
 def load(settings, employee, company_values, history, ):
 	"""Carica slip.py con un finto `frappe`."""
 	fr = types.ModuleType("frappe")
 	fr.get_cached_doc = lambda dt, name=None: (
 		types.SimpleNamespace(meta=types.SimpleNamespace(fields=[types.SimpleNamespace(fieldname=k, fieldtype=t) for k, t in settings["fields"]]), get=lambda k: settings["values"].get(k))
-		if dt == "Italy Payroll Settings" else employee
+		if dt == "Italy Payroll Settings" else (Doc(PROFILI[name]) if dt == "Italy CCNL Profile" else employee)
 	)
 	fr.get_meta = lambda dt: types.SimpleNamespace(has_field=lambda f: f in company_values or not company_values.get("__senza_campi__"))
 	fr.db = types.SimpleNamespace(
 		sql=lambda q, args=None: (list(LEAVES) if "Leave Application" in q else [history(q, args)]),
 		get_value=lambda dt, name, fields, as_dict=False: company_values,
+		exists=lambda dt, name=None: bool(dt == "Italy CCNL Profile" and name in PROFILI),
 	)
 	fu = types.ModuleType("frappe.utils")
 	fu.cint = lambda v: int(v or 0)
@@ -303,3 +310,28 @@ def test_terziario_integrazione_dopo_il_quarto_giorno_considera_l_indennita_tass
 	assert abs(ente - 10 * 0.5 * rm) < 0.05
 	# al 75 % del netto: l'integrazione è positiva e minore della differenza lorda (le imposte pesano sull'indennità)
 	assert 0 < integ < 10 * (0.75 - 0.5) * rm * 1.6
+
+
+def test_straordinario_a_scaglioni_dal_profilo_terziario():
+	sl = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)"})
+	p = sl.params_for_company("Cliente srl")
+	s = slip_con(sl, 3, [("Retribuzione base", 1680)], it_ore_straordinario=5, it_ore_straordinario_oltre=2, it_ore_festivo=4, it_ore_notturno=1)
+	v = sl._prepare_variable_rows(s, p)
+	atteso = 10 * (5 * 1.15 + 2 * 1.20 + 4 * 1.30 + 1 * 1.50)
+	assert abs(importi(s)["Straordinario"] - atteso) < 0.01
+
+
+def test_straordinario_senza_maggiorazione_del_profilo_non_viene_pagato_e_avvisa():
+	sl = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Metalmeccanica industria (Federmeccanica)"})
+	p = sl.params_for_company("Cliente srl")
+	s = slip_con(sl, 3, [("Retribuzione base", 1730)], it_ore_straordinario=4, it_ore_festivo=3)
+	v = sl._prepare_variable_rows(s, p)
+	assert abs(importi(s)["Straordinario"] - 1730 / 173 * 4 * 1.25) < 0.01
+	assert any("festivo" in a for a in v["avvisi"])
+
+
+def test_operaio_part_time_verticale_usa_26():
+	sl = mk(settings_extra=EXTRA, employee_extra={"it_qualifica": "Blue-collar worker (operaio)", "it_part_time_verticale": 1})
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
+	sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - 2 * (3000 * 13 / 12 / 26) * 0.5) < 0.01

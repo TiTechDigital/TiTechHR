@@ -101,19 +101,19 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
   con la scadenza del 16 del mese dopo) e *Italy CU Summary* (totali annui per dipendente da cui preparare la CU). **Non sono l'F24 né la CU e non le trasmettono.**
   I codici tributo vanno ricontrollati ogni anno sulle tabelle dell'Agenzia delle Entrate. I contributi INPS/INAIL si versano con gli importi dell'UniEmens,
   che non produciamo. Bonus e trattamento integrativo erogati compaiono come riga informativa da compensare (il codice credito lo conferma il consulente).
-- **CCNL**: le integrazioni e il divisore sono clausole del contratto del cliente: si scrivono nei campi dell'*azienda* e in *Italy Payroll Settings* (con `integr_netta` se il
-  contratto garantisce una percentuale della retribuzione netta: l'integrazione è calcolata in modo che indennità dell'ente al netto delle imposte + integrazione al netto
-  raggiungano la percentuale). Il campo *Suggested CCNL profile* compila in un colpo i valori letti sulla pagina ufficiale del contratto, solo dove i campi propri sono vuoti,
-  con un avviso sul cedolino:
-  - **Terziario Confcommercio** (40 ore, contratto in vigore fino al 31/03/2027, pagina Confcommercio): straordinario 15 % fino alla 48ª ora settimanale (non modellati: 20 % oltre,
-    30 % festivo, 50 % notturno); divisore 168 (testo 2015); malattia, integrazione della retribuzione netta di fatto: 100 % giorni 1-3 per i primi 2 eventi dell'anno, 66 % il 3°,
-    50 % il 4°, nessuna dal 5°; 75 % dal 4° al 20° giorno; 100 % dal 21°; infortunio: 100 % 1° giorno, 60 % dal 2° al 4°, 90 % dal 5° al 20°, 100 % dal 21°; maternità: integrazione
-    al 100 % della retribuzione netta nei primi 5 mesi (rateo delle mensilità aggiuntive compreso: non modellato).
-  - **Metalmeccanica industria**: solo divisore 173 e maggiorazione base 25 % (sintesi pubbliche; il resto va inserito con il consulente).
-  Il numero dell'evento di malattia nell'anno si ricava dalle richieste di assenza consecutive (o si scrive a mano).
+- **Profili CCNL come dati, non come codice**: il doctype *Italy CCNL Profile* contiene divisore orario, maggiorazioni dello straordinario (ordinario, oltre la soglia settimanale,
+  festivo, notturno), integrazioni di malattia (con regole per evento dell'anno), infortunio e maternità, e la **fonte** da cui sono state lette. Ogni cliente ha un profilo (campo
+  *Collective agreement profile* dell'azienda); chi usa un altro contratto ne crea uno nuovo. I valori propri dell'azienda o delle impostazioni vincono sul profilo; un campo vuoto
+  significa «non indicato dalla fonte» e non viene inventato (le ore con maggiorazione mancante non sono pagate e il cedolino avvisa). Profili caricati: *Terziario Confcommercio* (dalla
+  pagina ufficiale del contratto in vigore: straordinario 15/20/30/50 %, integrazioni sul netto) e *Metalmeccanica industria* (solo divisore 173 e 25 %, da sintesi pubbliche).
+  Con `integr_netta` l'integrazione è calcolata in modo che indennità dell'ente al netto delle imposte + integrazione al netto raggiungano la percentuale garantita.
+- **Part-time verticale o misto** (campo sul dipendente): per gli operai il divisore diventa 26 (circ. INPS 30/2010).
+- **Verifica senza consulente**: i test usano gli **esempi numerici ufficiali** (circolare AdE 4/E 2025: bonus 106 € e 159 €; circolare INPS 94/2009: RMGG 54,17 € e 58,33 €; tabella della
+  detrazione; limiti di legge delle trasferte). Ogni parametro ha la fonte in `VERIFICA_2026.md`. Il software calcola e documenta la fonte; la responsabilità legale sui cedolini e sugli
+  invii resta comunque dell'azienda che li firma o di chi li trasmette per lei (vedi sotto).
 
 ## Cosa NON fa
-ANF, livelli e scatti dei CCNL, part-time verticale/misto per le assenze, scaglioni di straordinario oltre la prima, massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
+ANF, livelli e scatti dei CCNL (tabelle minime da inserire per contratto), massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
 L'assegno unico non passa dalla busta paga (lo paga l'INPS alla famiglia). **Non produce** LUL, UniEmens, F24, CU, modello 770:
 sono invii ufficiali che richiedono software certificato; il consulente li produce a partire dai cedolini.
 

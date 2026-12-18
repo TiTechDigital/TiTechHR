@@ -81,8 +81,12 @@ def ulteriore_detrazione_cuneo(R: float, p: dict) -> float:
 	return amount * (to - R) / (to - full_to)
 
 
-def percentuale_bonus_cuneo(R: float, p: dict) -> float:
-	"""Percentuale della somma esente da IRPEF e contributi per redditi bassi."""
+def percentuale_bonus_cuneo(R: float, p: dict, senza_tetto: bool = False) -> float:
+	"""Percentuale della somma esente da IRPEF e contributi per redditi bassi.
+
+	`R` è il reddito di lavoro dipendente annuale (o annualizzato). Con `senza_tetto` la terza percentuale vale per ogni importo sopra la seconda soglia:
+	la legge usa il reddito annualizzato solo per scegliere la percentuale e il limite di 20.000 € riguarda il reddito complessivo vero
+	(l. 207/2024 art. 1 c. 4-5, circ. AdE 4/E 2025, esempi 1 e 2)."""
 	for lim, rate in (
 		("cuneo_bonus_limit_1", "cuneo_bonus_rate_1"),
 		("cuneo_bonus_limit_2", "cuneo_bonus_rate_2"),
@@ -90,7 +94,16 @@ def percentuale_bonus_cuneo(R: float, p: dict) -> float:
 	):
 		if R <= _f(p, lim):
 			return _f(p, rate) / 100
-	return 0.0
+	return _f(p, "cuneo_bonus_rate_3") / 100 if senza_tetto else 0.0
+
+
+def bonus_annuo(reddito_percepito: float, giorni_lavorati: float, reddito_complessivo: float, p: dict) -> float:
+	"""Somma del bonus per l'anno (art. 1 c. 4-5 l. 207/2024): spetta se il reddito complessivo non supera il limite; la percentuale si sceglie sul reddito
+	annualizzato (percepito / giorni × 365) e si applica al reddito di lavoro dipendente effettivamente percepito."""
+	if reddito_percepito <= 0 or giorni_lavorati <= 0 or reddito_complessivo > _f(p, "cuneo_bonus_limit_3"):
+		return 0.0
+	teorico = reddito_percepito * 365 / min(giorni_lavorati, 365)
+	return round(percentuale_bonus_cuneo(teorico, p, senza_tetto=True) * reddito_percepito, 2)
 
 
 def quota_inps_aggiuntiva(p: dict, ytd_lordo: float, ytd_giorni: float, lordo: float, giorni: float) -> float:
@@ -208,6 +221,15 @@ def _ti(R, giorni, p, tempo_determinato, altre_detrazioni, famiglia):
 	altre = _altre(R, p, altre_detrazioni, famiglia) * g / 365
 	annuo = trattamento_integrativo_annuo(R, irpef_lorda(R, p) * g / 365, detr_lav, altre, p, margine=_f(p, "ti_margin") * g / 365)
 	return annuo * g / 365 if g < 365 else annuo
+
+
+def straordinario_scaglioni(ordinario_mensile: float, divisore: float, ore: dict, maggiorazioni: dict) -> float:
+	"""Straordinario con più scaglioni: `ore` e `maggiorazioni` hanno le stesse chiavi (per esempio "feriale", "oltre", "festivo", "notturno").
+	Ogni scaglione è pagato alla paga oraria × (1 + sua maggiorazione). Uno scaglione con ore ma senza maggiorazione indicata non si calcola."""
+	return sum(
+		straordinario(ordinario_mensile, h, divisore, maggiorazioni[k])
+		for k, h in ore.items() if h > 0 and maggiorazioni.get(k) is not None
+	)
 
 
 def straordinario(ordinario_mensile: float, ore: float, divisore: float, maggiorazione_pct: float) -> float:
@@ -396,7 +418,7 @@ def calcola_mese(
 	limite_bonus = _f(p, "cuneo_bonus_limit_3")
 	if conguaglio:
 		R_teorico = R_anno * 365 / g_anno if g_anno > 0 else 0.0
-		pct_anno = percentuale_bonus_cuneo(R_teorico, p) if R_teorico else 0.0
+		pct_anno = percentuale_bonus_cuneo(R_teorico, p, senza_tetto=True) if R_teorico else 0.0
 		bonus_anno = round(pct_anno * R_anno, 2) if (pct_anno and R_anno <= limite_bonus) else 0.0
 		bonus_diff = round(bonus_anno - ytd_bonus, 2)
 	else:

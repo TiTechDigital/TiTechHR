@@ -56,20 +56,12 @@ COMPANY_OVERRIDES = {
 }
 
 
-# Profili CCNL suggeriti (divisore orario mensile, maggiorazione base dello straordinario diurno). Valori ricavati da sintesi pubbliche
-# del contratto (non dal testo ufficiale): si usano solo se l'azienda non ha scritto i propri e sul cedolino compare un avviso.
-CCNL_PROFILES = {
-	# Confcommercio, pagina del contratto in vigore fino al 31/03/2027: straordinario fino alla 48ª ora 15 %; malattia, integrazione fino a
-	# 100 % (giorni 1-3: 100 % per i primi 2 eventi, 66 % il 3°, 50 % il 4°, nessuna dal 5°), 75 % (4°-20°), 100 % dal 21°, della retribuzione NETTA di
-	# fatto; infortunio 100 % (1°), 60 % (2°-4°), 90 % (5°-20°), 100 % dal 21°; maternità: integrazione al 100 % della retribuzione mensile netta nei
-	# primi 5 mesi. Divisore 168 per 40 ore settimanali (testo del CCNL 2015, art. sulla quota oraria).
-	"Terziario Confcommercio (40 ore settimanali)": {
-		"overtime_divisor": 168, "overtime_surcharge_pct": 15, "integr_netta": 1,
-		"mal_integr_carenza_pct": 100, "mal_carenza_eventi_max": 4, "mal_integr_carenza_pct_ev3": 66, "mal_integr_carenza_pct_ev4": 50,
-		"mal_integr_pct_1": 75, "mal_integr_pct_2": 100, "mat_integr_pct": 100, "inf_integr_pct": 90, "inf_integr_pct_2": 100,
-	},
-	"Metalmeccanica industria (Federmeccanica)": {"overtime_divisor": 173, "overtime_surcharge_pct": 25},
-}
+# chiavi del profilo CCNL (doctype Italy CCNL Profile) che entrano nei parametri
+PROFILE_KEYS = (
+	"overtime_divisor", "overtime_surcharge_pct", "overtime_pct_oltre", "overtime_pct_festivo", "overtime_pct_notturno", "integr_netta",
+	"mal_integr_carenza_pct", "mal_carenza_eventi_max", "mal_integr_carenza_pct_ev3", "mal_integr_carenza_pct_ev4", "mal_integr_pct_1",
+	"mal_integr_pct_2", "mat_integr_pct", "inf_integr_pct", "inf_integr_pct_2",
+)
 
 
 def params_for_company(company: str | None) -> dict:
@@ -86,12 +78,15 @@ def params_for_company(company: str | None) -> dict:
 		v = values.get(field)
 		if v not in (None, ""):
 			p[key] = flt(v)
-	profilo = CCNL_PROFILES.get(values.get("it_ccnl_profilo") or "")
-	if profilo:
-		for key, v in profilo.items():
-			if p.get(key) in (None, "", 0, 0.0):  # il valore proprio dell'azienda o del cliente, se c'è, vince
-				p[key] = v
-				p["_profilo_ccnl"] = values.get("it_ccnl_profilo")
+	nome_profilo = values.get("it_ccnl_profilo")
+	if nome_profilo and frappe.db.exists("Italy CCNL Profile", nome_profilo):
+		profilo = frappe.get_cached_doc("Italy CCNL Profile", nome_profilo)
+		for key in PROFILE_KEYS:
+			v = profilo.get(key)
+			# il valore proprio dell'azienda o delle impostazioni, se c'è, vince
+			if v not in (None, "") and p.get(key) in (None, "", 0, 0.0):
+				p[key] = flt(v)
+				p["_profilo_ccnl"] = nome_profilo
 	return p
 
 
@@ -226,15 +221,26 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 	avvisi = []
 	base = _gross_parts(slip)[0]  # solo la retribuzione ricorrente della struttura (le righe nostre sono escluse)
 
-	ore = flt(slip.get("it_ore_straordinario"))
-	if ore > 0:
-		div, magg = flt(p.get("overtime_divisor")), p.get("overtime_surcharge_pct")
+	ore = {
+		"feriale": flt(slip.get("it_ore_straordinario")), "oltre": flt(slip.get("it_ore_straordinario_oltre")),
+		"festivo": flt(slip.get("it_ore_festivo")), "notturno": flt(slip.get("it_ore_notturno")),
+	}
+	if any(h > 0 for h in ore.values()):
+		div = flt(p.get("overtime_divisor"))
+		magg = {
+			"feriale": p.get("overtime_surcharge_pct"), "oltre": p.get("overtime_pct_oltre"),
+			"festivo": p.get("overtime_pct_festivo"), "notturno": p.get("overtime_pct_notturno"),
+		}
+		magg = {k: (flt(v) if v not in (None, "") else None) for k, v in magg.items()}
 		if p.get("_profilo_ccnl"):
-			avvisi.append("Straordinario calcolato con i valori suggeriti del profilo «%s» (divisore %s, maggiorazione %s %%): confermarli con il testo del contratto." % (p["_profilo_ccnl"], p.get("overtime_divisor"), p.get("overtime_surcharge_pct")))
-		if div <= 0 or magg in (None, ""):
+			avvisi.append("Straordinario calcolato con i valori del profilo «%s»: confermarli con il testo del contratto." % p["_profilo_ccnl"])
+		mancanti = [k for k, h in ore.items() if h > 0 and magg.get(k) is None]
+		if div <= 0:
 			avvisi.append("Straordinario non calcolato: nell'azienda mancano il divisore orario e la maggiorazione del CCNL.")
 		else:
-			_set_row(slip, "earnings", STRAO, engine.straordinario(base, ore, div, flt(magg)))
+			if mancanti:
+				avvisi.append("Straordinario: manca la maggiorazione per le ore %s (si compila nel profilo CCNL): quelle ore non sono pagate." % ", ".join(mancanti))
+			_set_row(slip, "earnings", STRAO, engine.straordinario_scaglioni(base, div, ore, magg))
 
 	importo = flt(slip.get("it_trasferta_importo"))
 	rimborsi = TRASFERTA_RIMBORSI.get(slip.get("it_trasferta_rimborsi") or "", "")
@@ -272,7 +278,8 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 			# per gli operai il divisore sono i giorni feriali di quel mese
 			inizio_evento = start - datetime.timedelta(days=int(prec))
 			mese_prec = (inizio_evento.replace(day=1) - datetime.timedelta(days=1))
-			rm = engine.rmgg(base, mensilita, operaio, div_g, engine.giorni_feriali(mese_prec.year, mese_prec.month))
+			feriali = 26 if emp.get("it_part_time_verticale") else engine.giorni_feriali(mese_prec.year, mese_prec.month)
+			rm = engine.rmgg(base, mensilita, operaio, div_g, feriali)
 			pp = dict(p)
 			if tipo == "malattia" and emp.get("it_tempo_determinato"):
 				# a tempo determinato: giorni indennizzabili = giorni lavorati nei 12 mesi prima (minimo 30, massimo 180)

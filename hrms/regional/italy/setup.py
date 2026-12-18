@@ -34,6 +34,7 @@ EXEMPT_COMPONENTS = ("Bonus cuneo fiscale (somma esente)", "Trattamento integrat
 def setup():
 	make_custom_fields()
 	make_components()
+	make_ccnl_profiles()
 	make_leave_types()
 	make_holiday_lists()
 	assign_holiday_lists()
@@ -45,6 +46,7 @@ def after_migrate():
 	"""Dopo ogni aggiornamento: crea i componenti nuovi sui siti che usano già le paghe Italia (non tocca quelli esistenti)."""
 	if frappe.db.exists("DocType", "Italy Payroll Settings") and frappe.db.exists("Salary Component", "Retribuzione base"):
 		# i campi nuovi non nascono da soli sui siti già installati: si creano (o aggiornano) a ogni migrazione
+		make_ccnl_profiles()
 		make_custom_fields(update=True)
 		make_components()
 		make_leave_types()
@@ -79,6 +81,7 @@ def get_custom_fields():
 			{"fieldname": "it_quota_figli_pct", "fieldtype": "Float", "label": "Share of the children credit (%)", "default": "50", "insert_after": "it_figli_totali_a_carico", "description": "50 by law between the parents; 100 by agreement or if the other parent has no right."},
 			{"fieldname": "it_altri_familiari_a_carico", "fieldtype": "Int", "label": "Other dependants", "insert_after": "it_quota_figli_pct"},
 			{"fieldname": "it_qualifica", "fieldtype": "Select", "label": "Worker category", "options": "White-collar worker (impiegato)\nBlue-collar worker (operaio)", "default": "White-collar worker (impiegato)", "insert_after": "it_tempo_determinato", "description": "Sick, maternity and injury days are calculated automatically only for white-collar workers."},
+			{"fieldname": "it_part_time_verticale", "fieldtype": "Check", "label": "Vertical or mixed part-time", "insert_after": "it_qualifica", "description": "Changes the daily divisor of the sick and maternity allowances of blue-collar workers to 26 (INPS circular 30/2010)."},
 			{"fieldname": "it_imponibile_anno_prec", "fieldtype": "Currency", "label": "Taxable income of the previous year (from the CU) (€)", "insert_after": "it_addizionale_comunale_pct_prec", "description": "Only for people who started this year or come from another employer: base of the municipal surcharge advance when we have no payslips of last year."},
 			{"fieldname": "it_quota_altri_pct", "fieldtype": "Float", "label": "Share of the other dependants credit (%)", "default": "100", "insert_after": "it_altri_familiari_a_carico", "description": "The 750 € is split among those who have the right."},
 		],
@@ -101,6 +104,9 @@ def get_custom_fields():
 			{"fieldname": "it_recupero_rata", "fieldtype": "Currency", "label": "Recovery instalment", "read_only": 1, "no_copy": 1, "insert_after": "it_recupero_residuo"},
 			{"fieldname": "it_var_section", "fieldtype": "Section Break", "label": "Italy payroll: overtime, business trips, absences", "insert_after": "it_recupero_rata", "collapsible": 1},
 			{"fieldname": "it_ore_straordinario", "fieldtype": "Float", "label": "Overtime hours", "no_copy": 1, "insert_after": "it_var_section", "description": "Paid at the hourly rate × (1 + surcharge). The company needs the CCNL hourly divisor and surcharge."},
+			{"fieldname": "it_ore_straordinario_oltre", "fieldtype": "Float", "label": "Overtime hours beyond the weekly threshold", "no_copy": 1, "insert_after": "it_ore_straordinario", "description": "Surcharge from the CCNL profile (for example Terziario: beyond the 48th weekly hour)."},
+			{"fieldname": "it_ore_festivo", "fieldtype": "Float", "label": "Holiday or Sunday overtime hours", "no_copy": 1, "insert_after": "it_ore_straordinario_oltre"},
+			{"fieldname": "it_ore_notturno", "fieldtype": "Float", "label": "Night overtime hours", "no_copy": 1, "insert_after": "it_ore_festivo"},
 			{"fieldname": "it_trasferta_importo", "fieldtype": "Currency", "label": "Flat-rate business trip allowance paid (€)", "no_copy": 1, "insert_after": "it_ore_straordinario", "description": "Split into tax-free part (up to the daily limit) and taxable part."},
 			{"fieldname": "it_giorni_trasferta_italia", "fieldtype": "Float", "label": "Business trip days in Italy", "no_copy": 1, "insert_after": "it_trasferta_importo"},
 			{"fieldname": "it_giorni_trasferta_estero", "fieldtype": "Float", "label": "Business trip days abroad", "no_copy": 1, "insert_after": "it_giorni_trasferta_italia"},
@@ -120,11 +126,22 @@ def get_custom_fields():
 			{"fieldname": "it_inps_azienda_rate", "fieldtype": "Float", "label": "Employer INPS (%)", "insert_after": "it_ccnl", "description": "Leave empty to use the general rate of the Italy Payroll Settings."},
 			{"fieldname": "it_altri_contributi_rate", "fieldtype": "Float", "label": "Other employer contributions (%)", "insert_after": "it_inps_azienda_rate", "description": "Depends on sector and CCNL. Leave empty to use the general rate."},
 			{"fieldname": "it_inail_rate", "fieldtype": "Float", "label": "INAIL (%)", "insert_after": "it_altri_contributi_rate", "description": "Depends on the tariff item. Leave empty to use the general rate."},
-			{"fieldname": "it_ccnl_profilo", "fieldtype": "Select", "label": "Suggested CCNL profile", "options": "\nTerziario Confcommercio (40 ore settimanali)\nMetalmeccanica industria (Federmeccanica)", "insert_after": "it_inail_rate", "description": "Fills the hourly divisor and the overtime surcharge when the two fields below are empty. Values taken from public summaries of the contract: check them with the contract text."},
+			{"fieldname": "it_ccnl_profilo", "fieldtype": "Link", "options": "Italy CCNL Profile", "label": "Collective agreement profile (CCNL)", "insert_after": "it_inail_rate", "description": "Hourly divisor, overtime surcharges and integrations of the contract applied by this client. They fill the fields below and the settings only where those are empty."},
 			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_ccnl_profilo", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
 			{"fieldname": "it_magg_straordinario", "fieldtype": "Float", "label": "Overtime surcharge of the CCNL (%)", "insert_after": "it_divisore_orario", "description": "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."},
 		],
 	}
+
+
+def make_ccnl_profiles():
+	"""Profili dei contratti letti da fonti ufficiali (vedi ccnl_profiles.py). Quelli già presenti non si toccano: chi li ha modificati li tiene."""
+	from hrms.regional.italy.ccnl_profiles import SEEDS
+
+	if not frappe.db.exists("DocType", "Italy CCNL Profile"):
+		return
+	for name, values in SEEDS.items():
+		if not frappe.db.exists("Italy CCNL Profile", name):
+			frappe.get_doc({"doctype": "Italy CCNL Profile", "profile_name": name, **values}).insert(ignore_permissions=True)
 
 
 def make_components():

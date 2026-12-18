@@ -13172,3 +13172,101 @@ msgid ""
 msgstr ""
 "Numëron ngjarjet e sëmundjes të vitit për shtesën e ditëve të pritjes. "
 "Plotësohet nga kërkesat e mungesës nëse është bosh."
+
+msgid "Vertical or mixed part-time"
+msgstr "Orar i pjesshëm vertikal ose i përzier"
+
+msgid ""
+"Changes the daily divisor of the sick and maternity allowances of blue-"
+"collar workers to 26 (INPS circular 30/2010)."
+msgstr ""
+"Ndryshon pjesëtuesin ditor të dëmshpërblimeve të sëmundjes e lehonisë për "
+"punëtorët në 26 (qarkorja INPS 30/2010)."
+
+msgid "Overtime hours beyond the weekly threshold"
+msgstr "Orë shtesë mbi pragun javor"
+
+msgid ""
+"Surcharge from the CCNL profile (for example Terziario: beyond the 48th "
+"weekly hour)."
+msgstr ""
+"Shtesa nga profili i kontratës kolektive (p.sh. Terziario: mbi orën e 48-të "
+"javore)."
+
+msgid "Holiday or Sunday overtime hours"
+msgstr "Orë shtesë festive ose të dielës"
+
+msgid "Night overtime hours"
+msgstr "Orë shtesë nate"
+
+msgid "Collective agreement profile (CCNL)"
+msgstr "Profili i kontratës kolektive (CCNL)"
+
+msgid ""
+"Hourly divisor, overtime surcharges and integrations of the contract applied"
+" by this client. They fill the fields below and the settings only where "
+"those are empty."
+msgstr ""
+"Pjesëtuesi orar, shtesat e orëve shtesë dhe shtesat e kontratës që zbaton ky"
+" klient. Plotësojnë fushat më poshtë dhe cilësimet vetëm ku janë bosh."
+
+msgid "Profile name"
+msgstr "Emri i profilit"
+
+msgid "Source (link)"
+msgstr "Burimi (lidhje)"
+
+msgid "What the source says (and when it was read)"
+msgstr "Çfarë thotë burimi (dhe kur u lexua)"
+
+msgid "Hourly divisor (hours per month)"
+msgstr "Pjesëtuesi orar (orë në muaj)"
+
+msgid "Surcharge, ordinary overtime (%)"
+msgstr "Shtesa, orë shtesë të zakonshme (%)"
+
+msgid "Surcharge, overtime beyond the weekly threshold (%)"
+msgstr "Shtesa, orë shtesë mbi pragun javor (%)"
+
+msgid "Surcharge, holiday or Sunday overtime (%)"
+msgstr "Shtesa, orë shtesë festive ose të dielës (%)"
+
+msgid "Surcharge, night overtime (%)"
+msgstr "Shtesa, orë shtesë nate (%)"
+
+msgid "Sickness, injury and maternity integrations (total pay guaranteed, %)"
+msgstr ""
+"Shtesat e sëmundjes, aksidentit e lehonisë (paga totale e garantuar, %)"
+
+msgid "The percentages are on NET pay"
+msgstr "Përqindjet janë mbi pagën NETO"
+
+msgid "Sickness, waiting days (%)"
+msgstr "Sëmundja, ditët e pritjes (%)"
+
+msgid "Waiting days: integration stops after this event of the year"
+msgstr "Ditët e pritjes: shtesa ndalon pas kësaj ngjarjeje të vitit"
+
+msgid "Waiting days, 3rd event (%)"
+msgstr "Ditët e pritjes, ngjarja e 3-të (%)"
+
+msgid "Waiting days, 4th event (%)"
+msgstr "Ditët e pritjes, ngjarja e 4-t (%)"
+
+msgid "Sickness, first band after the waiting days (%)"
+msgstr "Sëmundja, shkalla e parë pas pritjes (%)"
+
+msgid "Sickness, second band (%)"
+msgstr "Sëmundja, shkalla e dytë (%)"
+
+msgid "Injury, days 5 to 20 (%)"
+msgstr "Aksidenti, ditët 5 deri në 20 (%)"
+
+msgid "Injury, from day 21 (%)"
+msgstr "Aksidenti, nga dita e 21-të (%)"
+
+msgid "Maternity (%)"
+msgstr "Lehonia (%)"
+
+msgid "Italy CCNL Profile"
+msgstr "Profili CCNL Itali"

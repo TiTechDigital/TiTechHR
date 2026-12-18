@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "autoname": "field:profile_name",
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "profile_name",
+  "source_url",
+  "source_note",
+  "ot_section",
+  "overtime_divisor",
+  "overtime_surcharge_pct",
+  "overtime_pct_oltre",
+  "overtime_pct_festivo",
+  "overtime_pct_notturno",
+  "ab_section",
+  "integr_netta",
+  "mal_integr_carenza_pct",
+  "mal_carenza_eventi_max",
+  "mal_integr_carenza_pct_ev3",
+  "mal_integr_carenza_pct_ev4",
+  "mal_integr_pct_1",
+  "mal_integr_pct_2",
+  "inf_integr_pct",
+  "inf_integr_pct_2",
+  "mat_integr_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "profile_name",
+   "fieldtype": "Data",
+   "label": "Profile name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source (link)"
+  },
+  {
+   "fieldname": "source_note",
+   "fieldtype": "Small Text",
+   "label": "What the source says (and when it was read)"
+  },
+  {
+   "fieldname": "ot_section",
+   "fieldtype": "Section Break",
+   "label": "Overtime"
+  },
+  {
+   "fieldname": "overtime_divisor",
+   "fieldtype": "Float",
+   "label": "Hourly divisor (hours per month)"
+  },
+  {
+   "fieldname": "overtime_surcharge_pct",
+   "fieldtype": "Float",
+   "label": "Surcharge, ordinary overtime (%)"
+  },
+  {
+   "fieldname": "overtime_pct_oltre",
+   "fieldtype": "Float",
+   "label": "Surcharge, overtime beyond the weekly threshold (%)"
+  },
+  {
+   "fieldname": "overtime_pct_festivo",
+   "fieldtype": "Float",
+   "label": "Surcharge, holiday or Sunday overtime (%)"
+  },
+  {
+   "fieldname": "overtime_pct_notturno",
+   "fieldtype": "Float",
+   "label": "Surcharge, night overtime (%)"
+  },
+  {
+   "fieldname": "ab_section",
+   "fieldtype": "Section Break",
+   "label": "Sickness, injury and maternity integrations (total pay guaranteed, %)"
+  },
+  {
+   "fieldname": "integr_netta",
+   "fieldtype": "Check",
+   "label": "The percentages are on NET pay"
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct",
+   "fieldtype": "Float",
+   "label": "Sickness, waiting days (%)"
+  },
+  {
+   "fieldname": "mal_carenza_eventi_max",
+   "fieldtype": "Int",
+   "label": "Waiting days: integration stops after this event of the year"
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct_ev3",
+   "fieldtype": "Float",
+   "label": "Waiting days, 3rd event (%)"
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct_ev4",
+   "fieldtype": "Float",
+   "label": "Waiting days, 4th event (%)"
+  },
+  {
+   "fieldname": "mal_integr_pct_1",
+   "fieldtype": "Float",
+   "label": "Sickness, first band after the waiting days (%)"
+  },
+  {
+   "fieldname": "mal_integr_pct_2",
+   "fieldtype": "Float",
+   "label": "Sickness, second band (%)"
+  },
+  {
+   "fieldname": "inf_integr_pct",
+   "fieldtype": "Float",
+   "label": "Injury, days 5 to 20 (%)"
+  },
+  {
+   "fieldname": "inf_integr_pct_2",
+   "fieldtype": "Float",
+   "label": "Injury, from day 21 (%)"
+  },
+  {
+   "fieldname": "mat_integr_pct",
+   "fieldtype": "Float",
+   "label": "Maternity (%)"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Italy CCNL Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
