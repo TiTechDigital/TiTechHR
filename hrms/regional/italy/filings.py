@@ -68,18 +68,36 @@ def riga_inps(cedolini: list[dict], azienda: dict, anno: int, mese: int) -> tupl
 	return [{"sede": azienda["sede"], "causale": "DM10", "matricola": azienda["matricola"], "da": f"{mese:02d}{anno}", "a": f"{mese:02d}{anno}", "debito": round(tot, 2)}], problemi
 
 
-def lavoratori_uniemens(cedolini: list[dict], dipendenti: dict[str, dict]) -> tuple[list[dict], list[str]]:
+def lavoratori_uniemens(cedolini: list[dict], dipendenti: dict[str, dict], azienda: dict | None = None) -> tuple[list[dict], list[str]]:
+	"""Dati per il flusso UniEmens. Segnala (senza inventare) ciò che manca: codice fiscale, nome, codice contratto INPS dell'azienda."""
 	problemi, out = [], []
+	if azienda is not None and not azienda.get("codice_contratto"):
+		problemi.append("Manca il codice contratto INPS (o CNEL) dell'azienda: si chiede all'INPS o al consulente e si scrive nei dati dell'azienda.")
 	for c in cedolini:
 		d = dipendenti.get(c["employee"], {})
 		if not d.get("cf") or not d.get("cognome") or not d.get("nome"):
 			problemi.append(f"{c['employee']}: mancano codice fiscale, cognome o nome.")
 			continue
-		out.append({
+		lav = {
 			"cf": d["cf"], "cognome": d["cognome"], "nome": d["nome"], "qualifica": d.get("qualifica", "impiegato"),
 			"contratto": d.get("contratto", "indeterminato"), "imponibile": c.get("lordo") or 0.0,
-			"contributo_lavoratore": c.get("inps_lav") or 0.0, "giorni": 26,
-		})
+			"contributo": (c.get("inps_lav") or 0.0) + (c.get("inps_az") or 0.0) + (c.get("altri_az") or 0.0),
+			"retrib_teorica": c.get("ordinario") if c.get("ordinario") is not None else c.get("lordo"),
+			"mensilita": d.get("mensilita"), "orario_settimanale": d.get("orario_settimanale") or 40, "tipo_retr_mal": d.get("tipo_retr_mal"),
+			"assunzione": d.get("assunzione"), "cessazione": d.get("cessazione"), "tipo_cessazione": d.get("tipo_cessazione", "dimissioni"),
+			"assenze": d.get("assenze_mese") or {}, "indennita_malattia": c.get("ind_mal") or 0.0, "indennita_maternita": c.get("ind_mat") or 0.0,
+			"giorni_lavoro_settimana": d.get("giorni_lavoro_settimana", 5), "tfr_31_12": d.get("tfr_31_12"),
+		}
+		if d.get("part_time_tipo"):
+			pct = d.get("part_time_pct")
+			if not pct:
+				problemi.append(f"{c['employee']}: part-time senza percentuale.")
+				continue
+			lav["tempo_parziale"] = {"tipo": d["part_time_tipo"], "percentuale": pct}
+			ore = lav["orario_settimanale"] * pct / 100 * 52 / 12
+			lav["ore_contribuite"] = round(ore, 2)
+			lav["settimane_utili"] = round(ore / lav["orario_settimanale"], 2)
+		out.append(lav)
 	return out, problemi
 
 
@@ -116,12 +134,31 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 		anno, mese = int(month[:4]), int(month[5:7])
 		return anno, mese, datetime.date(anno, mese, 1), datetime.date(anno, mese, calendar.monthrange(anno, mese)[1])
 
+	def _assenze_mese(a, b) -> dict:
+		"""{dipendente: {data: tipo}} dalle richieste di assenza approvate che toccano il periodo."""
+		from hrms.regional.italy.slip import LEAVE_TO_ABSENCE
+
+		tipi = dict(LEAVE_TO_ABSENCE)
+		tipi["Permesso non retribuito"] = "non_retribuita"
+		out: dict[str, dict] = {}
+		rows = frappe.get_all(
+			"Leave Application", filters={"docstatus": 1, "status": "Approved", "from_date": ["<=", b], "to_date": [">=", a], "leave_type": ["in", list(tipi)]},
+			fields=["employee", "leave_type", "from_date", "to_date"],
+		)
+		for r in rows:
+			d = max(frappe.utils.getdate(r.from_date), a)
+			fine = min(frappe.utils.getdate(r.to_date), b)
+			while d <= fine:
+				out.setdefault(r.employee, {})[d.isoformat()] = tipi[r.leave_type]
+				d += datetime.timedelta(days=1)
+		return out
+
 	def _dati(company: str, month: str):
 		anno, mese, a, b = _periodo(month)
 		azienda_doc = frappe.get_doc("Company", company)
 		slips = frappe.get_all(
 			"Salary Slip", filters={"company": company, "docstatus": 1, "start_date": [">=", a], "end_date": ["<=", b]},
-			fields=["name", "employee", "it_irpef_trattenuta", "it_f24_add_reg", "it_f24_add_com_saldo", "it_f24_add_com_acconto", "it_lordo"],
+			fields=["name", "employee", "it_irpef_trattenuta", "it_f24_add_reg", "it_f24_add_com_saldo", "it_f24_add_com_acconto", "it_lordo", "it_indennita_malattia", "it_indennita_maternita"],
 		)
 		cedolini = []
 		for s in slips:
@@ -133,19 +170,32 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 
 			cedolini.append({
 				"employee": s.employee, "irpef": s.it_irpef_trattenuta, "add_reg": s.it_f24_add_reg, "add_com_saldo": s.it_f24_add_com_saldo,
-				"add_com_acconto": s.it_f24_add_com_acconto, "lordo": s.it_lordo, "inps_lav": amounts.get(("deductions", it.INPS), 0.0),
+				"add_com_acconto": s.it_f24_add_com_acconto, "lordo": s.it_lordo, "ind_mal": s.it_indennita_malattia, "ind_mat": s.it_indennita_maternita,
+				"inps_lav": amounts.get(("deductions", it.INPS), 0.0),
 				"inps_az": amounts.get(("employer_contributions", it.E_INPS), 0.0), "altri_az": amounts.get(("employer_contributions", it.E_ALTRI), 0.0),
 			})
+		profilo = azienda_doc.get("it_ccnl_profilo")
+		integra = 0
+		if profilo and frappe.db.exists("Italy CCNL Profile", profilo):
+			p = frappe.get_cached_doc("Italy CCNL Profile", profilo)
+			integra = 1 if any(frappe.utils.flt(p.get(k)) > 0 for k in ("mal_integr_carenza_pct", "mal_integr_pct_1", "mal_integr_pct_2")) else 0
+		assenze = _assenze_mese(a, b)
 		dipendenti = {}
-		for e in frappe.get_all("Employee", fields=["name", "first_name", "last_name", "it_codice_fiscale", "it_qualifica", "it_tempo_determinato", "it_codice_regione", "it_codice_comune"]):
+		for e in frappe.get_all("Employee", fields=["name", "first_name", "last_name", "date_of_joining", "relieving_date", "it_codice_fiscale", "it_qualifica", "it_tempo_determinato",
+				"it_codice_regione", "it_codice_comune", "it_mensilita", "it_part_time_tipo", "it_part_time_pct", "it_orario_settimanale", "it_tfr_31_12"]):
 			dipendenti[e.name] = {
 				"cf": e.it_codice_fiscale, "cognome": e.last_name, "nome": e.first_name,
 				"qualifica": "operaio" if (e.it_qualifica or "").startswith("Blue") else "impiegato",
 				"contratto": "determinato" if e.it_tempo_determinato else "indeterminato", "regione": e.it_codice_regione, "comune": e.it_codice_comune,
+				"mensilita": int(e.it_mensilita) if e.it_mensilita else None, "orario_settimanale": e.it_orario_settimanale or 40, "tipo_retr_mal": integra,
+				"assunzione": str(e.date_of_joining) if e.date_of_joining else None, "cessazione": str(e.relieving_date) if e.relieving_date else None,
+				"assenze_mese": assenze.get(e.name, {}),
+				"part_time_tipo": {"Horizontal": "orizzontale", "Vertical": "verticale", "Mixed": "misto"}.get(e.it_part_time_tipo or ""), "part_time_pct": e.it_part_time_pct,
+				"tfr_31_12": e.it_tfr_31_12,
 			}
 		azienda = {
 			"cf": (azienda_doc.tax_id or "").strip(), "rag_soc": azienda_doc.company_name, "matricola": azienda_doc.get("it_matricola_inps"),
-			"sede": azienda_doc.get("it_sede_inps"), "cf_rappresentante": azienda_doc.get("it_cf_mittente"),
+			"sede": azienda_doc.get("it_sede_inps"), "cf_rappresentante": azienda_doc.get("it_cf_mittente"), "codice_contratto": azienda_doc.get("it_codice_contratto_inps"),
 		}
 		return anno, mese, azienda, cedolini, dipendenti
 
@@ -170,12 +220,12 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 		elif kind == "uniemens":
 			if not azienda["matricola"] or not azienda["cf_rappresentante"]:
 				frappe.throw("Mancano la matricola INPS e il codice fiscale del rappresentante (mittente) nei dati dell'azienda.")
-			lavoratori, pr = lavoratori_uniemens(cedolini, dipendenti)
+			lavoratori, pr = lavoratori_uniemens(cedolini, dipendenti, azienda)
 			if pr:
 				frappe.throw("<br>".join(pr))
 			contenuto = uniemens.costruisci(
 				month, {"tipo": 1, "cf_persona": azienda["cf_rappresentante"], "rag_soc": azienda["rag_soc"], "cf": azienda["cf"], "cf_software": "02829190038"},
-				{"cf": azienda["cf"], "rag_soc": azienda["rag_soc"], "matricola": azienda["matricola"]}, lavoratori,
+				{"cf": azienda["cf"], "rag_soc": azienda["rag_soc"], "matricola": azienda["matricola"], "codice_contratto": azienda["codice_contratto"]}, lavoratori,
 			)
 			nome, tipo = f"UniEmens_{company}_{month}.xml".replace(" ", "_"), "application/xml"
 		else:

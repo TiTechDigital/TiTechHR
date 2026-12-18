@@ -46,11 +46,21 @@ def test_f24_e_uniemens_completi_dai_cedolini():
 	inps, _ = fl.riga_inps(CED, {"matricola": "1234567890", "sede": "5300"}, 2026, 11)
 	f = fl.f24.costruisci({"cf": "02829190038", "denominazione": "TiTech"}, "16-12-2026", righe, inps)
 	assert len(f) % 1900 == 0 and f[0] == "A"
-	lav, pr = fl.lavoratori_uniemens(CED, {"E1": {"cf": "RSSMRA80A01H501U", "cognome": "Rossi", "nome": "Mario"}, "E2": {"cf": "VRDLGU85M01F205X", "cognome": "Verdi", "nome": "Luigi"}})
+	dip = {"E1": {"cf": "RSSMRA80A01H501U", "cognome": "Rossi", "nome": "Mario", "mensilita": 13, "tipo_retr_mal": 1,
+			"assenze_mese": {"2026-11-09": "malattia", "2026-11-10": "malattia"}},
+		"E2": {"cf": "VRDLGU85M01F205X", "cognome": "Verdi", "nome": "Luigi", "part_time_tipo": "orizzontale", "part_time_pct": 50}}
+	az = {"cf": "02829190038", "rag_soc": "TiTech", "matricola": "1234567890", "codice_contratto": "114"}
+	lav, pr = fl.lavoratori_uniemens(CED, dip, az)
 	assert not pr and len(lav) == 2
-	xml = fl.uniemens.costruisci("2026-11", {"tipo": 1, "cf_persona": "RSSMRA80A01H501U", "rag_soc": "TiTech", "cf": "02829190038", "cf_software": "02829190038"},
-		{"cf": "02829190038", "rag_soc": "TiTech", "matricola": "1234567890"}, lav)
-	assert "<NumLavoratori>2</NumLavoratori>" in xml
+	assert abs(lav[0]["contributo"] - (183.8 + 476.2)) < 0.01 and lav[0]["tipo_retr_mal"] == 1 and lav[1]["tempo_parziale"]["percentuale"] == 50
+	assert abs(lav[1]["ore_contribuite"] - 40 * 0.5 * 52 / 12) < 0.01
+	xml = fl.uniemens.costruisci("2026-11", {"tipo": 1, "cf_persona": "RSSMRA80A01H501U", "rag_soc": "TiTech", "cf": "02829190038", "cf_software": "02829190038"}, az, lav)
+	assert "<NumLavoratori>2</NumLavoratori>" in xml and "<PercPartTime>5000</PercPartTime>" in xml
+
+
+def test_uniemens_senza_codice_contratto_lo_segnala():
+	_, pr = fl.lavoratori_uniemens(CED, {"E1": {"cf": "RSSMRA80A01H501U", "cognome": "Rossi", "nome": "Mario"}, "E2": {"cf": "VRDLGU85M01F205X", "cognome": "Verdi", "nome": "Luigi"}}, {"cf": "1"})
+	assert any("codice contratto" in p for p in pr)
 
 
 def test_uniemens_segnala_dati_mancanti():

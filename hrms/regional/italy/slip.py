@@ -257,6 +257,7 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 	mensilita = cint(emp.get("it_mensilita") or 13)
 	operaio = (emp.get("it_qualifica") or "").startswith("Blue")
 	trattenuta = indennita = integrazione = 0.0
+	slip.it_indennita_malattia = slip.it_indennita_maternita = 0.0
 	# se i giorni non sono scritti sul cedolino si prendono dalle richieste di assenza approvate
 	da_richieste = _days_from_leaves(slip)
 	for tipo, campo in (("malattia", "malattia"), ("maternita", "maternita"), ("infortunio", "infortunio")):
@@ -292,6 +293,10 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 				avvisi.append("Integrazione di %s calcolata con i valori del profilo «%s»: confermarli con il testo del contratto." % (tipo, p["_profilo_ccnl"]))
 			trattenuta += r["trattenuta"]
 			indennita += r["indennita_ente"]
+			if tipo == "malattia":
+				slip.it_indennita_malattia = round(r["indennita_ente"], 2)
+			elif tipo == "maternita":
+				slip.it_indennita_maternita = round(r["indennita_ente"], 2)
 			integrazione += r["integrazione_azienda"]
 	_set_row(slip, "earnings", INDEN, indennita)
 	_set_row(slip, "earnings", INTEG, integrazione)

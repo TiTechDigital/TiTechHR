@@ -13353,3 +13353,58 @@ msgstr "Vendos vitin e të ardhurave: 2026 jep CU e lëshuar në 2027"
 
 msgid "CU signature date (DD-MM-YYYY)"
 msgstr "Data e nënshkrimit të CU (DD-MM-VVVV)"
+
+msgid "Part-time type"
+msgstr "Lloji i orarit të pjesshëm"
+
+msgid "Empty = full time. For UniEmens."
+msgstr "Bosh = kohë e plotë. Për UniEmens."
+
+msgid "Part-time percentage (%)"
+msgstr "Përqindja e orarit të pjesshëm (%)"
+
+msgid ""
+"Contract percentage compared with the full-time worker, for UniEmens (for "
+"example 50)."
+msgstr ""
+"Përqindja e kontratës krahasuar me punonjësin me kohë të plotë, për UniEmens"
+" (p.sh. 50)."
+
+msgid "Weekly contract hours (full-time equivalent)"
+msgstr "Orët javore të kontratës (ekuivalent me kohë të plotë)"
+
+msgid "For UniEmens: for part-time workers the hours of the full-time worker."
+msgstr ""
+"Për UniEmens: për punonjësit me kohë të pjesshme, orët e punonjësit me kohë "
+"të plotë."
+
+msgid "Severance pay (TFR) accrued at 31 December of last year (€)"
+msgstr "TFR i akumuluar më 31 dhjetor të vitit të kaluar (€)"
+
+msgid "Revalued, kept in the company. UniEmens of February."
+msgstr "I rivlerësuar, i mbajtur në kompani. UniEmens i shkurtit."
+
+msgid "INPS contract code (CCNL code for UniEmens)"
+msgstr "Kodi i kontratës INPS (kodi CCNL për UniEmens)"
+
+msgid ""
+"From the INPS table of contract codes (or the CNEL code): ask INPS or the "
+"consultant."
+msgstr ""
+"Nga tabela e kodeve të kontratave INPS (ose kodi CNEL): pyesni INPS ose "
+"konsulentin."
+
+msgid "Sickness allowance advanced (INPS, for UniEmens)"
+msgstr "Dëmshpërblimi i sëmundjes i paradhënë (INPS, për UniEmens)"
+
+msgid "Maternity allowance advanced (INPS, for UniEmens)"
+msgstr "Dëmshpërblimi i lehonisë i paradhënë (INPS, për UniEmens)"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Vertical"
+msgstr "Vertikal"
+
+msgid "Mixed"
+msgstr "I përzier"

@@ -117,8 +117,14 @@ File nei formati ufficiali, generati dai cedolini confermati e controllati dove 
 - **F24** (`f24.py`): record A, M, V, Z di 1.900 caratteri secondo l'allegato tecnico dell'Agenzia delle Entrate: ritenute IRPEF (1001), addizionale regionale (3802), comunale saldo (3848) e acconto (3847),
   e riga INPS (DM10) con matricola e sede. Servono sull'azienda matricola INPS e sede INPS, sul dipendente codice regione e codice comune (catastale). I test verificano le posizioni di ogni campo usato.
   Non modellati: crediti in compensazione, codice ufficio/atto, altre sezioni. Le specifiche usate sono quelle dell'allegato al provvedimento del 9 marzo 2015: da riconfermare sull'ultima pubblicata.
-- **UniEmens** (`uniemens.py`): flusso mensile per il caso ordinario (impiegati e operai a tempo pieno, indeterminato o determinato), controllato contro lo schema XSD ufficiale INPS (`schemi/`).
-  Lo schema pubblicato sulla pagina INPS è la 4.18, il documento tecnico descrive la 4.34: da riallineare. Mancano eventi (assunzione, cessazione, malattia, maternità, CIG), part-time, apprendisti, ANF, TFR, conguagli.
+- **UniEmens** (`uniemens.py`): flusso mensile controllato contro lo schema XSD ufficiale INPS (`schemi/`, 11 test). Copre: assunzione e cessazione nel mese, part-time orizzontale/verticale/misto
+  (percentuale, ore contribuite, settimane utili), apprendisti (qualifica 5 e tipo APPA/APPB/APPC), malattia e maternità con il conguaglio dell'indennità anticipata (MalACredito, MatACredito), calendario
+  settimanale (domenica-sabato, con il progressivo assoluto dell'anno) e giornaliero con gli eventi MAL/MA1/INF per periodi di almeno sette giorni, TFR di febbraio, mensilità in millesimi, orario in centesimi,
+  tipo di trattamento retributivo in malattia (1 se il contratto integra). Il contributo esposto è quello **totale** del mese (quota azienda + quota lavoratore). I giorni retribuiti sono 26 per il mese intero
+  (convenzione dell'INPS), in proporzione nei mesi parziali. I dati arrivano da cedolini confermati, richieste di assenza approvate e schede di dipendente e azienda: serve il **codice contratto INPS (o CNEL)**
+  dell'azienda, che non si indovina. Non coperti: ANF, CIG e fondi di solidarietà, incentivi, arretrati e variabili, tipologie particolari (spettacolo, marittimi, edili), più posizioni contributive,
+  assenze con eventi più brevi di sette giorni (non cambiano la copertura settimanale), indennità di infortunio (a carico INAIL). Lo schema pubblicato sulla pagina INPS è la 4.18, il documento tecnico
+  descrive la 4.34: da riallineare. Il file è una bozza da far controllare dalla procedura INPS.
 - **CU** (`cu.py`): record A, B, D, G, Z secondo l'Allegato A delle specifiche CU 2026 (parte posizionale e tabella da 75 elementi codice+valore): redditi di lavoro
   dipendente, giorni di detrazione, date del rapporto, ritenute IRPEF, addizionali, dati previdenziali INPS. Pagina degli invii: pulsante «Download CU file». Servono sul dipendente
   luogo e provincia di nascita, sull'azienda comune e provincia della sede. Non coperti: detrazioni dettagliate, oneri, familiari, TFR, annotazioni, conguagli 730-4.

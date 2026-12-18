@@ -41638,3 +41638,47 @@ msgstr "Indica l'anno dei redditi: 2026 dà la CU emessa nel 2027"
 
 msgid "CU signature date (DD-MM-YYYY)"
 msgstr "Data di firma della CU (GG-MM-AAAA)"
+
+msgid "Part-time type"
+msgstr "Tipo di part-time"
+
+msgid "Empty = full time. For UniEmens."
+msgstr "Vuoto = tempo pieno. Per l'UniEmens."
+
+msgid "Part-time percentage (%)"
+msgstr "Percentuale di part-time (%)"
+
+msgid ""
+"Contract percentage compared with the full-time worker, for UniEmens (for "
+"example 50)."
+msgstr ""
+"Percentuale del contratto rispetto al lavoratore a tempo pieno, per "
+"l'UniEmens (per esempio 50)."
+
+msgid "Weekly contract hours (full-time equivalent)"
+msgstr "Ore settimanali del contratto (equivalente a tempo pieno)"
+
+msgid "For UniEmens: for part-time workers the hours of the full-time worker."
+msgstr "Per l'UniEmens: per i part-time le ore del lavoratore a tempo pieno."
+
+msgid "Severance pay (TFR) accrued at 31 December of last year (€)"
+msgstr "TFR accantonato al 31 dicembre dell'anno scorso (€)"
+
+msgid "Revalued, kept in the company. UniEmens of February."
+msgstr "Rivalutato, rimasto in azienda. UniEmens di febbraio."
+
+msgid "INPS contract code (CCNL code for UniEmens)"
+msgstr "Codice contratto INPS (codice CCNL per l'UniEmens)"
+
+msgid ""
+"From the INPS table of contract codes (or the CNEL code): ask INPS or the "
+"consultant."
+msgstr ""
+"Dalla tabella dei codici contratto INPS (o codice CNEL): chiederlo all'INPS "
+"o al consulente."
+
+msgid "Sickness allowance advanced (INPS, for UniEmens)"
+msgstr "Indennità di malattia anticipata (INPS, per l'UniEmens)"
+
+msgid "Maternity allowance advanced (INPS, for UniEmens)"
+msgstr "Indennità di maternità anticipata (INPS, per l'UniEmens)"
