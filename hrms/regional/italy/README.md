@@ -123,8 +123,8 @@ File nei formati ufficiali, generati dai cedolini confermati e controllati dove 
   tipo di trattamento retributivo in malattia (1 se il contratto integra). Il contributo esposto è quello **totale** del mese (quota azienda + quota lavoratore). I giorni retribuiti sono 26 per il mese intero
   (convenzione dell'INPS), in proporzione nei mesi parziali. I dati arrivano da cedolini confermati, richieste di assenza approvate e schede di dipendente e azienda: serve il **codice contratto INPS (o CNEL)**
   dell'azienda, che non si indovina. Non coperti: ANF, CIG e fondi di solidarietà, incentivi, arretrati e variabili, tipologie particolari (spettacolo, marittimi, edili), più posizioni contributive,
-  assenze con eventi più brevi di sette giorni (non cambiano la copertura settimanale), indennità di infortunio (a carico INAIL). Lo schema pubblicato sulla pagina INPS è la 4.18, il documento tecnico
-  descrive la 4.34: da riallineare. Il file è una bozza da far controllare dalla procedura INPS.
+  assenze con eventi più brevi di sette giorni (non cambiano la copertura settimanale), indennità di infortunio (a carico INAIL). Verificato il 18/12/2026: lo zip dello schema di validazione sulla pagina INPS (UniEMENSind-xsd.zip) contiene ancora UniEMENSind-4180.xsd (4.18), quindi
+  è lo schema ufficiale in uso; il documento tecnico 4.34 aggiunge solo elementi che questo file non genera (es. nuovo valore di TipoContribuzione). Il file è una bozza da far controllare dalla procedura INPS.
 - **CU** (`cu.py`): record A, B, D, G, Z secondo l'Allegato A delle specifiche CU 2026 (parte posizionale e tabella da 75 elementi codice+valore): redditi di lavoro
   dipendente, giorni di detrazione, date del rapporto, ritenute IRPEF, addizionali, dati previdenziali INPS. Pagina degli invii: pulsante «Download CU file». Servono sul dipendente
   luogo e provincia di nascita, sull'azienda comune e provincia della sede. Non coperti: detrazioni dettagliate, oneri, familiari, TFR, annotazioni, conguagli 730-4.
