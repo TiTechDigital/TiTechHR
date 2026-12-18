@@ -6,7 +6,7 @@ import types
 HERE = pathlib.Path(__file__).parent
 pkg = types.ModuleType("hrms"); sub = types.ModuleType("hrms.regional"); it = types.ModuleType("hrms.regional.italy")
 sys.modules.update({"hrms": pkg, "hrms.regional": sub, "hrms.regional.italy": it})
-for nome in ("f24", "uniemens"):
+for nome in ("f24", "uniemens", "cu"):
 	sp = importlib.util.spec_from_file_location("hrms.regional.italy." + nome, HERE / (nome + ".py"))
 	m = importlib.util.module_from_spec(sp); sys.modules["hrms.regional.italy." + nome] = m; sp.loader.exec_module(m); setattr(it, nome, m)
 sp = importlib.util.spec_from_file_location("filings_t", HERE / "filings.py")
@@ -56,3 +56,17 @@ def test_f24_e_uniemens_completi_dai_cedolini():
 def test_uniemens_segnala_dati_mancanti():
 	_, pr = fl.lavoratori_uniemens(CED, {"E1": {"cf": "X"}})
 	assert len(pr) == 2
+
+
+def test_percipienti_cu_totali_annui_e_dati_mancanti():
+	ced = [{"employee": "E1", "imponibile": 1000.0, "irpef": 100.0, "add_reg": 5.0, "add_com_saldo": 2.0, "add_com_acconto": 3.0, "lordo": 1100.0, "inps_lav": 100.0, "giorni": 182.5},
+		{"employee": "E1", "imponibile": 1000.0, "irpef": 90.0, "add_reg": 5.0, "add_com_saldo": 2.0, "add_com_acconto": 3.0, "lordo": 1100.0, "inps_lav": 100.0, "giorni": 182.5},
+		{"employee": "E2", "imponibile": 500.0, "irpef": 0.0, "lordo": 550.0, "inps_lav": 50.0, "giorni": 100}]
+	dip = {"E1": {"cf": "RSSMRA80A01H501U", "cognome": "Rossi", "nome": "Mario", "sesso": "M", "nascita": "1980-01-01", "comune_nascita": "Roma", "provincia_nascita": "RM",
+		"assunzione": "2020-03-01", "cessazione": None, "matricola_inps": "1234567890"}, "E2": {"cf": "X"}}
+	out, pr = fl.percipienti_cu(ced, dip, 2026)
+	assert len(out) == 1 and out[0]["reddito"] == 2000.0 and out[0]["ritenute_irpef"] == 190.0 and out[0]["giorni_detrazione"] == 365 and out[0]["in_forza"] is True
+	assert out[0]["contributi_lavoratore"] == 200.0 and out[0]["imponibile_previdenziale"] == 2200.0
+	assert len(pr) == 1 and "E2" in pr[0]
+	file = fl.cu.costruisci(2027, {"cf": "02829190038", "denominazione": "TiTech"}, out, "2027-01-20")
+	assert len(file) % 1900 == 0 and file[0] == "A"

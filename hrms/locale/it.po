@@ -41611,3 +41611,30 @@ msgstr "Data di versamento (GG-MM-AAAA) - solo F24"
 
 msgid "Usually the 16th of the following month"
 msgstr "Di solito il 16 del mese dopo"
+
+msgid "Place of birth (municipality or country)"
+msgstr "Luogo di nascita (comune o stato estero)"
+
+msgid "For the annual tax certificate (CU)."
+msgstr "Per la Certificazione Unica (CU)."
+
+msgid "Province of birth (two letters, EE if abroad)"
+msgstr "Provincia di nascita (due lettere, EE se estero)"
+
+msgid "Municipality of the registered office"
+msgstr "Comune della sede legale"
+
+msgid "Province of the registered office (two letters)"
+msgstr "Provincia della sede legale (due lettere)"
+
+msgid "Download CU file (annual)"
+msgstr "Scarica il file CU (annuale)"
+
+msgid "CU year of the income (YYYY)"
+msgstr "Anno dei redditi della CU (AAAA)"
+
+msgid "Use the income year: 2026 gives the CU issued in 2027"
+msgstr "Indica l'anno dei redditi: 2026 dà la CU emessa nel 2027"
+
+msgid "CU signature date (DD-MM-YYYY)"
+msgstr "Data di firma della CU (GG-MM-AAAA)"

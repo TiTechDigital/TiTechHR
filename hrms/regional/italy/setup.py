@@ -51,6 +51,8 @@ def after_migrate():
 		make_components()
 		make_leave_types()
 		assign_holiday_lists()
+		if not frappe.db.exists("Print Format", "Libro Unico Italia"):
+			_print_format("Libro Unico Italia", LUL_HTML)
 
 
 def uninstall():
@@ -95,6 +97,8 @@ def get_custom_fields():
 			{"fieldname": "it_quota_figli_pct", "fieldtype": "Float", "label": "Share of the children credit (%)", "default": "50", "insert_after": "it_figli_totali_a_carico", "description": "50 by law between the parents; 100 by agreement or if the other parent has no right."},
 			{"fieldname": "it_altri_familiari_a_carico", "fieldtype": "Int", "label": "Other dependants", "insert_after": "it_quota_figli_pct"},
 			{"fieldname": "it_qualifica", "fieldtype": "Select", "label": "Worker category", "options": "White-collar worker (impiegato)\nBlue-collar worker (operaio)", "default": "White-collar worker (impiegato)", "insert_after": "it_tempo_determinato", "description": "Sick, maternity and injury days are calculated automatically only for white-collar workers."},
+			{"fieldname": "it_comune_nascita", "fieldtype": "Data", "label": "Place of birth (municipality or country)", "insert_after": "it_codice_fiscale", "description": "For the annual tax certificate (CU)."},
+			{"fieldname": "it_provincia_nascita", "fieldtype": "Data", "label": "Province of birth (two letters, EE if abroad)", "insert_after": "it_comune_nascita"},
 			{"fieldname": "it_codice_regione", "fieldtype": "Data", "label": "Region code for the F24 (regional surcharge)", "insert_after": "it_addizionale_regionale_pct", "description": "Four-digit code of the region of tax residence, from the F24 tables of the Agenzia delle Entrate."},
 			{"fieldname": "it_codice_comune", "fieldtype": "Data", "label": "Municipality code for the F24 (cadastral code)", "insert_after": "it_addizionale_comunale_pct", "description": "Cadastral code of the municipality of tax residence (for example F952)."},
 			{"fieldname": "it_part_time_verticale", "fieldtype": "Check", "label": "Vertical or mixed part-time", "insert_after": "it_qualifica", "description": "Changes the daily divisor of the sick and maternity allowances of blue-collar workers to 26 (INPS circular 30/2010)."},
@@ -143,10 +147,12 @@ def get_custom_fields():
 			{"fieldname": "it_altri_contributi_rate", "fieldtype": "Float", "label": "Other employer contributions (%)", "insert_after": "it_inps_azienda_rate", "description": "Depends on sector and CCNL. Leave empty to use the general rate."},
 			{"fieldname": "it_inail_rate", "fieldtype": "Float", "label": "INAIL (%)", "insert_after": "it_altri_contributi_rate", "description": "Depends on the tariff item. Leave empty to use the general rate."},
 			{"fieldname": "it_ccnl_profilo", "fieldtype": "Link", "options": "Italy CCNL Profile", "label": "Collective agreement profile (CCNL)", "insert_after": "it_inail_rate", "description": "Hourly divisor, overtime surcharges and integrations of the contract applied by this client. They fill the fields below and the settings only where those are empty."},
+			{"fieldname": "it_comune_sede", "fieldtype": "Data", "label": "Municipality of the registered office", "insert_after": "it_cf_mittente", "description": "For the annual tax certificate (CU)."},
+			{"fieldname": "it_provincia_sede", "fieldtype": "Data", "label": "Province of the registered office (two letters)", "insert_after": "it_comune_sede"},
 			{"fieldname": "it_matricola_inps", "fieldtype": "Data", "label": "INPS employer number (matricola)", "insert_after": "it_ccnl_profilo", "description": "For UniEmens and the INPS section of the F24."},
 			{"fieldname": "it_sede_inps", "fieldtype": "Data", "label": "INPS office code (4 digits)", "insert_after": "it_matricola_inps"},
 			{"fieldname": "it_cf_mittente", "fieldtype": "Data", "label": "Tax code of the legal representative (sender of UniEmens)", "insert_after": "it_sede_inps"},
-			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_cf_mittente", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
+			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_provincia_sede", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
 			{"fieldname": "it_magg_straordinario", "fieldtype": "Float", "label": "Overtime surcharge of the CCNL (%)", "insert_after": "it_divisore_orario", "description": "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."},
 		],
 	}
@@ -308,6 +314,54 @@ CEDOLINO_HTML = """
 """
 
 
+LUL_HTML = """
+<style>
+.lu{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;color:#1a1a1a}
+.lu h2{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.lu h3{margin:14px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid #1a1a1a;padding-bottom:3px}
+.lu table{width:100%;border-collapse:collapse}
+.lu th{font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #999;padding:3px}
+.lu td{padding:3px;border-bottom:1px solid #e5e5e5}
+.lu .r{text-align:right;white-space:nowrap}
+.lu .k{color:#666}
+.lu .f{font-size:9px;color:#666;margin-top:12px}
+</style>
+{%- macro m(v) -%}{{ frappe.utils.fmt_money(v or 0, currency=doc.currency) }}{%- endmacro -%}
+{%- set emp = frappe.get_doc("Employee", doc.employee) -%}
+{%- set co = frappe.get_doc("Company", doc.company) -%}
+<div class="lu">
+<h2>Libro Unico del Lavoro &middot; {{ frappe.utils.formatdate(doc.start_date, "MMMM yyyy") }}</h2>
+<div class="k">Registrazione n. {{ doc.name }} &middot; {{ co.company_name }} &middot; C.F./P.IVA {{ co.tax_id or "-" }} &middot; Matricola INPS {{ co.get("it_matricola_inps") or "-" }} &middot; CCNL {{ co.get("it_ccnl_profilo") or co.get("it_ccnl") or "-" }}</div>
+
+<h3>Lavoratore</h3>
+<table><tr><td class="k">Cognome e nome</td><td><b>{{ doc.employee_name }}</b></td><td class="k">Codice fiscale</td><td>{{ emp.get("it_codice_fiscale") or "-" }}</td></tr>
+<tr><td class="k">Matricola aziendale</td><td>{{ doc.employee }}</td><td class="k">Qualifica</td><td>{{ emp.get("it_qualifica") or "-" }} &middot; {{ doc.designation or "-" }}</td></tr>
+<tr><td class="k">Data di assunzione</td><td>{{ frappe.format(emp.date_of_joining, {"fieldtype": "Date"}) if emp.date_of_joining else "-" }}</td><td class="k">Cessazione</td><td>{{ frappe.format(emp.relieving_date, {"fieldtype": "Date"}) if emp.relieving_date else "-" }}</td></tr>
+<tr><td class="k">Contratto</td><td>{{ "tempo determinato" if emp.get("it_tempo_determinato") else "tempo indeterminato" }}</td><td class="k">Mensilit&agrave; annue</td><td>{{ emp.get("it_mensilita") or "-" }}</td></tr></table>
+
+<h3>Presenze</h3>
+<table><thead><tr><th>Giorni lavorativi del periodo</th><th class="r">Giorni retribuiti</th><th class="r">Assenze non retribuite</th><th class="r">Assenze ingiustificate</th><th class="r">Malattia</th><th class="r">Maternit&agrave;</th><th class="r">Infortunio</th><th class="r">Ore straordinario</th></tr></thead>
+<tbody><tr><td>{{ doc.total_working_days }}</td><td class="r">{{ doc.payment_days }}</td><td class="r">{{ doc.leave_without_pay or 0 }}</td><td class="r">{{ doc.absent_days or 0 }}</td>
+<td class="r">{{ doc.get("it_giorni_malattia") or 0 }}</td><td class="r">{{ doc.get("it_giorni_maternita") or 0 }}</td><td class="r">{{ doc.get("it_giorni_infortunio") or 0 }}</td>
+<td class="r">{{ (doc.get("it_ore_straordinario") or 0) + (doc.get("it_ore_straordinario_oltre") or 0) + (doc.get("it_ore_festivo") or 0) + (doc.get("it_ore_notturno") or 0) }}</td></tr></tbody></table>
+<div class="k">Ferie e permessi del mese: vedi le richieste di assenza approvate del dipendente.</div>
+
+<h3>Retribuzione</h3>
+<table><thead><tr><th>Competenze</th><th class="r">Importo</th></tr></thead>
+<tbody>{% for r in doc.earnings %}<tr><td>{{ r.salary_component }}</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}
+<tr><td><b>Totale competenze</b></td><td class="r"><b>{{ m(doc.gross_pay) }}</b></td></tr></tbody></table>
+<table style="margin-top:8px"><thead><tr><th>Trattenute</th><th class="r">Importo</th></tr></thead>
+<tbody>{% for r in doc.deductions %}<tr><td>{{ r.salary_component }}</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}
+<tr><td><b>Totale trattenute</b></td><td class="r"><b>{{ m(doc.total_deduction) }}</b></td></tr></tbody></table>
+<table style="margin-top:8px"><tr><td><b>NETTO A PAGARE</b></td><td class="r"><b>{{ m(doc.net_pay) }}</b></td></tr>
+<tr><td class="k">Imponibile previdenziale</td><td class="r">{{ m(doc.get("it_lordo")) }}</td></tr>
+<tr><td class="k">Imponibile fiscale</td><td class="r">{{ m(doc.get("it_imponibile_fiscale")) }}</td></tr>
+{% for r in doc.employer_contributions %}<tr><td class="k">{{ r.salary_component }} (a carico azienda)</td><td class="r">{{ m(r.amount) }}</td></tr>{% endfor %}</table>
+<div class="f">Il Libro Unico del Lavoro deve avere numerazione unica e progressiva per azienda, essere conservato per cinque anni e tenuto nel rispetto della normativa (art. 39 D.L. 112/2008, D.M. 9 luglio 2008). La registrazione porta il numero del cedolino; l'azienda verifica la numerazione e l'eventuale autorizzazione INAIL alla tenuta con sistemi informatici. Stampa dal menu Stampa del cedolino confermato, formato «Libro Unico Italia».</div>
+</div>
+"""
+
+
 def assign_holiday_lists(company: str | None = None):
 	"""Assegna all'azienda le liste "Festività Italia 2026-2028". Senza assegnazione nessun dipendente può chiedere ferie
 	("No Holiday List was found for Employee..."). Non duplica quelle già presenti."""
@@ -329,10 +383,14 @@ def assign_holiday_lists(company: str | None = None):
 
 
 def make_print_format():
-	name = "Cedolino Italia"
+	for name, html in (("Cedolino Italia", CEDOLINO_HTML), ("Libro Unico Italia", LUL_HTML)):
+		_print_format(name, html)
+
+
+def _print_format(name: str, html: str):
 	if frappe.db.exists("Print Format", name):
 		doc = frappe.get_doc("Print Format", name)
-		doc.html = CEDOLINO_HTML
+		doc.html = html
 		doc.save(ignore_permissions=True)
 		return
 	frappe.get_doc(
@@ -344,7 +402,7 @@ def make_print_format():
 			"standard": "No",
 			"custom_format": 1,
 			"print_format_type": "Jinja",
-			"html": CEDOLINO_HTML,
+			"html": html,
 			"margin_top": 12,
 			"margin_bottom": 12,
 			"margin_left": 14,

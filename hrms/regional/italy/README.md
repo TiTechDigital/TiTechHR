@@ -119,7 +119,12 @@ File nei formati ufficiali, generati dai cedolini confermati e controllati dove 
   Non modellati: crediti in compensazione, codice ufficio/atto, altre sezioni. Le specifiche usate sono quelle dell'allegato al provvedimento del 9 marzo 2015: da riconfermare sull'ultima pubblicata.
 - **UniEmens** (`uniemens.py`): flusso mensile per il caso ordinario (impiegati e operai a tempo pieno, indeterminato o determinato), controllato contro lo schema XSD ufficiale INPS (`schemi/`).
   Lo schema pubblicato sulla pagina INPS è la 4.18, il documento tecnico descrive la 4.34: da riallineare. Mancano eventi (assunzione, cessazione, malattia, maternità, CIG), part-time, apprendisti, ANF, TFR, conguagli.
-- **CU** e **LUL**: non ancora implementati.
+- **CU** (`cu.py`): record A, B, D, G, Z secondo l'Allegato A delle specifiche CU 2026 (parte posizionale e tabella da 75 elementi codice+valore): redditi di lavoro
+  dipendente, giorni di detrazione, date del rapporto, ritenute IRPEF, addizionali, dati previdenziali INPS. Pagina degli invii: pulsante «Download CU file». Servono sul dipendente
+  luogo e provincia di nascita, sull'azienda comune e provincia della sede. Non coperti: detrazioni dettagliate, oneri, familiari, TFR, annotazioni, conguagli 730-4.
+  **Da controllare con la procedura di controllo dell'Agenzia delle Entrate (Desktop Telematico)** prima dell'invio; gli errori che segnala si correggono nel generatore.
+- **LUL**: formato di stampa **Libro Unico Italia** sul cedolino confermato (azienda, lavoratore, presenze, retribuzione, contributi). La numerazione unica e progressiva, la conservazione
+  per cinque anni e l'eventuale autorizzazione INAIL alla tenuta informatica restano a carico dell'azienda.
 Sono bozze: l'invio lo fa l'azienda con le sue credenziali o un intermediario abilitato. Il primo invio va fatto con un'azienda pilota e confrontato con il suo consulente.
 
 ## Cosa NON fa

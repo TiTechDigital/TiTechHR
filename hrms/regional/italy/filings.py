@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import calendar
 import datetime
+import re
 
 try:
 	import frappe
 except ImportError:  # i test delle parti pure girano senza Frappe
 	frappe = None
 
-from hrms.regional.italy import f24, uniemens
+from hrms.regional.italy import cu, f24, uniemens
 
 CODICE_IRPEF, CODICE_ADD_REG, CODICE_ADD_COM_SALDO, CODICE_ADD_COM_ACCONTO = "1001", "3802", "3848", "3847"
 
@@ -78,6 +79,33 @@ def lavoratori_uniemens(cedolini: list[dict], dipendenti: dict[str, dict]) -> tu
 			"cf": d["cf"], "cognome": d["cognome"], "nome": d["nome"], "qualifica": d.get("qualifica", "impiegato"),
 			"contratto": d.get("contratto", "indeterminato"), "imponibile": c.get("lordo") or 0.0,
 			"contributo_lavoratore": c.get("inps_lav") or 0.0, "giorni": 26,
+		})
+	return out, problemi
+
+
+def percipienti_cu(cedolini_anno: list[dict], dipendenti: dict[str, dict], anno: int) -> tuple[list[dict], list[str]]:
+	"""Un percipiente per dipendente, con i totali dell'anno dei cedolini confermati. Restituisce (percipienti, problemi)."""
+	per_dip: dict[str, list[dict]] = {}
+	for c in cedolini_anno:
+		per_dip.setdefault(c["employee"], []).append(c)
+	out, problemi = [], []
+	for emp, rows in sorted(per_dip.items()):
+		d = dipendenti.get(emp, {})
+		mancanti = [k for k, nome in (("cf", "codice fiscale"), ("cognome", "cognome"), ("nome", "nome"), ("sesso", "sesso"), ("nascita", "data di nascita"),
+				("comune_nascita", "comune di nascita"), ("provincia_nascita", "provincia di nascita")) if not d.get(k)]
+		if mancanti:
+			problemi.append(f"{emp}: mancano " + ", ".join(dict(cf="codice fiscale", cognome="cognome", nome="nome", sesso="sesso", nascita="data di nascita", comune_nascita="comune di nascita", provincia_nascita="provincia di nascita")[k] for k in mancanti) + ".")
+			continue
+		somma = lambda k: round(sum((r.get(k) or 0.0) for r in rows), 2)
+		giorni = int(min(365, round(sum((r.get("giorni") or 0.0) for r in rows))))
+		assunzione, cessazione = d.get("assunzione"), d.get("cessazione")
+		out.append({
+			"cf": d["cf"], "cognome": d["cognome"], "nome": d["nome"], "sesso": d["sesso"], "nascita": d["nascita"], "comune_nascita": d["comune_nascita"],
+			"provincia_nascita": d["provincia_nascita"], "reddito": somma("imponibile"), "tempo": d.get("contratto", "indeterminato"), "giorni_detrazione": giorni or None,
+			"inizio_rapporto": assunzione, "cessazione": cessazione if cessazione and str(cessazione)[:4] == str(anno) else None,
+			"in_forza": not (cessazione and str(cessazione)[:4] == str(anno)), "ritenute_irpef": somma("irpef"), "add_regionale": somma("add_reg"),
+			"add_comunale_saldo_prec": somma("add_com_saldo"), "add_comunale_acconto": somma("add_com_acconto"), "matricola_inps": d.get("matricola_inps"),
+			"imponibile_previdenziale": somma("lordo"), "contributi_lavoratore": somma("inps_lav"),
 		})
 	return out, problemi
 
@@ -154,4 +182,53 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 			frappe.throw("Tipo di file sconosciuto.")
 		frappe.response["filename"] = nome
 		frappe.response["filecontent"] = contenuto.encode("ascii" if kind == "f24" else "utf-8")
+		frappe.response["type"] = "download"
+
+	def _cedolini_periodo(company: str, a, b):
+		from hrms.regional.italy import slip as it
+
+		slips = frappe.get_all(
+			"Salary Slip", filters={"company": company, "docstatus": 1, "start_date": [">=", a], "end_date": ["<=", b]},
+			fields=["name", "employee", "it_imponibile_fiscale", "it_irpef_trattenuta", "it_f24_add_reg", "it_f24_add_com_saldo", "it_f24_add_com_acconto", "it_lordo", "it_giorni"],
+		)
+		out = []
+		for s in slips:
+			inps = sum(frappe.utils.flt(r.amount) for r in frappe.get_all("Salary Detail", filters={"parent": s.name, "parentfield": "deductions", "salary_component": it.INPS}, fields=["amount"]))
+			out.append({"employee": s.employee, "imponibile": s.it_imponibile_fiscale, "irpef": s.it_irpef_trattenuta, "add_reg": s.it_f24_add_reg, "add_com_saldo": s.it_f24_add_com_saldo,
+				"add_com_acconto": s.it_f24_add_com_acconto, "lordo": s.it_lordo, "giorni": s.it_giorni, "inps_lav": inps})
+		return out
+
+	@frappe.whitelist()
+	def download_cu(company: str, year: int, data_firma: str):
+		"""File della Certificazione Unica per i redditi dell'anno `year` (cedolini confermati dell'anno). data_firma: GG-MM-AAAA o AAAA-MM-GG."""
+		frappe.only_for(("HR Manager", "System Manager"))
+		year = int(year)
+		azienda_doc = frappe.get_doc("Company", company)
+		cedolini = _cedolini_periodo(company, datetime.date(year, 1, 1), datetime.date(year, 12, 31))
+		if not cedolini:
+			frappe.throw("Nessun cedolino confermato (Submitted) per %s nel %s." % (company, year))
+		cf = (azienda_doc.tax_id or "").strip()
+		if not cf:
+			frappe.throw("Manca il codice fiscale dell'azienda (campo Tax ID dell'azienda).")
+		dipendenti = {}
+		for e in frappe.get_all("Employee", fields=["name", "first_name", "last_name", "gender", "date_of_birth", "date_of_joining", "relieving_date", "it_codice_fiscale", "it_tempo_determinato",
+				"it_comune_nascita", "it_provincia_nascita"]):
+			dipendenti[e.name] = {
+				"cf": e.it_codice_fiscale, "cognome": e.last_name, "nome": e.first_name, "sesso": {"Male": "M", "Female": "F"}.get(e.gender or ""), "nascita": str(e.date_of_birth) if e.date_of_birth else None,
+				"comune_nascita": e.it_comune_nascita, "provincia_nascita": e.it_provincia_nascita, "assunzione": str(e.date_of_joining) if e.date_of_joining else None,
+				"cessazione": str(e.relieving_date) if e.relieving_date else None, "contratto": "determinato" if e.it_tempo_determinato else "indeterminato",
+				"matricola_inps": azienda_doc.get("it_matricola_inps"),
+			}
+		percipienti, pr = percipienti_cu(cedolini, dipendenti, year)
+		if pr:
+			frappe.throw("<br>".join(pr))
+		firma = data_firma[6:10] + "-" + data_firma[3:5] + "-" + data_firma[0:2] if re.fullmatch(r"\d{2}-\d{2}-\d{4}", data_firma) else data_firma
+		sostituto = {
+			"cf": cf, "denominazione": azienda_doc.company_name, "comune": azienda_doc.get("it_comune_sede"), "provincia": azienda_doc.get("it_provincia_sede"),
+			"email": azienda_doc.get("email"), "telefono": azienda_doc.get("phone_no"), "cf_rappresentante": azienda_doc.get("it_cf_mittente"), "codice_carica": 1,
+			"cf_software": "02829190038",
+		}
+		contenuto = cu.costruisci(year + 1, sostituto, percipienti, firma)
+		frappe.response["filename"] = f"CU{year + 1}_{company}.txt".replace(" ", "_")
+		frappe.response["filecontent"] = contenuto.encode("ascii", "replace")
 		frappe.response["type"] = "download"

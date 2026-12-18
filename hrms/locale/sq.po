@@ -13326,3 +13326,30 @@ msgstr "Data e pagesës (DD-MM-VVVV) - vetëm F24"
 
 msgid "Usually the 16th of the following month"
 msgstr "Zakonisht 16 e muajit pasardhës"
+
+msgid "Place of birth (municipality or country)"
+msgstr "Vendi i lindjes (komuna ose shteti i huaj)"
+
+msgid "For the annual tax certificate (CU)."
+msgstr "Për Certifikimin Unik vjetor (CU)."
+
+msgid "Province of birth (two letters, EE if abroad)"
+msgstr "Provinca e lindjes (dy shkronja, EE nëse jashtë vendit)"
+
+msgid "Municipality of the registered office"
+msgstr "Komuna e selisë ligjore"
+
+msgid "Province of the registered office (two letters)"
+msgstr "Provinca e selisë ligjore (dy shkronja)"
+
+msgid "Download CU file (annual)"
+msgstr "Shkarko skedarin CU (vjetor)"
+
+msgid "CU year of the income (YYYY)"
+msgstr "Viti i të ardhurave të CU (VVVV)"
+
+msgid "Use the income year: 2026 gives the CU issued in 2027"
+msgstr "Vendos vitin e të ardhurave: 2026 jep CU e lëshuar në 2027"
+
+msgid "CU signature date (DD-MM-YYYY)"
+msgstr "Data e nënshkrimit të CU (DD-MM-VVVV)"
