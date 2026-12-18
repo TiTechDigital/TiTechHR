@@ -19,6 +19,12 @@ from hrms.regional.italy import cu, f24, uniemens
 CODICE_IRPEF, CODICE_ADD_REG, CODICE_ADD_COM_SALDO, CODICE_ADD_COM_ACCONTO = "1001", "3802", "3848", "3847"
 
 
+def cf_azienda(tax_id) -> str:
+	"""Codice fiscale/P.IVA per i file ufficiali: senza spazi e senza il prefisso di paese (IT02829190038 -> 02829190038)."""
+	v = re.sub(r"\s", "", tax_id or "").upper()
+	return v[2:] if re.fullmatch(r"IT\d{11}", v) else v
+
+
 def righe_f24(cedolini: list[dict], dipendenti: dict[str, dict], anno: int, mese: int) -> tuple[list[dict], list[str]]:
 	"""Raggruppa i cedolini del mese in righe della sezione Erario. Restituisce (righe, problemi).
 
@@ -194,7 +200,7 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 				"tfr_31_12": e.it_tfr_31_12,
 			}
 		azienda = {
-			"cf": (azienda_doc.tax_id or "").strip(), "rag_soc": azienda_doc.company_name, "matricola": azienda_doc.get("it_matricola_inps"),
+			"cf": cf_azienda(azienda_doc.tax_id), "rag_soc": azienda_doc.company_name, "matricola": azienda_doc.get("it_matricola_inps"),
 			"sede": azienda_doc.get("it_sede_inps"), "cf_rappresentante": azienda_doc.get("it_cf_mittente"), "codice_contratto": azienda_doc.get("it_codice_contratto_inps"),
 		}
 		return anno, mese, azienda, cedolini, dipendenti
@@ -257,7 +263,7 @@ if frappe is not None and hasattr(frappe, "whitelist"):
 		cedolini = _cedolini_periodo(company, datetime.date(year, 1, 1), datetime.date(year, 12, 31))
 		if not cedolini:
 			frappe.throw("Nessun cedolino confermato (Submitted) per %s nel %s." % (company, year))
-		cf = (azienda_doc.tax_id or "").strip()
+		cf = cf_azienda(azienda_doc.tax_id)
 		if not cf:
 			frappe.throw("Manca il codice fiscale dell'azienda (campo Tax ID dell'azienda).")
 		dipendenti = {}

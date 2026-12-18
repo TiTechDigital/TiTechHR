@@ -80,3 +80,11 @@ def test_percipienti_cu_totali_annui_e_dati_mancanti():
 	assert len(pr) == 1 and "E2" in pr[0]
 	file = fl.cu.costruisci(2027, {"cf": "02829190038", "denominazione": "TiTech"}, out, "2027-01-20")
 	assert len(file) % 1900 == 0 and file[0] == "A"
+
+
+def test_cf_azienda_toglie_prefisso_paese_e_spazi():
+	assert fl.cf_azienda("IT02829190038") == "02829190038"
+	assert fl.cf_azienda(" it 02829190038 ") == "02829190038"
+	assert fl.cf_azienda("02829190038") == "02829190038"
+	assert fl.cf_azienda("RSSMRA80A01H501U") == "RSSMRA80A01H501U"
+	assert fl.cf_azienda(None) == ""
