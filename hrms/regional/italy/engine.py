@@ -234,16 +234,24 @@ def trasferta(importo: float, giorni_italia: float, giorni_estero: float, p: dic
 	return esente, importo - esente
 
 
-def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_giornaliera: float, p: dict) -> dict:
+def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_giornaliera: float, p: dict, paga_trattenuta: float | None = None,
+		evento_n: int = 1, r_netto: float = 1.0, tau: float = 0.0) -> dict:
 	"""Malattia, maternità o infortunio: quanto toglie dalla retribuzione e quanto rimette l'ente (INPS o INAIL) o l'azienda.
 
 	`giorni` sono i giorni di calendario dell'assenza nel mese; `giorni_prec` quelli già trascorsi nello stesso evento (per le
-	fasce di percentuale e il limite). `paga_giornaliera` è la retribuzione del mese divisa per il divisore giornaliero.
+	fasce di percentuale e il limite). `paga_giornaliera` è la retribuzione media globale giornaliera (RMGG) su cui l'ente calcola
+	l'indennità (circ. INPS 94/2009); `paga_trattenuta` la retribuzione di un giorno senza ratei, che l'azienda non paga nei
+	giorni di assenza (se manca vale la RMGG).
 	Restituisce {"trattenuta", "indennita_ente", "integrazione_azienda"}. L'indennità dell'ente è anticipata dall'azienda in
 	busta e conguagliata con i contributi: è imponibile ai fini IRPEF, senza contributi INPS a carico del lavoratore.
 	La percentuale `*_integr_*` è il trattamento complessivo garantito dal CCNL (0 = nessuna integrazione): l'azienda paga la
 	differenza tra quella percentuale e quanto già coperto dall'ente. Per legge, in caso di infortunio, l'azienda paga il giorno
-	dell'infortunio al 100 % e i tre giorni successivi al 60 %."""
+	dell'infortunio al 100 % e i tre giorni successivi al 60 %.
+
+	Il CCNL può garantire una percentuale della retribuzione NETTA di fatto (parametro `integr_netta` = 1, come il Terziario): allora
+	`r_netto` è il rapporto netto/lordo della retribuzione ordinaria e `tau` l'incidenza dell'IRPEF sul lordo; l'integrazione è
+	calcolata in modo che indennità dell'ente (al netto delle imposte) + integrazione (al netto) raggiungano la percentuale garantita.
+	`evento_n` è il numero dell'evento di malattia nell'anno, per le percentuali dei giorni di carenza che cambiano con gli eventi."""
 	giorni = max(0.0, giorni)
 	if giorni == 0 or paga_giornaliera <= 0:
 		return {"trattenuta": 0.0, "indennita_ente": 0.0, "integrazione_azienda": 0.0}
@@ -255,6 +263,13 @@ def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_gior
 			carenza = int(_f(p, "mal_carenza_giorni", 3))
 			if n <= carenza:
 				target = _f(p, "mal_integr_carenza_pct")
+				massimo = int(_f(p, "mal_carenza_eventi_max"))
+				if massimo and evento_n > massimo:
+					target = 0.0
+				elif evento_n == 3 and p.get("mal_integr_carenza_pct_ev3") not in (None, ""):
+					target = _f(p, "mal_integr_carenza_pct_ev3")
+				elif evento_n == 4 and p.get("mal_integr_carenza_pct_ev4") not in (None, ""):
+					target = _f(p, "mal_integr_carenza_pct_ev4")
 			elif n <= int(_f(p, "mal_fine_fascia_1", 20)):
 				quota_ente, target = _f(p, "mal_pct_1") / 100, _f(p, "mal_integr_pct_1")
 			elif n <= int(_f(p, "mal_max_giorni", 180)):
@@ -270,14 +285,36 @@ def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_gior
 				quota_ente = _f(p, "inf_pct_1") / 100
 			else:
 				quota_ente = _f(p, "inf_pct_2") / 100
-			target = _f(p, "inf_integr_pct")
+			target = _f(p, "inf_integr_pct_2") if (n > 20 and p.get("inf_integr_pct_2") not in (None, "")) else _f(p, "inf_integr_pct")
 		else:
 			raise ValueError("tipo di assenza sconosciuto: %s" % tipo)
-		coperto = quota_ente + quota_az
 		ente += quota_ente * paga_giornaliera
-		extra = max(0.0, target / 100 - coperto) if target else 0.0
+		if target and _f(p, "integr_netta") and r_netto > 0:
+			# percentuale della retribuzione netta di fatto: l'ente paga lordo e tassato, l'azienda paga retribuzione (netta r_netto)
+			netto_garantito = target / 100 * r_netto
+			netto_coperto = quota_ente * (1 - tau) + quota_az * r_netto
+			extra = max(0.0, netto_garantito - netto_coperto) / r_netto
+		else:
+			coperto = quota_ente + quota_az
+			extra = max(0.0, target / 100 - coperto) if target else 0.0
 		integr += (quota_az + extra) * paga_giornaliera
-	return {"trattenuta": giorni * paga_giornaliera, "indennita_ente": ente, "integrazione_azienda": integr}
+	return {"trattenuta": giorni * (paga_trattenuta if paga_trattenuta is not None else paga_giornaliera), "indennita_ente": ente, "integrazione_azienda": integr}
+
+
+def rmgg(retribuzione_mensile: float, mensilita: float, operaio: bool, divisore_impiegati: float = 30.0, giorni_feriali_mese: float = 0.0) -> float:
+	"""Retribuzione media globale giornaliera per malattia e maternità (circ. INPS 94/2009, par. 3 A).
+
+	Base = retribuzione teorica del mese prima dell'evento × mensilità annue / 12 (le mensilità aggiuntive entrano a rateo).
+	Impiegati: divisa per 30. Operai: divisa per le giornate feriali del mese (giorni del mese senza le domeniche)."""
+	base = retribuzione_mensile * mensilita / 12
+	div = giorni_feriali_mese if operaio else divisore_impiegati
+	return base / div if div > 0 else 0.0
+
+
+def giorni_feriali(anno: int, mese: int) -> int:
+	"""Giorni del mese esclusa la domenica (come nell'esempio della circ. INPS 94/2009: febbraio 2009 = 24)."""
+	import calendar
+	return sum(1 for g in range(1, calendar.monthrange(anno, mese)[1] + 1) if calendar.weekday(anno, mese, g) != 6)
 
 
 def calcola_mese(

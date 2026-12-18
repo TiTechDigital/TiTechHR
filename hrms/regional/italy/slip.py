@@ -5,6 +5,8 @@ sostituiscono i punti di aggancio `apply_regional_deductions` e
 `apply_regional_employer_contributions` della busta paga.
 """
 
+import datetime
+
 import frappe
 from frappe.utils import cint, date_diff, flt, get_last_day, getdate
 
@@ -57,7 +59,15 @@ COMPANY_OVERRIDES = {
 # Profili CCNL suggeriti (divisore orario mensile, maggiorazione base dello straordinario diurno). Valori ricavati da sintesi pubbliche
 # del contratto (non dal testo ufficiale): si usano solo se l'azienda non ha scritto i propri e sul cedolino compare un avviso.
 CCNL_PROFILES = {
-	"Terziario Confcommercio (40 ore settimanali)": {"overtime_divisor": 168, "overtime_surcharge_pct": 15},
+	# Confcommercio, pagina del contratto in vigore fino al 31/03/2027: straordinario fino alla 48ª ora 15 %; malattia, integrazione fino a
+	# 100 % (giorni 1-3: 100 % per i primi 2 eventi, 66 % il 3°, 50 % il 4°, nessuna dal 5°), 75 % (4°-20°), 100 % dal 21°, della retribuzione NETTA di
+	# fatto; infortunio 100 % (1°), 60 % (2°-4°), 90 % (5°-20°), 100 % dal 21°; maternità: integrazione al 100 % della retribuzione mensile netta nei
+	# primi 5 mesi. Divisore 168 per 40 ore settimanali (testo del CCNL 2015, art. sulla quota oraria).
+	"Terziario Confcommercio (40 ore settimanali)": {
+		"overtime_divisor": 168, "overtime_surcharge_pct": 15, "integr_netta": 1,
+		"mal_integr_carenza_pct": 100, "mal_carenza_eventi_max": 4, "mal_integr_carenza_pct_ev3": 66, "mal_integr_carenza_pct_ev4": 50,
+		"mal_integr_pct_1": 75, "mal_integr_pct_2": 100, "mat_integr_pct": 100, "inf_integr_pct": 90, "inf_integr_pct_2": 100,
+	},
 	"Metalmeccanica industria (Federmeccanica)": {"overtime_divisor": 173, "overtime_surcharge_pct": 25},
 }
 
@@ -79,7 +89,7 @@ def params_for_company(company: str | None) -> dict:
 	profilo = CCNL_PROFILES.get(values.get("it_ccnl_profilo") or "")
 	if profilo:
 		for key, v in profilo.items():
-			if p.get(key) in (None, "", 0, 0.0):
+			if p.get(key) in (None, "", 0, 0.0):  # il valore proprio dell'azienda o del cliente, se c'è, vince
 				p[key] = v
 				p["_profilo_ccnl"] = values.get("it_ccnl_profilo")
 	return p
@@ -165,8 +175,6 @@ LEAVE_TO_ABSENCE = {"Malattia": "malattia", "Congedo di maternità": "maternita"
 def _days_from_leaves(slip) -> dict:
 	"""Giorni di calendario di malattia, maternità e infortunio dalle richieste approvate (Leave Application) e giorni
 	già trascorsi nello stesso evento (richieste consecutive), per ciascun tipo. L'INPS conta i giorni di calendario."""
-	import datetime
-
 	start, end = getdate(slip.start_date), getdate(slip.end_date)
 	out = {}
 	for leave_type, tipo in LEAVE_TO_ABSENCE.items():
@@ -197,7 +205,16 @@ def _days_from_leaves(slip) -> dict:
 				if a < cursor <= b + datetime.timedelta(days=1) and a < cursor:
 					cursor = a
 					moved = True
-		out[tipo] = {"giorni": len(days), "prec": max(0, (min(days) - cursor).days)}
+		# numero dell'evento nell'anno: richieste consecutive formano un solo evento
+		eventi = []
+		for a, b in sorted(intervals):
+			if eventi and a <= eventi[-1][1] + datetime.timedelta(days=1):
+				eventi[-1][1] = max(eventi[-1][1], b)
+			else:
+				eventi.append([a, b])
+		inizio = cursor
+		n = sum(1 for a, _b in eventi if a.year == inizio.year and a <= inizio) or 1
+		out[tipo] = {"giorni": len(days), "prec": max(0, (min(days) - cursor).days), "evento": n}
 	return out
 
 
@@ -229,7 +246,10 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 	_set_row(slip, "earnings", TRIMP, imponibile)
 
 	div_g = flt(p.get("ass_divisore")) or 30.0
-	paga_g = base / div_g if div_g else 0.0
+	paga_g = base / div_g if div_g else 0.0  # retribuzione di un giorno, senza ratei: è quella che l'azienda non paga
+	emp = frappe.get_cached_doc("Employee", slip.employee)
+	mensilita = cint(emp.get("it_mensilita") or 13)
+	operaio = (emp.get("it_qualifica") or "").startswith("Blue")
 	trattenuta = indennita = integrazione = 0.0
 	# se i giorni non sono scritti sul cedolino si prendono dalle richieste di assenza approvate
 	da_richieste = _days_from_leaves(slip)
@@ -237,14 +257,32 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 		if not flt(slip.get("it_giorni_" + campo)) and tipo in da_richieste:
 			slip.set("it_giorni_" + campo, da_richieste[tipo]["giorni"])
 			slip.set("it_giorni_%s_prec" % campo, da_richieste[tipo]["prec"])
-	operaio = (frappe.get_cached_doc("Employee", slip.employee).get("it_qualifica") or "").startswith("Blue")
-	if operaio and any(flt(slip.get("it_giorni_" + c)) for c in ("malattia", "maternita", "infortunio")):
-		avvisi.append("Assenze indennizzate per operai: il calcolo automatico vale solo per gli impiegati (retribuzione media giornaliera e giornate "
-			"indennizzabili diverse). Inserire a mano le voci con il consulente.")
+			if tipo == "malattia" and not cint(slip.get("it_malattia_evento_n")):
+				slip.set("it_malattia_evento_n", da_richieste[tipo]["evento"])
+	start = getdate(slip.start_date)
+	# rapporto netto/lordo e incidenza IRPEF della retribuzione ordinaria: servono quando il contratto garantisce una % della retribuzione netta
+	m = engine.calcola_mese(p, lordo=base, giorni=365 / 12, mese=getdate(slip.end_date).month) if base > 0 else {}
+	r_netto = (base - m.get("inps_lavoratore", 0.0) - m.get("irpef", 0.0)) / base if base > 0 else 1.0
+	tau = m.get("irpef", 0.0) / base if base > 0 else 0.0
 	for tipo, campo in (("malattia", "malattia"), ("maternita", "maternita"), ("infortunio", "infortunio")):
 		g = flt(slip.get("it_giorni_" + campo))
-		if g > 0 and not operaio:
-			r = engine.assenza_indennizzata(tipo, g, flt(slip.get("it_giorni_%s_prec" % campo)), paga_g, p)
+		if g > 0:
+			prec = flt(slip.get("it_giorni_%s_prec" % campo))
+			# RMGG: la base è la retribuzione del mese prima dell'inizio dell'evento (qui si usa quella del cedolino);
+			# per gli operai il divisore sono i giorni feriali di quel mese
+			inizio_evento = start - datetime.timedelta(days=int(prec))
+			mese_prec = (inizio_evento.replace(day=1) - datetime.timedelta(days=1))
+			rm = engine.rmgg(base, mensilita, operaio, div_g, engine.giorni_feriali(mese_prec.year, mese_prec.month))
+			pp = dict(p)
+			if tipo == "malattia" and emp.get("it_tempo_determinato"):
+				# a tempo determinato: giorni indennizzabili = giorni lavorati nei 12 mesi prima (minimo 30, massimo 180)
+				joining = getdate(emp.date_of_joining) if emp.get("date_of_joining") else None
+				lavorati = (inizio_evento - max(joining, inizio_evento - datetime.timedelta(days=365))).days if joining else 180
+				pp["mal_max_giorni"] = max(30, min(180, lavorati))
+			r = engine.assenza_indennizzata(tipo, g, prec, rm, pp, paga_trattenuta=paga_g,
+				evento_n=cint(slip.get("it_malattia_evento_n")) or 1, r_netto=r_netto, tau=tau)
+			if p.get("_profilo_ccnl") and (r["integrazione_azienda"] > 0):
+				avvisi.append("Integrazione di %s calcolata con i valori del profilo «%s»: confermarli con il testo del contratto." % (tipo, p["_profilo_ccnl"]))
 			trattenuta += r["trattenuta"]
 			indennita += r["indennita_ente"]
 			integrazione += r["integrazione_azienda"]

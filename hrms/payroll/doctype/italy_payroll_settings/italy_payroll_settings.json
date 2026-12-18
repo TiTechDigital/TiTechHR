@@ -90,7 +90,12 @@
   "inf_pct_1",
   "inf_fine_fascia_1",
   "inf_pct_2",
-  "inf_integr_pct"
+  "inf_integr_pct",
+  "integr_netta",
+  "mal_carenza_eventi_max",
+  "mal_integr_carenza_pct_ev3",
+  "mal_integr_carenza_pct_ev4",
+  "inf_integr_pct_2"
  ],
  "fields": [
   {
@@ -603,6 +608,38 @@
    "label": "Collective agreement: total pay guaranteed (%)",
    "default": "0",
    "description": "0 = no integration."
+  },
+  {
+   "fieldname": "integr_netta",
+   "fieldtype": "Check",
+   "label": "Collective agreement integrations are a % of NET pay",
+   "default": "0",
+   "description": "If the contract guarantees a percentage of the net pay (e.g. Terziario Confcommercio), the integration is computed so that allowance + integration reach that percentage after taxes."
+  },
+  {
+   "fieldname": "mal_carenza_eventi_max",
+   "fieldtype": "Int",
+   "label": "Collective agreement: integration of the waiting days stops after this illness event of the year",
+   "default": "0",
+   "description": "0 = no limit. Terziario: 4 (it stops from the 5th event)."
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct_ev3",
+   "fieldtype": "Float",
+   "label": "Waiting days integration at the 3rd event of the year (%)",
+   "description": "Empty = same as the general percentage. Terziario: 66."
+  },
+  {
+   "fieldname": "mal_integr_carenza_pct_ev4",
+   "fieldtype": "Float",
+   "label": "Waiting days integration at the 4th event of the year (%)",
+   "description": "Empty = same as the general percentage. Terziario: 50."
+  },
+  {
+   "fieldname": "inf_integr_pct_2",
+   "fieldtype": "Float",
+   "label": "Collective agreement: total pay guaranteed for injury from day 21 (%)",
+   "description": "Empty = same as days 5 to 20."
   }
  ],
  "issingle": 1,

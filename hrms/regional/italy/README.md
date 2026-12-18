@@ -58,6 +58,40 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
 - **Giorni di malattia, maternità e infortunio dalle richieste di assenza**: se i campi del cedolino sono vuoti si leggono le *Leave Application* approvate
   (tipi *Malattia*, *Congedo di maternità*, *Infortunio sul lavoro*), in giorni di calendario (come conta l'INPS), con i giorni già trascorsi nello stesso evento
   (richieste consecutive). I valori scritti a mano sul cedolino hanno la precedenza.
+- **Retribuzione media globale giornaliera (RMGG)**, come da circolare INPS 94/2009 (par. 3 A) e 30/2010: base = retribuzione teorica del mese prima dell'evento
+  × mensilità annue / 12 (le mensilità aggiuntive entrano a rateo); **impiegati** diviso 30; **operai** diviso le giornate feriali del mese prima (giorni senza le
+  domeniche: febbraio 2009 = 24); part-time verticale o misto: 26 (non gestito). L'indennità spetta per tutti i giorni certificati, domeniche e festivi compresi (pagina INPS
+  sulla malattia). A tempo determinato i giorni indennizzabili sono quelli lavorati nei 12 mesi prima (minimo 30, massimo 180); a tempo indeterminato 180 nell'anno.
+  Il calcolo usa la retribuzione del cedolino al posto di quella del mese prima dell'evento. La *Trattenuta assenze* è invece la retribuzione di un giorno senza ratei (mensile / 30).
+- **Acconto di addizionale comunale** (30 %, aliquota e reddito dell'anno precedente, 9 rate da marzo): interruttore `acconto_comunale_enabled`,
+  **spento**: la fonte consultata conferma il meccanismo per le pensioni, non lo schema per i dipendenti. Richiede aliquote regionale e comunale
+  separate sul dipendente, più l'aliquota comunale dell'anno precedente.
+- **INAIL, altri contributi e INPS azienda per cliente**: campi sull'*azienda*; se compilati valgono al posto di quelli generali.
+- **Straordinari**: componente *Straordinario* (tassato all'aliquota marginale, fuori dalla base della 13ª/14ª). Si inseriscono le **ore** sul cedolino
+  (sezione "Italy payroll: overtime…"): importo = retribuzione ordinaria / divisore orario × ore × (1 + maggiorazione). Divisore e maggiorazione del CCNL
+  si scrivono sull'*azienda*; se mancano non si calcola nulla e compare un avviso. Resta possibile inserire l'importo con un *Additional Salary*.
+- **Trasferte**: importo dell'indennità forfettaria, giorni in Italia/estero e eventuali pasti o alloggio pagati a parte sul cedolino: la parte entro il limite
+  (46,48 € in Italia, 77,47 € all'estero, ridotto di un terzo o due terzi: art. 51 c. 5 TUIR) va in *Trasferta esente* (solo netto), l'eccedenza in
+  *Trasferta (parte imponibile)* (INPS e IRPEF).
+
+## Novità del 18 dicembre 2026
+- **Detrazione 15.000–28.000 €**: 1.910 + 1.190 × (28.000 − R)/13.000 (circolare AdE 4/E 2025, tabella). Era 45 € per un errore di fonte secondaria.
+  Il valore salta da 1.955 a ~3.100 € a 15.000 €: è la legge, non un errore di calcolo.
+- **Base del bonus**: reddito di lavoro dipendente del mese, cioè imponibile fiscale (al netto dell'INPS del lavoratore); la percentuale si sceglie
+  sul reddito annualizzato. **Conguaglio annuale** del bonus: se il reddito dell'anno supera 20.000 € o la percentuale cambia, la differenza si
+  recupera; oltre 60 € in 10 rate (campi *Amount still to be recovered* e *Recovery instalment* sul cedolino, componente *Recupero bonus e trattamento
+  integrativo*). Il limite dei 20.000 € è controllato sull'imponibile del lavoro dipendente: non vede gli altri redditi del dipendente.
+- **Malattia, maternità, infortunio** (giorni sul cedolino): toglie la retribuzione dei giorni (*Trattenuta assenze*), aggiunge l'indennità
+  INPS/INAIL anticipata (*Indennità INPS/INAIL anticipata*: imponibile IRPEF, senza INPS) e l'eventuale integrazione dell'azienda (*Integrazione assenze*,
+  retribuzione ordinaria). Percentuali di legge: malattia 50 % dal 4° al 20° giorno e 66,66 % dal 21° al 180° (INPS); maternità 80 % (D.Lgs. 151/2001);
+  infortunio: 100 % il giorno dell'infortunio e 60 % nei 3 giorni dopo a carico dell'azienda, poi INAIL 60 % fino al 90° giorno e 75 % dal 91°.
+  Le integrazioni del CCNL (percentuale complessiva garantita) sono parametri a 0 finché il consulente non li indica. La retribuzione media giornaliera è
+  semplificata (mensile / 30). Il conguaglio con l'INPS (UniEmens) resta al consulente.
+
+## Secondo giro del 18 dicembre 2026
+- **Giorni di malattia, maternità e infortunio dalle richieste di assenza**: se i campi del cedolino sono vuoti si leggono le *Leave Application* approvate
+  (tipi *Malattia*, *Congedo di maternità*, *Infortunio sul lavoro*), in giorni di calendario (come conta l'INPS), con i giorni già trascorsi nello stesso evento
+  (richieste consecutive). I valori scritti a mano sul cedolino hanno la precedenza.
 - **Retribuzione media giornaliera**: impiegati = retribuzione mensile / 30 (circolari INPS 94/2009 e 55/2024). Per gli **operai** il divisore e le giornate
   indennizzabili sono diversi (26 convenzionale, circ. INPS 30/2010) e non li calcoliamo in automatico: sul cedolino compare un avviso. Campo *Worker category* sul dipendente.
 - **Acconto di addizionale comunale**: ora **acceso** (30 % dell'addizionale con l'aliquota comunale e l'imponibile dell'anno precedente, 9 rate da marzo a novembre:
@@ -67,16 +101,19 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
   con la scadenza del 16 del mese dopo) e *Italy CU Summary* (totali annui per dipendente da cui preparare la CU). **Non sono l'F24 né la CU e non le trasmettono.**
   I codici tributo vanno ricontrollati ogni anno sulle tabelle dell'Agenzia delle Entrate. I contributi INPS/INAIL si versano con gli importi dell'UniEmens,
   che non produciamo. Bonus e trattamento integrativo erogati compaiono come riga informativa da compensare (il codice credito lo conferma il consulente).
-- **Integrazioni del CCNL e divisore/maggiorazione degli straordinari**: sono clausole del contratto applicato dal cliente. Le fonti consultabili online sono parziali
-  e discordanti (per il CCNL Terziario Confcommercio una scheda riporta il 15 % per lo straordinario diurno dalla 41ª alla 48ª ora, ma non il resto della scala né il divisore),
-  quindi non si preimpostano valori: il consulente li indica per ogni cliente nei campi dell'azienda e nei parametri di malattia/maternità/infortunio.
-  Unica eccezione, opzionale: il campo *Suggested CCNL profile* dell'azienda propone divisore orario e maggiorazione base dello straordinario per due contratti
-  (Terziario Confcommercio 40 ore: 168 e 15 %; Metalmeccanica industria: 173 e 25 %), ricavati da sintesi pubbliche e non dal testo ufficiale, solo se i campi propri
-  sono vuoti; sul cedolino compare un avviso. Non coperte: scaglioni di maggiorazione (oltre la 48ª ora, festivo, notturno) e integrazione di malattia per numero di eventi
-  (per il Terziario le sintesi parlano di 100 % per i primi due eventi, 66 % il terzo, 50 % il quarto, ma non è confermato dal testo ufficiale).
+- **CCNL**: le integrazioni e il divisore sono clausole del contratto del cliente: si scrivono nei campi dell'*azienda* e in *Italy Payroll Settings* (con `integr_netta` se il
+  contratto garantisce una percentuale della retribuzione netta: l'integrazione è calcolata in modo che indennità dell'ente al netto delle imposte + integrazione al netto
+  raggiungano la percentuale). Il campo *Suggested CCNL profile* compila in un colpo i valori letti sulla pagina ufficiale del contratto, solo dove i campi propri sono vuoti,
+  con un avviso sul cedolino:
+  - **Terziario Confcommercio** (40 ore, contratto in vigore fino al 31/03/2027, pagina Confcommercio): straordinario 15 % fino alla 48ª ora settimanale (non modellati: 20 % oltre,
+    30 % festivo, 50 % notturno); divisore 168 (testo 2015); malattia, integrazione della retribuzione netta di fatto: 100 % giorni 1-3 per i primi 2 eventi dell'anno, 66 % il 3°,
+    50 % il 4°, nessuna dal 5°; 75 % dal 4° al 20° giorno; 100 % dal 21°; infortunio: 100 % 1° giorno, 60 % dal 2° al 4°, 90 % dal 5° al 20°, 100 % dal 21°; maternità: integrazione
+    al 100 % della retribuzione netta nei primi 5 mesi (rateo delle mensilità aggiuntive compreso: non modellato).
+  - **Metalmeccanica industria**: solo divisore 173 e maggiorazione base 25 % (sintesi pubbliche; il resto va inserito con il consulente).
+  Il numero dell'evento di malattia nell'anno si ricava dalle richieste di assenza consecutive (o si scrive a mano).
 
 ## Cosa NON fa
-ANF, CCNL e livelli, assenze indennizzate degli operai, massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
+ANF, livelli e scatti dei CCNL, part-time verticale/misto per le assenze, scaglioni di straordinario oltre la prima, massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
 L'assegno unico non passa dalla busta paga (lo paga l'INPS alla famiglia). **Non produce** LUL, UniEmens, F24, CU, modello 770:
 sono invii ufficiali che richiedono software certificato; il consulente li produce a partire dai cedolini.
 

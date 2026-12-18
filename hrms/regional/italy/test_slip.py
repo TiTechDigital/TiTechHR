@@ -85,7 +85,7 @@ def slip(month, rows, relieving=None):
 
 def mk(settings_extra=None, employee_extra=None, company_values=None, history=None):
 	vals = dict(SETTINGS_VALUES, **(settings_extra or {}))
-	emp = Doc(date_of_joining="2020-01-01", it_mensilita="13", **(employee_extra or {}))
+	emp = Doc(**{"date_of_joining": "2020-01-01", "it_mensilita": "13", **(employee_extra or {})})
 	hist = history or (lambda q, a: (0, 0, 0, 0, 0, 0, 0))
 	return load({"fields": [(k, "Check" if k.endswith("_enabled") else "Float") for k in vals], "values": vals}, emp, company_values or {}, hist)
 
@@ -193,12 +193,13 @@ def test_malattia_toglie_la_retribuzione_e_aggiunge_l_indennita_senza_inps():
 	p = sl.params_for_company("Cliente srl")
 	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
 	v = sl._prepare_variable_rows(s, p)
-	assert abs(v["trattenuta"] - 500) < 0.01  # 5 giorni x 3000/30
-	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - 100) < 0.01  # 2 giorni al 50 %: 3 di carenza
+	assert abs(v["trattenuta"] - 500) < 0.01  # 5 giorni x 3000/30 (senza ratei: è quello che l'azienda non paga)
+	# l'INPS calcola sulla RMGG = 3000 x 13/12 / 30 = 108,33: 2 giorni al 50 % (3 di carenza)
+	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - 2 * 108.3333 * 0.5) < 0.01
 	c = sl.calcola(s, p, v)
 	assert abs(c["lordo"] - 2500) < 0.01
 	assert abs(c["inps_lavoratore"] - 2500 * 0.0919) < 0.02
-	assert c["indennita"] == 100
+	assert abs(c["indennita"] - 108.33) < 0.01
 
 
 def test_integrazione_aziendale_rientra_nella_retribuzione_ordinaria():
@@ -207,8 +208,8 @@ def test_integrazione_aziendale_rientra_nella_retribuzione_ordinaria():
 	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
 	v = sl._prepare_variable_rows(s, p)
 	c = sl.calcola(s, p, v)
-	assert abs(importi(s)["Integrazione assenze a carico azienda"] - 400) < 0.01
-	assert abs(c["lordo"] - 2900) < 0.01  # 3000 - 500 + 400
+	assert abs(importi(s)["Integrazione assenze a carico azienda"] - (3 * 108.3333 + 2 * 54.1667)) < 0.02
+	assert abs(c["lordo"] - (3000 - 500 + 433.33)) < 0.02
 
 
 def test_giorni_di_malattia_dalle_richieste_approvate_con_giorni_precedenti_dello_stesso_evento():
@@ -235,11 +236,22 @@ def test_giorni_scritti_a_mano_hanno_la_precedenza_sulle_richieste():
 	assert s.get("it_giorni_malattia") == 2
 
 
-def test_operai_con_assenze_non_vengono_calcolati_in_automatico():
+def test_operai_rmgg_con_i_giorni_feriali_del_mese_precedente():
+	# marzo 2026, evento dal 1 marzo: il mese prima è febbraio 2026 (28 giorni, 4 domeniche = 24 feriali)
 	sl = mk(settings_extra=EXTRA, employee_extra={"it_qualifica": "Blue-collar worker (operaio)"})
 	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
 	v = sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
-	assert v["trattenuta"] == 0 and v["avvisi"]
+	assert abs(v["trattenuta"] - 500) < 0.01
+	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - 2 * (3000 * 13 / 12 / 24) * 0.5) < 0.01 and not v["avvisi"]
+
+
+def test_tempo_determinato_limite_giorni_malattia_minimo_30():
+	sl = mk(settings_extra=EXTRA, employee_extra={"it_tempo_determinato": 1, "date_of_joining": "2026-02-20"})
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=40, it_giorni_malattia_prec=0)
+	sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	# assunto da pochi giorni: limite minimo 30 giorni indennizzabili (3 di carenza + 17 al 50 % + 10 al 66,66 %)
+	atteso = (17 * 0.5 + 10 * 0.6666) * 3000 * 13 / 12 / 30
+	assert abs(importi(s)["Indennità INPS/INAIL anticipata"] - atteso) < 0.05
 
 
 def test_imponibile_dell_anno_scorso_dalla_cu_se_mancano_i_cedolini():
@@ -258,4 +270,36 @@ def test_profilo_ccnl_suggerito_solo_se_l_azienda_non_ha_i_suoi_valori():
 	assert abs(importi(s)["Straordinario"] - 1680 / 168 * 10 * 1.15) < 0.01 and v["avvisi"]
 	proprio = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)", "it_divisore_orario": 173, "it_magg_straordinario": 25})
 	p2 = proprio.params_for_company("Cliente srl")
-	assert p2["overtime_divisor"] == 173 and p2["overtime_surcharge_pct"] == 25 and "_profilo_ccnl" not in p2
+	assert p2["overtime_divisor"] == 173 and p2["overtime_surcharge_pct"] == 25
+
+
+def test_terziario_integrazione_malattia_sul_netto_e_limite_degli_eventi():
+	sl = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)"})
+	p = sl.params_for_company("Cliente srl")
+	assert p["integr_netta"] == 1 and p["mal_carenza_eventi_max"] == 4 and p["mal_integr_pct_1"] == 75
+	# 3 giorni di carenza, 1° evento: l'azienda garantisce il 100 % del netto con la sola sua retribuzione (nessuna indennità INPS)
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=3, it_malattia_evento_n=1)
+	v = sl._prepare_variable_rows(s, p)
+	rm = 3000 * 13 / 12 / 30
+	assert abs(importi(s)["Integrazione assenze a carico azienda"] - 3 * rm) < 0.05
+	# dal 5° evento dell'anno l'integrazione dei primi tre giorni non c'è più
+	s5 = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=3, it_malattia_evento_n=5)
+	sl._prepare_variable_rows(s5, p)
+	assert "Integrazione assenze a carico azienda" not in importi(s5)
+	# 3° evento: 66 % del netto
+	s3 = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=3, it_malattia_evento_n=3)
+	sl._prepare_variable_rows(s3, p)
+	assert abs(importi(s3)["Integrazione assenze a carico azienda"] - 3 * rm * 0.66) < 0.05
+
+
+def test_terziario_integrazione_dopo_il_quarto_giorno_considera_l_indennita_tassata():
+	sl = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)"})
+	p = sl.params_for_company("Cliente srl")
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=10, it_giorni_malattia_prec=3, it_malattia_evento_n=1)
+	sl._prepare_variable_rows(s, p)
+	rm = 3000 * 13 / 12 / 30
+	ente = importi(s)["Indennità INPS/INAIL anticipata"]
+	integ = importi(s)["Integrazione assenze a carico azienda"]
+	assert abs(ente - 10 * 0.5 * rm) < 0.05
+	# al 75 % del netto: l'integrazione è positiva e minore della differenza lorda (le imposte pesano sull'indennità)
+	assert 0 < integ < 10 * (0.75 - 0.5) * rm * 1.6

@@ -80,3 +80,15 @@ settore e voce INAIL, decisione sull'acconto comunale.
   (la fonte consultata riporta 3843 per l'acconto in autoliquidazione, non per la trattenuta del sostituto). Ricontrollare ogni anno.
 - **CCNL**: nessuna scala di integrazioni è stata preimpostata, per mancanza di una fonte ufficiale completa raggiungibile.
 - **Non prodotti** (richiedono software certificato o invii telematici): LUL ufficiale, UniEmens, F24 e CU in formato di invio, modello 770. Si producono i prospetti di lavoro.
+
+## Terzo giro (18 dicembre 2026): INPS e Confcommercio letti direttamente
+- **Correzione**: il divisore 26 per gli operai citato prima non vale per i lavoratori a tempo pieno. La circolare INPS 94/2009 (letta nel testo) dice: operai = giornate feriali
+  del mese precedente (esempio: febbraio 2009, 24); impiegati = 30; base = retribuzione teorica × mensilità / 12. Il 26 vale solo per part-time verticale o misto (circ. 30/2010).
+  Implementato; l'avviso per gli operai è stato tolto.
+- **INPS, pagina malattia** (letta nel testo): indennità per tutti i giorni certificati; 50 % dal 4° al 20° giorno, 66,66 % dal 21° al 180°; a tempo determinato limite pari ai giorni
+  lavorati nei 12 mesi prima (min 30, max 180); 80 % per pubblici esercizi e pasticcerie (parametro da cambiare per quei clienti); 2/3 per disoccupati e sospesi; 2/5 in degenza ospedaliera
+  (non modellati).
+- **Confcommercio** (pagina del contratto in vigore): maggiorazioni straordinario, integrazioni di malattia, infortunio e maternità riportate nel README e nel profilo Terziario.
+  Il testo integrale in PDF era aperto solo per la versione 2015 (divisore 168 per 40 ore, quota giornaliera 26); per la versione in vigore va ricontrollato con il consulente.
+- **Da confermare**: interpretazione di «retribuzione netta di fatto» (qui: netto di INPS e IRPEF della retribuzione ordinaria del mese), maggiorazioni oltre la prima fascia,
+  mensilità aggiuntive nell'integrazione della maternità.

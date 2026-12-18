@@ -414,3 +414,9 @@ def test_addizionali_ripartite_tra_regionale_e_comunale_per_l_f24():
 		ytd_lordo=11 * 2000, ytd_irpef=3000, addizionale_reg_pct=1.73, addizionale_com_pct=0.8)
 	near(d["addizionali_anno_reg"] + d["addizionali_anno_com"], d["addizionali_anno"])
 	assert d["addizionali_anno_reg"] > d["addizionali_anno_com"] > 0
+
+
+def test_rmgg_esempi_della_circolare_inps_94_2009():
+	near(e.rmgg(1200, 13, True, giorni_feriali_mese=24), 54.17, 0.01)  # operaio: febbraio 2009, 24 giorni feriali
+	near(e.rmgg(1500, 14, False), 58.33, 0.01)  # impiegato: 14 mensilità, divisore 30
+	assert e.giorni_feriali(2009, 2) == 24

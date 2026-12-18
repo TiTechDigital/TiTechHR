@@ -13120,3 +13120,55 @@ msgstr ""
 "Plotëson pjesëtuesin orar dhe shtesën e orëve shtesë kur dy fushat poshtë "
 "janë bosh. Vlera nga përmbledhje publike të kontratës: kontrolloni ato me "
 "tekstin e kontratës."
+
+msgid "Collective agreement integrations are a % of NET pay"
+msgstr "Shtesat e kontratës kolektive janë një % e pagës NETO"
+
+msgid ""
+"If the contract guarantees a percentage of the net pay (e.g. Terziario "
+"Confcommercio), the integration is computed so that allowance + integration "
+"reach that percentage after taxes."
+msgstr ""
+"Nëse kontrata garanton një përqindje të pagës neto (p.sh. Terziario "
+"Confcommercio), shtesa llogaritet që dëmshpërblimi + shtesa ta arrijnë atë "
+"përqindje pas tatimeve."
+
+msgid ""
+"Collective agreement: integration of the waiting days stops after this "
+"illness event of the year"
+msgstr ""
+"Kontrata kolektive: shtesa e ditëve të pritjes ndalon pas këtij ngjarjeje "
+"sëmundjeje të vitit"
+
+msgid "0 = no limit. Terziario: 4 (it stops from the 5th event)."
+msgstr "0 = pa kufi. Terziario: 4 (ndalon nga ngjarja e 5-të)."
+
+msgid "Waiting days integration at the 3rd event of the year (%)"
+msgstr "Shtesa e ditëve të pritjes në ngjarjen e 3-të të vitit (%)"
+
+msgid "Empty = same as the general percentage. Terziario: 66."
+msgstr "Bosh = si përqindja e përgjithshme. Terziario: 66."
+
+msgid "Waiting days integration at the 4th event of the year (%)"
+msgstr "Shtesa e ditëve të pritjes në ngjarjen e 4-t të vitit (%)"
+
+msgid "Empty = same as the general percentage. Terziario: 50."
+msgstr "Bosh = si përqindja e përgjithshme. Terziario: 50."
+
+msgid "Collective agreement: total pay guaranteed for injury from day 21 (%)"
+msgstr ""
+"Kontrata kolektive: paga totale e garantuar për aksident nga dita e 21-të "
+"(%)"
+
+msgid "Empty = same as days 5 to 20."
+msgstr "Bosh = si ditët 5 deri në 20."
+
+msgid "Illness event of the year (number)"
+msgstr "Ngjarja e sëmundjes e vitit (numri)"
+
+msgid ""
+"Counts the illness events of the year for the waiting days integration. "
+"Filled from the leave requests if empty."
+msgstr ""
+"Numëron ngjarjet e sëmundjes të vitit për shtesën e ditëve të pritjes. "
+"Plotësohet nga kërkesat e mungesës nëse është bosh."

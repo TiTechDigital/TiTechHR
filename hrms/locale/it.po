@@ -41404,3 +41404,54 @@ msgstr ""
 "Compila divisore orario e maggiorazione dello straordinario quando i due "
 "campi sotto sono vuoti. Valori presi da sintesi pubbliche del contratto: "
 "verificarli sul testo del contratto."
+
+msgid "Collective agreement integrations are a % of NET pay"
+msgstr "Le integrazioni del CCNL sono una % della retribuzione NETTA"
+
+msgid ""
+"If the contract guarantees a percentage of the net pay (e.g. Terziario "
+"Confcommercio), the integration is computed so that allowance + integration "
+"reach that percentage after taxes."
+msgstr ""
+"Se il contratto garantisce una percentuale della retribuzione netta (es. "
+"Terziario Confcommercio), l'integrazione è calcolata in modo che indennità +"
+" integrazione raggiungano quella percentuale al netto delle imposte."
+
+msgid ""
+"Collective agreement: integration of the waiting days stops after this "
+"illness event of the year"
+msgstr ""
+"CCNL: l'integrazione dei giorni di carenza cessa dopo questo evento di "
+"malattia dell'anno"
+
+msgid "0 = no limit. Terziario: 4 (it stops from the 5th event)."
+msgstr "0 = nessun limite. Terziario: 4 (cessa dal 5° evento)."
+
+msgid "Waiting days integration at the 3rd event of the year (%)"
+msgstr "Integrazione dei giorni di carenza al 3° evento dell'anno (%)"
+
+msgid "Empty = same as the general percentage. Terziario: 66."
+msgstr "Vuoto = come la percentuale generale. Terziario: 66."
+
+msgid "Waiting days integration at the 4th event of the year (%)"
+msgstr "Integrazione dei giorni di carenza al 4° evento dell'anno (%)"
+
+msgid "Empty = same as the general percentage. Terziario: 50."
+msgstr "Vuoto = come la percentuale generale. Terziario: 50."
+
+msgid "Collective agreement: total pay guaranteed for injury from day 21 (%)"
+msgstr ""
+"CCNL: retribuzione complessiva garantita per infortunio dal 21° giorno (%)"
+
+msgid "Empty = same as days 5 to 20."
+msgstr "Vuoto = come i giorni dal 5° al 20°."
+
+msgid "Illness event of the year (number)"
+msgstr "Evento di malattia dell'anno (numero)"
+
+msgid ""
+"Counts the illness events of the year for the waiting days integration. "
+"Filled from the leave requests if empty."
+msgstr ""
+"Conta gli eventi di malattia dell'anno per l'integrazione dei giorni di "
+"carenza. Si compila dalle richieste di assenza se vuoto."
