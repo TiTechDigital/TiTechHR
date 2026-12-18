@@ -142,6 +142,49 @@ def _amount(slip, component: str) -> float:
 	return sum(flt(d.amount) for d in slip.get("earnings") if d.salary_component == component)
 
 
+# tipo di richiesta di assenza (Leave Type) -> tipo di assenza indennizzata
+LEAVE_TO_ABSENCE = {"Malattia": "malattia", "Congedo di maternità": "maternita", "Infortunio sul lavoro": "infortunio"}
+
+
+def _days_from_leaves(slip) -> dict:
+	"""Giorni di calendario di malattia, maternità e infortunio dalle richieste approvate (Leave Application) e giorni
+	già trascorsi nello stesso evento (richieste consecutive), per ciascun tipo. L'INPS conta i giorni di calendario."""
+	import datetime
+
+	start, end = getdate(slip.start_date), getdate(slip.end_date)
+	out = {}
+	for leave_type, tipo in LEAVE_TO_ABSENCE.items():
+		rows = frappe.db.sql(
+			"""select from_date, to_date from `tabLeave Application`
+			where employee=%s and leave_type=%s and docstatus=1 and status='Approved' and from_date<=%s
+			order by from_date""",
+			(slip.employee, leave_type, end),
+		)
+		days = set()
+		intervals = []
+		for a, b in rows:
+			a, b = getdate(a), getdate(b)
+			intervals.append((a, b))
+			lo, hi = max(a, start), min(b, end)
+			d = lo
+			while d <= hi:
+				days.add(d)
+				d += datetime.timedelta(days=1)
+		if not days:
+			continue
+		# l'evento comincia dove finisce la catena di richieste consecutive che arriva fino al primo giorno del periodo
+		cursor = min(days)
+		moved = True
+		while moved:
+			moved = False
+			for a, b in intervals:
+				if a < cursor <= b + datetime.timedelta(days=1) and a < cursor:
+					cursor = a
+					moved = True
+		out[tipo] = {"giorni": len(days), "prec": max(0, (min(days) - cursor).days)}
+	return out
+
+
 def _prepare_variable_rows(slip, p: dict) -> dict:
 	"""Straordinari, trasferte e assenze indennizzate: crea le righe a partire dai campi del cedolino.
 
@@ -170,9 +213,19 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 	div_g = flt(p.get("ass_divisore")) or 30.0
 	paga_g = base / div_g if div_g else 0.0
 	trattenuta = indennita = integrazione = 0.0
+	# se i giorni non sono scritti sul cedolino si prendono dalle richieste di assenza approvate
+	da_richieste = _days_from_leaves(slip)
+	for tipo, campo in (("malattia", "malattia"), ("maternita", "maternita"), ("infortunio", "infortunio")):
+		if not flt(slip.get("it_giorni_" + campo)) and tipo in da_richieste:
+			slip.set("it_giorni_" + campo, da_richieste[tipo]["giorni"])
+			slip.set("it_giorni_%s_prec" % campo, da_richieste[tipo]["prec"])
+	operaio = (frappe.get_cached_doc("Employee", slip.employee).get("it_qualifica") or "").startswith("Blue")
+	if operaio and any(flt(slip.get("it_giorni_" + c)) for c in ("malattia", "maternita", "infortunio")):
+		avvisi.append("Assenze indennizzate per operai: il calcolo automatico vale solo per gli impiegati (retribuzione media giornaliera e giornate "
+			"indennizzabili diverse). Inserire a mano le voci con il consulente.")
 	for tipo, campo in (("malattia", "malattia"), ("maternita", "maternita"), ("infortunio", "infortunio")):
 		g = flt(slip.get("it_giorni_" + campo))
-		if g > 0:
+		if g > 0 and not operaio:
 			r = engine.assenza_indennizzata(tipo, g, flt(slip.get("it_giorni_%s_prec" % campo)), paga_g, p)
 			trattenuta += r["trattenuta"]
 			indennita += r["indennita_ente"]
@@ -228,6 +281,17 @@ def _recupero_precedente(slip) -> tuple[float, float]:
 	return (flt(row[0][0]), flt(row[0][1])) if row else (0.0, 0.0)
 
 
+def _saldo_prec_diviso(slip) -> tuple[float, float]:
+	"""(regionale, comunale) del saldo addizionali dell'anno scorso, se i cedolini di dicembre li hanno registrati separati."""
+	year = getdate(slip.start_date).year - 1
+	row = frappe.db.sql(
+		"""select coalesce(sum(it_addizionali_anno_reg),0), coalesce(sum(it_addizionali_anno_com),0) from `tabSalary Slip`
+		where employee=%s and docstatus<2 and start_date>=%s and start_date<=%s""",
+		(slip.employee, f"{year}-12-01", f"{year}-12-31"),
+	)
+	return (flt(row[0][0]), flt(row[0][1])) if row else (0.0, 0.0)
+
+
 def calcola(slip, p: dict | None = None, variabili: dict | None = None) -> dict:
 	p = p or params_for_company(slip.get("company"))
 	variabili = variabili or {"trattenuta": 0.0, "avvisi": []}
@@ -278,7 +342,10 @@ def calcola(slip, p: dict | None = None, variabili: dict | None = None) -> dict:
 		addizionale_com_pct=flt(emp.get("it_addizionale_comunale_pct")),
 		addizionale_com_pct_prec=flt(emp.get("it_addizionale_comunale_pct_prec")),
 		addizionali_saldo_precedente=_addizionali_saldo_precedente(slip),
-		imponibile_anno_precedente=_imponibile_anno_precedente(slip),
+		saldo_prec_reg=_saldo_prec_diviso(slip)[0],
+		saldo_prec_com=_saldo_prec_diviso(slip)[1],
+		# senza cedolini dell'anno scorso nel sistema (dipendente appena arrivato) si usa l'imponibile della sua CU
+		imponibile_anno_precedente=_imponibile_anno_precedente(slip) or flt(emp.get("it_imponibile_anno_prec")),
 		mese=end.month,
 		ytd_lordo=ytd["lordo"],
 		ytd_ti=ytd["ti"],
@@ -327,6 +394,12 @@ def apply_regional_deductions(slip):
 	slip.it_irpef_trattenuta = calc["irpef"]
 	slip.it_giorni = calc["giorni"]
 	slip.it_addizionali_anno = calc["addizionali_anno"]
+	slip.it_addizionali_anno_reg = calc["addizionali_anno_reg"]
+	slip.it_addizionali_anno_com = calc["addizionali_anno_com"]
+	# importi per l'F24 (codici 3802, 3848, 3847): solo se il dipendente ha aliquote regionale e comunale separate
+	slip.it_f24_add_reg = calc["rata_addizionali_reg"]
+	slip.it_f24_add_com_saldo = calc["rata_addizionali_com"]
+	slip.it_f24_add_com_acconto = calc["acconto_comunale"]
 	slip.it_lordo = calc["lordo"]
 	# i totali con segno servono ai conguagli: quello che è stato dato meno quello da recuperare
 	slip.it_trattamento_integrativo = calc["trattamento_integrativo_netto"]

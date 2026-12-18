@@ -442,8 +442,8 @@
    "fieldname": "acconto_comunale_enabled",
    "fieldtype": "Check",
    "label": "Withhold the municipal surcharge advance (March to November)",
-   "default": "0",
-   "description": "Advance = 30% of the municipal surcharge, computed with last year's municipal rate on last year's taxable income, withheld in 9 instalments from March. Needs the separate rates on the Employee."
+   "default": "1",
+   "description": "Advance = 30% of the municipal surcharge, computed with last year's municipal rate on last year's taxable income, withheld in 9 instalments from March (Ministry of Finance, municipal surcharge page; NoiPA). It applies only to employees with separate regional and municipal rates on the Employee."
   },
   {
    "fieldname": "acconto_comunale_pct",

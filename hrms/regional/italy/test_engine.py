@@ -402,3 +402,15 @@ def test_indennita_imponibile_irpef_senza_inps():
 	assert con["inps_lavoratore"] == senza["inps_lavoratore"]
 	assert con["imponibile_fiscale"] == round(senza["imponibile_fiscale"] + 300, 2)
 	assert con["irpef"] > senza["irpef"]
+
+
+def test_addizionali_ripartite_tra_regionale_e_comunale_per_l_f24():
+	r = e.calcola_mese(P, lordo=2000, giorni=365 / 12, mese=4, saldo_prec_reg=110.0, saldo_prec_com=55.0)
+	near(r["rata_addizionali_reg"], 10.0)
+	near(r["rata_addizionali_com"], 5.0)
+	near(r["rata_addizionali"], 15.0)
+	# a dicembre il saldo dell'anno si divide nello stesso modo
+	d = e.calcola_mese(P, lordo=2000, giorni=365 / 12, mese=12, conguaglio=True, ytd_imponibile=11 * 1800, ytd_giorni=365 * 11 / 12,
+		ytd_lordo=11 * 2000, ytd_irpef=3000, addizionale_reg_pct=1.73, addizionale_com_pct=0.8)
+	near(d["addizionali_anno_reg"] + d["addizionali_anno_com"], d["addizionali_anno"])
+	assert d["addizionali_anno_reg"] > d["addizionali_anno_com"] > 0

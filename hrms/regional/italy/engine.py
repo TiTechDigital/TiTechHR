@@ -307,6 +307,8 @@ def calcola_mese(
 	ytd_bonus: float = 0.0,
 	recupero_residuo: float = 0.0,
 	recupero_rata: float = 0.0,
+	saldo_prec_reg: float = 0.0,
+	saldo_prec_com: float = 0.0,
 ) -> dict:
 	"""Calcola una busta paga mensile.
 
@@ -394,15 +396,23 @@ def calcola_mese(
 	# a dicembre e viene trattenuto l'anno dopo. Acconto comunale (se attivo): rate di marzo-novembre.
 	separate = bool(addizionale_reg_pct or addizionale_com_pct)
 	tot_pct = (addizionale_reg_pct + addizionale_com_pct) if separate else addizionali_pct
-	rata_addizionali = 0.0
-	if addizionali_saldo_precedente and 1 <= mese <= 11:
+	rata_addizionali = rata_reg = rata_com = 0.0
+	if (saldo_prec_reg or saldo_prec_com) and 1 <= mese <= 11:
+		# saldo dell'anno scorso già diviso tra regionale e comunale (serve a compilare l'F24)
+		rata_reg, rata_com = saldo_prec_reg / 11, saldo_prec_com / 11
+		rata_addizionali = rata_reg + rata_com
+	elif addizionali_saldo_precedente and 1 <= mese <= 11:
 		rata_addizionali = addizionali_saldo_precedente / 11
 	acconto = 0.0
 	if separate and _f(p, "acconto_comunale_enabled") and addizionale_com_pct and imponibile_anno_precedente > 0 and 3 <= mese <= 11:
 		acconto = _f(p, "acconto_comunale_pct") / 100 * imponibile_anno_precedente * (addizionale_com_pct_prec or addizionale_com_pct) / 100 / 9
-	addizionali_anno = 0.0
+	addizionali_anno = anno_reg = anno_com = 0.0
 	if conguaglio:
 		addizionali_anno = max(0.0, R_anno * tot_pct / 100 - (ytd_acconto + acconto))
+		if separate:
+			anno_reg = max(0.0, R_anno * addizionale_reg_pct / 100)
+			anno_com = max(0.0, R_anno * addizionale_com_pct / 100 - (ytd_acconto + acconto))
+			addizionali_anno = anno_reg + anno_com
 
 	tfr = lordo / _f(p, "tfr_divisor", 13.5) * (1 - _f(p, "tfr_fund_contribution") / 100)
 	inps_az = lordo * _f(p, "inps_employer_rate") / 100
@@ -420,6 +430,10 @@ def calcola_mese(
 		"rata_addizionali": round(rata_addizionali, 2),
 		"acconto_comunale": round(acconto, 2),
 		"addizionali_anno": round(addizionali_anno, 2),
+		"addizionali_anno_reg": round(anno_reg, 2),
+		"addizionali_anno_com": round(anno_com, 2),
+		"rata_addizionali_reg": round(rata_reg, 2),
+		"rata_addizionali_com": round(rata_com, 2),
 		"esente": round(esente, 2),
 		"bonus_cuneo_netto": round(bonus_diff, 2),
 		"trattamento_integrativo_netto": round(ti_diff, 2),

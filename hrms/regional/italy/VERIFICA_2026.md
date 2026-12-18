@@ -70,3 +70,13 @@ Testo letto: circolare Agenzia delle Entrate **4/E del 16 maggio 2025** (PDF del
 
 Cosa resta al consulente: nome e firma dell'approvazione, CCNL del cliente (divisore orario, maggiorazione straordinari, integrazioni di malattia/maternità/infortunio),
 settore e voce INAIL, decisione sull'acconto comunale.
+
+## Secondo giro (18 dicembre 2026): fonti e decisioni
+- **Acconto comunale per i dipendenti**: confermato dal Dipartimento Finanze (30 % dell'imposta con l'aliquota comunale dell'anno precedente sul reddito dell'anno precedente)
+  e da NoiPA (addizionali trattenute da marzo a novembre). Acceso. Il riferimento esatto al comma dell'art. 1 d.lgs. 360/1998 non è comparso nelle fonti: da citare dal testo su Normattiva.
+- **Retribuzione media giornaliera**: impiegati mensile / 30 (INPS circ. 94/2009 e 55/2024). Operai: 26 convenzionale (circ. INPS 30/2010, che riguarda il part-time):
+  non automatizzato, perché le giornate indennizzabili degli operai (domeniche e festivi) cambiano il calcolo. Da confermare con il consulente.
+- **Codici tributo F24** (tabelle Agenzia delle Entrate): 1001 ritenute lavoro dipendente; 3802 addizionale regionale; 3848 addizionale comunale trattenuta, saldo; 3847 acconto
+  (la fonte consultata riporta 3843 per l'acconto in autoliquidazione, non per la trattenuta del sostituto). Ricontrollare ogni anno.
+- **CCNL**: nessuna scala di integrazioni è stata preimpostata, per mancanza di una fonte ufficiale completa raggiungibile.
+- **Non prodotti** (richiedono software certificato o invii telematici): LUL ufficiale, UniEmens, F24 e CU in formato di invio, modello 770. Si producono i prospetti di lavoro.

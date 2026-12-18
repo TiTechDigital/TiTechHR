@@ -10,6 +10,9 @@ import types
 HERE = pathlib.Path(__file__).parent
 
 
+LEAVES = []  # richieste di assenza approvate: [(from_date, to_date), ...] per il tipo interrogato
+
+
 class Doc(dict):
 	__getattr__ = dict.get
 
@@ -26,7 +29,7 @@ def load(settings, employee, company_values, history, ):
 	)
 	fr.get_meta = lambda dt: types.SimpleNamespace(has_field=lambda f: f in company_values or not company_values.get("__senza_campi__"))
 	fr.db = types.SimpleNamespace(
-		sql=lambda q, args=None: [history(q, args)],
+		sql=lambda q, args=None: (list(LEAVES) if "Leave Application" in q else [history(q, args)]),
 		get_value=lambda dt, name, fields, as_dict=False: company_values,
 	)
 	fu = types.ModuleType("frappe.utils")
@@ -206,3 +209,41 @@ def test_integrazione_aziendale_rientra_nella_retribuzione_ordinaria():
 	c = sl.calcola(s, p, v)
 	assert abs(importi(s)["Integrazione assenze a carico azienda"] - 400) < 0.01
 	assert abs(c["lordo"] - 2900) < 0.01  # 3000 - 500 + 400
+
+
+def test_giorni_di_malattia_dalle_richieste_approvate_con_giorni_precedenti_dello_stesso_evento():
+	sl = mk(settings_extra=EXTRA)
+	p = sl.params_for_company("Cliente srl")
+	LEAVES[:] = [(datetime.date(2026, 2, 25), datetime.date(2026, 3, 2)), (datetime.date(2026, 3, 3), datetime.date(2026, 3, 8))]
+	try:
+		s = slip_con(sl, 3, [("Retribuzione base", 3000)])
+		sl._prepare_variable_rows(s, p)
+	finally:
+		LEAVES[:] = []
+	# marzo: dal 1 all'8 = 8 giorni di calendario; già trascorsi nello stesso evento: 25-28 febbraio = 4 giorni
+	assert s.get("it_giorni_malattia") == 8 and s.get("it_giorni_malattia_prec") == 4
+
+
+def test_giorni_scritti_a_mano_hanno_la_precedenza_sulle_richieste():
+	sl = mk(settings_extra=EXTRA)
+	LEAVES[:] = [(datetime.date(2026, 3, 1), datetime.date(2026, 3, 8))]
+	try:
+		s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=2)
+		sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	finally:
+		LEAVES[:] = []
+	assert s.get("it_giorni_malattia") == 2
+
+
+def test_operai_con_assenze_non_vengono_calcolati_in_automatico():
+	sl = mk(settings_extra=EXTRA, employee_extra={"it_qualifica": "Blue-collar worker (operaio)"})
+	s = slip_con(sl, 3, [("Retribuzione base", 3000)], it_giorni_malattia=5)
+	v = sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))
+	assert v["trattenuta"] == 0 and v["avvisi"]
+
+
+def test_imponibile_dell_anno_scorso_dalla_cu_se_mancano_i_cedolini():
+	sl = mk(settings_extra={"acconto_comunale_enabled": 1}, employee_extra={"it_addizionale_regionale_pct": 1.73, "it_addizionale_comunale_pct": 0.8,
+		"it_imponibile_anno_prec": 20000.0})
+	c = sl.calcola(slip(4, [("Retribuzione base", 2000)]))
+	assert abs(c["acconto_comunale"] - 0.30 * 20000 * 0.008 / 9) < 0.01

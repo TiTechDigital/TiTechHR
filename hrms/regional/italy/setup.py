@@ -47,6 +47,7 @@ def after_migrate():
 		# i campi nuovi non nascono da soli sui siti già installati: si creano (o aggiornano) a ogni migrazione
 		make_custom_fields(update=True)
 		make_components()
+		make_leave_types()
 		assign_holiday_lists()
 
 
@@ -77,6 +78,8 @@ def get_custom_fields():
 			{"fieldname": "it_figli_totali_a_carico", "fieldtype": "Int", "label": "All dependent children (any age)", "insert_after": "it_figli_21_a_carico", "description": "Only for the income threshold of the credit: it rises by 15,000 € for every child after the first."},
 			{"fieldname": "it_quota_figli_pct", "fieldtype": "Float", "label": "Share of the children credit (%)", "default": "50", "insert_after": "it_figli_totali_a_carico", "description": "50 by law between the parents; 100 by agreement or if the other parent has no right."},
 			{"fieldname": "it_altri_familiari_a_carico", "fieldtype": "Int", "label": "Other dependants", "insert_after": "it_quota_figli_pct"},
+			{"fieldname": "it_qualifica", "fieldtype": "Select", "label": "Worker category", "options": "White-collar worker (impiegato)\nBlue-collar worker (operaio)", "default": "White-collar worker (impiegato)", "insert_after": "it_tempo_determinato", "description": "Sick, maternity and injury days are calculated automatically only for white-collar workers."},
+			{"fieldname": "it_imponibile_anno_prec", "fieldtype": "Currency", "label": "Taxable income of the previous year (from the CU) (€)", "insert_after": "it_addizionale_comunale_pct_prec", "description": "Only for people who started this year or come from another employer: base of the municipal surcharge advance when we have no payslips of last year."},
 			{"fieldname": "it_quota_altri_pct", "fieldtype": "Float", "label": "Share of the other dependants credit (%)", "default": "100", "insert_after": "it_altri_familiari_a_carico", "description": "The 750 € is split among those who have the right."},
 		],
 		"Salary Slip": [
@@ -88,7 +91,12 @@ def get_custom_fields():
 			{"fieldname": "it_lordo", "fieldtype": "Currency", "label": "Gross counted for INPS", "read_only": 1, "no_copy": 1, "insert_after": "it_addizionali_anno"},
 			{"fieldname": "it_trattamento_integrativo", "fieldtype": "Currency", "label": "Integrative treatment", "read_only": 1, "no_copy": 1, "insert_after": "it_lordo"},
 			{"fieldname": "it_acconto_comunale", "fieldtype": "Currency", "label": "Municipal surcharge advance withheld", "read_only": 1, "no_copy": 1, "insert_after": "it_trattamento_integrativo"},
-			{"fieldname": "it_bonus", "fieldtype": "Currency", "label": "Tax wedge bonus given (signed)", "read_only": 1, "no_copy": 1, "insert_after": "it_acconto_comunale"},
+			{"fieldname": "it_addizionali_anno_reg", "fieldtype": "Currency", "label": "Annual regional surcharge (balance)", "read_only": 1, "no_copy": 1, "insert_after": "it_acconto_comunale"},
+			{"fieldname": "it_addizionali_anno_com", "fieldtype": "Currency", "label": "Annual municipal surcharge (balance)", "read_only": 1, "no_copy": 1, "insert_after": "it_addizionali_anno_reg"},
+			{"fieldname": "it_f24_add_reg", "fieldtype": "Currency", "label": "F24: regional surcharge withheld (3802)", "read_only": 1, "no_copy": 1, "insert_after": "it_addizionali_anno_com"},
+			{"fieldname": "it_f24_add_com_saldo", "fieldtype": "Currency", "label": "F24: municipal surcharge balance withheld (3848)", "read_only": 1, "no_copy": 1, "insert_after": "it_f24_add_reg"},
+			{"fieldname": "it_f24_add_com_acconto", "fieldtype": "Currency", "label": "F24: municipal surcharge advance withheld (3847)", "read_only": 1, "no_copy": 1, "insert_after": "it_f24_add_com_saldo"},
+			{"fieldname": "it_bonus", "fieldtype": "Currency", "label": "Tax wedge bonus given (signed)", "read_only": 1, "no_copy": 1, "insert_after": "it_f24_add_com_acconto"},
 			{"fieldname": "it_recupero_residuo", "fieldtype": "Currency", "label": "Amount still to be recovered", "read_only": 1, "no_copy": 1, "insert_after": "it_bonus", "description": "Bonus or integrative treatment no longer due: over 60 € it is recovered in 10 instalments."},
 			{"fieldname": "it_recupero_rata", "fieldtype": "Currency", "label": "Recovery instalment", "read_only": 1, "no_copy": 1, "insert_after": "it_recupero_residuo"},
 			{"fieldname": "it_var_section", "fieldtype": "Section Break", "label": "Italy payroll: overtime, business trips, absences", "insert_after": "it_recupero_rata", "collapsible": 1},
@@ -143,6 +151,7 @@ LEAVE_TYPES = [
 	{"leave_type_name": "Permessi ROL", "include_holiday": 0},
 	{"leave_type_name": "Malattia", "include_holiday": 0},
 	{"leave_type_name": "Congedo di maternità", "include_holiday": 0},
+	{"leave_type_name": "Infortunio sul lavoro", "include_holiday": 0},
 	{"leave_type_name": "Congedo di paternità", "include_holiday": 0},
 	{"leave_type_name": "Permesso Legge 104", "include_holiday": 0},
 	{"leave_type_name": "Permesso non retribuito", "include_holiday": 0, "is_lwp": 1},

@@ -54,14 +54,30 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
   Le integrazioni del CCNL (percentuale complessiva garantita) sono parametri a 0 finché il consulente non li indica. La retribuzione media giornaliera è
   semplificata (mensile / 30). Il conguaglio con l'INPS (UniEmens) resta al consulente.
 
+## Secondo giro del 18 dicembre 2026
+- **Giorni di malattia, maternità e infortunio dalle richieste di assenza**: se i campi del cedolino sono vuoti si leggono le *Leave Application* approvate
+  (tipi *Malattia*, *Congedo di maternità*, *Infortunio sul lavoro*), in giorni di calendario (come conta l'INPS), con i giorni già trascorsi nello stesso evento
+  (richieste consecutive). I valori scritti a mano sul cedolino hanno la precedenza.
+- **Retribuzione media giornaliera**: impiegati = retribuzione mensile / 30 (circolari INPS 94/2009 e 55/2024). Per gli **operai** il divisore e le giornate
+  indennizzabili sono diversi (26 convenzionale, circ. INPS 30/2010) e non li calcoliamo in automatico: sul cedolino compare un avviso. Campo *Worker category* sul dipendente.
+- **Acconto di addizionale comunale**: ora **acceso** (30 % dell'addizionale con l'aliquota comunale e l'imponibile dell'anno precedente, 9 rate da marzo a novembre:
+  Dipartimento Finanze e NoiPA). Vale solo per i dipendenti con aliquote regionale e comunale separate. Per chi è appena arrivato senza cedolini dell'anno scorso si
+  usa il campo *Taxable income of the previous year (from the CU)*.
+- **Prospetti per il consulente** (report, esportabili): *Italy F24 Summary* (ritenute IRPEF 1001, addizionale regionale 3802, comunale saldo 3848 e acconto 3847, per mese,
+  con la scadenza del 16 del mese dopo) e *Italy CU Summary* (totali annui per dipendente da cui preparare la CU). **Non sono l'F24 né la CU e non le trasmettono.**
+  I codici tributo vanno ricontrollati ogni anno sulle tabelle dell'Agenzia delle Entrate. I contributi INPS/INAIL si versano con gli importi dell'UniEmens,
+  che non produciamo. Bonus e trattamento integrativo erogati compaiono come riga informativa da compensare (il codice credito lo conferma il consulente).
+- **Integrazioni del CCNL e divisore/maggiorazione degli straordinari**: sono clausole del contratto applicato dal cliente. Le fonti consultabili online sono parziali
+  e discordanti (per il CCNL Terziario Confcommercio una scheda riporta il 15 % per lo straordinario diurno dalla 41ª alla 48ª ora, ma non il resto della scala né il divisore),
+  quindi non si preimpostano valori: il consulente li indica per ogni cliente nei campi dell'azienda e nei parametri di malattia/maternità/infortunio.
+
 ## Cosa NON fa
-ANF, CCNL e livelli, retribuzione media giornaliera INPS esatta (si usa mensile / divisore), massimale contributivo (solo un avviso), pignoramenti,
-cessioni del quinto, prestiti e anticipi. I giorni di malattia/maternità/infortunio si inseriscono a mano sul cedolino (non si leggono ancora dalle richieste di assenza).
+ANF, CCNL e livelli, assenze indennizzate degli operai, massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
 L'assegno unico non passa dalla busta paga (lo paga l'INPS alla famiglia). **Non produce** LUL, UniEmens, F24, CU, modello 770:
 sono invii ufficiali che richiedono software certificato; il consulente li produce a partire dai cedolini.
 
 ## Test
-`test_engine.py` verifica il motore (funzioni pure, 39 test, compresa la simulazione di un anno intero). Comando: copiare `engine.py` e
+`test_engine.py` verifica il motore (funzioni pure, 40 test, compresa la simulazione di un anno intero). Comando: copiare `engine.py` e
 `test_engine.py` in una cartella vuota e lanciare `pytest`. `test_slip.py` prova il collegamento con la busta paga usando un finto Frappe
 (copiare `engine.py`, `slip.py` e `test_slip.py` nella stessa cartella). La busta paga completa è stata provata su un sito di prova con tre
 dipendenti e dodici mesi: il totale IRPEF trattenuto coincide con l'imposta annua effettiva.

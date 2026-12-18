@@ -13457,8 +13457,8 @@ msgstr "Data della verifica"
 
 #: hrms/regional/italy
 msgid ""
-"Art. 13 TUIR, c. 1: 1,910 + 1,190 × (28,000 − income) / 13,000 (circ. AdE 4/E "
-"of 16 May 2025, table of the employee credit)."
+"Art. 13 TUIR, c. 1: 1,910 + 1,190 × (28,000 − income) / 13,000 (circ. AdE "
+"4/E of 16 May 2025, table of the employee credit)."
 msgstr ""
 "Art. 13 TUIR, c. 1: 1.910 + 1.190 × (28.000 − reddito) / 13.000 (circ. AdE "
 "4/E del 16 maggio 2025, tabella della detrazione per lavoro dipendente)."
@@ -40830,7 +40830,9 @@ msgstr "Addizionale regionale (%)"
 
 #: hrms/regional/italy
 msgid "Rate of the region. With the municipal rate it replaces the sum above."
-msgstr "Aliquota della regione. Insieme a quella del comune sostituisce la somma indicata sopra."
+msgstr ""
+"Aliquota della regione. Insieme a quella del comune sostituisce la somma "
+"indicata sopra."
 
 #: hrms/regional/italy
 msgid "Municipal surcharge (%)"
@@ -40882,7 +40884,9 @@ msgstr "INPS a carico azienda (%)"
 
 #: hrms/regional/italy
 msgid "Leave empty to use the general rate of the Italy Payroll Settings."
-msgstr "Lasciare vuoto per usare l'aliquota generale delle impostazioni paghe Italia."
+msgstr ""
+"Lasciare vuoto per usare l'aliquota generale delle impostazioni paghe "
+"Italia."
 
 #: hrms/regional/italy
 msgid "Other employer contributions (%)"
@@ -40890,7 +40894,8 @@ msgstr "Altri contributi a carico azienda (%)"
 
 #: hrms/regional/italy
 msgid "Depends on sector and CCNL. Leave empty to use the general rate."
-msgstr "Dipende da settore e CCNL. Lasciare vuoto per usare l'aliquota generale."
+msgstr ""
+"Dipende da settore e CCNL. Lasciare vuoto per usare l'aliquota generale."
 
 #: hrms/regional/italy
 msgid "INAIL (%)"
@@ -40898,10 +40903,12 @@ msgstr "INAIL (%)"
 
 #: hrms/regional/italy
 msgid "Depends on the tariff item. Leave empty to use the general rate."
-msgstr "Dipende dalla voce di tariffa. Lasciare vuoto per usare l'aliquota generale."
+msgstr ""
+"Dipende dalla voce di tariffa. Lasciare vuoto per usare l'aliquota generale."
 
 #: hrms/regional/italy
-msgid "INPS additional contribution: threshold of the first pensionable band (€)"
+msgid ""
+"INPS additional contribution: threshold of the first pensionable band (€)"
 msgstr "Quota aggiuntiva INPS: soglia della prima fascia pensionabile (€)"
 
 #: hrms/regional/italy
@@ -40909,8 +40916,12 @@ msgid "Annual amount. 2026 value to be confirmed by the payroll consultant."
 msgstr "Importo annuo. Valore 2026 da confermare dal consulente del lavoro."
 
 #: hrms/regional/italy
-msgid "INPS additional contribution on the part above the threshold, employee share (%)"
-msgstr "Quota aggiuntiva INPS sulla parte oltre la soglia, a carico del lavoratore (%)"
+msgid ""
+"INPS additional contribution on the part above the threshold, employee share"
+" (%)"
+msgstr ""
+"Quota aggiuntiva INPS sulla parte oltre la soglia, a carico del lavoratore "
+"(%)"
 
 #: hrms/regional/italy
 msgid "Integrative treatment (D.L. 3/2020)"
@@ -40921,8 +40932,12 @@ msgid "Apply the integrative treatment"
 msgstr "Applica il trattamento integrativo"
 
 #: hrms/regional/italy
-msgid "OFF until the payroll consultant confirms the rules for 2026 (eligibility depends on the amount of tax and credits)."
-msgstr "SPENTO finché il consulente del lavoro non conferma le regole 2026 (il diritto dipende dall'imposta e dalle detrazioni)."
+msgid ""
+"OFF until the payroll consultant confirms the rules for 2026 (eligibility "
+"depends on the amount of tax and credits)."
+msgstr ""
+"SPENTO finché il consulente del lavoro non conferma le regole 2026 (il "
+"diritto dipende dall'imposta e dalle detrazioni)."
 
 #: hrms/regional/italy
 msgid "Annual amount (€)"
@@ -40961,8 +40976,13 @@ msgid "Margin on the employee tax credit (€)"
 msgstr "Margine sulla detrazione per lavoro dipendente (€)"
 
 #: hrms/regional/italy
-msgid "Up to the first income limit the benefit requires gross tax above the employee credit minus this amount (l. 207/2024 art. 1 c. 3)."
-msgstr "Fino al primo limite di reddito il beneficio richiede un'imposta lorda superiore alla detrazione per lavoro dipendente meno questo importo (l. 207/2024 art. 1 c. 3)."
+msgid ""
+"Up to the first income limit the benefit requires gross tax above the "
+"employee credit minus this amount (l. 207/2024 art. 1 c. 3)."
+msgstr ""
+"Fino al primo limite di reddito il beneficio richiede un'imposta lorda "
+"superiore alla detrazione per lavoro dipendente meno questo importo (l. "
+"207/2024 art. 1 c. 3)."
 
 #: hrms/regional/italy
 msgid "Dependent children aged 21 to 29 (or 30 and over with disability)"
@@ -40973,16 +40993,24 @@ msgid "All dependent children (any age)"
 msgstr "Tutti i figli a carico (di qualsiasi età)"
 
 #: hrms/regional/italy
-msgid "Only for the income threshold of the credit: it rises by 15,000 € for every child after the first."
-msgstr "Serve solo per la soglia di reddito della detrazione: sale di 15.000 € per ogni figlio dopo il primo."
+msgid ""
+"Only for the income threshold of the credit: it rises by 15,000 € for every "
+"child after the first."
+msgstr ""
+"Serve solo per la soglia di reddito della detrazione: sale di 15.000 € per "
+"ogni figlio dopo il primo."
 
 #: hrms/regional/italy
 msgid "Share of the children credit (%)"
 msgstr "Quota della detrazione per i figli (%)"
 
 #: hrms/regional/italy
-msgid "50 by law between the parents; 100 by agreement or if the other parent has no right."
-msgstr "50 per legge tra i genitori; 100 per accordo o se l'altro genitore non ha diritto."
+msgid ""
+"50 by law between the parents; 100 by agreement or if the other parent has "
+"no right."
+msgstr ""
+"50 per legge tra i genitori; 100 per accordo o se l'altro genitore non ha "
+"diritto."
 
 #: hrms/regional/italy
 msgid "Share of the other dependants credit (%)"
@@ -41009,8 +41037,14 @@ msgid "Business trip allowance, Italy: tax-free per day (€)"
 msgstr "Indennità di trasferta in Italia: esente al giorno (€)"
 
 #: hrms/regional/italy
-msgid "Art. 51 c. 5 TUIR, flat-rate allowance outside the municipality. Reduced by one third if meals or lodging are provided or reimbursed, by two thirds if both."
-msgstr "Art. 51 c. 5 TUIR, indennità forfettaria fuori dal comune. Ridotta di un terzo se vitto o alloggio sono forniti o rimborsati, di due terzi se lo sono entrambi."
+msgid ""
+"Art. 51 c. 5 TUIR, flat-rate allowance outside the municipality. Reduced by "
+"one third if meals or lodging are provided or reimbursed, by two thirds if "
+"both."
+msgstr ""
+"Art. 51 c. 5 TUIR, indennità forfettaria fuori dal comune. Ridotta di un "
+"terzo se vitto o alloggio sono forniti o rimborsati, di due terzi se lo sono"
+" entrambi."
 
 #: hrms/regional/italy
 msgid "Business trip allowance, abroad: tax-free per day (€)"
@@ -41021,8 +41055,12 @@ msgid "Divisor for the daily pay of absences (days)"
 msgstr "Divisore per la paga giornaliera delle assenze (giorni)"
 
 #: hrms/regional/italy
-msgid "Daily pay = monthly ordinary pay / this divisor (monthly-paid employees). Check with the consultant for hourly-paid staff."
-msgstr "Paga giornaliera = retribuzione ordinaria mensile / questo divisore (mensilizzati). Per chi è pagato a ore va verificato con il consulente."
+msgid ""
+"Daily pay = monthly ordinary pay / this divisor (monthly-paid employees). "
+"Check with the consultant for hourly-paid staff."
+msgstr ""
+"Paga giornaliera = retribuzione ordinaria mensile / questo divisore "
+"(mensilizzati). Per chi è pagato a ore va verificato con il consulente."
 
 #: hrms/regional/italy
 msgid "Sickness (INPS)"
@@ -41033,8 +41071,12 @@ msgid "Waiting days not paid by INPS (days)"
 msgstr "Giorni di carenza non pagati dall'INPS (giorni)"
 
 #: hrms/regional/italy
-msgid "INPS pays from the 4th day. Contracts may make the employer pay the waiting days (see below)."
-msgstr "L'INPS paga dal 4° giorno. I contratti possono far pagare i giorni di carenza all'azienda (vedi sotto)."
+msgid ""
+"INPS pays from the 4th day. Contracts may make the employer pay the waiting "
+"days (see below)."
+msgstr ""
+"L'INPS paga dal 4° giorno. I contratti possono far pagare i giorni di "
+"carenza all'azienda (vedi sotto)."
 
 #: hrms/regional/italy
 msgid "INPS allowance, days 4 to 20 (%)"
@@ -41061,8 +41103,12 @@ msgid "Collective agreement: total pay guaranteed on waiting days (%)"
 msgstr "CCNL: retribuzione complessiva garantita nei giorni di carenza (%)"
 
 #: hrms/regional/italy
-msgid "Set the percentage of normal pay the CCNL guarantees; 0 = the employer pays nothing extra. Ask the consultant."
-msgstr "Indicare la percentuale della retribuzione normale che il CCNL garantisce; 0 = l'azienda non integra. Chiedere al consulente."
+msgid ""
+"Set the percentage of normal pay the CCNL guarantees; 0 = the employer pays "
+"nothing extra. Ask the consultant."
+msgstr ""
+"Indicare la percentuale della retribuzione normale che il CCNL garantisce; 0"
+" = l'azienda non integra. Chiedere al consulente."
 
 #: hrms/regional/italy
 msgid "Collective agreement: total pay guaranteed, first band (%)"
@@ -41097,12 +41143,20 @@ msgid "Injury at work (INAIL)"
 msgstr "Infortunio sul lavoro (INAIL)"
 
 #: hrms/regional/italy
-msgid "Days paid by the employer after the injury (days, including the day of the accident)"
-msgstr "Giorni a carico dell'azienda dopo l'infortunio (giorni, compreso quello dell'infortunio)"
+msgid ""
+"Days paid by the employer after the injury (days, including the day of the "
+"accident)"
+msgstr ""
+"Giorni a carico dell'azienda dopo l'infortunio (giorni, compreso quello "
+"dell'infortunio)"
 
 #: hrms/regional/italy
-msgid "The employer pays the day of the accident in full and the next 3 days at the percentage below."
-msgstr "L'azienda paga per intero il giorno dell'infortunio e i 3 giorni successivi alla percentuale indicata sotto."
+msgid ""
+"The employer pays the day of the accident in full and the next 3 days at the"
+" percentage below."
+msgstr ""
+"L'azienda paga per intero il giorno dell'infortunio e i 3 giorni successivi "
+"alla percentuale indicata sotto."
 
 #: hrms/regional/italy
 msgid "Employer share on days 2 to 4 (%)"
@@ -41113,8 +41167,12 @@ msgid "INAIL allowance up to day 90 (%)"
 msgstr "Indennità INAIL fino al 90° giorno (%)"
 
 #: hrms/regional/italy
-msgid "Percentage of the average daily pay, from the 4th day after the accident (INAIL)."
-msgstr "Percentuale della retribuzione media giornaliera, dal 4° giorno successivo all'infortunio (INAIL)."
+msgid ""
+"Percentage of the average daily pay, from the 4th day after the accident "
+"(INAIL)."
+msgstr ""
+"Percentuale della retribuzione media giornaliera, dal 4° giorno successivo "
+"all'infortunio (INAIL)."
 
 #: hrms/regional/italy
 msgid "End of the first INAIL band (day)"
@@ -41133,8 +41191,12 @@ msgid "Amount still to be recovered"
 msgstr "Importo ancora da recuperare"
 
 #: hrms/regional/italy
-msgid "Bonus or integrative treatment no longer due: over 60 € it is recovered in 10 instalments."
-msgstr "Bonus o trattamento integrativo non più spettanti: sopra 60 € si recuperano in 10 rate."
+msgid ""
+"Bonus or integrative treatment no longer due: over 60 € it is recovered in "
+"10 instalments."
+msgstr ""
+"Bonus o trattamento integrativo non più spettanti: sopra 60 € si recuperano "
+"in 10 rate."
 
 #: hrms/regional/italy
 msgid "Recovery instalment"
@@ -41149,8 +41211,12 @@ msgid "Overtime hours"
 msgstr "Ore di straordinario"
 
 #: hrms/regional/italy
-msgid "Paid at the hourly rate × (1 + surcharge). The company needs the CCNL hourly divisor and surcharge."
-msgstr "Pagate alla paga oraria × (1 + maggiorazione). L'azienda deve avere divisore orario e maggiorazione del CCNL."
+msgid ""
+"Paid at the hourly rate × (1 + surcharge). The company needs the CCNL hourly"
+" divisor and surcharge."
+msgstr ""
+"Pagate alla paga oraria × (1 + maggiorazione). L'azienda deve avere divisore"
+" orario e maggiorazione del CCNL."
 
 #: hrms/regional/italy
 msgid "Flat-rate business trip allowance paid (€)"
@@ -41158,7 +41224,8 @@ msgstr "Indennità di trasferta forfettaria pagata (€)"
 
 #: hrms/regional/italy
 msgid "Split into tax-free part (up to the daily limit) and taxable part."
-msgstr "Divisa in parte esente (fino al limite giornaliero) e parte imponibile."
+msgstr ""
+"Divisa in parte esente (fino al limite giornaliero) e parte imponibile."
 
 #: hrms/regional/italy
 msgid "Business trip days in Italy"
@@ -41181,8 +41248,10 @@ msgid "Meals and lodging provided"
 msgstr "Vitto e alloggio forniti"
 
 #: hrms/regional/italy
-msgid "The tax-free limit drops by one third (one of the two) or two thirds (both)."
-msgstr "Il limite esente scende di un terzo (uno dei due) o di due terzi (entrambi)."
+msgid ""
+"The tax-free limit drops by one third (one of the two) or two thirds (both)."
+msgstr ""
+"Il limite esente scende di un terzo (uno dei due) o di due terzi (entrambi)."
 
 #: hrms/regional/italy
 msgid "Sick days this month (calendar days)"
@@ -41217,13 +41286,109 @@ msgid "Hourly divisor of the CCNL (hours per month)"
 msgstr "Divisore orario del CCNL (ore al mese)"
 
 #: hrms/regional/italy
-msgid "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."
-msgstr "Retribuzione mensile / questo numero = paga oraria. Viene dal contratto collettivo: chiedere al consulente. Serve per gli straordinari."
+msgid ""
+"Monthly pay / this number = hourly pay. It comes from the collective "
+"agreement: ask the consultant. Needed for overtime."
+msgstr ""
+"Retribuzione mensile / questo numero = paga oraria. Viene dal contratto "
+"collettivo: chiedere al consulente. Serve per gli straordinari."
 
 #: hrms/regional/italy
 msgid "Overtime surcharge of the CCNL (%)"
 msgstr "Maggiorazione straordinario del CCNL (%)"
 
 #: hrms/regional/italy
-msgid "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."
-msgstr "Maggiorazione sulla paga oraria per lo straordinario ordinario, dal contratto collettivo."
+msgid ""
+"Surcharge on the hourly pay for ordinary overtime, from the collective "
+"agreement."
+msgstr ""
+"Maggiorazione sulla paga oraria per lo straordinario ordinario, dal "
+"contratto collettivo."
+
+msgid "Worker category"
+msgstr "Categoria del lavoratore"
+
+msgid ""
+"Sick, maternity and injury days are calculated automatically only for white-"
+"collar workers."
+msgstr ""
+"I giorni di malattia, maternità e infortunio si calcolano in automatico solo"
+" per gli impiegati."
+
+msgid "Taxable income of the previous year (from the CU) (€)"
+msgstr "Imponibile dell'anno scorso (dalla CU) (€)"
+
+msgid ""
+"Only for people who started this year or come from another employer: base of"
+" the municipal surcharge advance when we have no payslips of last year."
+msgstr ""
+"Solo per chi è stato assunto quest'anno o viene da un altro datore: base "
+"dell'acconto di addizionale comunale quando mancano i cedolini dell'anno "
+"scorso."
+
+msgid "Annual regional surcharge (balance)"
+msgstr "Addizionale regionale annua (saldo)"
+
+msgid "Annual municipal surcharge (balance)"
+msgstr "Addizionale comunale annua (saldo)"
+
+msgid "F24: regional surcharge withheld (3802)"
+msgstr "F24: addizionale regionale trattenuta (3802)"
+
+msgid "F24: municipal surcharge balance withheld (3848)"
+msgstr "F24: saldo addizionale comunale trattenuto (3848)"
+
+msgid "F24: municipal surcharge advance withheld (3847)"
+msgstr "F24: acconto addizionale comunale trattenuto (3847)"
+
+msgid ""
+"Advance = 30% of the municipal surcharge, computed with last year's "
+"municipal rate on last year's taxable income, withheld in 9 instalments from"
+" March (Ministry of Finance, municipal surcharge page; NoiPA). It applies "
+"only to employees with separate regional and municipal rates on the "
+"Employee."
+msgstr ""
+"Acconto = 30 % dell'addizionale comunale, calcolata con l'aliquota comunale "
+"dell'anno scorso sull'imponibile dell'anno scorso, trattenuta in 9 rate da "
+"marzo (Dipartimento Finanze, scheda addizionale comunale; NoiPA). Vale solo "
+"per i dipendenti con aliquote regionale e comunale separate sulla scheda."
+
+msgid "Regional surcharge withheld"
+msgstr "Addizionale regionale trattenuta"
+
+msgid "Municipal surcharge balance withheld"
+msgstr "Saldo addizionale comunale trattenuto"
+
+msgid "Tax-wedge bonus paid"
+msgstr "Bonus cuneo erogato"
+
+msgid "Integrative treatment paid"
+msgstr "Trattamento integrativo erogato"
+
+msgid "Tax-free business trip allowance"
+msgstr "Indennità di trasferta esente"
+
+msgid "Recovered (bonus and integrative treatment)"
+msgstr "Recuperato (bonus e trattamento integrativo)"
+
+msgid "Payroll month"
+msgstr "Mese di paga"
+
+msgid "Payment due by"
+msgstr "Da versare entro"
+
+msgid "Tax code (F24)"
+msgstr "Codice tributo (F24)"
+
+msgid ""
+"Bonus and integrative treatment paid in the payslips: to be offset in the "
+"F24 (credit code to be confirmed with the consultant)"
+msgstr ""
+"Bonus e trattamento integrativo pagati nei cedolini: da compensare nell'F24 "
+"(codice credito da confermare con il consulente)"
+
+msgid "White-collar worker (impiegato)"
+msgstr "Impiegato"
+
+msgid "Blue-collar worker (operaio)"
+msgstr "Operaio"
