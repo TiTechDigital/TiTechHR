@@ -1,0 +1,157 @@
+"""Collegamento tra i cedolini emessi e i file per gli invii ufficiali (F24 e UniEmens). Le parti pure (aggregazioni) sono testabili senza Frappe.
+
+I file sono BOZZE per il controllo: li invia l'azienda con le sue credenziali o un intermediario abilitato. Mancano i dati per un file completo?
+Si ferma con un messaggio che dice cosa compilare, senza inventare codici."""
+
+from __future__ import annotations
+
+import calendar
+import datetime
+
+try:
+	import frappe
+except ImportError:  # i test delle parti pure girano senza Frappe
+	frappe = None
+
+from hrms.regional.italy import f24, uniemens
+
+CODICE_IRPEF, CODICE_ADD_REG, CODICE_ADD_COM_SALDO, CODICE_ADD_COM_ACCONTO = "1001", "3802", "3848", "3847"
+
+
+def righe_f24(cedolini: list[dict], dipendenti: dict[str, dict], anno: int, mese: int) -> tuple[list[dict], list[str]]:
+	"""Raggruppa i cedolini del mese in righe della sezione Erario. Restituisce (righe, problemi).
+
+	cedolini: [{"employee", "irpef", "add_reg", "add_com_saldo", "add_com_acconto"}]; dipendenti: {employee: {"regione", "comune"}}
+	1001: ritenute IRPEF, mese di riferimento 00MM. 3802: addizionale regionale, codice regione. 3848/3847: addizionale comunale, codice comune (catastale)."""
+	problemi, irpef = [], 0.0
+	reg: dict[str, float] = {}
+	com_saldo: dict[str, float] = {}
+	com_acconto: dict[str, float] = {}
+	for c in cedolini:
+		irpef += c.get("irpef") or 0.0
+		d = dipendenti.get(c["employee"], {})
+		for chiave, destinazione, campo, nome in (
+			("add_reg", reg, "regione", "il codice regione"),
+			("add_com_saldo", com_saldo, "comune", "il codice del comune"),
+			("add_com_acconto", com_acconto, "comune", "il codice del comune"),
+		):
+			importo = c.get(chiave) or 0.0
+			if importo > 0:
+				codice = d.get(campo)
+				if not codice:
+					problemi.append(f"{c['employee']}: manca {nome} per versare l'addizionale ({chiave}).")
+					continue
+				destinazione[codice] = destinazione.get(codice, 0.0) + importo
+	righe = []
+	if round(irpef, 2) > 0:
+		righe.append({"tributo": CODICE_IRPEF, "rateazione": f"00{mese:02d}", "anno": anno, "debito": round(irpef, 2)})
+	for tributo, gruppo in ((CODICE_ADD_REG, reg), (CODICE_ADD_COM_SALDO, com_saldo), (CODICE_ADD_COM_ACCONTO, com_acconto)):
+		for codice, importo in sorted(gruppo.items()):
+			if round(importo, 2) > 0:
+				righe.append({"tributo": tributo, "rateazione": str(codice)[:4], "anno": anno, "debito": round(importo, 2)})
+	if round(irpef, 2) < 0:
+		problemi.append("Le ritenute IRPEF del mese sono negative (conguaglio a credito): il credito si compensa in F24 con un codice da stabilire; non incluso.")
+	return righe, problemi
+
+
+def riga_inps(cedolini: list[dict], azienda: dict, anno: int, mese: int) -> tuple[list[dict], list[str]]:
+	"""Riga DM10 con i contributi del mese (quota lavoratore + quota azienda). Importo da confrontare con il prospetto INPS: i conguagli delle
+	prestazioni anticipate (malattia, maternità, assegni) si compensano con gli importi dell'UniEmens e non sono calcolati qui."""
+	problemi = []
+	if not azienda.get("matricola") or not azienda.get("sede"):
+		problemi.append("Mancano la matricola INPS e il codice sede INPS dell'azienda: non si può compilare la sezione INPS.")
+		return [], problemi
+	tot = sum((c.get("inps_lav") or 0.0) + (c.get("inps_az") or 0.0) + (c.get("altri_az") or 0.0) for c in cedolini)
+	if round(tot, 2) <= 0:
+		return [], problemi
+	return [{"sede": azienda["sede"], "causale": "DM10", "matricola": azienda["matricola"], "da": f"{mese:02d}{anno}", "a": f"{mese:02d}{anno}", "debito": round(tot, 2)}], problemi
+
+
+def lavoratori_uniemens(cedolini: list[dict], dipendenti: dict[str, dict]) -> tuple[list[dict], list[str]]:
+	problemi, out = [], []
+	for c in cedolini:
+		d = dipendenti.get(c["employee"], {})
+		if not d.get("cf") or not d.get("cognome") or not d.get("nome"):
+			problemi.append(f"{c['employee']}: mancano codice fiscale, cognome o nome.")
+			continue
+		out.append({
+			"cf": d["cf"], "cognome": d["cognome"], "nome": d["nome"], "qualifica": d.get("qualifica", "impiegato"),
+			"contratto": d.get("contratto", "indeterminato"), "imponibile": c.get("lordo") or 0.0,
+			"contributo_lavoratore": c.get("inps_lav") or 0.0, "giorni": 26,
+		})
+	return out, problemi
+
+
+if frappe is not None and hasattr(frappe, "whitelist"):
+
+	def _periodo(month: str):
+		anno, mese = int(month[:4]), int(month[5:7])
+		return anno, mese, datetime.date(anno, mese, 1), datetime.date(anno, mese, calendar.monthrange(anno, mese)[1])
+
+	def _dati(company: str, month: str):
+		anno, mese, a, b = _periodo(month)
+		azienda_doc = frappe.get_doc("Company", company)
+		slips = frappe.get_all(
+			"Salary Slip", filters={"company": company, "docstatus": 1, "start_date": [">=", a], "end_date": ["<=", b]},
+			fields=["name", "employee", "it_irpef_trattenuta", "it_f24_add_reg", "it_f24_add_com_saldo", "it_f24_add_com_acconto", "it_lordo"],
+		)
+		cedolini = []
+		for s in slips:
+			amounts = {}
+			for tabella in ("deductions", "employer_contributions"):
+				for r in frappe.get_all("Salary Detail", filters={"parent": s.name, "parentfield": tabella}, fields=["salary_component", "amount"]):
+					amounts[(tabella, r.salary_component)] = frappe.utils.flt(r.amount)
+			from hrms.regional.italy import slip as it
+
+			cedolini.append({
+				"employee": s.employee, "irpef": s.it_irpef_trattenuta, "add_reg": s.it_f24_add_reg, "add_com_saldo": s.it_f24_add_com_saldo,
+				"add_com_acconto": s.it_f24_add_com_acconto, "lordo": s.it_lordo, "inps_lav": amounts.get(("deductions", it.INPS), 0.0),
+				"inps_az": amounts.get(("employer_contributions", it.E_INPS), 0.0), "altri_az": amounts.get(("employer_contributions", it.E_ALTRI), 0.0),
+			})
+		dipendenti = {}
+		for e in frappe.get_all("Employee", fields=["name", "first_name", "last_name", "it_codice_fiscale", "it_qualifica", "it_tempo_determinato", "it_codice_regione", "it_codice_comune"]):
+			dipendenti[e.name] = {
+				"cf": e.it_codice_fiscale, "cognome": e.last_name, "nome": e.first_name,
+				"qualifica": "operaio" if (e.it_qualifica or "").startswith("Blue") else "impiegato",
+				"contratto": "determinato" if e.it_tempo_determinato else "indeterminato", "regione": e.it_codice_regione, "comune": e.it_codice_comune,
+			}
+		azienda = {
+			"cf": (azienda_doc.tax_id or "").strip(), "rag_soc": azienda_doc.company_name, "matricola": azienda_doc.get("it_matricola_inps"),
+			"sede": azienda_doc.get("it_sede_inps"), "cf_rappresentante": azienda_doc.get("it_cf_mittente"),
+		}
+		return anno, mese, azienda, cedolini, dipendenti
+
+	@frappe.whitelist()
+	def download(kind: str, company: str, month: str, versamento: str | None = None):
+		"""kind: "f24" o "uniemens"; month: AAAA-MM; versamento: GG-MM-AAAA (solo F24)."""
+		frappe.only_for(("HR Manager", "System Manager"))
+		anno, mese, azienda, cedolini, dipendenti = _dati(company, month)
+		if not cedolini:
+			frappe.throw("Nessun cedolino confermato (Submitted) per %s nel mese %s." % (company, month))
+		if not azienda["cf"]:
+			frappe.throw("Manca il codice fiscale dell'azienda (campo Tax ID dell'azienda).")
+		if kind == "f24":
+			if not versamento:
+				frappe.throw("Indica la data di versamento (GG-MM-AAAA).")
+			righe, pr1 = righe_f24(cedolini, dipendenti, anno, mese)
+			inps, pr2 = riga_inps(cedolini, azienda, anno, mese)
+			if pr1 or pr2:
+				frappe.throw("<br>".join(pr1 + pr2))
+			contenuto = f24.costruisci({"cf": azienda["cf"], "denominazione": azienda["rag_soc"]}, versamento, righe, inps)
+			nome, tipo = f"F24_{company}_{month}.txt".replace(" ", "_"), "text/plain"
+		elif kind == "uniemens":
+			if not azienda["matricola"] or not azienda["cf_rappresentante"]:
+				frappe.throw("Mancano la matricola INPS e il codice fiscale del rappresentante (mittente) nei dati dell'azienda.")
+			lavoratori, pr = lavoratori_uniemens(cedolini, dipendenti)
+			if pr:
+				frappe.throw("<br>".join(pr))
+			contenuto = uniemens.costruisci(
+				month, {"tipo": 1, "cf_persona": azienda["cf_rappresentante"], "rag_soc": azienda["rag_soc"], "cf": azienda["cf"], "cf_software": "02829190038"},
+				{"cf": azienda["cf"], "rag_soc": azienda["rag_soc"], "matricola": azienda["matricola"]}, lavoratori,
+			)
+			nome, tipo = f"UniEmens_{company}_{month}.xml".replace(" ", "_"), "application/xml"
+		else:
+			frappe.throw("Tipo di file sconosciuto.")
+		frappe.response["filename"] = nome
+		frappe.response["filecontent"] = contenuto.encode("ascii" if kind == "f24" else "utf-8")
+		frappe.response["type"] = "download"

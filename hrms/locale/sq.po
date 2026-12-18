@@ -13270,3 +13270,59 @@ msgstr "Lehonia (%)"
 
 msgid "Italy CCNL Profile"
 msgstr "Profili CCNL Itali"
+
+msgid "INPS employer number (matricola)"
+msgstr "Numri i punëdhënësit në INPS (matricola)"
+
+msgid "For UniEmens and the INPS section of the F24."
+msgstr "Për UniEmens dhe seksionin INPS të F24."
+
+msgid "INPS office code (4 digits)"
+msgstr "Kodi i zyrës INPS (4 shifra)"
+
+msgid "Tax code of the legal representative (sender of UniEmens)"
+msgstr "Kodi fiskal i përfaqësuesit ligjor (dërguesi i UniEmens)"
+
+msgid "Region code for the F24 (regional surcharge)"
+msgstr "Kodi i rajonit për F24 (shtesa rajonale)"
+
+msgid ""
+"Four-digit code of the region of tax residence, from the F24 tables of the "
+"Agenzia delle Entrate."
+msgstr ""
+"Kodi me katër shifra i rajonit të vendbanimit fiskal, nga tabelat F24 të "
+"Agjencisë së të Ardhurave."
+
+msgid "Municipality code for the F24 (cadastral code)"
+msgstr "Kodi i komunës për F24 (kodi kadastral)"
+
+msgid ""
+"Cadastral code of the municipality of tax residence (for example F952)."
+msgstr "Kodi kadastral i komunës së vendbanimit fiskal (p.sh. F952)."
+
+msgid "Italy payroll filings"
+msgstr "Dorëzimet e pagave Itali"
+
+msgid ""
+"Files for the monthly obligations, built from the submitted payslips. They "
+"are DRAFTS: check them with the official control tool and send them with the"
+" company's own credentials (or through an authorised intermediary)."
+msgstr ""
+"Skedarë për detyrimet mujore, të ndërtuar nga pagesat e konfirmuara. Janë "
+"DRAFTE: kontrollojini me mjetin zyrtar të kontrollit dhe dërgojini me "
+"kredencialet e kompanisë (ose përmes një ndërmjetësi të autorizuar)."
+
+msgid "Download F24 file"
+msgstr "Shkarko skedarin F24"
+
+msgid "Download UniEmens file"
+msgstr "Shkarko skedarin UniEmens"
+
+msgid "Month (YYYY-MM)"
+msgstr "Muaji (VVVV-MM)"
+
+msgid "Payment date (DD-MM-YYYY) - F24 only"
+msgstr "Data e pagesës (DD-MM-VVVV) - vetëm F24"
+
+msgid "Usually the 16th of the following month"
+msgstr "Zakonisht 16 e muajit pasardhës"

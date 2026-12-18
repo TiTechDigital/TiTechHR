@@ -41555,3 +41555,59 @@ msgstr "Maternità (%)"
 
 msgid "Italy CCNL Profile"
 msgstr "Profilo CCNL Italia"
+
+msgid "INPS employer number (matricola)"
+msgstr "Matricola INPS dell'azienda"
+
+msgid "For UniEmens and the INPS section of the F24."
+msgstr "Per l'UniEmens e la sezione INPS dell'F24."
+
+msgid "INPS office code (4 digits)"
+msgstr "Codice sede INPS (4 cifre)"
+
+msgid "Tax code of the legal representative (sender of UniEmens)"
+msgstr "Codice fiscale del legale rappresentante (mittente dell'UniEmens)"
+
+msgid "Region code for the F24 (regional surcharge)"
+msgstr "Codice regione per l'F24 (addizionale regionale)"
+
+msgid ""
+"Four-digit code of the region of tax residence, from the F24 tables of the "
+"Agenzia delle Entrate."
+msgstr ""
+"Codice di quattro cifre della regione di domicilio fiscale, dalle tabelle "
+"F24 dell'Agenzia delle Entrate."
+
+msgid "Municipality code for the F24 (cadastral code)"
+msgstr "Codice del comune per l'F24 (codice catastale)"
+
+msgid ""
+"Cadastral code of the municipality of tax residence (for example F952)."
+msgstr "Codice catastale del comune di domicilio fiscale (per esempio F952)."
+
+msgid "Italy payroll filings"
+msgstr "Invii paghe Italia"
+
+msgid ""
+"Files for the monthly obligations, built from the submitted payslips. They "
+"are DRAFTS: check them with the official control tool and send them with the"
+" company's own credentials (or through an authorised intermediary)."
+msgstr ""
+"File per gli adempimenti mensili, costruiti dai cedolini confermati. Sono "
+"BOZZE: controllali con lo strumento di controllo ufficiale e inviali con le "
+"credenziali dell'azienda (o tramite un intermediario abilitato)."
+
+msgid "Download F24 file"
+msgstr "Scarica il file F24"
+
+msgid "Download UniEmens file"
+msgstr "Scarica il file UniEmens"
+
+msgid "Month (YYYY-MM)"
+msgstr "Mese (AAAA-MM)"
+
+msgid "Payment date (DD-MM-YYYY) - F24 only"
+msgstr "Data di versamento (GG-MM-AAAA) - solo F24"
+
+msgid "Usually the 16th of the following month"
+msgstr "Di solito il 16 del mese dopo"

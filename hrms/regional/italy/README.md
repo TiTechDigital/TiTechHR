@@ -112,6 +112,16 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
   detrazione; limiti di legge delle trasferte). Ogni parametro ha la fonte in `VERIFICA_2026.md`. Il software calcola e documenta la fonte; la responsabilità legale sui cedolini e sugli
   invii resta comunque dell'azienda che li firma o di chi li trasmette per lei (vedi sotto).
 
+## Invii ufficiali (in sviluppo, 18 dicembre 2026)
+File nei formati ufficiali, generati dai cedolini confermati e controllati dove esiste uno strumento di controllo. Pagina **Italy payroll filings** (cerca nel menu).
+- **F24** (`f24.py`): record A, M, V, Z di 1.900 caratteri secondo l'allegato tecnico dell'Agenzia delle Entrate: ritenute IRPEF (1001), addizionale regionale (3802), comunale saldo (3848) e acconto (3847),
+  e riga INPS (DM10) con matricola e sede. Servono sull'azienda matricola INPS e sede INPS, sul dipendente codice regione e codice comune (catastale). I test verificano le posizioni di ogni campo usato.
+  Non modellati: crediti in compensazione, codice ufficio/atto, altre sezioni. Le specifiche usate sono quelle dell'allegato al provvedimento del 9 marzo 2015: da riconfermare sull'ultima pubblicata.
+- **UniEmens** (`uniemens.py`): flusso mensile per il caso ordinario (impiegati e operai a tempo pieno, indeterminato o determinato), controllato contro lo schema XSD ufficiale INPS (`schemi/`).
+  Lo schema pubblicato sulla pagina INPS è la 4.18, il documento tecnico descrive la 4.34: da riallineare. Mancano eventi (assunzione, cessazione, malattia, maternità, CIG), part-time, apprendisti, ANF, TFR, conguagli.
+- **CU** e **LUL**: non ancora implementati.
+Sono bozze: l'invio lo fa l'azienda con le sue credenziali o un intermediario abilitato. Il primo invio va fatto con un'azienda pilota e confrontato con il suo consulente.
+
 ## Cosa NON fa
 ANF, livelli e scatti dei CCNL (tabelle minime da inserire per contratto), massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
 L'assegno unico non passa dalla busta paga (lo paga l'INPS alla famiglia). **Non produce** LUL, UniEmens, F24, CU, modello 770:
