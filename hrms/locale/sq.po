@@ -13108,3 +13108,15 @@ msgstr "Nëpunës (impiegato)"
 
 msgid "Blue-collar worker (operaio)"
 msgstr "Punëtor (operaio)"
+
+msgid "Suggested CCNL profile"
+msgstr "Profili i sugjeruar i kontratës kolektive"
+
+msgid ""
+"Fills the hourly divisor and the overtime surcharge when the two fields "
+"below are empty. Values taken from public summaries of the contract: check "
+"them with the contract text."
+msgstr ""
+"Plotëson pjesëtuesin orar dhe shtesën e orëve shtesë kur dy fushat poshtë "
+"janë bosh. Vlera nga përmbledhje publike të kontratës: kontrolloni ato me "
+"tekstin e kontratës."

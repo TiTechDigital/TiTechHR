@@ -41392,3 +41392,15 @@ msgstr "Impiegato"
 
 msgid "Blue-collar worker (operaio)"
 msgstr "Operaio"
+
+msgid "Suggested CCNL profile"
+msgstr "Profilo CCNL suggerito"
+
+msgid ""
+"Fills the hourly divisor and the overtime surcharge when the two fields "
+"below are empty. Values taken from public summaries of the contract: check "
+"them with the contract text."
+msgstr ""
+"Compila divisore orario e maggiorazione dello straordinario quando i due "
+"campi sotto sono vuoti. Valori presi da sintesi pubbliche del contratto: "
+"verificarli sul testo del contratto."

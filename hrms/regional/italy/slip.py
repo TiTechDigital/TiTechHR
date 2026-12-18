@@ -54,6 +54,14 @@ COMPANY_OVERRIDES = {
 }
 
 
+# Profili CCNL suggeriti (divisore orario mensile, maggiorazione base dello straordinario diurno). Valori ricavati da sintesi pubbliche
+# del contratto (non dal testo ufficiale): si usano solo se l'azienda non ha scritto i propri e sul cedolino compare un avviso.
+CCNL_PROFILES = {
+	"Terziario Confcommercio (40 ore settimanali)": {"overtime_divisor": 168, "overtime_surcharge_pct": 15},
+	"Metalmeccanica industria (Federmeccanica)": {"overtime_divisor": 173, "overtime_surcharge_pct": 25},
+}
+
+
 def params_for_company(company: str | None) -> dict:
 	p = get_params()
 	if not company:
@@ -61,11 +69,19 @@ def params_for_company(company: str | None) -> dict:
 	# se i campi dell'azienda non esistono ancora nel database (migrazione non fatta), si usano i valori generali
 	meta = frappe.get_meta("Company")
 	fields = [f for f in COMPANY_OVERRIDES if meta.has_field(f)]
+	if meta.has_field("it_ccnl_profilo"):
+		fields = fields + ["it_ccnl_profilo"]
 	values = (frappe.db.get_value("Company", company, fields, as_dict=True) or {}) if fields else {}
 	for field, key in COMPANY_OVERRIDES.items():
 		v = values.get(field)
 		if v not in (None, ""):
 			p[key] = flt(v)
+	profilo = CCNL_PROFILES.get(values.get("it_ccnl_profilo") or "")
+	if profilo:
+		for key, v in profilo.items():
+			if p.get(key) in (None, "", 0, 0.0):
+				p[key] = v
+				p["_profilo_ccnl"] = values.get("it_ccnl_profilo")
 	return p
 
 
@@ -196,6 +212,8 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 	ore = flt(slip.get("it_ore_straordinario"))
 	if ore > 0:
 		div, magg = flt(p.get("overtime_divisor")), p.get("overtime_surcharge_pct")
+		if p.get("_profilo_ccnl"):
+			avvisi.append("Straordinario calcolato con i valori suggeriti del profilo «%s» (divisore %s, maggiorazione %s %%): confermarli con il testo del contratto." % (p["_profilo_ccnl"], p.get("overtime_divisor"), p.get("overtime_surcharge_pct")))
 		if div <= 0 or magg in (None, ""):
 			avvisi.append("Straordinario non calcolato: nell'azienda mancano il divisore orario e la maggiorazione del CCNL.")
 		else:

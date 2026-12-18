@@ -247,3 +247,15 @@ def test_imponibile_dell_anno_scorso_dalla_cu_se_mancano_i_cedolini():
 		"it_imponibile_anno_prec": 20000.0})
 	c = sl.calcola(slip(4, [("Retribuzione base", 2000)]))
 	assert abs(c["acconto_comunale"] - 0.30 * 20000 * 0.008 / 9) < 0.01
+
+
+def test_profilo_ccnl_suggerito_solo_se_l_azienda_non_ha_i_suoi_valori():
+	sl = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)"})
+	p = sl.params_for_company("Cliente srl")
+	assert p["overtime_divisor"] == 168 and p["overtime_surcharge_pct"] == 15 and p["_profilo_ccnl"]
+	s = slip_con(sl, 3, [("Retribuzione base", 1680)], it_ore_straordinario=10)
+	v = sl._prepare_variable_rows(s, p)
+	assert abs(importi(s)["Straordinario"] - 1680 / 168 * 10 * 1.15) < 0.01 and v["avvisi"]
+	proprio = mk(settings_extra=EXTRA, company_values={"it_ccnl_profilo": "Terziario Confcommercio (40 ore settimanali)", "it_divisore_orario": 173, "it_magg_straordinario": 25})
+	p2 = proprio.params_for_company("Cliente srl")
+	assert p2["overtime_divisor"] == 173 and p2["overtime_surcharge_pct"] == 25 and "_profilo_ccnl" not in p2

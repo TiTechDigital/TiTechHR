@@ -119,7 +119,8 @@ def get_custom_fields():
 			{"fieldname": "it_inps_azienda_rate", "fieldtype": "Float", "label": "Employer INPS (%)", "insert_after": "it_ccnl", "description": "Leave empty to use the general rate of the Italy Payroll Settings."},
 			{"fieldname": "it_altri_contributi_rate", "fieldtype": "Float", "label": "Other employer contributions (%)", "insert_after": "it_inps_azienda_rate", "description": "Depends on sector and CCNL. Leave empty to use the general rate."},
 			{"fieldname": "it_inail_rate", "fieldtype": "Float", "label": "INAIL (%)", "insert_after": "it_altri_contributi_rate", "description": "Depends on the tariff item. Leave empty to use the general rate."},
-			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_inail_rate", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
+			{"fieldname": "it_ccnl_profilo", "fieldtype": "Select", "label": "Suggested CCNL profile", "options": "\nTerziario Confcommercio (40 ore settimanali)\nMetalmeccanica industria (Federmeccanica)", "insert_after": "it_inail_rate", "description": "Fills the hourly divisor and the overtime surcharge when the two fields below are empty. Values taken from public summaries of the contract: check them with the contract text."},
+			{"fieldname": "it_divisore_orario", "fieldtype": "Float", "label": "Hourly divisor of the CCNL (hours per month)", "insert_after": "it_ccnl_profilo", "description": "Monthly pay / this number = hourly pay. It comes from the collective agreement: ask the consultant. Needed for overtime."},
 			{"fieldname": "it_magg_straordinario", "fieldtype": "Float", "label": "Overtime surcharge of the CCNL (%)", "insert_after": "it_divisore_orario", "description": "Surcharge on the hourly pay for ordinary overtime, from the collective agreement."},
 		],
 	}

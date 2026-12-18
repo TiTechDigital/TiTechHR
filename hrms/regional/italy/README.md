@@ -70,6 +70,10 @@ Le regole stanno in *Italy Payroll Settings* e sono state riscontrate su fonti u
 - **Integrazioni del CCNL e divisore/maggiorazione degli straordinari**: sono clausole del contratto applicato dal cliente. Le fonti consultabili online sono parziali
   e discordanti (per il CCNL Terziario Confcommercio una scheda riporta il 15 % per lo straordinario diurno dalla 41ª alla 48ª ora, ma non il resto della scala né il divisore),
   quindi non si preimpostano valori: il consulente li indica per ogni cliente nei campi dell'azienda e nei parametri di malattia/maternità/infortunio.
+  Unica eccezione, opzionale: il campo *Suggested CCNL profile* dell'azienda propone divisore orario e maggiorazione base dello straordinario per due contratti
+  (Terziario Confcommercio 40 ore: 168 e 15 %; Metalmeccanica industria: 173 e 25 %), ricavati da sintesi pubbliche e non dal testo ufficiale, solo se i campi propri
+  sono vuoti; sul cedolino compare un avviso. Non coperte: scaglioni di maggiorazione (oltre la 48ª ora, festivo, notturno) e integrazione di malattia per numero di eventi
+  (per il Terziario le sintesi parlano di 100 % per i primi due eventi, 66 % il terzo, 50 % il quarto, ma non è confermato dal testo ufficiale).
 
 ## Cosa NON fa
 ANF, CCNL e livelli, assenze indennizzate degli operai, massimale contributivo (solo un avviso), pignoramenti, cessioni del quinto, prestiti e anticipi.
