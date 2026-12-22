@@ -19,6 +19,14 @@ FRAPPE_DOCKER_REF=<same commit as the TiTechERP image> \
 ```
 The script installs Docker, builds the image with `apps.json` (TiTechERP and TiTech HR at the current commits), starts the stack, creates the site with `erpnext` and `hrms` and waits for HTTPS. The admin password is typed on the server and never stored in Git.
 
+## Live notifications (socket.io)
+The realtime service checks each sign-in against the public address, which cannot answer it here (it asks for a password first), so every browser is refused with `Unauthorized`. Point it at the backend container instead, once per server. The setting stays in the `sites` volume, so image updates keep it.
+```bash
+docker exec -w /home/frappe/frappe-bench titechhr-backend-1 bash -c \
+  'bench set-config -g webserver_host backend && bench set-config -gp webserver_port 8000'
+docker restart titechhr-websocket-1
+```
+
 ## Updates
 `deploy.sh <image-tag> <site> <domain> <backup-bucket>` (run by SSM or by a workflow, same as TiTechERP): backup to S3, switch image, `bench migrate`, health check; on failure the code returns to the previous tag (the database is not restored automatically).
 
