@@ -75,9 +75,10 @@ def params_for_company(company: str | None) -> dict:
 		fields = fields + ["it_ccnl_profilo"]
 	values = (frappe.db.get_value("Company", company, fields, as_dict=True) or {}) if fields else {}
 	for field, key in COMPANY_OVERRIDES.items():
-		v = values.get(field)
-		if v not in (None, ""):
-			p[key] = flt(v)
+		v = flt(values.get(field))
+		# un campo numerico lasciato vuoto è salvato come 0 nel database: 0 vuol dire "usa il valore generale", non "aliquota zero"
+		if v:
+			p[key] = v
 	nome_profilo = values.get("it_ccnl_profilo")
 	if nome_profilo and frappe.db.exists("Italy CCNL Profile", nome_profilo):
 		profilo = frappe.get_cached_doc("Italy CCNL Profile", nome_profilo)
@@ -231,7 +232,7 @@ def _prepare_variable_rows(slip, p: dict) -> dict:
 			"feriale": p.get("overtime_surcharge_pct"), "oltre": p.get("overtime_pct_oltre"),
 			"festivo": p.get("overtime_pct_festivo"), "notturno": p.get("overtime_pct_notturno"),
 		}
-		magg = {k: (flt(v) if v not in (None, "") else None) for k, v in magg.items()}
+		magg = {k: flt(v) or None for k, v in magg.items()}  # vuoto è salvato come 0: maggiorazione non indicata, non "0 %"
 		if p.get("_profilo_ccnl"):
 			avvisi.append("Straordinario calcolato con i valori del profilo «%s»: confermarli con il testo del contratto." % p["_profilo_ccnl"])
 		mancanti = [k for k, h in ore.items() if h > 0 and magg.get(k) is None]

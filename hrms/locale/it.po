@@ -41682,3 +41682,15 @@ msgstr "Indennità di malattia anticipata (INPS, per l'UniEmens)"
 
 msgid "Maternity allowance advanced (INPS, for UniEmens)"
 msgstr "Indennità di maternità anticipata (INPS, per l'UniEmens)"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "Cost Of An Hour Of Work"
+msgstr "Costo di un'ora di lavoro"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "Share The Average Hourly Cost Of A Department"
+msgstr "Condividi il costo orario medio di un reparto"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "TiTechERP uses it to say whether an order earns money. It receives one rounded average: no names and nobody's pay. Nothing is sent when the department has fewer than three people."
+msgstr "TiTechERP lo usa per dire se un ordine fa guadagnare. Riceve una sola media arrotondata: nessun nome e nessuno stipendio. Se il reparto ha meno di tre persone non viene mandato nulla."

@@ -13408,3 +13408,15 @@ msgstr "Vertikal"
 
 msgid "Mixed"
 msgstr "I përzier"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "Cost Of An Hour Of Work"
+msgstr "Kostoja e një ore pune"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "Share The Average Hourly Cost Of A Department"
+msgstr "Ndaj koston mesatare për orë të një departamenti"
+
+#: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
+msgid "TiTechERP uses it to say whether an order earns money. It receives one rounded average: no names and nobody's pay. Nothing is sent when the department has fewer than three people."
+msgstr "TiTechERP e përdor për të treguar nëse një porosi sjell fitim. Merr vetëm një mesatare të rrumbullakosur: asnjë emër dhe asnjë pagë. Nëse departamenti ka më pak se tre persona, nuk dërgohet asgjë."

@@ -34,7 +34,8 @@ def ensure_role():
 def setup_reader(email="erp-directory@titechdigital.it"):
 	"""Create the user TiTechERP signs in as and give it API credentials. Returns (api_key, api_secret)."""
 	ensure_role()
-	if not frappe.db.exists("User", email):
+	existing = frappe.db.get_value("User", {"email": email})  # in newer Frappe versions a user's name is not the e-mail
+	if not existing:
 		user = frappe.get_doc(
 			{
 				"doctype": "User",
@@ -47,7 +48,7 @@ def setup_reader(email="erp-directory@titechdigital.it"):
 		)
 		user.insert(ignore_permissions=True)
 	else:
-		user = frappe.get_doc("User", email)
+		user = frappe.get_doc("User", existing)
 		if ROLE not in [r.role for r in user.roles]:
 			user.append("roles", {"role": ROLE})
 			user.save(ignore_permissions=True)

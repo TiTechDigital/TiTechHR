@@ -288,9 +288,10 @@ def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_gior
 				massimo = int(_f(p, "mal_carenza_eventi_max"))
 				if massimo and evento_n > massimo:
 					target = 0.0
-				elif evento_n == 3 and p.get("mal_integr_carenza_pct_ev3") not in (None, ""):
+				# un campo vuoto è salvato come 0: vuol dire "non indicato", e allora vale la percentuale generale
+				elif evento_n == 3 and _f(p, "mal_integr_carenza_pct_ev3"):
 					target = _f(p, "mal_integr_carenza_pct_ev3")
-				elif evento_n == 4 and p.get("mal_integr_carenza_pct_ev4") not in (None, ""):
+				elif evento_n == 4 and _f(p, "mal_integr_carenza_pct_ev4"):
 					target = _f(p, "mal_integr_carenza_pct_ev4")
 			elif n <= int(_f(p, "mal_fine_fascia_1", 20)):
 				quota_ente, target = _f(p, "mal_pct_1") / 100, _f(p, "mal_integr_pct_1")
@@ -307,7 +308,7 @@ def assenza_indennizzata(tipo: str, giorni: float, giorni_prec: float, paga_gior
 				quota_ente = _f(p, "inf_pct_1") / 100
 			else:
 				quota_ente = _f(p, "inf_pct_2") / 100
-			target = _f(p, "inf_integr_pct_2") if (n > 20 and p.get("inf_integr_pct_2") not in (None, "")) else _f(p, "inf_integr_pct")
+			target = _f(p, "inf_integr_pct_2") if (n > 20 and _f(p, "inf_integr_pct_2")) else _f(p, "inf_integr_pct")
 		else:
 			raise ValueError("tipo di assenza sconosciuto: %s" % tipo)
 		ente += quota_ente * paga_giornaliera

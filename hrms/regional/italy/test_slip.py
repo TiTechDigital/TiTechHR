@@ -104,6 +104,23 @@ def test_parametri_per_cliente_sovrascrivono_quelli_generali():
 	assert p["employer_other_rate"] == 0  # campo vuoto: resta quello generale
 
 
+def test_campo_azienda_vuoto_salvato_come_zero_non_azzera_i_contributi():
+	# MariaDB salva i campi numerici vuoti come 0: prima l'aliquota INPS dell'azienda e il divisore diventavano zero
+	sl = mk(company_values={"it_inps_azienda_rate": 0.0, "it_altri_contributi_rate": 0.0, "it_inail_rate": 0.0, "it_divisore_orario": 0.0, "it_magg_straordinario": 0.0})
+	p = sl.params_for_company("Cliente srl")
+	assert p["inps_employer_rate"] == 23.81
+	generali = mk(company_values={"__senza_campi__": True}).params_for_company("Cliente srl")
+	assert p == generali
+
+
+def test_maggiorazione_vuota_salvata_come_zero_da_un_avviso():
+	# un profilo CCNL senza la maggiorazione festiva la tiene come 0 nel database: le ore non si pagano in silenzio senza maggiorazione
+	sl = mk(settings_extra={"overtime_divisor": 173, "overtime_surcharge_pct": 25, "overtime_pct_festivo": 0.0})
+	s = slip_con(sl, 3, [("Retribuzione base", 1730)], it_ore_festivo=4)
+	avvisi = sl._prepare_variable_rows(s, sl.params_for_company("Cliente srl"))["avvisi"]
+	assert any("manca la maggiorazione per le ore festivo" in a for a in avvisi)
+
+
 def test_senza_campi_azienda_nel_database_si_usano_i_valori_generali():
 	sl = mk(company_values={"__senza_campi__": True})
 	p = sl.params_for_company("Cliente srl")
