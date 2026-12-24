@@ -41692,5 +41692,5 @@ msgid "Share The Average Hourly Cost Of A Department"
 msgstr "Condividi il costo orario medio di un reparto"
 
 #: hrms/hr/doctype/erp_directory_link/erp_directory_link.json (TiTech)
-msgid "TiTechERP uses it to say whether an order earns money. It receives one rounded average: no names and nobody's pay. Nothing is sent when the department has fewer than three people."
-msgstr "TiTechERP lo usa per dire se un ordine fa guadagnare. Riceve una sola media arrotondata: nessun nome e nessuno stipendio. Se il reparto ha meno di tre persone non viene mandato nulla."
+msgid "TiTechERP uses it to say whether an order earns money and whether the warehouse can take more work. It receives one rounded average and the hours of the whole department: no names and nobody's pay. Nothing is sent when the department has fewer than three people."
+msgstr "TiTechERP lo usa per dire se un ordine fa guadagnare e se il magazzino può prendere altro lavoro. Riceve una sola media arrotondata e le ore di tutto il reparto: nessun nome e nessuno stipendio. Se il reparto ha meno di tre persone non viene mandato nulla."

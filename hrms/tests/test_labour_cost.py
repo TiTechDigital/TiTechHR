@@ -2,7 +2,7 @@
 
 import unittest
 
-from hrms.api.labour_cost import hour_cost
+from hrms.api.labour_cost import hour_cost, week_hours
 
 RATES = {"inps_employer_rate": 30, "employer_other_rate": 0, "inail_rate": 0, "tfr_divisor": 13.5, "tfr_fund_contribution": 0}
 
@@ -28,3 +28,8 @@ class TestLabourCost(unittest.TestCase):
 	def test_rounding_hides_one_new_salary(self):
 		before = hour_cost([person()] * 8, RATES)
 		self.assertEqual(before, hour_cost([person()] * 8 + [person(1800)], RATES))
+
+	def test_week_hours_leave_out_holidays(self):
+		# 2.5 people x 8 hours x 220 days / 52 weeks = 84.6
+		self.assertEqual(week_hours([person(), person(), person(weekly_hours=20)]), 85)
+		self.assertIsNone(week_hours([person()] * 2))

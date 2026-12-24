@@ -3,9 +3,10 @@
 
 """What one hour of work costs the company, on average, in one department.
 
-TiTechERP asks for it to say whether an order earns money. One rounded number leaves TiTech HR: no names, no pay, nothing
-about one person. It is off until an administrator turns it on in "ERP Directory Link", and it stays silent when the
-department has fewer than three people, because then the average would tell what somebody earns.
+TiTechERP asks for it to say whether an order earns money. Two rounded numbers leave TiTech HR: this cost, and the hours the
+department works in an average week. No names, no pay, nothing about one person. It is off until an administrator turns it on
+in "ERP Directory Link", and it stays silent when the department has fewer than three people, because then the average would
+tell what somebody earns.
 """
 
 import frappe
@@ -32,6 +33,13 @@ def hour_cost(people: list[dict], p: dict) -> float | None:
 	cost = sum(flt(x["monthly"]) * x["months"] for x in people) * (1 + on_top + severance)
 	hours = sum(flt(x["weekly_hours"]) / 5 * DAYS_WORKED for x in people)
 	return round(cost / hours / STEP) * STEP
+
+
+def week_hours(people: list[dict]) -> int | None:
+	"""Hours they all really work in an average week: contract hours, less holidays, leave and some sickness."""
+	if len(people) < MIN_PEOPLE:
+		return None
+	return round(sum(flt(x["weekly_hours"]) for x in people) / 5 * DAYS_WORKED / 52)
 
 
 def _people(department: str) -> list[dict]:
@@ -62,18 +70,20 @@ def _people(department: str) -> list[dict]:
 
 @frappe.whitelist()
 def get_labour_cost():
-	"""{"hour_cost": 21.5}, or {"hour_cost": None, "reason": "off" | "no_rates" | "too_few"}."""
+	"""{"hour_cost": 21.5, "week_hours": 102}. Without a cost, "reason" is "off", "no_rates" or "too_few"."""
 	frappe.only_for(ROLE)
 	link = frappe.get_single("ERP Directory Link")
 	if not link.share_labour_cost or not link.labour_department:
-		return {"hour_cost": None, "reason": "off"}
+		return {"hour_cost": None, "week_hours": None, "reason": "off"}
 
 	from hrms.regional.italy.slip import params_for_company
 
+	people = _people(link.labour_department)
+	hours = week_hours(people)
 	company = frappe.db.get_value("Department", link.labour_department, "company")
 	rates = params_for_company(company)
 	if not flt(rates.get("inps_employer_rate")):
 		# Without the employer's contributions the cost would look much lower than it is: better no figure than a wrong one.
-		return {"hour_cost": None, "reason": "no_rates"}
-	value = hour_cost(_people(link.labour_department), rates)
-	return {"hour_cost": value} if value else {"hour_cost": None, "reason": "too_few"}
+		return {"hour_cost": None, "week_hours": hours, "reason": "no_rates"}
+	value = hour_cost(people, rates)
+	return {"hour_cost": value, "week_hours": hours, **({} if value else {"reason": "too_few"})}

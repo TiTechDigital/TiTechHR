@@ -11,7 +11,7 @@
   {"fieldname": "api_key", "fieldtype": "Data", "label": "API Key"},
   {"fieldname": "api_secret", "fieldtype": "Password", "label": "API Secret"},
   {"fieldname": "labour_section", "fieldtype": "Section Break", "label": "Cost Of An Hour Of Work"},
-  {"fieldname": "share_labour_cost", "fieldtype": "Check", "label": "Share The Average Hourly Cost Of A Department", "default": "0", "description": "TiTechERP uses it to say whether an order earns money. It receives one rounded average: no names and nobody's pay. Nothing is sent when the department has fewer than three people."},
+  {"fieldname": "share_labour_cost", "fieldtype": "Check", "label": "Share The Average Hourly Cost Of A Department", "default": "0", "description": "TiTechERP uses it to say whether an order earns money and whether the warehouse can take more work. It receives one rounded average and the hours of the whole department: no names and nobody's pay. Nothing is sent when the department has fewer than three people."},
   {"fieldname": "labour_department", "fieldtype": "Link", "label": "Department", "options": "Department", "depends_on": "share_labour_cost", "mandatory_depends_on": "share_labour_cost"},
   {"fieldname": "status_section", "fieldtype": "Section Break", "label": "Last Signal"},
   {"fieldname": "last_notified", "fieldtype": "Datetime", "label": "Last Signal At", "read_only": 1, "no_copy": 1},
